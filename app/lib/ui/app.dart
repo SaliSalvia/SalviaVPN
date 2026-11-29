@@ -21,12 +21,13 @@ import 'servers_page.dart';
 import 'settings_page.dart';
 import 'welcome_page.dart';
 import 'widgets.dart';
+import 'salvia_tokens.dart';
 
 ThemeData _theme(Brightness brightness, Locale locale) {
   // SalviaVPN's brand: the nebula violet of its logo, which the home
   // page's starfield and the state colors are built around too.
   final scheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF8453CE),
+    seedColor: SalviaTokens.violet,
     brightness: brightness,
   );
   final dark = brightness == Brightness.dark;
@@ -38,11 +39,11 @@ ThemeData _theme(Brightness brightness, Locale locale) {
     fontFamily: font,
     // Deep space: a violet-tinted night rather than a plain dark gray.
     scaffoldBackgroundColor: dark
-        ? const Color(0xFF100D1E)
+        ? SalviaTokens.bgBase
         : const Color(0xFFF7F5FC),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: dark ? const Color(0xFF191731) : Colors.white,
+      color: dark ? SalviaTokens.card : Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.4)),
@@ -51,7 +52,7 @@ ThemeData _theme(Brightness brightness, Locale locale) {
   );
   return theme.copyWith(
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: dark ? const Color(0xFF151129) : const Color(0xFFEDE9F8),
+      backgroundColor: dark ? SalviaTokens.bgBase : const Color(0xFFEDE9F8),
       // NavigationRail replaces DefaultTextStyle, so retain the resolved
       // platform font instead of letting a null family choose a fallback.
       selectedLabelTextStyle: theme.textTheme.labelLarge!.copyWith(

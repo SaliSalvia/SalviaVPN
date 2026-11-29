@@ -20,6 +20,7 @@ import 'connection_mode.dart';
 import 'format.dart';
 import 'port_dialog.dart';
 import 'widgets.dart';
+import 'salvia_tokens.dart';
 
 /// The home page: the switch, the state, where the traffic goes, and the
 /// data used; the phone's (_PhoneHome) and the computer's (_DesktopHome)
@@ -327,14 +328,16 @@ class _DesktopHome extends StatelessWidget {
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    p.top.withValues(alpha: p.dark ? 0.68 : 0.84),
-                    p.bottom.withValues(alpha: p.dark ? 0.78 : 0.91),
-                  ],
-                ),
+                gradient: p.dark
+                ? SalviaTokens.bgOverlay
+                : LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      p.top.withValues(alpha: 0.84),
+                      p.bottom.withValues(alpha: 0.91),
+                    ],
+                  ),
               ),
             ),
           ),
@@ -738,6 +741,7 @@ typedef _Mode = ({String value, IconData icon, String label, String tooltip});
 class _ModeSwitch extends StatelessWidget {
   const _ModeSwitch({
     required this.palette,
+    this.mobileDesign = false,
     required this.accent,
     required this.modes,
     required this.selected,
@@ -746,6 +750,7 @@ class _ModeSwitch extends StatelessWidget {
   });
 
   final _HomePalette palette;
+  final bool mobileDesign;
   final Color accent;
   final List<_Mode> modes;
   final String selected;
@@ -760,6 +765,7 @@ class _ModeSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = palette;
     final theme = Theme.of(context);
+    final nightMobile = mobileDesign && p.dark;
     final n = modes.length;
     final index = modes.indexWhere((m) => m.value == selected);
     final still = MediaQuery.of(context).disableAnimations;
@@ -768,7 +774,11 @@ class _ModeSwitch extends StatelessWidget {
       final chosen = m.value == selected;
       final color = chosen ? p.text : p.muted;
       Widget child = InkWell(
-        customBorder: const StadiumBorder(),
+        customBorder: nightMobile
+            ? RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(SalviaTokens.radiusSm),
+              )
+            : const StadiumBorder(),
         onTap: onSelected == null
             ? null
             : chosen
@@ -813,8 +823,13 @@ class _ModeSwitch extends StatelessWidget {
         duration: const Duration(milliseconds: 150),
         child: DecoratedBox(
           decoration: ShapeDecoration(
-            color: p.card,
-            shape: StadiumBorder(side: BorderSide(color: p.cardBorder)),
+            color: nightMobile ? SalviaTokens.glass : p.card,
+            shape: nightMobile
+                ? RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
+                    side: const BorderSide(color: SalviaTokens.glassBorder),
+                  )
+                : StadiumBorder(side: BorderSide(color: p.cardBorder)),
           ),
           child: Padding(
             padding: const EdgeInsets.all(4),
@@ -840,12 +855,23 @@ class _ModeSwitch extends StatelessWidget {
                           heightFactor: 1,
                           child: DecoratedBox(
                             decoration: ShapeDecoration(
-                              color: accent.withValues(alpha: 0.2),
-                              shape: StadiumBorder(
-                                side: BorderSide(
-                                  color: accent.withValues(alpha: 0.35),
-                                ),
+                              color: accent.withValues(
+                                alpha: nightMobile ? 0.35 : 0.2,
                               ),
+                              shape: nightMobile
+                                  ? RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        SalviaTokens.radiusSm,
+                                      ),
+                                      side: BorderSide(
+                                        color: accent.withValues(alpha: 0.35),
+                                      ),
+                                    )
+                                  : StadiumBorder(
+                                      side: BorderSide(
+                                        color: accent.withValues(alpha: 0.35),
+                                      ),
+                                    ),
                             ),
                           ),
                         ),
@@ -917,6 +943,8 @@ class _PlaceCard extends StatelessWidget {
     required this.accent,
     this.onTap,
     this.compact = false,
+    this.trailing,
+    this.mobileDesign = false,
   });
 
   final _HomePalette palette;
@@ -924,6 +952,8 @@ class _PlaceCard extends StatelessWidget {
   final Color accent;
   final VoidCallback? onTap;
   final bool compact;
+  final Widget? trailing;
+  final bool mobileDesign;
 
   @override
   Widget build(BuildContext context) {
@@ -933,12 +963,19 @@ class _PlaceCard extends StatelessWidget {
       palette: p,
       onTap: onTap,
       compact: compact,
+      mobileDesign: mobileDesign,
       // As tall as the data card's ring, so the two cards match.
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: _homeCardContent(compact)),
+        constraints: BoxConstraints(
+          minHeight: mobileDesign ? 42 : _homeCardContent(compact),
+        ),
         child: Row(
           children: [
-            CountryFlag(code: place.flag, width: compact ? 34 : 44),
+            CountryFlag(
+              code: place.flag,
+              width: mobileDesign ? 40 : compact ? 34 : 44,
+              circular: mobileDesign,
+            ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
@@ -984,6 +1021,10 @@ class _PlaceCard extends StatelessWidget {
                 ],
               ),
             ),
+            if (trailing != null) ...[
+              const SizedBox(width: 8),
+              trailing!,
+            ],
             if (onTap != null)
               Icon(Icons.chevron_right_rounded, color: p.muted),
           ],
@@ -1032,22 +1073,22 @@ class _HomePalette {
 
   static const night = _HomePalette(
     dark: true,
-    top: Midnight.top,
-    bottom: Midnight.bottom,
-    text: Colors.white,
-    muted: Midnight.muted,
-    card: Color(0x10FFFFFF),
-    cardBorder: Color(0x14FFFFFF),
-    idle: Midnight.idle,
-    connected: Midnight.connected,
-    busy: Midnight.busy,
-    error: Midnight.error,
+    top: SalviaTokens.bgTop,
+    bottom: SalviaTokens.bgBottom,
+    text: SalviaTokens.textPrimary,
+    muted: SalviaTokens.textMuted,
+    card: SalviaTokens.glass,
+    cardBorder: SalviaTokens.glassBorder,
+    idle: SalviaTokens.lilac,
+    connected: SalviaTokens.connected,
+    busy: SalviaTokens.busy,
+    error: SalviaTokens.error,
     // The logo's nebula: a cyan star and a pink one beside the state's
     // own light, over the deep indigo sky.
-    second: Color(0xFF4FA8FF),
-    third: Color(0xFFF078F0),
-    discOff: [Color(0xFF2A2066), Color(0xFF140E3E)],
-    discOffEdge: Color(0x2E9D7BEA),
+    second: SalviaTokens.blue,
+    third: SalviaTokens.pink,
+    discOff: [SalviaTokens.bgTop, SalviaTokens.bgBase],
+    discOffEdge: SalviaTokens.lilac,
   );
 
   static const day = _HomePalette(
@@ -1195,7 +1236,9 @@ class _PhoneHome extends StatelessWidget {
     // colors still reach the edges), and the problem boxes their own limit.
     // Both as padding, since IntrinsicHeight measures through padding but
     // not through a width limit.
-    final side = math.max(20.0, (width - (sideBySide ? 720 : 560)) / 2);
+    final side = p.dark && width < 600
+        ? 16.0
+        : math.max(20.0, (width - (sideBySide ? 720 : 560)) / 2);
     final boxSide = math.max(0.0, (width - 2 * side - _problemBoxWidth) / 2);
     Widget problem(Widget box) => Padding(
       padding: EdgeInsets.symmetric(horizontal: boxSide),
@@ -1257,14 +1300,16 @@ class _PhoneHome extends StatelessWidget {
         Positioned.fill(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  p.top.withValues(alpha: p.dark ? 0.68 : 0.84),
-                  p.bottom.withValues(alpha: p.dark ? 0.78 : 0.91),
-                ],
-              ),
+              gradient: p.dark
+                ? SalviaTokens.bgOverlay
+                : LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      p.top.withValues(alpha: 0.84),
+                      p.bottom.withValues(alpha: 0.91),
+                    ],
+                  ),
             ),
           ),
         ),
@@ -1290,13 +1335,50 @@ class _PhoneHome extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AppBrand(logoSize: 28, wordmarkWidth: 144),
+              if (p.dark)
+                SizedBox(
+                  height: 80,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Image.asset(
+                            'assets/brand/salvia_signature.png',
+                            width: 278,
+                            height: 80,
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
+                          ),
+                        ),
+                      ),
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: SalviaTokens.glass,
+                          border: Border.all(color: SalviaTokens.glassBorder),
+                        ),
+                        child: const Icon(
+                          Icons.notifications_none_rounded,
+                          size: 20,
+                          color: SalviaTokens.textMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                const AppBrand(logoSize: 28, wordmarkWidth: 144),
               const Spacer(),
               SizedBox(height: short ? 4 : 16),
               Center(
                 child: _PowerOrb(
                   palette: p,
-                  scale: short ? 0.68 : 1,
+                  mobileRedesign: true,
+                  scale: short ? (p.dark ? 0.82 : 0.68) : 1,
                   // A TV starts on the switch, its ring showing.
                   autofocus: Platform.isAndroid && AndroidCore.isTv,
                   on: on,
@@ -1327,7 +1409,7 @@ class _PhoneHome extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _HomeDelay(core: core, palette: p),
+                    if (!p.dark) _HomeDelay(core: core, palette: p),
                     if (ip.isNotEmpty)
                       _HomePill(
                         palette: p,
@@ -1476,6 +1558,7 @@ class _PhoneHome extends StatelessWidget {
                         Center(
                           child: _ModeSwitch(
                             palette: p,
+                            mobileDesign: p.dark,
                             accent: accent,
                             selected: selected,
                             onSelected: core.switchingProxy
@@ -1664,6 +1747,7 @@ class _PhoneHome extends StatelessWidget {
                 Center(
                   child: _ModeSwitch(
                     palette: p,
+                    mobileDesign: p.dark,
                     accent: accent,
                     selected: connectionModeShown(status),
                     onSelected: core.switchingProxy || core.installingTun
@@ -1739,6 +1823,10 @@ class _PhoneHome extends StatelessWidget {
                           accent: accent,
                           onTap: onOpenServers,
                           compact: true,
+                          mobileDesign: p.dark,
+                          trailing: p.dark
+                              ? _HomeDelay(core: core, palette: p)
+                              : null,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -1748,6 +1836,7 @@ class _PhoneHome extends StatelessWidget {
                           palette: p,
                           onTap: onOpenAccounts,
                           compact: true,
+                          mobileDesign: p.dark,
                         ),
                       ),
                     ],
@@ -1759,9 +1848,26 @@ class _PhoneHome extends StatelessWidget {
                   place: place,
                   accent: accent,
                   onTap: onOpenServers,
+                  mobileDesign: p.dark,
+                  trailing: p.dark
+                      ? _HomeDelay(core: core, palette: p)
+                      : null,
                 ),
-                const SizedBox(height: 12),
-                _HomeData(status: status, palette: p, onTap: onOpenAccounts),
+                if (p.dark && connected) ...[
+                  const SizedBox(height: 10),
+                  _ConnectionStats(
+                    traffic: status.traffic,
+                    latencyMs: core.lastTest?.responseMs,
+                  ),
+                  const SizedBox(height: 10),
+                ] else
+                  const SizedBox(height: 12),
+                if (!p.dark)
+                  _HomeData(
+                    status: status,
+                    palette: p,
+                    onTap: onOpenAccounts,
+                  ),
               ],
             ],
           ),
@@ -1822,10 +1928,10 @@ class _Stars extends CustomPainter {
   final bool dark;
 
   static const _nightTints = [
-    Color(0xFFFFFFFF),
-    Color(0xFFF49CF8), // nebula pink
-    Color(0xFF9DE2F8), // starlight cyan
-    Color(0xFFB9A6FF), // lavender
+    SalviaTokens.textPrimary,
+    SalviaTokens.pink,
+    SalviaTokens.cyan,
+    SalviaTokens.lilac,
   ];
   static const _dayTints = [
     Color(0xFF8453CE),
@@ -1879,17 +1985,21 @@ class _HomeCard extends StatelessWidget {
     required this.child,
     this.onTap,
     this.compact = false,
+    this.mobileDesign = false,
   });
 
   final _HomePalette palette;
   final Widget child;
   final VoidCallback? onTap;
   final bool compact;
+  final bool mobileDesign;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(
+        mobileDesign ? SalviaTokens.radiusMd : 22,
+      ),
       boxShadow: palette.dark
           ? null
           : [
@@ -1903,7 +2013,9 @@ class _HomeCard extends StatelessWidget {
     child: Material(
       color: palette.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(
+          mobileDesign ? SalviaTokens.radiusMd : 22,
+        ),
         side: BorderSide(color: palette.cardBorder),
       ),
       clipBehavior: Clip.antiAlias,
@@ -1960,14 +2072,24 @@ class _HomeDelay extends StatelessWidget {
                     dimension: 12,
                     child: CircularProgressIndicator(strokeWidth: 1.5),
                   )
+                else if (palette.dark)
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  )
                 else
                   Icon(Icons.bolt_rounded, size: 16, color: color),
                 const SizedBox(width: 4),
                 Text(
                   text,
                   style: theme.textTheme.labelLarge?.copyWith(
+                    fontSize: palette.dark ? 12 : null,
                     color: color,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: palette.dark ? FontWeight.w500 : FontWeight.w700,
                   ),
                 ),
               ],
@@ -1987,6 +2109,7 @@ class _PowerOrb extends StatelessWidget {
   const _PowerOrb({
     required this.palette,
     this.scale = 1,
+    this.mobileRedesign = false,
     this.autofocus = false,
     required this.on,
     required this.accent,
@@ -1997,6 +2120,7 @@ class _PowerOrb extends StatelessWidget {
   });
 
   final _HomePalette palette;
+  final bool mobileRedesign;
 
   /// The size against a phone's: smaller on a low screen (a TV).
   final double scale;
@@ -2014,10 +2138,11 @@ class _PowerOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = palette;
-    final area = 250.0 * scale;
-    final ring = 186.0 * scale;
-    final disc = 148.0 * scale;
-    final reach = 70.0 * scale;
+    final nightMobile = mobileRedesign && p.dark;
+    final area = (nightMobile ? 300.0 : 250.0) * scale;
+    final ring = (nightMobile ? 292.0 : 186.0) * scale;
+    final disc = (nightMobile ? 222.0 : 148.0) * scale;
+    final reach = (nightMobile ? 40.0 : 70.0) * scale;
     return Tooltip(
       message: tooltip,
       child: SizedBox.square(
@@ -2042,13 +2167,15 @@ class _PowerOrb extends StatelessWidget {
               ),
             ),
             Container(
-              width: area,
-              height: area,
+              width: nightMobile ? 250.0 * scale : area,
+              height: nightMobile ? 250.0 * scale : area,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    accent.withValues(alpha: on ? 0.30 : 0.10),
+                    accent.withValues(
+                      alpha: nightMobile ? (on ? 0.50 : 0.40) : (on ? 0.30 : 0.10),
+                    ),
                     accent.withValues(alpha: 0),
                   ],
                 ),
@@ -2060,11 +2187,59 @@ class _PowerOrb extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: accent.withValues(alpha: on ? 0.55 : 0.28),
+                  color: accent.withValues(
+                    alpha: nightMobile ? 0.28 : on ? 0.55 : 0.28,
+                  ),
                   width: 1.5,
                 ),
               ),
             ),
+            if (nightMobile)
+              Container(
+                width: 252.0 * scale,
+                height: 252.0 * scale,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: accent.withValues(alpha: on ? 0.95 : 0.60),
+                    width: 3,
+                  ),
+                ),
+              ),
+            if (nightMobile) ...[
+              Transform.rotate(
+                angle: -0.42,
+                child: Container(
+                  width: 276.0 * scale,
+                  height: 106.0 * scale,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(
+                      Radius.elliptical(138.0 * scale, 53.0 * scale),
+                    ),
+                    border: Border.all(
+                      color: SalviaTokens.lilac.withValues(alpha: 0.30),
+                      width: 1,
+                    ),
+                  ),
+                ),
+              ),
+              Transform.rotate(
+                angle: 0.42,
+                child: Container(
+                  width: 276.0 * scale,
+                  height: 106.0 * scale,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.all(
+                      Radius.elliptical(138.0 * scale, 53.0 * scale),
+                    ),
+                    border: Border.all(
+                      color: SalviaTokens.cyan.withValues(alpha: 0.22),
+                      width: 1,
+                    ),
+                  ),
+                ),
+              ),
+            ],
             // Connecting can take a while when Mozilla is slow to answer,
             // so the ring keeps moving to show the wait is expected and
             // something is still happening.
@@ -2075,15 +2250,20 @@ class _PowerOrb extends StatelessWidget {
               height: disc,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: on
-                      ? [Color.lerp(accent, Colors.white, 0.28)!, accent]
-                      : p.discOff,
-                ),
+                color: nightMobile ? SalviaTokens.orbDisc : null,
+                gradient: nightMobile
+                    ? null
+                    : LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: on
+                            ? [Color.lerp(accent, Colors.white, 0.28)!, accent]
+                            : p.discOff,
+                      ),
                 border: Border.all(
-                  color: on
+                  color: nightMobile
+                      ? SalviaTokens.lilac.withValues(alpha: 0.35)
+                      : on
                       ? Colors.white.withValues(alpha: 0.4)
                       : p.discOffEdge,
                   width: 1.5,
@@ -2092,7 +2272,7 @@ class _PowerOrb extends StatelessWidget {
                   BoxShadow(
                     color: on
                         ? accent.withValues(alpha: 0.5)
-                        : (p.dark ? Colors.black : const Color(0xFF3A2E7A))
+                        : (p.dark ? SalviaTokens.bgBottom : const Color(0xFF3A2E7A))
                               .withValues(alpha: p.dark ? 0.45 : 0.14),
                     blurRadius: on ? 36 : 26,
                     offset: const Offset(0, 10),
@@ -2106,11 +2286,19 @@ class _PowerOrb extends StatelessWidget {
                 child: InkWell(
                   autofocus: autofocus,
                   onTap: busy ? null : onPressed,
-                  child: Icon(
-                    Icons.power_settings_new_rounded,
-                    size: 58 * scale,
-                    color: on ? Colors.white : (p.dark ? p.muted : p.idle),
-                  ),
+                  child: nightMobile
+                      ? Image.asset(
+                          'assets/brand/salvia_mark.png',
+                          width: 142 * scale,
+                          height: 142 * scale,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.high,
+                        )
+                      : Icon(
+                          Icons.power_settings_new_rounded,
+                          size: 58 * scale,
+                          color: on ? Colors.white : (p.dark ? p.muted : p.idle),
+                        ),
                 ),
               ),
             ),
@@ -2124,12 +2312,15 @@ class _PowerOrb extends StatelessWidget {
                   duration: const Duration(milliseconds: 400),
                   width: disc,
                   height: disc,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
-                      center: Alignment(-0.45, -0.5),
+                      center: const Alignment(-0.45, -0.5),
                       radius: 0.9,
-                      colors: [Color(0x54FFFFFF), Color(0x00FFFFFF)],
+                      colors: [
+                        SalviaTokens.textPrimary.withValues(alpha: 0.33),
+                        SalviaTokens.textPrimary.withValues(alpha: 0),
+                      ],
                     ),
                   ),
                 ),
@@ -2370,18 +2561,110 @@ class _Contours extends CustomPainter {
 
 /// The data used of the active account: a ring that fills as it is used,
 /// in the quota's color, and the amount in large type.
+
+/// Live transfer indicators shown only while the mobile VPN is connected.
+/// These are read-only views of the existing core status and test result.
+class _ConnectionStats extends StatelessWidget {
+  const _ConnectionStats({required this.traffic, required this.latencyMs});
+
+  final Traffic? traffic;
+  final int? latencyMs;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final items = [
+      (
+        Icons.arrow_downward_rounded,
+        SalviaTokens.cyan,
+        l.download,
+        formatRate(traffic?.downRate ?? 0),
+      ),
+      (
+        Icons.arrow_upward_rounded,
+        SalviaTokens.pink,
+        l.liveTraffic,
+        formatRate(traffic?.upRate ?? 0),
+      ),
+      (
+        Icons.bolt_rounded,
+        SalviaTokens.connected,
+        l.realDelay,
+        latencyMs == null ? '—' : l.milliseconds(latencyMs!),
+      ),
+    ];
+    return Row(
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 82),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: SalviaTokens.glass,
+                borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
+                border: Border.all(color: SalviaTokens.glassBorder),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+                      Icon(items[i].$1, size: 16, color: items[i].$2),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          items[i].$3,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: SalviaTokens.textMuted,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      items[i].$4,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: SalviaTokens.textPrimary,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _HomeData extends StatelessWidget {
   const _HomeData({
     required this.status,
     required this.palette,
     this.onTap,
     this.compact = false,
+    this.mobileDesign = false,
   });
 
   final CoreStatus status;
   final _HomePalette palette;
   final VoidCallback? onTap;
   final bool compact;
+  final bool mobileDesign;
 
   @override
   Widget build(BuildContext context) {
@@ -2519,6 +2802,7 @@ class _HomeData extends StatelessWidget {
       palette: p,
       onTap: onTap,
       compact: compact,
+      mobileDesign: mobileDesign,
       child: Row(
         children: [
           Expanded(child: body),
