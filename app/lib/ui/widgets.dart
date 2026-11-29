@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -13,6 +15,7 @@ import '../platform.dart';
 import 'country_names.dart';
 import 'format.dart';
 import 'local_country_names.dart';
+import 'salvia_tokens.dart';
 
 /// Where a Firefox Account is made: Mozilla's site.
 const firefoxAccountSignUpUrl = 'https://accounts.firefox.com/';
@@ -78,6 +81,68 @@ class AppBrand extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// The reusable night backdrop for mobile destinations other than Home.
+/// The image, token overlay, and deterministic star specks are decoration
+/// only; they do not participate in hit testing or page state.
+class SalviaNightBackdrop extends StatelessWidget {
+  const SalviaNightBackdrop({super.key});
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      Image.asset(
+        'assets/brand/starfield.jpg',
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.high,
+      ),
+      const DecoratedBox(
+        decoration: BoxDecoration(gradient: SalviaTokens.bgOverlay),
+      ),
+      const IgnorePointer(child: CustomPaint(painter: _SalviaNightStars())),
+    ],
+  );
+}
+
+class _SalviaNightStars extends CustomPainter {
+  const _SalviaNightStars();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final random = math.Random(41);
+    final count = (size.width * size.height / 7600).clamp(28, 140).round();
+    for (var i = 0; i < count; i++) {
+      final x = random.nextDouble() * size.width;
+      final y = random.nextDouble() * size.height;
+      final radius = 0.45 + random.nextDouble() * 1.15;
+      final tint = switch (i % 4) {
+        0 => SalviaTokens.textPrimary,
+        1 => SalviaTokens.cyan,
+        2 => SalviaTokens.pink,
+        _ => SalviaTokens.lilac,
+      };
+      final opacity = 0.18 + random.nextDouble() * 0.34;
+      canvas.drawCircle(
+        Offset(x, y),
+        radius,
+        Paint()..color = tint.withValues(alpha: opacity),
+      );
+      if (i % 13 == 0) {
+        final reach = radius * 2.8;
+        final paint = Paint()
+          ..color = tint.withValues(alpha: opacity * 0.45)
+          ..strokeWidth = 0.7;
+        canvas.drawLine(Offset(x - reach, y), Offset(x + reach, y), paint);
+        canvas.drawLine(Offset(x, y - reach), Offset(x, y + reach), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SalviaNightStars oldDelegate) => false;
 }
 
 /// Status colors that read in both themes.
@@ -186,13 +251,13 @@ String locationName(AppLocalizations l, String code, String name) =>
 /// The phone home's colors: the deep indigo of SalviaVPN's nebula night
 /// and the state's light.
 abstract final class Midnight {
-  static const top = Color(0xFF1A1352);
-  static const bottom = Color(0xFF070517);
-  static const connected = Color(0xFF10D9A0);
-  static const busy = Color(0xFFFFB547);
-  static const error = Color(0xFFFF5C7A);
-  static const idle = Color(0xFF9D7BEA);
-  static const muted = Color(0xFFA9A1D8);
+  static const top = SalviaTokens.bgTop;
+  static const bottom = SalviaTokens.bgBottom;
+  static const connected = SalviaTokens.connected;
+  static const busy = SalviaTokens.busy;
+  static const error = SalviaTokens.error;
+  static const idle = SalviaTokens.lilac;
+  static const muted = SalviaTokens.textMuted;
 }
 
 /// A dark theme for the phone's home and its navigation bar, with the
@@ -200,22 +265,104 @@ abstract final class Midnight {
 ThemeData midnightTheme(ThemeData base) {
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: Midnight.idle,
+        seedColor: SalviaTokens.violet,
         brightness: Brightness.dark,
       ).copyWith(
-        surface: Midnight.bottom,
-        surfaceContainer: Midnight.bottom,
-        onSurface: Colors.white,
-        onSurfaceVariant: Midnight.muted,
-        secondaryContainer: Colors.white.withValues(alpha: 0.10),
-        onSecondaryContainer: Colors.white,
+        surface: SalviaTokens.bgBottom,
+        surfaceContainer: SalviaTokens.bgBottom,
+        onSurface: SalviaTokens.textPrimary,
+        onSurfaceVariant: SalviaTokens.textMuted,
+        secondaryContainer: SalviaTokens.glass,
+        onSecondaryContainer: SalviaTokens.textPrimary,
       );
+  final text = base.textTheme.apply(
+    bodyColor: SalviaTokens.textPrimary,
+    displayColor: SalviaTokens.textPrimary,
+  ).copyWith(
+    headlineSmall: base.textTheme.headlineSmall?.copyWith(
+      fontSize: 28,
+      fontWeight: FontWeight.w700,
+      color: SalviaTokens.textPrimary,
+    ),
+    titleSmall: base.textTheme.titleSmall?.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      color: SalviaTokens.textPrimary,
+    ),
+    bodySmall: base.textTheme.bodySmall?.copyWith(
+      fontSize: 12,
+      color: SalviaTokens.textMuted,
+    ),
+    labelLarge: base.textTheme.labelLarge?.copyWith(
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+    ),
+  );
+  OutlineInputBorder inputBorder(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
+    borderSide: BorderSide(color: color),
+  );
   return ThemeData(
     colorScheme: scheme,
+    scaffoldBackgroundColor: SalviaTokens.bgBase,
     fontFamily: base.textTheme.bodyMedium?.fontFamily,
+    textTheme: text,
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: SalviaTokens.glass,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
+        side: const BorderSide(color: SalviaTokens.glassBorder),
+      ),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: SalviaTokens.glassBorder,
+      thickness: 1,
+      space: 1,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: SalviaTokens.glass,
+      hintStyle: const TextStyle(color: SalviaTokens.textMuted, fontSize: 13),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: inputBorder(SalviaTokens.glassBorder),
+      enabledBorder: inputBorder(SalviaTokens.glassBorder),
+      focusedBorder: inputBorder(SalviaTokens.lilac),
+    ),
+    listTileTheme: const ListTileThemeData(
+      iconColor: SalviaTokens.textMuted,
+      textColor: SalviaTokens.textPrimary,
+      contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      minLeadingWidth: 36,
+      minVerticalPadding: 8,
+    ),
     navigationBarTheme: base.navigationBarTheme.copyWith(
-      backgroundColor: Midnight.bottom,
+      height: 88,
+      backgroundColor: SalviaTokens.bgBottom.withValues(alpha: 0.88),
       surfaceTintColor: Colors.transparent,
+      indicatorColor: SalviaTokens.navActive,
+      indicatorShape: const StadiumBorder(),
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontSize: 12,
+          fontWeight: states.contains(WidgetState.selected)
+              ? FontWeight.w600
+              : FontWeight.w500,
+          color: states.contains(WidgetState.selected)
+              ? SalviaTokens.lilac
+              : SalviaTokens.textMuted,
+        ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 22,
+          color: states.contains(WidgetState.selected)
+              ? SalviaTokens.navActiveIcon
+              : SalviaTokens.textMuted,
+        ),
+      ),
     ),
   );
 }
@@ -414,15 +561,21 @@ List<Notice> homeNotices(List<Notice> notices) => [
 /// A country's flag, 4:3 with rounded corners; a star for the recommended
 /// location, and the code in a small box when there is no flag for it.
 class CountryFlag extends StatelessWidget {
-  const CountryFlag({super.key, required this.code, this.width = 28});
+  const CountryFlag({
+    super.key,
+    required this.code,
+    this.width = 28,
+    this.circular = false,
+  });
 
   final String code;
   final double width;
+  final bool circular;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final height = width * 3 / 4;
+    final height = circular ? width : width * 3 / 4;
     final fallback = Container(
       width: width,
       height: height,
@@ -439,10 +592,11 @@ class CountryFlag extends StatelessWidget {
     );
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
+        shape: circular ? BoxShape.circle : BoxShape.rectangle,
+        borderRadius: circular ? null : BorderRadius.circular(4),
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.6),
-          width: 0.5,
+          color: circular ? SalviaTokens.glassBorder : scheme.outlineVariant.withValues(alpha: 0.6),
+          width: circular ? 1 : 0.5,
         ),
       ),
       clipBehavior: Clip.antiAlias,

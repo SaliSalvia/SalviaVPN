@@ -15,10 +15,11 @@ import 'overview_page.dart';
 import 'servers_page.dart';
 import 'settings_page.dart';
 import 'widgets.dart';
+import 'salvia_tokens.dart';
 
-/// The phone layout: two tabs, Home and Settings, as phone apps have. The
-/// rest (accounts, servers, each group of settings, logs, about) opens as a
-/// page of its own with the system's back button.
+/// The phone layout: three tabs, Home, Servers, and Settings. Accounts,
+/// individual settings groups, logs, and About remain reachable through
+/// Settings or their existing entry points.
 class MobileShell extends StatefulWidget {
   const MobileShell({
     super.key,
@@ -124,6 +125,8 @@ class _MobileShellState extends State<MobileShell> {
                 onOpenUpstreamProxy: openUpstreamProxy,
                 phone: true,
               )
+            : _tab == 1
+            ? _readable(ServersPage(core: core, settings: settings))
             : _readable(
                 _SettingsList(
                   onOpenServers: openServers,
@@ -133,51 +136,77 @@ class _MobileShellState extends State<MobileShell> {
                   settings: settings,
                 ),
               ));
+    final nightMobile =
+        Theme.of(context).brightness == Brightness.dark &&
+        MediaQuery.sizeOf(context).width < 600;
+    final pageWithTheme = nightMobile && _tab != 0
+        ? Theme(
+            data: midnightTheme(Theme.of(context)),
+            child: page,
+          )
+        : page;
+    final bottomNavigation = nightMobile
+        ? _SalviaBottomNavigation(
+            selectedIndex: _tab,
+            onSelected: (index) => setState(() => _tab = index),
+          )
+        : _themed(
+            context,
+            home:
+                _tab == 0 &&
+                widget.noCore == null &&
+                Theme.of(context).brightness == Brightness.dark,
+            child: NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(Icons.home_outlined),
+                  selectedIcon: const Icon(Icons.home_rounded),
+                  label: l.navHome,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.dns_outlined),
+                  selectedIcon: const Icon(Icons.dns_rounded),
+                  label: l.navServers,
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.settings_outlined),
+                  selectedIcon: const Icon(Icons.settings_rounded),
+                  label: l.navSettings,
+                ),
+              ],
+            ),
+          );
     return PopScope(
       canPop: _tab == 0,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) setState(() => _tab = 0);
       },
       child: Scaffold(
-        body: SafeArea(
-          // The home page's hero reaches under the status bar.
-          top: _tab != 0 || widget.noCore != null || widget.banner != null,
-          child: AnnouncementOverlay(
-            settings: settings,
-            onOpenUpdates: () =>
-                _push(l.checkUpdates, () => AboutPage(core: core)),
-            child: Column(
-              children: [
-                ?widget.banner,
-                Expanded(child: page),
-              ],
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (nightMobile && _tab != 0 && widget.noCore == null)
+              const SalviaNightBackdrop(),
+            SafeArea(
+              // The home page's hero reaches under the status bar.
+              top: _tab != 0 || widget.noCore != null || widget.banner != null,
+              child: AnnouncementOverlay(
+                settings: settings,
+                onOpenUpdates: () =>
+                    _push(l.checkUpdates, () => AboutPage(core: core)),
+                child: Column(
+                  children: [
+                    ?widget.banner,
+                    Expanded(child: pageWithTheme),
+                  ],
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-        bottomNavigationBar: _themed(
-          context,
-          // The dark home page has its own night colors.
-          home:
-              _tab == 0 &&
-              widget.noCore == null &&
-              Theme.of(context).brightness == Brightness.dark,
-          child: NavigationBar(
-            selectedIndex: _tab,
-            onDestinationSelected: (i) => setState(() => _tab = i),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.home_outlined),
-                selectedIcon: const Icon(Icons.home_rounded),
-                label: l.navHome,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings_rounded),
-                label: l.navSettings,
-              ),
-            ],
-          ),
-        ),
+        bottomNavigationBar: bottomNavigation,
       ),
     );
   }
@@ -190,6 +219,100 @@ class _MobileShellState extends State<MobileShell> {
   }) => home
       ? Theme(data: midnightTheme(Theme.of(context)), child: child)
       : child;
+}
+
+
+/// The three-destination mobile navigation used by the redesigned night UI.
+/// The destination callbacks still only select the existing shell tab.
+class _SalviaBottomNavigation extends StatelessWidget {
+  const _SalviaBottomNavigation({
+    required this.selectedIndex,
+    required this.onSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    const entries = [
+      (Icons.home_outlined, Icons.home_rounded),
+      (Icons.public_outlined, Icons.public_rounded),
+      (Icons.settings_outlined, Icons.settings_rounded),
+    ];
+    final labels = [l.navHome, l.navServers, l.navSettings];
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    return Container(
+      height: 88,
+      decoration: const BoxDecoration(
+        color: SalviaTokens.navBackground,
+        border: Border(
+          top: BorderSide(color: SalviaTokens.glassBorder, width: 1),
+        ),
+      ),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        40,
+        2,
+        40,
+        bottomInset + 4,
+      ),
+      child: Row(
+          children: [
+            for (var i = 0; i < entries.length; i++)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: selectedIndex == i,
+                  label: labels[i],
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: () => onSelected(i),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          width: 56,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: selectedIndex == i
+                                ? SalviaTokens.navActive
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Icon(
+                            selectedIndex == i ? entries[i].$2 : entries[i].$1,
+                            size: 22,
+                            color: selectedIndex == i
+                                ? SalviaTokens.navActiveIcon
+                                : SalviaTokens.textMuted,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          labels[i],
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: selectedIndex == i
+                                ? FontWeight.w600
+                                : FontWeight.w500,
+                            color: selectedIndex == i
+                                ? SalviaTokens.lilac
+                                : SalviaTokens.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+    );
+  }
 }
 
 /// The Settings tab: what the app manages, the groups of settings, and the
@@ -245,8 +368,27 @@ class _SettingsListState extends State<_SettingsList> {
     }
 
     Widget tile(IconData icon, String title, VoidCallback onTap) => ListTile(
-      leading: Icon(icon),
-      title: Text(title),
+      leading: Theme.of(context).brightness == Brightness.dark
+          ? Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: SalviaTokens.violet.withValues(alpha: 0.22),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                icon,
+                size: 20,
+                color: SalviaTokens.settingsIcon,
+              ),
+            )
+          : Icon(icon),
+      title: Text(
+        title,
+        style: Theme.of(context).brightness == Brightness.dark
+            ? const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)
+            : null,
+      ),
       // Mirrors itself in right-to-left languages.
       trailing: const Icon(Icons.chevron_right_rounded),
       onTap: onTap,
@@ -285,6 +427,11 @@ class _SettingsListState extends State<_SettingsList> {
                   settingOnThisPlatform(l, entry.$2))
                 entry,
           ];
+    final activeAccount = core.status?.activeAccount;
+    final usage = activeAccount?.usage;
+    final usageFraction = usage == null || usage.unlimited || usage.limitBytes <= 0
+        ? 1.0
+        : (usage.usedBytes / usage.limitBytes).clamp(0.0, 1.0).toDouble();
     final groups = [
       ?group(l.sectionGeneral, [
         // Language and theme first, what someone looks for before anything
@@ -349,6 +496,144 @@ class _SettingsListState extends State<_SettingsList> {
       padding: pagePadding(context),
       children: [
         PageTitle(l.settingsTitle),
+        if (Theme.of(context).brightness == Brightness.dark)
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 8),
+            child: Material(
+              color: SalviaTokens.glass,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+                side: const BorderSide(color: SalviaTokens.glassBorder),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                onTap: onOpenAccounts,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 44,
+                            height: 44,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [SalviaTokens.blue, SalviaTokens.violet],
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.person_rounded,
+                              color: SalviaTokens.textPrimary,
+                              size: 23,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  activeAccount?.name.isNotEmpty == true
+                                      ? activeAccount!.name
+                                      : l.navAccounts,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: SalviaTokens.textPrimary,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 3),
+                                Text(
+                                  activeAccount?.email.isNotEmpty == true
+                                      ? activeAccount!.email
+                                      : l.noAccountsHint,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: SalviaTokens.textMuted,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            color: SalviaTokens.textMuted,
+                            size: 20,
+                          ),
+                        ],
+                      ),
+                      if (usage != null) ...[
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                l.dataUsedTitle,
+                                style: const TextStyle(
+                                  color: SalviaTokens.textMuted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              usage.unlimited
+                                  ? l.unlimited
+                                  : '${formatBytes(usage.usedBytes)} / ${formatBytes(usage.limitBytes)}',
+                              style: const TextStyle(
+                                color: SalviaTokens.textPrimary,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          height: 8,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                ColoredBox(
+                                  color: SalviaTokens.glassBorder,
+                                ),
+                                Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: FractionallySizedBox(
+                                    widthFactor: usageFraction,
+                                    child: const DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            SalviaTokens.cyan,
+                                            SalviaTokens.lilac,
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.only(top: 4),
           child: TextField(

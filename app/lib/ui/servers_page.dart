@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import 'format.dart';
 import 'browser_signin.dart';
 import 'widgets.dart';
+import 'salvia_tokens.dart';
 
 /// The server list, one choice in one list: Recommended and Fastest, which
 /// the app picks, then the locations with their real delay. A tap on a row
@@ -38,7 +39,6 @@ class _ServersPageState extends State<ServersPage> {
   /// The choice being saved ('' recommended, 'fastest', or a code).
   String? _busy;
   String? _summary;
-
   CoreController get _core => widget.core;
 
   /// No account yet: the delays cannot be measured (Mozilla's servers
@@ -168,6 +168,29 @@ class _ServersPageState extends State<ServersPage> {
       padding: pagePadding(context),
       children: [
         PageTitle(l.navServers),
+        if (Theme.of(context).brightness == Brightness.dark)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 12),
+            child: Text(
+              l.modeRecommendedHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: SalviaTokens.textMuted,
+              ),
+            ),
+          ),
+        InputDecorator(
+          decoration: const InputDecoration(
+            prefixIcon: Icon(Icons.search_rounded),
+          ),
+          child: Text(
+            l.search,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: SalviaTokens.textMuted,
+              fontSize: 13,
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
         if (noAccounts) ...[
           NoAccountsPanel(
             onAdd: () => startAddAccount(context, _core, widget.settings),
@@ -178,7 +201,11 @@ class _ServersPageState extends State<ServersPage> {
         _ChoiceCard(
           children: [
             _ChoiceRow(
-              leading: const CountryFlag(code: 'REC', width: 36),
+              leading: const CountryFlag(
+                code: 'REC',
+                width: 40,
+                circular: true,
+              ),
               title: l.modeRecommended,
               subtitle: l.modeRecommendedHint,
               delay: recommended == null
@@ -231,7 +258,11 @@ class _ServersPageState extends State<ServersPage> {
             children: [
               for (final loc in countries)
                 _ChoiceRow(
-                  leading: CountryFlag(code: loc.code, width: 36),
+                  leading: CountryFlag(
+                    code: loc.code,
+                    width: 40,
+                    circular: true,
+                  ),
                   title: locationName(l, loc.code, loc.name),
                   subtitle: _subtitle(loc),
                   delay: _Delay(location: loc, testing: _testing),
@@ -268,7 +299,9 @@ class _SectionHeader extends StatelessWidget {
             child: Text(
               title,
               style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.primary,
+                color: theme.brightness == Brightness.dark
+                    ? SalviaTokens.textMuted
+                    : theme.colorScheme.primary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -287,18 +320,30 @@ class _ChoiceCard extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    clipBehavior: Clip.antiAlias,
-    child: Column(
-      children: [
-        for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const Divider(height: 1),
-          children[i],
+  Widget build(BuildContext context) {
+    if (Theme.of(context).brightness == Brightness.dark) {
+      return Column(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            children[i],
+          ],
         ],
-      ],
-    ),
-  );
+      );
+    }
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const Divider(height: 1),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 /// An icon in the size of a flag, for a choice that is not a country.
@@ -346,8 +391,11 @@ class _ChoiceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Material(
-      color: selected
+    final night = theme.brightness == Brightness.dark;
+    final content = Material(
+      color: night
+          ? SalviaTokens.glass
+          : selected
           ? scheme.primary.withValues(alpha: 0.08)
           : Colors.transparent,
       child: InkWell(
@@ -357,7 +405,7 @@ class _ChoiceRow extends StatelessWidget {
           child: Row(
             children: [
               leading,
-              const SizedBox(width: 16),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -365,9 +413,8 @@ class _ChoiceRow extends StatelessWidget {
                     Text(
                       title,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                        fontSize: night ? 15 : null,
+                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -377,6 +424,7 @@ class _ChoiceRow extends StatelessWidget {
                         subtitle!,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
+                          fontSize: night ? 12 : null,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -385,7 +433,7 @@ class _ChoiceRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (delay != null) ...[const SizedBox(width: 10), delay!],
+              if (delay != null) ...[const SizedBox(width: 8), delay!],
               const SizedBox(width: 6),
               SizedBox.square(
                 dimension: 24,
@@ -397,14 +445,32 @@ class _ChoiceRow extends StatelessWidget {
                     : Icon(
                         selected
                             ? Icons.radio_button_checked_rounded
-                            : Icons.radio_button_unchecked_rounded,
-                        color: selected ? scheme.primary : scheme.outline,
+                            : Icons.chevron_right_rounded,
+                        size: 20,
+                        color: selected
+                            ? (night ? SalviaTokens.lilac : scheme.primary)
+                            : scheme.outline,
                       ),
               ),
             ],
           ),
         ),
       ),
+    );
+    if (!night) return content;
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
+        border: Border.all(
+          color: selected
+              ? SalviaTokens.lilac.withValues(alpha: 0.75)
+              : SalviaTokens.glassBorder,
+          width: selected ? 1.4 : 1,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: content,
     );
   }
 }
