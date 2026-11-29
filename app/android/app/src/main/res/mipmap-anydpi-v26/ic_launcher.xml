@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher icon on Android 8+: the artwork over the night sky; the
-     launcher crops both layers to its own shape. Made by
-     tool/app_icons.py. -->
+<!-- The launcher icon on Android 8+: colorful SalviaVPN artwork over the existing night sky. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
-    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>
