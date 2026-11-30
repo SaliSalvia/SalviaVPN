@@ -2286,19 +2286,13 @@ class _PowerOrb extends StatelessWidget {
                 child: InkWell(
                   autofocus: autofocus,
                   onTap: busy ? null : onPressed,
-                  child: nightMobile
-                      ? Image.asset(
-                          'assets/brand/salvia_mark.png',
-                          width: 142 * scale,
-                          height: 142 * scale,
-                          fit: BoxFit.contain,
-                          filterQuality: FilterQuality.high,
-                        )
-                      : Icon(
-                          Icons.power_settings_new_rounded,
-                          size: 58 * scale,
-                          color: on ? Colors.white : (p.dark ? p.muted : p.idle),
-                        ),
+                  child: Image.asset(
+                    'assets/brand/power_orbit.png',
+                    width: disc * 0.78,
+                    height: disc * 0.78,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                  ),
                 ),
               ),
             ),

@@ -1,15 +1,13 @@
 """Makes the program's launcher and window icons from tool/app_icon.png:
-the supplied galactic chip and orbit artwork. The documentation's logo and
-the in-app signature remain separate. From the artwork:
+the supplied galactic chip and orbit artwork. Android Quick Settings uses
+tool/quick_settings_icon.png; the documentation's logo and in-app signature
+remain separate. From the artwork:
 
-- Android (android/app/src/main/res): an adaptive icon for Android 8+, the
-  artwork on the night sky as the background layer and an empty foreground
-  layer to keep, 108 dp each, which the launcher crops to its own shape
-  with the shield still whole; and ic_launcher.png for older Android, the
-  artwork, rounded. The status bar icon (res/drawable/ic_stat_logo.xml) is
-  a white glyph by hand, since a status bar takes one color. The Android TV
-  banner (res/drawable-xhdpi/banner.png, 320 x 180 px): the artwork and the
-  name in white on the night theme's indigo.
+- Android (android/app/src/main/res): the artwork in a transparent,
+  safely-sized foreground over a solid night background for adaptive and
+  legacy launchers. The Quick Settings tile is a separate monochrome glyph.
+  The Android TV banner (res/drawable-xhdpi/banner.png, 320 x 180 px) uses
+  the artwork and the name in white on the night theme's indigo.
 - Windows (windows/runner/resources/app_icon.ico): the artwork, in every
   size Explorer and the taskbar use; the small sizes sharpened, since the
   taskbar shows 24 or 32 px.
@@ -32,7 +30,7 @@ the in-app signature remain separate. From the artwork:
 tool/app_icon.png is the source; docs/images/logo.png is a separate logo and
 this script never writes it.
 
-Run from app/ after changing tool/app_icon.png (needs Pillow):
+Run from app/ after changing either source image (needs Pillow):
 
     python tool/app_icons.py
 """
@@ -45,25 +43,35 @@ APP = os.path.join(HERE, '..')
 CORE = os.path.join(APP, '..', 'core')
 RES = os.path.join(APP, 'android', 'app', 'src', 'main', 'res')
 APP_ICON = os.path.join(HERE, 'app_icon.png')
+QUICK_SETTINGS_ICON = os.path.join(HERE, 'quick_settings_icon.png')
 
 LANCZOS = getattr(Image, 'Resampling', Image).LANCZOS
 DENSITY = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
 WINDOWS_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 
-# The artwork's share of the adaptive icon's 108 dp canvas: a launcher shows
-# the middle 72 dp (67%), so 0.86 keeps the orbit inside the crop.
-ART = 0.86
-NIGHT = (0x0A, 0x06, 0x22, 255)
+# Keep the artwork inside Android's adaptive-icon safe zone.
+ART = 0.70
+NIGHT = (0x04, 0x07, 0x18, 255)
 WHITE = (255, 255, 255, 255)
 
 ADAPTIVE = '''<?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher icon on Android 8+: the artwork over the night sky; the
-     launcher crops both layers to its own shape. Made by
-     tool/app_icons.py. -->
+<!-- Adaptive launcher icon; the artwork is safely inset in its foreground. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@mipmap/ic_launcher_background" />
-    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>
+'''
+
+LEGACY = '''<?xml version="1.0" encoding="utf-8"?>
+<!-- Pre-Android 8 launcher icon: night backing and the colorful SalviaVPN mark. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#040718" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_launcher_foreground" />
+</layer-list>
 '''
 
 
@@ -104,26 +112,39 @@ def write_ico(path, base):
 
 
 def android(base):
+    # Android 8+: transparent artwork on one foreground layer, not repeated
+    # in both layers. The system crops it to its adaptive shape.
+    size = 512
+    art = square(base, round(size * ART))
+    foreground = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    foreground.alpha_composite(art, ((size - art.width) // 2, (size - art.height) // 2))
+    drawable = os.path.join(RES, 'drawable-nodpi')
+    os.makedirs(drawable, exist_ok=True)
+    foreground.save(os.path.join(drawable, 'ic_launcher_foreground.png'), optimize=True)
+
+    # The adaptive background stays plain so the artwork is not duplicated.
     for dpi, k in DENSITY.items():
         folder = os.path.join(RES, 'mipmap-' + dpi)
         os.makedirs(folder, exist_ok=True)
         px = round(108 * k)
-        art = square(base, round(px * ART))
-        layer = Image.new('RGBA', (px, px), NIGHT)
-        layer.alpha_composite(art, ((px - art.width) // 2, (px - art.height) // 2))
-        layer.save(os.path.join(folder, 'ic_launcher_background.png'), optimize=True)
-        # The launcher expects a foreground layer; the background carries
-        # the whole icon.
-        Image.new('RGBA', (px, px), (0, 0, 0, 0)).save(
-            os.path.join(folder, 'ic_launcher_foreground.png'), optimize=True)
-        side = round(48 * k)
-        image = square(base, side)
-        rounded(crisp(image) if side <= 48 else image, 0.2).save(
-            os.path.join(folder, 'ic_launcher.png'), optimize=True)
+        Image.new('RGBA', (px, px), NIGHT).save(
+            os.path.join(folder, 'ic_launcher_background.png'), optimize=True)
+
+    folder = os.path.join(RES, 'mipmap-anydpi')
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, 'ic_launcher.xml'), 'w', newline='\n') as f:
+        f.write(LEGACY)
     folder = os.path.join(RES, 'mipmap-anydpi-v26')
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, 'ic_launcher.xml'), 'w', newline='\n') as f:
         f.write(ADAPTIVE)
+
+
+def quick_settings():
+    folder = os.path.join(RES, 'drawable-nodpi')
+    os.makedirs(folder, exist_ok=True)
+    icon = Image.open(QUICK_SETTINGS_ICON).convert('RGBA')
+    icon.save(os.path.join(folder, 'ic_qs_tile.png'), optimize=True)
 
 
 def tv_banner(base):
@@ -272,6 +293,7 @@ def tray():
 def main():
     base = Image.open(APP_ICON).convert('RGBA')
     android(base)
+    quick_settings()
     tv_banner(base)
     windows(base)
     linux(base)
