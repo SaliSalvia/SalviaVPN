@@ -32,7 +32,6 @@ flutter:
   assets:
     # The in-app brand mark, wordmark, and supplied space background.
     - assets/logo.png
-    - assets/brand/
     - assets/tray/
     # Country flags from flag-icons (MIT, assets/flags/LICENSE), the same
     # SVG files as the core's web dashboard.
