@@ -18,7 +18,6 @@ import 'connection_mode.dart';
 import 'format.dart';
 import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
-import 'salvia_tokens.dart';
 import 'widgets.dart';
 
 /// The program file the user picks in the system's open dialog (title, the
