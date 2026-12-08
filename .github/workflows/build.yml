@@ -138,6 +138,11 @@ jobs:
           cache: true
       - name: Inno Setup
         run: choco upgrade innosetup -y --no-progress
+      # The WARP engine (core/internal/warp), pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: windows-x86_64.zip=windows-x64
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
       - name: Build profile
@@ -209,6 +214,11 @@ jobs:
           fi
           printf '%s' "$KEYSTORE" | base64 -d > app/android/release.jks
           printf 'storeFile=../release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > app/android/key.properties
+      # The WARP engine (core/internal/warp), pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
       - name: Build profile
@@ -259,6 +269,11 @@ jobs:
               -ldflags "$flags" \
               -o ../app/android/app/libs/core.aar ./mobile)
           fi
+          # The WARP engine goes into the APK as libaether.so, which Android
+          # unpacks where the app may run it (scripts/build-android.ps1).
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            install -D -m 0755 "third_party/aether/android-$abi/aether" "app/android/app/src/main/jniLibs/$abi/libaether.so"
+          done
           cd app
           flutter pub get
           mkdir -p ../out
@@ -362,6 +377,11 @@ jobs:
           if systemctl is-active --quiet salvia-vpn-tun; then echo "the service still runs"; exit 1; fi
           test ! -e /etc/systemd/system/salvia-vpn-tun.service
           test ! -e /opt/salvia-vpn-tun
+      # The WARP engine (core/internal/warp), pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: ${{ matrix.arch == 'amd64' && 'linux-x86_64.tar.gz=linux-amd64' || 'linux-arm64.tar.gz=linux-arm64' }}
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
       - name: Build profile

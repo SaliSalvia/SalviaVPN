@@ -70,3 +70,6 @@ desktop.ini
 
 # The release workflow's core builds for the container image.
 /docker-prebuilt/
+
+# The WARP engine, downloaded by CI (.github/actions/warp-engine).
+/third_party/aether/
