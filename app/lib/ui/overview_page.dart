@@ -20,7 +20,6 @@ import 'connection_mode.dart';
 import 'format.dart';
 import 'port_dialog.dart';
 import 'widgets.dart';
-import 'salvia_tokens.dart';
 
 /// The home page: the switch, the state, where the traffic goes, and the
 /// data used; the phone's (_PhoneHome) and the computer's (_DesktopHome)
