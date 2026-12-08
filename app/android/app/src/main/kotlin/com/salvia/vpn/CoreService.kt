@@ -261,7 +261,25 @@ class CoreService : VpnService() {
         turnOff(this)
     }
 
+    override fun onTrimMemory(level: Int) {
+        CrashReport.noteTrim("the VPN service", level)
+        super.onTrimMemory(level)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onLowMemory() {
+        CrashReport.note("Android is low on memory (the VPN service)")
+        @Suppress("DEPRECATION")
+        super.onLowMemory()
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        CrashReport.note("the app was removed from the recent apps")
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
+        CrashReport.note("the VPN service ends")
         destroyed = true
         main.removeCallbacks(watchCountry)
         // A notification posted at the last moment goes too.
@@ -538,6 +556,25 @@ class CoreService : VpnService() {
                     (p.getStringSet(BYPASS, emptySet())?.isNotEmpty() == true)
         }
 
+        /**
+         * The phone's own settings for the log, beside the core's settings
+         * line: VPN or proxy alone, which apps the VPN takes (counts, no
+         * names), and whether Android may stop the app to save battery.
+         */
+        fun noteSettings(context: Context) {
+            try {
+                val apps = when {
+                    !routingEnabled(context) -> "all"
+                    appMode(context) == MODE_INCLUDE -> "only(${appSet(context, ONLY).size})"
+                    else -> "bypass(${appSet(context, BYPASS).size})"
+                }
+                val power = context.getSystemService(PowerManager::class.java)
+                val battery = if (power?.isIgnoringBatteryOptimizations(context.packageName) == true) "unrestricted" else "optimized"
+                CrashReport.note("settings mode=${connectionMode(context)} apps=$apps battery=$battery")
+            } catch (_: Throwable) {
+            }
+        }
+
         fun setRoutingEnabled(context: Context, on: Boolean) {
             val p = prefs(context)
             if (p.contains(ROUTING_ENABLED) && p.getBoolean(ROUTING_ENABLED, false) == on) return
@@ -678,7 +715,10 @@ class CoreService : VpnService() {
         /** Starts the core, with the proxy [on] or off, if it does not run. */
         @Synchronized
         fun startCore(context: Context, on: Boolean): String? {
+            CrashReport.install(context)
             if (mobile.Mobile.running()) return null
+            CrashReport.collectExits(context)
+            CrashReport.collectLog(context)
             if ((context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
                 importFromComputer(context)
             } else {
@@ -687,6 +727,16 @@ class CoreService : VpnService() {
                 File(context.getExternalFilesDir(null), "import").takeIf { it.exists() }?.deleteRecursively()
             }
             return try {
+                // The phone's time zone: Go keeps UTC on Android, and a day
+                // of data usage would start at UTC midnight.
+                java.util.TimeZone.getDefault().let {
+                    mobile.Mobile.setTimeZone(it.id, it.getOffset(System.currentTimeMillis()) / 1000)
+                }
+                // The WARP engine ships as libaether.so, an executable the
+                // core runs (internal/warp); Android unpacks it here.
+                mobile.Mobile.setWarpEngine(
+                    File(context.applicationInfo.nativeLibraryDir, "libaether.so").absolutePath,
+                )
                 mobile.Mobile.start(dataDir(context).absolutePath, on)
                 null
             } catch (e: Exception) {
