@@ -21,7 +21,6 @@ import 'servers_page.dart';
 import 'settings_page.dart';
 import 'welcome_page.dart';
 import 'widgets.dart';
-import 'salvia_tokens.dart';
 
 ThemeData _theme(Brightness brightness, Locale locale) {
   // SalviaVPN's brand: the nebula violet of its logo, which the home
