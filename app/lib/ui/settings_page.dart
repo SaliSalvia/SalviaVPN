@@ -21,7 +21,6 @@ import 'port_dialog.dart';
 import 'relay_test_dialog.dart';
 import 'reset_settings.dart';
 import 'warp_details.dart';
-import 'salvia_tokens.dart';
 import 'widgets.dart';
 
 /// The program file the user picks in the system's open dialog (title, the
@@ -236,39 +235,6 @@ class SettingsGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // midnightTheme is applied by the three-tab mobile shell. Keep the
-    // desktop and day settings group treatment unchanged.
-    final nightMobile = theme.colorScheme.surface == SalviaTokens.bgBottom;
-    if (nightMobile) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(4, 12, 4, 8),
-            child: Text(
-              title,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: SalviaTokens.textMuted,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          for (var i = 0; i < tiles.length; i++) ...[
-            if (i > 0) const SizedBox(height: 8),
-            Container(
-              decoration: BoxDecoration(
-                color: SalviaTokens.glass,
-                borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
-                border: Border.all(color: SalviaTokens.glassBorder),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: tiles[i],
-            ),
-          ],
-        ],
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -2555,6 +2521,7 @@ class _UpstreamProxyState extends State<_UpstreamProxy> {
   bool _testing = false;
   UpstreamTest? _test;
   String _testError = '';
+
   String? _hostError;
   String? _portError;
   String? _loginError;
@@ -3534,4 +3501,3 @@ class _DnsResultRow extends StatelessWidget {
     );
   }
 }
-
