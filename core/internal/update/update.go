@@ -115,13 +115,13 @@ func AppDir(exe string) string {
 
 // releasesURL is where GitHub serves a release's files:
 // <releasesURL>v<version>/<file>.
-const releasesURL = "https://github.com/salvia-vpn/salvia-vpn-client/releases/download/"
+const releasesURL = "https://github.com/SaliSalvia/SalviaVPN/releases/download/"
 
 // ServerEnv names a release server to use instead of GitHub, for trying
 // updates with a local test release: it serves
 // <server>/releases/download/v<version>/<file>. A loopback server is
 // reached directly.
-const ServerEnv = "ARMAN_VPN_UPDATE_SERVER"
+const ServerEnv = "SALVIA_VPN_UPDATE_SERVER"
 
 // Size limits of what a download reads.
 const (

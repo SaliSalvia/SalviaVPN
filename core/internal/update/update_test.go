@@ -46,12 +46,12 @@ func newRelease(t *testing.T, v string) *release {
 	t.Cleanup(func() { signing.Key = old })
 	r := &release{version: v, priv: priv, files: map[string][]byte{
 		AssetName(v): appZip(t, map[string]string{
-			"SalviaVPN/salvia-vpn.exe":              "app " + v,
-			"SalviaVPN/flutter_windows.dll":        "flutter " + v,
-			"SalviaVPN/data/app.so":                "assets " + v,
-			"SalviaVPN/core/salvia-vpn-core.exe":    "core " + v,
-			"SalviaVPN/core/salvia-vpn-tun.exe":     "tun " + v,
-			"SalviaVPN/core/salvia-vpn-tun.exe.sig": "sig " + v,
+			"Salvia VPN/salvia-vpn.exe":              "app " + v,
+			"Salvia VPN/flutter_windows.dll":        "flutter " + v,
+			"Salvia VPN/data/app.so":                "assets " + v,
+			"Salvia VPN/core/salvia-vpn-core.exe":    "core " + v,
+			"Salvia VPN/core/salvia-vpn-tun.exe":     "tun " + v,
+			"Salvia VPN/core/salvia-vpn-tun.exe.sig": "sig " + v,
 		}),
 		"Salvia-VPN-" + v + "-Windows-Setup-x64.exe": []byte("MZ setup " + v),
 	}}
@@ -378,9 +378,9 @@ func TestInstallPassesOnlyTheAppsOwnArguments(t *testing.T) {
 }
 
 func TestUnzipRefusesNamesOutsideTheFolder(t *testing.T) {
-	for _, name := range []string{"../evil.exe", "SalviaVPN/../../evil.exe", "/abs.exe", `C:\evil.exe`, "SalviaVPN/core/salvia-vpn-core.exe:hidden"} {
+	for _, name := range []string{"../evil.exe", "Salvia VPN/../../evil.exe", "/abs.exe", `C:\evil.exe`, "Salvia VPN/core/salvia-vpn-core.exe:hidden"} {
 		file := filepath.Join(t.TempDir(), "x.zip")
-		os.WriteFile(file, appZip(t, map[string]string{name: "x", "SalviaVPN/salvia-vpn.exe": "app"}), 0o644)
+		os.WriteFile(file, appZip(t, map[string]string{name: "x", "Salvia VPN/salvia-vpn.exe": "app"}), 0o644)
 		if err := unzip(file, filepath.Join(t.TempDir(), "out")); err == nil {
 			t.Errorf("%q: unpacked", name)
 		}

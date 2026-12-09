@@ -14,7 +14,7 @@ import (
 const platformSupported = true
 
 // dataDirOK: the data folder (~/.local/share/salvia-vpn on Linux,
-// ~/Library/Application Support/SalviaVPN on macOS) is on the
+// ~/Library/Application Support/Salvia VPN on macOS) is on the
 // app's drive, so the update's renames work, and outside the app (a
 // portable copy keeps it inside, where the swap would move it along); the
 // user may change the app's folder (not a copy that root installed, nor a
@@ -58,8 +58,7 @@ func updating(dataDir string) bool {
 
 // lockApp takes the lock of updating(dataDir) until the returned function
 // is called; it fails with errUpdateRunning while another update runs.
-func lockApp(dat
-aDir string) (func(), error) {
+func lockApp(dataDir string) (func(), error) {
 	f, err := os.OpenFile(lockPath(dataDir), os.O_CREATE|os.O_RDWR, 0o600)
 	if err != nil {
 		return nil, err

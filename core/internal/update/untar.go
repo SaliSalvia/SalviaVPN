@@ -28,7 +28,7 @@ var linuxPackage = appPackage{
 // app's folder is the bundle, so an update replaces its Contents.
 var macPackage = appPackage{
 	name:   func(v string) string { return "Salvia-VPN-" + v + "-macOS.tar.gz" },
-	app:    "Contents/MacOS/SalviaVPN",
+	app:    "Contents/MacOS/Salvia VPN",
 	core:   "Contents/MacOS/salvia-vpn-core",
 	unpack: untar,
 }
