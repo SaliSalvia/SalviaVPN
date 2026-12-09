@@ -57,7 +57,8 @@ func (s *dashboardServer) handleUpstreamTest(w http.ResponseWriter, r *http.Requ
 		UpstreamProxyType:     in.Type,
 		UpstreamProxy:         in.Address,
 		UpstreamProxyUsername: in.Username,
-		UpstreamProxyPassword: in.Password,
+		UpstreamProxyPassword: in.P
+assword,
 	})
 	if n.UpstreamProxy == "" {
 		writeJSON(w, http.StatusOK, upstreamTestResult{Stage: "address", Error: "no address"})
@@ -113,7 +114,8 @@ func upstreamTestReason(err string) string {
 	low := strings.ToLower(err)
 	switch {
 	case strings.Contains(low, "refused"):
-		return "connection refused"
+		r
+eturn "connection refused"
 	case strings.Contains(low, "timeout"), strings.Contains(low, "deadline exceeded"):
 		return "timed out"
 	case strings.Contains(low, "authentication"), strings.Contains(low, "407"), strings.Contains(low, "username and password"):

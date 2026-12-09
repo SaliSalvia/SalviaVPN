@@ -51,7 +51,8 @@ func TestUsageKeepsEveryDay(t *testing.T) {
 		u.note(routed, proxy.Traffic{Down: int64(i + 1)}, start.AddDate(0, 0, i))
 	}
 	got := u.snapshot()
-	if len(got.Days) != 400 || got.Days[399].Date != "2025-01-01" {
+	if len(got.Day
+s) != 400 || got.Days[399].Date != "2025-01-01" {
 		t.Fatalf("kept %d days, the oldest %s", len(got.Days), got.Days[len(got.Days)-1].Date)
 	}
 }

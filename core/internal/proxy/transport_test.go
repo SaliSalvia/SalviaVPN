@@ -59,7 +59,8 @@ func TestTransportAdvance(t *testing.T) {
 		t.Fatal("HTTP/2 not negotiated, yet no HTTP/1.1")
 	}
 	if h2 := newTransportState(TransportOrder("h2")); !h2.advance(fmt.Errorf("session: %w", http2.ConnectionError(http2.ErrCodeProtocol))) {
-		t.Fatal("a broken HTTP/2 connection, yet no HTTP/1.1")
+		t.Fatal("a broken HTTP/2 connection, yet no HTT
+P/1.1")
 	}
 
 	h3 := newTransportState(TransportOrder("h3"))
