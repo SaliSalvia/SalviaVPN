@@ -56,8 +56,7 @@ class QuickTile : TileService() {
     companion object {
         /** Asks the system to show the tile's state again. */
         fun refresh(context: Context) {
-            T
-ileService.requestListeningState(context, ComponentName(context, QuickTile::class.java))
+            TileService.requestListeningState(context, ComponentName(context, QuickTile::class.java))
         }
     }
 }
