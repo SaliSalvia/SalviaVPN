@@ -17,8 +17,7 @@ The current source and nearby tests are authoritative. These guides explain exis
 | Implement a behavior change | [Change guide](CHANGE-GUIDE.md) | The matching source/test row |
 | Operate or troubleshoot the proxy | [Operator guide](OPERATOR.md) | Dashboard, `-help`, installer as applicable |
 | Tray icon, status screen, notifications | [Operator guide](OPERATOR.md), [change guide](CHANGE-GUIDE.md) | `internal/desktop`: `tray.go`, `console_ui.go`, `platform_*.go`; `internal/service/client.go` |
-| TUN mode | [Operator guide](OPERATOR.md#tun-mode), [change guide](CHANGE-GUIDE.md#change-the-tun-mod
-e) | `internal/desktop/tun.go`, `internal/service/tun.go`, `internal/tunservice`, `internal/tunstack`, `internal/wfp`, `internal/egress`, `internal/tunapi`, `cmd/salvia-vpn-tun` |
+| TUN mode | [Operator guide](OPERATOR.md#tun-mode), [change guide](CHANGE-GUIDE.md#change-the-tun-mode) | `internal/desktop/tun.go`, `internal/service/tun.go`, `internal/tunservice`, `internal/tunstack`, `internal/wfp`, `internal/egress`, `internal/tunapi`, `cmd/salvia-vpn-tun` |
 | The app's updates | [Operator guide](OPERATOR.md#app-updates), [change guide](CHANGE-GUIDE.md#change-the-apps-updates) | `internal/update`, `internal/service/update.go`, `internal/signing`, `tools/sign` |
 
 ## Documentation map
@@ -41,8 +40,7 @@ The root [README.md](../README.md) is the user entry point.
 
 - Module: `github.com/salvia-vpn/salvia-vpn-client/core`; executable: `./cmd/salvia-vpn-core` (service, dashboard, proxy); internal packages: `fxa`, `guardian`, `serverlist`, `accounts`, `config`, `controlplane`, `securefile`, `resolver`.
 - Data: SOCKS5 CONNECT -> controller/pool -> H2 over TLS/TCP or H3 over QUIC/UDP -> Fastly -> target TCP. SOCKS5 UDP ASSOCIATE -> CONNECT-UDP on an HTTP/2 connection of its own -> Fastly -> target UDP.
-- Control: per-account FxA OAuth -> Guardian ProxyPass -> bearer 
-token for CONNECT; the account manager picks the account.
+- Control: per-account FxA OAuth -> Guardian ProxyPass -> bearer token for CONNECT; the account manager picks the account.
 - Settings and accounts: `user-data/` next to the executable (the desktop app's data folder when the core sits beside `salvia-vpn.exe`), edited through the dashboard (`127.0.0.1:10820`).
 - Default SOCKS5 listener: `127.0.0.1:10810`; dashboard: `127.0.0.1:10820`.
 - Run modes: status screen in an interactive terminal (also a double-click), plain log (`-plain` or non-interactive), tray (`-tray`), desktop app core process (`-app`, started by the Flutter app), the update of the desktop app (`-update`, a copy of the core), systemd on Linux (plain log mode).
