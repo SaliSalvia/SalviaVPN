@@ -63,8 +63,7 @@ func (s *dashboardServer) handleUpdateDownload(w http.ResponseWriter, r *http.Re
 }
 
 // handleUpdateInstall installs the downloaded {"version": "1.2.3"}; "pid"
-// is the app's process, which quits once 
-this answers, and "args" are its
+// is the app's process, which quits once this answers, and "args" are its
 // arguments for the next start. The proxy comes back on after the update
 // if it is on now.
 func (s *dashboardServer) handleUpdateInstall(w http.ResponseWriter, r *http.Request) {
