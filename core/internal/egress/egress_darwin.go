@@ -78,8 +78,7 @@ func addrOf(addrs []route.Addr, i int) netip.Addr {
 
 var routeSeq atomic.Int32
 
-// bestInterface 
-is the interface the system sends to dst through: its
+// bestInterface is the interface the system sends to dst through: its
 // answer to a route lookup (RTM_GET).
 func bestInterface(dst netip.Addr) (uint32, bool) {
 	fd, err := unix.Socket(unix.AF_ROUTE, unix.SOCK_RAW, unix.AF_UNSPEC)
@@ -143,8 +142,7 @@ func bind(c syscall.RawConn, v6 bool, index uint32) error {
 			opErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IPV6, unix.IPV6_BOUND_IF, int(index))
 			return
 		}
-		opErr = unix.Setsock
-optInt(int(fd), unix.IPPROTO_IP, unix.IP_BOUND_IF, int(index))
+		opErr = unix.SetsockoptInt(int(fd), unix.IPPROTO_IP, unix.IP_BOUND_IF, int(index))
 	})
 	if err != nil {
 		return err
@@ -212,8 +210,7 @@ func dhcpServers(packet string) []netip.Addr {
 			continue
 		}
 		value = strings.Trim(strings.TrimSpace(value), "{}")
-		for _, s := range stri
-ngs.Split(value, ",") {
+		for _, s := range strings.Split(value, ",") {
 			if a, err := netip.ParseAddr(strings.TrimSpace(s)); err == nil {
 				servers = append(servers, a)
 			}
