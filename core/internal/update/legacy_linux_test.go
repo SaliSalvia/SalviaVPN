@@ -15,7 +15,7 @@ func TestMigrateFixesTheMenuEntryAndRemovesTheLinks(t *testing.T) {
 	os.WriteFile(filepath.Join(app, "salvia-vpn"), []byte("app"), 0o755)
 	os.Symlink("salvia-vpn", filepath.Join(app, "firefox-vpn"))
 	os.Symlink("salvia-vpn-core", filepath.Join(app, "core", "firefox-vpn-core"))
-	entry := filepath.Join(t.TempDir(), "com.salvia.vpn.desktop")
+	entry := filepath.Join(t.TempDir(), "com.salvia.firefoxvpn.desktop")
 	old := desktopFile
 	desktopFile = func() string { return entry }
 	t.Cleanup(func() { desktopFile = old })
@@ -25,7 +25,7 @@ func TestMigrateFixesTheMenuEntryAndRemovesTheLinks(t *testing.T) {
 		t.Fatal(err)
 	}
 	data, _ := os.ReadFile(entry)
-	want := "[Desktop Entry]\nName=SalviaVPN\nExec=\"" + filepath.Join(app, "salvia-vpn") + "\"\nIcon=" + app + "/data/app_icon.png\n"
+	want := "[Desktop Entry]\nName=Salvia VPN\nExec=\"" + filepath.Join(app, "salvia-vpn") + "\"\nIcon=" + app + "/data/app_icon.png\n"
 	if string(data) != want {
 		t.Fatalf("entry:\n%s\nwant:\n%s", data, want)
 	}

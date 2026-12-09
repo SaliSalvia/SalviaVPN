@@ -72,8 +72,7 @@ func TestApplySwapsAPortableCopyAndStartsTheApp(t *testing.T) {
 		t.Fatalf("started %v", f.started)
 	}
 	if _, err := os.Stat(filepath.Join(dataDir, "update", "pending.json")); !errors.Is(err, os.ErrNotExist) {
-		t.Fatal("the ins
-tructions stayed")
+		t.Fatal("the instructions stayed")
 	}
 	// The new version's core reads the result and cleans up.
 	m := New(Options{DataDir: dataDir, AppDir: appDir, Current: "1.2.3"})
@@ -129,8 +128,7 @@ func TestAFailedApplyStartsTheOldVersion(t *testing.T) {
 	if err := Apply(dataDir); err == nil {
 		t.Fatal("no error")
 	}
-	if read(t, filepath.Join(appDir, "core", "salvia-vpn-core.exe")) != "core 1.0.0" || read(t, filepath.Join(appDir, "data"
-, "app.so")) != "assets 1.0.0" {
+	if read(t, filepath.Join(appDir, "core", "salvia-vpn-core.exe")) != "core 1.0.0" || read(t, filepath.Join(appDir, "data", "app.so")) != "assets 1.0.0" {
 		t.Fatal("the old version is not back")
 	}
 	if r := readResult(t, dataDir); r.OK || !strings.Contains(r.Error, "data") {
@@ -200,8 +198,7 @@ func TestOnlyOneUpdateOfAnAppRunsAtATime(t *testing.T) {
 // Beside another update of the same data folder, Apply does nothing: that
 // update starts the app again.
 func TestApplyLeavesTheAppToAnotherUpdate(t *testing.T) {
-	if !platform
-Supported {
+	if !platformSupported {
 		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
