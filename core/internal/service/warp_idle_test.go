@@ -68,8 +68,7 @@ func waitWarp(running bool, wait time.Duration) bool {
 		if (warp.Default.Address() != "") == running {
 			return true
 		}
-		if time.Now
-().After(deadline) {
+		if time.Now().After(deadline) {
 			return false
 		}
 		time.Sleep(20 * time.Millisecond)
@@ -132,8 +131,7 @@ func TestWarpWithoutTunnelStartsAgain(t *testing.T) {
 		throughWarp = warpActive.Load()
 		return nil, nil
 	})
-	if err != nil || throu
-ghWarp {
+	if err != nil || throughWarp {
 		t.Fatalf("connected through the engine without a tunnel: err=%v", err)
 	}
 	if warp.Default.Address() != "" {
