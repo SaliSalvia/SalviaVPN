@@ -57,8 +57,7 @@ void main() {
       releaseFileUrl(page, windowsName(installed: false)),
       endsWith('/Salvia-VPN-1.2.3-Windows-x64.zip'),
     );
-    expect(linuxName('3.10.0 (stable) on "linux_arm64"')
-, 'Linux-arm64.tar.gz');
+    expect(linuxName('3.10.0 (stable) on "linux_arm64"'), 'Linux-arm64.tar.gz');
     expect(linuxName('3.10.0 (stable) on "linux_x64"'), 'Linux-amd64.tar.gz');
   });
 
@@ -115,8 +114,7 @@ void main() {
 
     test('Android without a network says so, not only unavailable', () async {
       // A port nothing listens on: both addresses refuse the connection.
-      fin
-al socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
       final closed = 'http://127.0.0.1:${socket.port}';
       await socket.close();
       await expectLater(
@@ -174,8 +172,7 @@ al socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     });
 
     test('an unreachable primary uses the mirror', () async {
-      f
-inal mirror = await serve({'GET /updates.json': (200, updates)});
+      final mirror = await serve({'GET /updates.json': (200, updates)});
       final unavailable = await HttpServer.bind(
         InternetAddress.loopbackIPv4,
         0,
@@ -237,8 +234,7 @@ inal mirror = await serve({'GET /updates.json': (200, updates)});
         'GET /releases/latest': (200, latest),
       });
       expect(
-        awai
-t checkForUpdate(server: url, os: 'android', current: '1.0.4'),
+        await checkForUpdate(server: url, os: 'android', current: '1.0.4'),
         isNull,
       );
     });

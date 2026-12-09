@@ -67,7 +67,6 @@ Map<String, Object?> compactManifest(String base) {
     'linux': {
       'amd64': 'Salvia-VPN-Linux-amd64.tar.gz',
       'arm64': 'Salvia-VPN-Linux-arm64.tar.gz',
-
     },
     'macos': {
       'installer': 'Salvia-VPN-macOS.dmg',
@@ -132,8 +131,7 @@ void main() {
         expect(release.version, version);
         expect(release.url, '$base/releases/tag/v$version');
         expect(release.checksumsUrl, '$base/v$version/SHA256SUMS.txt');
-        
-expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
+        expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
         for (final download in release.downloads.values) {
           expect(download.url, '$base/v$version/${download.file}');
         }
@@ -190,7 +188,6 @@ expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
         check: UpdateCheck.manual,
       ))!;
       expect(
-
         await downloadUrl(latest, os: 'android', abi: 'arm64-v8a'),
         '$assets/v1.0.16/Salvia-VPN-Android-arm64-v8a.apk',
       );
@@ -238,8 +235,7 @@ expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
       'asset-file': '../package.zip',
     }.entries) {
       final manifest = compactManifest('https://downloads.example');
-      final releases = manifest['
-releases']! as Map<String, Object?>;
+      final releases = manifest['releases']! as Map<String, Object?>;
       final shared = releases['1.0.15']! as Map<String, Object?>;
       final windows =
           (manifest['platforms']! as Map<String, Object?>)['windows']!
@@ -298,8 +294,7 @@ releases']! as Map<String, Object?>;
       final server = await fixture({
         'GET /updates.json': (
           200,
-    
-      jsonEncode({
+          jsonEncode({
             'platforms': {
               'android': {
                 'stable': record(assets, version: '1.0.15'),
@@ -361,8 +356,7 @@ releases']! as Map<String, Object?>;
         isNull,
       );
       expect(
-        (await 
-checkForUpdate(
+        (await checkForUpdate(
           server: server,
           os: 'android',
           current: '1.0.15',
@@ -441,8 +435,7 @@ checkForUpdate(
         ),
         throwsA(isA<HttpException>()),
       );
-      expect(requests, [
-'GET /updates.json', 'GET /mirror']);
+      expect(requests, ['GET /updates.json', 'GET /mirror']);
     }
   });
 
@@ -515,7 +508,6 @@ checkForUpdate(
       final requests = <String>[];
       final server = await fixture({
         'GET /updates.json': (
-
           200,
           jsonEncode({
             'platforms': {
@@ -592,8 +584,7 @@ checkForUpdate(
       final update = await checkForUpdate(
         server: server,
         os: 'windows',
-        current: '1.0.1
-4',
+        current: '1.0.14',
         onAnnouncements: (items) => received = items,
       );
       expect(update, isNull);
@@ -658,8 +649,7 @@ checkForUpdate(
                   'name': name,
                   'browser_download_url': 'https://downloads.example/$name',
                 },
-     
-       ],
+            ],
           }),
         ),
       });
@@ -718,8 +708,7 @@ checkForUpdate(
       expect(await downloadUrl(release, os: 'macos'), contains('/installer?'));
       expect(
         await downloadUrl(release, os: 'linux', platformVersion: 'linux_arm64'),
-        contains('/arm6
-4?'),
+        contains('/arm64?'),
       );
     },
   );
@@ -792,7 +781,6 @@ checkForUpdate(
     () async {
       final requests = <String>[];
       final server = await fixture({
-
         'GET /updates.json': (
           200,
           jsonEncode({
@@ -869,8 +857,7 @@ checkForUpdate(
 
   test(
     'cached metadata retains links and mandatory status after a restart',
-   
- () async {
+    () async {
       final dir = await Directory.systemTemp.createTemp('update-metadata-');
       addTearDown(() => dir.delete(recursive: true));
       final settings = AppSettings(file: File('${dir.path}/app-settings.json'));

@@ -29,8 +29,7 @@ rounded square), and the tray icons:
   frames); otherwise a dot of the state's color sits on the last bar,
   between the third ring and the fourth. The app's tray (assets/tray: .ico for Windows, .png for
   Linux): off, busy1 to busy4, on and idle (green), error (red). The core's
-  tray (core/internal/d
-esktop/tray: .ico for Windows, .png elsewhere): one
+  tray (core/internal/desktop/tray: .ico for Windows, .png elsewhere): one
   icon per state, green while the proxy runs, blue while Windows' system
   proxy points at it, faded while asleep, red on an error; the first frame
   while waiting.
@@ -81,8 +80,7 @@ DOT, DOT_GAP = 4.0, 0.3
 WHITE = (255, 255, 255, 255)
 
 
-def symbol(size, filled=Non
-e):
+def symbol(size, filled=None):
     """The symbol, white on transparent, on a size px square for the 24
     grid; filled maps ring indexes to a fill color. Drawn at 4x."""
     filled = filled or {}
@@ -130,8 +128,7 @@ def art_layer(art, size, share):
     return layer
 
 
-def til
-e(glyph, size):
+def tile(glyph, size):
     """The visible middle of the adaptive icon, rounded."""
     canvas = round(size * 108 / 72)
     full = Image.new('RGBA', (canvas, canvas), BLACK)
@@ -174,7 +171,6 @@ def tv_banner(glyph):
     symbol = art_layer(glyph, 96, 1.0)
     font = ImageFont.truetype(os.path.join(APP, 'assets', 'fonts', 'Vazirmatn-Bold.ttf'), 34)
     name = 'SalviaVPN'
-
     draw = ImageDraw.Draw(out)
     left, top, right, bottom = draw.textbbox((0, 0), name, font=font)
     gap = 14
@@ -218,8 +214,7 @@ def macos_icon(glyph):
     shadow.paste((0, 0, 0, 90), (off, off + 12), mask)
     out = shadow.filter(ImageFilter.GaussianBlur(14))
     face = Image.new('RGBA', (body, body), BLACK)
-    face.alpha_composite(art_layer(glyph, body, ART
- * 108 / 72 * 0.9))
+    face.alpha_composite(art_layer(glyph, body, ART * 108 / 72 * 0.9))
     out.paste(face, (off, off), mask)
     return out
 
@@ -275,8 +270,7 @@ def tray_icon(filled=None, dot=None):
         s = art.width / 24
         (x1, y1), (x2, y2) = NODES[EDGES[-1][0]], NODES[EDGES[-1][1]]
         x, y = off + (x1 + x2) / 2 * s, off + (y1 + y2) / 2 * s
-        r = (DOT + DOT_G
-AP) * s
+        r = (DOT + DOT_GAP) * s
         d.ellipse([x - r, y - r, x + r, y + r], fill=TRAY_TILE)
         r = DOT * s
         d.ellipse([x - r, y - r, x + r, y + r], fill=dot + (255,))
@@ -330,8 +324,7 @@ def main():
     tv_banner(glyph)
     macos(glyph)
     windows(square)
-  
-  core(square)
+    core(square)
     app_logo(square)
     tray()
 
