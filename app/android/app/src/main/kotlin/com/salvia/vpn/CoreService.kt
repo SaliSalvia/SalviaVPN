@@ -49,8 +49,7 @@ class CoreService : VpnService() {
     /** The speed the notification shows (the user's choice); "" for none. */
     private var shownSpeed = ""
 
-    /** Android repo
-rted that no network is connected (no Wi-Fi, no mobile data). */
+    /** Android reported that no network is connected (no Wi-Fi, no mobile data). */
     @Volatile
     private var offline = false
 
@@ -96,8 +95,7 @@ rted that no network is connected (no Wi-Fi, no mobile data). */
             connected = on && code.length == 2
             ConnectWidget.updateAll(this@CoreService)
             // Proxy mode names the address apps connect to; the VPN needs none.
-            val proxy = if (usesVpn(this@CoreService) || 
-!mobile.Mobile.running()) "" else mobile.Mobile.proxyAddress()
+            val proxy = if (usesVpn(this@CoreService) || !mobile.Mobile.running()) "" else mobile.Mobile.proxyAddress()
             val speed = if (showSpeed(this@CoreService) && !offline && mobile.Mobile.running()) speedText(mobile.Mobile.speed()) else ""
             if (code != shownCountry || proxy != shownProxy || speed != shownSpeed) {
                 shownCountry = code
@@ -135,8 +133,7 @@ rted that no network is connected (no Wi-Fi, no mobile data). */
 
             override fun onAvailable(network: Network) {
                 // This VPN's own network is no underlying one.
-    
-            val caps = getSystemService(ConnectivityManager::class.java).getNetworkCapabilities(network)
+                val caps = getSystemService(ConnectivityManager::class.java).getNetworkCapabilities(network)
                 if (caps?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true) return
                 // A "no network" report from an earlier run of the VPN is
                 // taken back too, or the core would wait for a network.
@@ -178,8 +175,7 @@ rted that no network is connected (no Wi-Fi, no mobile data). */
             }
             networkCallback = callback
             // With no network at all the callback reports nothing: say so now.
-  
-          if (!hasNetwork(connectivity)) {
+            if (!hasNetwork(connectivity)) {
                 mobile.Mobile.networkChanged(false)
                 reportedDown = true
                 offline = true
@@ -234,8 +230,7 @@ rted that no network is connected (no Wi-Fi, no mobile data). */
             return START_STICKY
         }
         startInForeground()
-        // 
-Started by turnOn, or again by the system after it ended the
+        // Started by turnOn, or again by the system after it ended the
         // process: either way the VPN is on.
         startCore(this, on = true)
         // On already after the button (Connect, which a SetOn would cancel);
@@ -294,8 +289,7 @@ Started by turnOn, or again by the system after it ended the
         stopWatchingNetwork()
         stopTunnel()
         on = false
-        con
-nected = false
+        connected = false
         QuickTile.refresh(this)
         ConnectWidget.updateAll(this)
         super.onDestroy()
@@ -343,8 +337,7 @@ nected = false
      * ones (Proxy selected apps), or all but this app and the chosen ones
      * (Bypass selected apps). Apps no longer installed are skipped.
      */
-  
-  private fun applyApps(builder: Builder) {
+    private fun applyApps(builder: Builder) {
         if (!routingEnabled(this)) {
             builder.addDisallowedApplication(packageName)
             return
@@ -391,8 +384,7 @@ nected = false
     private fun checkSuggested() {
         val first = !hasAppChoice(this)
         if (!first && (!suggestDue(this) || System.currentTimeMillis() - tunnelUpAt < SUGGEST_SETTLE_MS)) return
-        if (!sug
-gesting.compareAndSet(false, true)) return
+        if (!suggesting.compareAndSet(false, true)) return
         worker.execute {
             try {
                 if (suggest(this) && first) {
@@ -438,8 +430,7 @@ gesting.compareAndSet(false, true)) return
             code.length == 2 -> "${flag(code)}  ${Locale.Builder().setRegion(code).build().displayCountry}"
             else -> getString(R.string.notification_connecting)
         }
-        // The speed beside t
-he place, on the line shown when collapsed; the
+        // The speed beside the place, on the line shown when collapsed; the
         // proxy address (proxy mode) also while connecting, so the user sees
         // it is the proxy, not the VPN.
         val first = if (shownSpeed.isEmpty()) state else "$state  ·  $shownSpeed"
@@ -484,8 +475,7 @@ he place, on the line shown when collapsed; the
         const val MODE_VPN = "vpn"
 
         /** No VPN: only apps set up to use the local proxy. */
-       
- const val MODE_PROXY = "proxy"
+        const val MODE_PROXY = "proxy"
 
         private const val NO_NETWORK = "-"
 
@@ -535,8 +525,7 @@ he place, on the line shown when collapsed; the
         /** When suggest last looked at the installed apps. */
         private const val SUGGESTED_AT = "suggested_at"
 
-   
-     /** How often suggest looks for newly installed apps of the region's list. */
+        /** How often suggest looks for newly installed apps of the region's list. */
         private const val SUGGEST_EVERY_MS = 3L * 24 * 60 * 60 * 1000
 
         /** How long the VPN runs before a later look (checkSuggested). */
@@ -578,8 +567,7 @@ he place, on the line shown when collapsed; the
             try {
                 val apps = when {
                     !routingEnabled(context) -> "all"
-                    appMode(context) == MODE_INCLUDE -> "only(${appSet(con
-text, ONLY).size})"
+                    appMode(context) == MODE_INCLUDE -> "only(${appSet(context, ONLY).size})"
                     else -> "bypass(${appSet(context, BYPASS).size})"
                 }
                 val power = context.getSystemService(PowerManager::class.java)
@@ -618,8 +606,7 @@ text, ONLY).size})"
             // The list comes with the core: look again once it is there.
             if (region.isEmpty()) return false
             val installed = installedPackages(context)
-            val b
-efore = appSet(context, BYPASS)
+            val before = appSet(context, BYPASS)
             var declined = appSet(context, DECLINED)
             if (!p.contains(SUGGESTED_AT) && p.contains(BYPASS)) {
                 // From a version that suggested the whole list once: what
@@ -662,7 +649,6 @@ efore = appSet(context, BYPASS)
         fun flag(code: String): String =
             code.uppercase().filter { it in 'A'..'Z' }
                 .map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }
-
                 .joinToString("")
 
         /** The VPN interface's MTU, which the tunnel gets too. */
@@ -718,8 +704,7 @@ efore = appSet(context, BYPASS)
         }
 
         /** Turns the VPN and the proxy off; the core keeps its API. */
-        fun turnOff(context: Context)
- {
+        fun turnOff(context: Context) {
             stopTunnel()
             if (mobile.Mobile.running()) mobile.Mobile.setOn(false)
             on = false
@@ -759,8 +744,7 @@ efore = appSet(context, BYPASS)
                 noteSettings(context)
                 null
             } catch (e: Exception) {
-                Log.e(TAG, "the core did not star
-t", e)
+                Log.e(TAG, "the core did not start", e)
                 e.message ?: e.javaClass.simpleName
             }
         }
@@ -777,6 +761,24 @@ t", e)
             if (!source.isDirectory) return
             val target = dataDir(context).apply { mkdirs() }
             try {
-                for (name in listOf("config.json", "s
+                for (name in listOf("config.json", "state.json", "selection.json")) {
+                    val file = File(source, name)
+                    if (file.isFile) file.copyTo(File(target, name), overwrite = true)
+                }
+                File(source, "accounts").takeIf { it.isDirectory }
+                    ?.copyRecursively(File(target, "accounts"), overwrite = true)
+                Log.i(TAG, "imported the data copied from the computer")
+            } catch (e: Exception) {
+                Log.e(TAG, "the import failed", e)
+            } finally {
+                source.deleteRecursively()
+            }
+        }
 
-... [Content truncated]
+        @Synchronized
+        fun stopCore() {
+            Tun2Socks.stop()
+            if (mobile.Mobile.running()) mobile.Mobile.stop()
+        }
+    }
+}
