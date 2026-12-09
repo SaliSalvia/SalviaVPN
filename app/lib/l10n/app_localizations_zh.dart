@@ -110,8 +110,7 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String daysAgo(int count) {
     String _temp0 = intl.Intl.pluralLogic(
-      co
-unt,
+      count,
       locale: localeName,
       other: '$count 天前',
     );
@@ -222,8 +221,7 @@ unt,
   String get signInAgain => '重新登录';
 
   @override
-  String reasonQuotaThreshold
-(int percent) {
+  String reasonQuotaThreshold(int percent) {
     return '此账户已用掉 $percent% 的流量，已切换到下一个账户。';
   }
 
@@ -335,8 +333,7 @@ unt,
   String get captchaLabel => '图片中的字符';
 
   @override
-  Strin
-g get codeLabel => '验证码';
+  String get codeLabel => '验证码';
 
   @override
   String get captchaBroken => '无法显示验证码图片。';
@@ -430,8 +427,7 @@ g get codeLabel => '验证码';
 
   @override
   String errNoCore(String path) {
- 
-   return '在应用旁边找不到核心程序（$path）。';
+    return '在应用旁边找不到核心程序（$path）。';
   }
 
   @override
@@ -550,8 +546,7 @@ g get codeLabel => '验证码';
   @override
   String get rememberChoice => '记住我的选择';
 
-  @overrid
-e
+  @override
   String get minimizeToTray => '最小化到托盘';
 
   @override
@@ -661,8 +656,7 @@ e
     return '$count 次，最近一次 $time';
   }
 
-  @overrid
-e
+  @override
   String get dismiss => '忽略';
 
   @override
@@ -777,8 +771,7 @@ e
   String get levelAll => '全部';
 
   @override
-  Strin
-g get filter => '筛选';
+  String get filter => '筛选';
 
   @override
   String get follow => '自动滚动';
@@ -886,8 +879,7 @@ g get filter => '筛选';
   String get ipVersion => 'IP 版本';
 
   @override
-  String get ipVersionAuto => '自动（先 IP
-v4，再 IPv6）';
+  String get ipVersionAuto => '自动（先 IPv4，再 IPv6）';
 
   @override
   String get ipVersionDual => '同时使用两者（双栈）';
@@ -995,8 +987,7 @@ v4，再 IPv6）';
   String get tlsFragment => 'TLS 分片';
 
   @override
-  String get tlsFragmentAut
-o => '自动';
+  String get tlsFragmentAuto => '自动';
 
   @override
   String get tlsFragmentAutoHint => '如果常规连接失败，则尝试其他方法。';
@@ -1088,8 +1079,7 @@ o => '自动';
   String get proxyUsername => '代理用户名';
 
   @override
-  String get proxyPassword => '代
-理密码';
+  String get proxyPassword => '代理密码';
 
   @override
   String get proxyLoginHint => '应用连接代理时需填写这些信息。两项都留空则无需验证。';
@@ -1200,8 +1190,7 @@ o => '自动';
   String get updateCheckNoNetwork => '无法连接到 GitHub。请检查网络连接后重试。';
 
   @override
-  String get updateNow => 
-'更新';
+  String get updateNow => '更新';
 
   @override
   String updateDownloading(String version) {
@@ -1315,7 +1304,6 @@ o => '自动';
   @override
   String get appClipboardImport => '从剪贴板导入';
 
-
   @override
   String get appClipboardExport => '导出到剪贴板';
 
@@ -1406,8 +1394,7 @@ o => '自动';
   String get failNoAccount => '没有可用的账户。请打开“账户”页。';
 
   @override
-  String get failTestSite => '已连接服务器，但
-网站打不开。请换一个国家试试。';
+  String get failTestSite => '已连接服务器，但网站打不开。请换一个国家试试。';
 
   @override
   String get failOther => '无法连接。请重试。';
@@ -1508,8 +1495,7 @@ o => '自动';
   String dnsSummaryFailed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
-      locale: localeName
-,
+      locale: localeName,
       other: '$count 个域名解析失败',
     );
     return '$_temp0';
@@ -1618,8 +1604,7 @@ o => '自动';
   String get tunFailed => 'TUN 模式未能开启，正在重试…';
 
   @override
-  String get tunL
-ost => 'TUN 模式意外停止，正在重试…';
+  String get tunLost => 'TUN 模式意外停止，正在重试…';
 
   @override
   String get tunNotRunning => 'TUN 服务未在运行，正在重试…';
@@ -1719,7 +1704,6 @@ ost => 'TUN 模式意外停止，正在重试…';
   String get addProgramName => '输入名称…';
 
   @override
-
   String get programNameHint =>
       '程序的文件名，例如 steam.exe；* 代表任意文字（steam* 即 Steam 的所有程序）。';
 
@@ -1762,6 +1746,2044 @@ ost => 'TUN 模式意外停止，正在重试…';
   String get connTraffic => '流量';
 
   @override
-  String get connDuratio
+  String get connDuration => '时长';
 
-... [Content truncated]
+  @override
+  String get connRouteVpn => '代理';
+
+  @override
+  String get connRouteDirect => '直连';
+
+  @override
+  String get connRouteBlocked => '已拦截';
+
+  @override
+  String get connRoutePort => '端口被拒';
+
+  @override
+  String get connRouteFailed => '失败';
+
+  @override
+  String get testRelay => '测试中继状态';
+
+  @override
+  String get relayTestTitle => '中继状态测试';
+
+  @override
+  String get relayTestHint => '仅检查中继，不向 Mozilla 发送请求或账户信息。';
+
+  @override
+  String get relayTestPassed => '中继已就绪';
+
+  @override
+  String get relayTestFailed => '无法确认中继状态';
+
+  @override
+  String get relayTestCopy => '复制报告';
+
+  @override
+  String get relayTestInterrupted => '测试在收到完整结果前结束。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '当您的网络屏蔽 Mozilla 时，连接将经由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 服务器';
+
+  @override
+  String get warpSitesSee => '网站看到的';
+
+  @override
+  String get warpLog => 'WARP 日志';
+
+  @override
+  String get warpHelped => '已通过 WARP 连接';
+
+  @override
+  String get warpNetwork => '您的网络';
+
+  @override
+  String get warpTest => '测试 WARP';
+
+  @override
+  String get warpTesting => '正在测试…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '复制日志';
+
+  @override
+  String get warpLogClear => '清除日志';
+
+  @override
+  String get warpPath => '连接路径';
+
+  @override
+  String get warpOnlyWarnTitle => '仅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '将不使用 Mozilla，所有连接都经过 WARP。确定吗？';
+
+  @override
+  String get warpOnlyConfirm => '开启';
+
+  @override
+  String get failWarp => 'WARP 正在寻找连接途径。请稍候。';
+
+  @override
+  String get upstreamProxyTest => '测试';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '通过此代理没有收到任何回应。请检查地址、端口和登录信息。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自动';
+
+  @override
+  String get warpModeAutoHint => '先直接连接 Mozilla，不行再通过 WARP。';
+
+  @override
+  String get warpModeAlways => '始终通过 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '与 Mozilla 的连接始终经过 WARP。';
+
+  @override
+  String get warpModeOnly => '仅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳过 Mozilla，所有流量都经过 WARP。';
+
+  @override
+  String get warpModeOff => '关闭';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 无法连接。请重试。';
+
+  @override
+  String get resetSettings => '重置设置';
+
+  @override
+  String get resetSettingsText => '确定要恢复为默认设置吗？';
+
+  @override
+  String get reset => '重置';
+
+  @override
+  String get resetSettingsDone => '设置已重置';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get appTitle => 'SalviaVPN';
+
+  @override
+  String get navOverview => '總覽';
+
+  @override
+  String get navAccounts => '帳號';
+
+  @override
+  String get navSettings => '設定';
+
+  @override
+  String get stateConnected => '已連線';
+
+  @override
+  String get stateConnecting => '正在連線…';
+
+  @override
+  String get stateWaiting => '等待中';
+
+  @override
+  String get waitingForAccount => '請在「帳號」頁面新增 Firefox Account 以連線。';
+
+  @override
+  String get waitingForEnabledAccount => '所有帳號都已關閉。請在「帳號」頁面啟用一個。';
+
+  @override
+  String get stateError => '錯誤';
+
+  @override
+  String get stateUnknown => '未知';
+
+  @override
+  String get restartProxy => '重新啟動代理';
+
+  @override
+  String copied(String value) {
+    return '已複製 $value';
+  }
+
+  @override
+  String get activeAccount => '目前帳號';
+
+  @override
+  String get noActiveAccount => '沒有使用中的帳號';
+
+  @override
+  String get quotaNotRead => '尚未取得流量資訊';
+
+  @override
+  String get unlimited => '無限制';
+
+  @override
+  String usedOf(String used, String limit) {
+    return '已用 $used / $limit';
+  }
+
+  @override
+  String resets(String date) {
+    return '$date 重新計算';
+  }
+
+  @override
+  String switchAt(int percent) {
+    return '達到 $percent% 時切換帳號';
+  }
+
+  @override
+  String get publicIp => '公用 IP';
+
+  @override
+  String get testConnection => '測試連線';
+
+  @override
+  String get testing => '正在測試…';
+
+  @override
+  String get testFailed => '失敗';
+
+  @override
+  String milliseconds(int value) {
+    return '$value 毫秒';
+  }
+
+  @override
+  String get justNow => '剛剛';
+
+  @override
+  String minutesAgo(int n) {
+    return '$n 分鐘前';
+  }
+
+  @override
+  String hoursAgo(int n) {
+    return '$n 小時前';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String atTime(String time) {
+    return '於 $time';
+  }
+
+  @override
+  String durationDays(int d, int h) {
+    return '$d 天 $h 小時';
+  }
+
+  @override
+  String durationHours(int h, int m) {
+    return '$h 小時 $m 分';
+  }
+
+  @override
+  String durationMinutes(int m, int s) {
+    return '$m 分 $s 秒';
+  }
+
+  @override
+  String durationSeconds(int s) {
+    return '$s 秒';
+  }
+
+  @override
+  String accountsGuide(String size) {
+    return '每個 Firefox 帳號每月有 $size 流量。你可以新增多個帳號：一個用完後，應用程式會自動切換到下一個。';
+  }
+
+  @override
+  String get accountsGuideUnlimited => 'Firefox 帳號目前流量不限量。';
+
+  @override
+  String accountsOrderNote(int percent) {
+    return '依此清單順序使用：每個帳戶用到 $percent%，最後一個用到流量用完。';
+  }
+
+  @override
+  String get addAccount => '新增帳號';
+
+  @override
+  String lowQuotaNotice(String size) {
+    return '此帳號的流量快用完了。再新增一個帳號，可再獲得 $size。';
+  }
+
+  @override
+  String get noAccounts => '尚無帳號';
+
+  @override
+  String get noAccountsHint => '新增一個 Firefox Account 以連線。';
+
+  @override
+  String get delayTestFailed => '無法測量伺服器延遲。請檢查網路。';
+
+  @override
+  String get delayFromLastTest => '來自上次測試';
+
+  @override
+  String get createAccountTitle => '還沒有 Firefox Account？';
+
+  @override
+  String get createAccountHint => '可在 accounts.firefox.com 免費註冊，再回來點選「新增帳號」。';
+
+  @override
+  String get moveUp => '上移';
+
+  @override
+  String get moveDown => '下移';
+
+  @override
+  String get statusActive => '使用中';
+
+  @override
+  String get statusReady => '可用';
+
+  @override
+  String get statusNeedsSignIn => '需要登入';
+
+  @override
+  String get statusReserved => '已保留';
+
+  @override
+  String get statusUnavailable => '無法使用';
+
+  @override
+  String statusUnavailableUntil(String date) {
+    return '$date 前無法使用';
+  }
+
+  @override
+  String get statusDisabled => '已停用';
+
+  @override
+  String get statusEnabled => '已啟用';
+
+  @override
+  String get useNow => '立即使用';
+
+  @override
+  String get signInAgain => '重新登入';
+
+  @override
+  String reasonQuotaThreshold(int percent) {
+    return '此帳號已用掉 $percent% 的流量，已切換到下一個帳號。';
+  }
+
+  @override
+  String get reasonQuotaExhausted => '本月流量已用完；每月重設後會再次使用。';
+
+  @override
+  String get reasonSignInRequired => '請重新登入以使用此帳號。';
+
+  @override
+  String get reasonSignInConfirm => 'Mozilla 要求確認登入：請按「重新登入」（只需驗證碼）。';
+
+  @override
+  String reasonSignInFailed(String detail) {
+    return '自動登入失敗（$detail）。請重新登入。';
+  }
+
+  @override
+  String reasonSignInWait(String time) {
+    return '上次自動登入後不久就失效了；下次嘗試時間為 $time。';
+  }
+
+  @override
+  String reasonSignInRetry(String detail, String time) {
+    return '自動登入未能完成（$detail）；將在 $time 重試。';
+  }
+
+  @override
+  String get reasonNotEntitled => 'Mozilla 拒絕了此帳號；稍後會重試。';
+
+  @override
+  String get more => '更多';
+
+  @override
+  String get refreshQuota => '重新整理流量';
+
+  @override
+  String get remove => '移除';
+
+  @override
+  String get removeTitle => '要移除帳號嗎？';
+
+  @override
+  String removeBody(String name) {
+    return '$name 及其儲存的登入資訊將從這台電腦上移除。之後可以重新新增。';
+  }
+
+  @override
+  String get unlimitedQuota => '無限流量';
+
+  @override
+  String get signInTitle => '登入';
+
+  @override
+  String get signInIntro => '使用 Firefox Account 登入。';
+
+  @override
+  String get email => '電子郵件';
+
+  @override
+  String get emailInvalid => '請輸入帳號的電子郵件';
+
+  @override
+  String get password => '密碼';
+
+  @override
+  String get passwordEmpty => '請輸入密碼';
+
+  @override
+  String get show => '顯示';
+
+  @override
+  String get hide => '隱藏';
+
+  @override
+  String get signIn => '登入';
+
+  @override
+  String get continueLabel => '繼續';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get close => '關閉';
+
+  @override
+  String get noBrowserTitle => '此裝置沒有瀏覽器';
+
+  @override
+  String get noBrowserText => '請在手機或電腦上開啟此位址：';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get tryAgain => '再試一次';
+
+  @override
+  String get signingIn => '正在登入…';
+
+  @override
+  String get accountReady => '帳號已就緒';
+
+  @override
+  String get accountReadyHint => '已排在帳號清單的最後。';
+
+  @override
+  String get captchaLabel => '圖片中的字元';
+
+  @override
+  String get codeLabel => '驗證碼';
+
+  @override
+  String get captchaBroken => '無法顯示 CAPTCHA 圖片。';
+
+  @override
+  String stepEmailCode(String email) {
+    return 'Mozilla 已將驗證碼寄到 $email，請在此輸入。';
+  }
+
+  @override
+  String get stepTotp => '請輸入驗證器應用程式中的驗證碼。';
+
+  @override
+  String stepUnblockCode(String email) {
+    return 'Mozilla 認為這次登入異常，已將解除封鎖碼寄到 $email，請在此輸入。';
+  }
+
+  @override
+  String get stepCaptcha => '請輸入圖片中的字元。';
+
+  @override
+  String stepEmailLink(String email) {
+    return '請開啟 Mozilla 寄到 $email 的確認連結，之後會自動繼續。';
+  }
+
+  @override
+  String get signInFailed => '未能新增帳號。';
+
+  @override
+  String get signInCancelled => '已取消登入。';
+
+  @override
+  String get signInNoAccount => '此電子郵件沒有 Firefox Account。';
+
+  @override
+  String get signInNoAccountHint =>
+      '請檢查電子郵件地址，或用它在 Mozilla 網站免費建立 Firefox Account，從信箱確認後再在此新增。';
+
+  @override
+  String get createAccountButton => '建立 Firefox Account';
+
+  @override
+  String get signInWrongPassword => '密碼錯誤。';
+
+  @override
+  String get signInNoPassword =>
+      '此帳號沒有密碼：它是透過 Google 或 Apple 登入建立的。請先設定密碼，再於此用該密碼登入。';
+
+  @override
+  String get setPasswordButton => '設定密碼';
+
+  @override
+  String get signInTooManyAttempts => '嘗試次數過多。請稍候再試。';
+
+  @override
+  String get signInUnblockRejected => '解除封鎖碼未被接受。請使用 Mozilla 最新郵件中的代碼。';
+
+  @override
+  String get signInWrongCode =>
+      '驗證碼錯誤或已過期。請使用 Mozilla 最新郵件中的驗證碼；寄出新驗證碼後，舊的即失效。';
+
+  @override
+  String get signInWrongTotp => '驗證碼錯誤。請輸入驗證器應用程式目前顯示的驗證碼。';
+
+  @override
+  String get signInTooManyCodes => '錯誤的驗證碼過多。請重新開始登入。';
+
+  @override
+  String get signInTimedOut => '登入耗時過長。請重新開始。';
+
+  @override
+  String get signInNetwork => '無法連線到 Mozilla。請檢查網路後再試。';
+
+  @override
+  String get signInDns => 'DNS 沒有回應。請在設定中開啟系統 DNS，或重設設定。';
+
+  @override
+  String get coreConnecting => '正在連線到核心…';
+
+  @override
+  String get coreLost => '與核心的連線已中斷，正在重試…';
+
+  @override
+  String get cantReachCore => '無法連線到核心';
+
+  @override
+  String get startingCore => '正在啟動核心…';
+
+  @override
+  String get retry => '重試';
+
+  @override
+  String errNoCore(String path) {
+    return '在應用程式旁找不到核心程式（$path）。';
+  }
+
+  @override
+  String errCoreExited(String detail) {
+    return '核心已停止：$detail';
+  }
+
+  @override
+  String get errNotAnswering => '核心沒有回應。';
+
+  @override
+  String get errRefused => '核心拒絕連線，可能屬於另一個正在執行的副本。';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsNoMatch => '沒有符合的結果';
+
+  @override
+  String get sectionGeneral => '一般';
+
+  @override
+  String get language => '語言';
+
+  @override
+  String get languageSystem => '系統預設';
+
+  @override
+  String get theme => '主題';
+
+  @override
+  String get themeSystem => '跟隨系統';
+
+  @override
+  String get themeLight => '淺色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get closeBehavior => '關閉視窗時';
+
+  @override
+  String get closeAsk => '每次詢問';
+
+  @override
+  String get closeTray => '最小化到系統匣';
+
+  @override
+  String get closeQuit => '結束應用程式';
+
+  @override
+  String get sectionConnection => '連線';
+
+  @override
+  String get localProxy => '本機代理';
+
+  @override
+  String get systemProxy => '系統代理';
+
+  @override
+  String get sectionRouting => '分流';
+
+  @override
+  String get routingDirect => '本地網站直接連線';
+
+  @override
+  String get routingDirectHint => '所選國家的網站和 IP 不經過 VPN，開啟更快，也更省流量。';
+
+  @override
+  String get region => '國家';
+
+  @override
+  String get regionIr => '伊朗';
+
+  @override
+  String get regionCn => '中國';
+
+  @override
+  String get regionRu => '俄羅斯';
+
+  @override
+  String get regionAf => '阿富汗';
+
+  @override
+  String get regionTr => '土耳其';
+
+  @override
+  String get regionId => '印尼';
+
+  @override
+  String get regionBr => '巴西';
+
+  @override
+  String get regionNone => '無';
+
+  @override
+  String get saved => '已儲存';
+
+  @override
+  String get dataFolder => '資料儲存位置';
+
+  @override
+  String get openFolder => '開啟資料夾';
+
+  @override
+  String get unofficialNote => '非官方用戶端，與 Mozilla 無關。';
+
+  @override
+  String get closeTitle => '要關閉視窗嗎？';
+
+  @override
+  String get closeBody => '最小化到系統匣時，VPN 會保持連線；結束則會中斷連線。';
+
+  @override
+  String get rememberChoice => '記住我的選擇';
+
+  @override
+  String get minimizeToTray => '最小化到系統匣';
+
+  @override
+  String get quit => '結束';
+
+  @override
+  String get trayOpen => '開啟';
+
+  @override
+  String get trayQuit => '結束';
+
+  @override
+  String get trayProxyOnly => '僅代理服務';
+
+  @override
+  String get traySetSystemProxy => '設定系統代理';
+
+  @override
+  String errPortInUse(String port) {
+    return '連接埠 $port 已被其他程式使用，應用程式無法連線到核心。';
+  }
+
+  @override
+  String proxyPortInUse(String port) {
+    return '連接埠 $port 已被其他程式使用，代理無法啟動。';
+  }
+
+  @override
+  String get changePort => '變更連接埠';
+
+  @override
+  String get portDialogTitle => '選擇連接埠';
+
+  @override
+  String portDialogBody(String port) {
+    return '連接埠 $port 已被佔用。下方已建議一個可用的連接埠，您也可以輸入其他連接埠。';
+  }
+
+  @override
+  String get portChangeBody => '應用程式會連線到此連接埠。請選擇 1024 到 65535 之間的連接埠。';
+
+  @override
+  String get portLabel => '連接埠';
+
+  @override
+  String get portInvalid => '請輸入 1024 到 65535 之間的連接埠';
+
+  @override
+  String get portBusy => '這個連接埠也在使用中';
+
+  @override
+  String get portInUse => '其他程式正在使用此連接埠';
+
+  @override
+  String get save => '儲存';
+
+  @override
+  String get proxyPort => '代理連接埠';
+
+  @override
+  String get appPort => '應用程式連接埠';
+
+  @override
+  String get welcomeTitle => '歡迎';
+
+  @override
+  String get welcomeBody => '請選擇語言和國家。您所在國家的網站會直接開啟，不經過 VPN，速度更快，也更省流量。';
+
+  @override
+  String get start => '開始';
+
+  @override
+  String routingSuggestTitle(String country) {
+    return '$country網站直接連線？';
+  }
+
+  @override
+  String routingSuggestBody(String country) {
+    return '$country的網站和 IP 將直接開啟，不經過 VPN。您可以在「分流」中變更。';
+  }
+
+  @override
+  String get yes => '是';
+
+  @override
+  String get notNow => '暫時不要';
+
+  @override
+  String get navServers => '伺服器';
+
+  @override
+  String get navLogs => '記錄';
+
+  @override
+  String get realDelay => '真實延遲';
+
+  @override
+  String noticePort(String port) {
+    return 'Mozilla 的代理不會連線到連接埠 $port。只有 80、443、8080 和 8443 連接埠會經過 VPN。';
+  }
+
+  @override
+  String get noticeCommand => 'VPN 不支援此類連線。';
+
+  @override
+  String noticeTimes(int count, String time) {
+    return '$count 次，最近一次 $time';
+  }
+
+  @override
+  String get dismiss => '知道了';
+
+  @override
+  String get modeRecommended => '推薦';
+
+  @override
+  String get modeFastest => '最快';
+
+  @override
+  String get modeRecommendedHint => '由 Mozilla 為您選擇位置。';
+
+  @override
+  String get modeFastestHint => '每次連線時自動選擇延遲最低的位置。';
+
+  @override
+  String get testDelay => '測試真實延遲';
+
+  @override
+  String get testingDelay => '正在測試…可能需要一分鐘';
+
+  @override
+  String get search => '搜尋';
+
+  @override
+  String get noAnswer => '無回應';
+
+  @override
+  String get noLocationAnswered =>
+      '此網路封鎖了伺服器。請在主頁點擊連線按鈕，應用程式會自行找到繞過封鎖的路徑。然後再測試一次。';
+
+  @override
+  String get dataUsage => '流量統計';
+
+  @override
+  String get usageToday => '今天';
+
+  @override
+  String get usageYesterday => '昨天';
+
+  @override
+  String get usageNone => '尚無使用紀錄。';
+
+  @override
+  String get usageDown => '下載';
+
+  @override
+  String get usageUp => '上傳';
+
+  @override
+  String get usageVpn => 'VPN 流量';
+
+  @override
+  String get usageDirect => '直連流量';
+
+  @override
+  String get usageReset => '重設流量統計';
+
+  @override
+  String get usageResetTitle => '重設流量統計';
+
+  @override
+  String get usageResetBody => '所有日期的流量統計都將被刪除，且無法復原。';
+
+  @override
+  String get usageResetConfirm => '重設';
+
+  @override
+  String get usageTotal => '合計';
+
+  @override
+  String get usageAll => '全部';
+
+  @override
+  String get usageWeek => '最近 7 天';
+
+  @override
+  String get usageMonth => '最近 30 天';
+
+  @override
+  String usagePage(int page, int pages) {
+    return '第 $page 頁，共 $pages 頁';
+  }
+
+  @override
+  String get usageNewer => '較新的日期';
+
+  @override
+  String get usageOlder => '較早的日期';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '已測試 $done/$total';
+  }
+
+  @override
+  String get stopDelayTest => '停止';
+
+  @override
+  String testedAgo(String ago) {
+    return '測試於 $ago';
+  }
+
+  @override
+  String delaySummary(int answered, int total) {
+    return '$total 個中有 $answered 個回應';
+  }
+
+  @override
+  String get noServers => '尚無伺服器。核心連上 Mozilla 後就會顯示。';
+
+  @override
+  String get levelAll => '全部';
+
+  @override
+  String get filter => '篩選';
+
+  @override
+  String get follow => '自動捲動';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get copyAll => '複製';
+
+  @override
+  String get logsCopied => '記錄已複製';
+
+  @override
+  String get noLogs => '尚無記錄。';
+
+  @override
+  String get sectionAccounts => '自動切換帳號';
+
+  @override
+  String get switchThreshold => '切換帳號門檻';
+
+  @override
+  String get switchThresholdHint => '流量用到此比例時，自動換下一個帳號。';
+
+  @override
+  String get signInMethod => '登入方式';
+
+  @override
+  String get signInMethodBrowser => '透過瀏覽器登入';
+
+  @override
+  String get signInMethodApi => '直接登入';
+
+  @override
+  String get browserSignInBroken => '無法開啟登入頁面。';
+
+  @override
+  String get browserSignInBlocked => 'Mozilla 未能完成新增帳號的最後一步（HTTP 406）。';
+
+  @override
+  String get browserSignInFallback => '使用電子郵件和密碼登入';
+
+  @override
+  String get backupExport => '儲存備份';
+
+  @override
+  String get backupImport => '匯入備份';
+
+  @override
+  String backupSaved(String name) {
+    return '已儲存：$name';
+  }
+
+  @override
+  String get backupImportTitle => '新增這些帳號？';
+
+  @override
+  String get backupAccountExists => '已新增；將使用檔案中的登入資訊';
+
+  @override
+  String get backupImportAction => '新增';
+
+  @override
+  String backupImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已新增 $count 個帳號',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sectionDns => 'DNS';
+
+  @override
+  String get dnsPreset => 'DNS 伺服器';
+
+  @override
+  String get dnsSystem => '系統';
+
+  @override
+  String get dnsAuto => '自動（Cloudflare、Google、Quad9）';
+
+  @override
+  String get dnsCustom => '自訂';
+
+  @override
+  String get dnsCustomHint => '每行一個：https://…/dns-query、tls://… 或 IP 位址。';
+
+  @override
+  String get dnsFallback => '失敗時改用系統 DNS';
+
+  @override
+  String get testDns => '測試 DNS';
+
+  @override
+  String get transport => '通訊協定';
+
+  @override
+  String get transportH3 => 'HTTP/3 (QUIC)';
+
+  @override
+  String get ipVersion => 'IP 版本';
+
+  @override
+  String get ipVersionAuto => '自動（先 IPv4，再 IPv6）';
+
+  @override
+  String get ipVersionDual => '同時使用兩者（雙堆疊）';
+
+  @override
+  String get ipVersionV6First => '先 IPv6，再 IPv4';
+
+  @override
+  String get ipVersionV4 => '僅 IPv4';
+
+  @override
+  String get ipVersionV6 => '僅 IPv6';
+
+  @override
+  String get tunMtu => 'MTU';
+
+  @override
+  String get tunMtuHint => 'VPN 介面的封包大小，1280 到 9000。留空：自動。';
+
+  @override
+  String get tunMtuInvalid => '1280 到 9000 之間的數字，或留空';
+
+  @override
+  String get transportH2 => 'HTTP/2 (TCP)';
+
+  @override
+  String get transportH1 => 'HTTP/1.1 (TLS)';
+
+  @override
+  String get directRules => '直接連線';
+
+  @override
+  String get directRulesHint =>
+      '此清單中的網站和位址不經過 VPN，直接透過你自己的網路開啟。所選國家的規則已在此處：可以新增、修改或刪除。選擇其他國家會換成該國的規則。';
+
+  @override
+  String get restoreRegionRules => '還原該地區的規則';
+
+  @override
+  String get blockRules => '封鎖';
+
+  @override
+  String get blockRulesHint => '此清單中的網站和位址完全無法開啟，無論直連或透過 VPN：適用於廣告或你永遠不想連上的網站。';
+
+  @override
+  String get rulesTitle => '規則';
+
+  @override
+  String get ruleSyntaxTitle => '如何撰寫規則';
+
+  @override
+  String get resolveDomains => 'IP 規則也套用於網域';
+
+  @override
+  String get routingLists => 'Geo 檔案';
+
+  @override
+  String get listSource => '清單來源';
+
+  @override
+  String get listSourceCustom => '手動設定';
+
+  @override
+  String listsUpdatedAgo(String ago) {
+    return '更新於 $ago';
+  }
+
+  @override
+  String get updateLists => '更新 Geo 檔案';
+
+  @override
+  String get listsUpdated => 'Geo 檔案已更新。';
+
+  @override
+  String get testDestination => '測試路由';
+
+  @override
+  String get destinationHint => '網域、IP 或網址';
+
+  @override
+  String get check => '檢查';
+
+  @override
+  String get routeDirect => '直接連線';
+
+  @override
+  String get routeProxy => '經過 VPN';
+
+  @override
+  String get routeBlock => '已封鎖';
+
+  @override
+  String ruleMatched(String rule) {
+    return '規則：$rule';
+  }
+
+  @override
+  String get portRefusedNote => 'Mozilla 的代理不會連線到此連接埠。';
+
+  @override
+  String get sectionAdvanced => '進階';
+
+  @override
+  String get tlsFragment => 'TLS 分片';
+
+  @override
+  String get tlsFragmentAuto => '自動';
+
+  @override
+  String get tlsFragmentAutoHint => '如果一般連線失敗，就嘗試其他方法。';
+
+  @override
+  String get tlsFragmentOff => '關閉';
+
+  @override
+  String get tlsFragmentFirstByte => '首位元組';
+
+  @override
+  String get tlsFragmentSni => '伺服器名稱 (SNI)';
+
+  @override
+  String get tlsFragmentFirstByteHint => '在首位元組處拆分 TLS 標頭 (0x16)';
+
+  @override
+  String get tlsFragmentSniHint => '將伺服器名稱 (SNI) 拆分到多個 TCP 封包';
+
+  @override
+  String get tlsFragmentRecord => 'TLS 記錄';
+
+  @override
+  String get tlsFragmentRecordHint => '將伺服器名稱 (SNI) 拆分到兩筆 TLS 記錄';
+
+  @override
+  String get tlsFragmentOffHint => '一般 TLS 連線';
+
+  @override
+  String get sectionBypass => '如果 Mozilla 被封鎖';
+
+  @override
+  String get sharedRelay => '共用中繼';
+
+  @override
+  String get sharedRelayHint => '如果 Mozilla 封鎖了你所在的地區，則使用應用程式的共用中繼。已啟用的個人中繼優先。';
+
+  @override
+  String get personalRelay => '個人中繼';
+
+  @override
+  String get apiRelay => '中繼伺服器';
+
+  @override
+  String get apiRelayUse => '使用中繼伺服器';
+
+  @override
+  String get apiRelayHint =>
+      '你自己的 Cloudflare Worker，或你自己主機上的 relay.php。\n僅在 Mozilla 無法直接回應時使用：登入、帳戶和伺服器清單經過它，VPN 流量不經過。';
+
+  @override
+  String get upstreamProxy => '上游代理';
+
+  @override
+  String get upstreamProxyOn => '上游代理已開啟';
+
+  @override
+  String get upstreamProxyAddress => '代理位址';
+
+  @override
+  String get upstreamProxyPort => '連接埠';
+
+  @override
+  String get upstreamProxyHint =>
+      '與 Mozilla 的連線會經過此代理，適用於封鎖或限速 Mozilla 的網路。\n如果代理在本裝置上執行，請將其排除在 VPN 之外。';
+
+  @override
+  String get upstreamProxyInvalid => '請輸入代理位址，例如 127.0.0.1。';
+
+  @override
+  String get upstreamProxyInvalidPort => '請輸入 1 到 65535 之間的連接埠。';
+
+  @override
+  String get upstreamProxyOwn => '這是本應用程式自己的代理。請輸入其他代理。';
+
+  @override
+  String get apiRelayInvalid => '必須是 https:// 位址。';
+
+  @override
+  String get listenAddress => '允許連線的裝置';
+
+  @override
+  String get listenLocal => '127.0.0.1 · 僅本裝置';
+
+  @override
+  String get listenAll => '0.0.0.0 · 所有網路（LAN）';
+
+  @override
+  String get proxyUsername => '代理使用者名稱';
+
+  @override
+  String get proxyPassword => '代理密碼';
+
+  @override
+  String get proxyLoginHint => '應用程式需使用這組帳密連線到代理。兩者都留空則不需驗證。';
+
+  @override
+  String get loginBothOrNone => '請同時填寫兩項，或都留空。';
+
+  @override
+  String get proxyLogin => '代理驗證';
+
+  @override
+  String get idleSleep => '閒置多久後休眠';
+
+  @override
+  String get sleepNever => '從不';
+
+  @override
+  String sleepMinutes(int count) {
+    return '$count 分鐘';
+  }
+
+  @override
+  String get sleepHour => '1 小時';
+
+  @override
+  String get showPublicIp => '顯示公用 IP';
+
+  @override
+  String get speedInNotification => '在通知中顯示速度';
+
+  @override
+  String get showAppModeSwitch => '快速切換 VPN 模式';
+
+  @override
+  String get liveTraffic => '即時速度';
+
+  @override
+  String get totalTraffic => '總流量';
+
+  @override
+  String get verboseLogs => '詳細記錄';
+
+  @override
+  String get webDashboard => '網頁控制台';
+
+  @override
+  String get webDashboardOpen => '開啟';
+
+  @override
+  String get webDashboardHint => '進階設定和更多工具';
+
+  @override
+  String numberInvalid(int min, int max) {
+    return '請輸入 $min 到 $max 之間的數字';
+  }
+
+  @override
+  String get notifySwitchedTitle => '已切換帳號';
+
+  @override
+  String notifySwitchedBody(String name) {
+    return '現在使用 $name。';
+  }
+
+  @override
+  String get notifySignInTitle => '需要登入';
+
+  @override
+  String get notifySignInBody => '有帳號需要在「帳號」頁面重新登入。';
+
+  @override
+  String get navAbout => '關於';
+
+  @override
+  String get appVersionLabel => '應用程式版本';
+
+  @override
+  String get coreVersionLabel => '核心版本';
+
+  @override
+  String get checkUpdates => '檢查更新';
+
+  @override
+  String get checkingUpdates => '正在檢查…';
+
+  @override
+  String get upToDate => '已是最新版本。';
+
+  @override
+  String updateAvailable(String version) {
+    return '已有新版本 $version。';
+  }
+
+  @override
+  String updateRequired(String version) {
+    return '請更新至 $version 版本。此更新為必要更新。';
+  }
+
+  @override
+  String get download => '下載';
+
+  @override
+  String updateCheckFailed(String error) {
+    return '無法檢查更新：$error';
+  }
+
+  @override
+  String get updateCheckNoNetwork => '無法連線到 GitHub。請檢查網路連線後再試一次。';
+
+  @override
+  String get updateNow => '更新';
+
+  @override
+  String updateDownloading(String version) {
+    return '正在下載版本 $version…';
+  }
+
+  @override
+  String updateReady(String version) {
+    return '版本 $version 已可安裝。';
+  }
+
+  @override
+  String updateInstalling(String version) {
+    return '正在安裝版本 $version，應用程式將關閉並重新開啟。';
+  }
+
+  @override
+  String updateFailed(String version) {
+    return '無法更新至版本 $version。';
+  }
+
+  @override
+  String updateDone(String version) {
+    return '已更新至版本 $version。';
+  }
+
+  @override
+  String updateRolledBack(String version) {
+    return '更新至版本 $version 未能完成，應用程式已恢復為先前的版本。';
+  }
+
+  @override
+  String get repoNotSet => '尚未設定 GitHub 儲存庫。';
+
+  @override
+  String get sourceCode => '原始碼';
+
+  @override
+  String get tapToConnect => '按一下以連線';
+
+  @override
+  String get tapToDisconnect => '按一下以中斷連線';
+
+  @override
+  String get startOnBoot => '開機啟動';
+
+  @override
+  String get connectOnStartup => '開機自動連線';
+
+  @override
+  String get autostartShowsWindow => '顯示應用程式視窗';
+
+  @override
+  String get proxyServiceActive => '代理服務執行中';
+
+  @override
+  String get navHome => '首頁';
+
+  @override
+  String get groupApp => '應用程式';
+
+  @override
+  String get groupNetwork => '網路';
+
+  @override
+  String get stateOff => '未連線';
+
+  @override
+  String get tapToConnectPhone => '輕觸以連線';
+
+  @override
+  String get tapToDisconnectPhone => '輕觸以中斷連線';
+
+  @override
+  String get tapToConnectTv => '按 OK 鍵連線';
+
+  @override
+  String get tapToDisconnectTv => '按 OK 鍵中斷連線';
+
+  @override
+  String lanAddress(String address) {
+    return 'LAN $address';
+  }
+
+  @override
+  String get recommendedLocation => '推薦位置';
+
+  @override
+  String dataLeftOf(String limit) {
+    return '共 $limit';
+  }
+
+  @override
+  String get homeLocation => '位置';
+
+  @override
+  String get connectedTo => '已連線到';
+
+  @override
+  String get vpnNotAllowed => 'VPN 需要您的許可。請再次輕觸按鈕並允許。';
+
+  @override
+  String get dataUsedTitle => '已用流量';
+
+  @override
+  String get monthlyData => '流量';
+
+  @override
+  String get bypassApps => '個別應用程式代理';
+
+  @override
+  String get appClipboardImport => '從剪貼簿匯入';
+
+  @override
+  String get appClipboardExport => '匯出至剪貼簿';
+
+  @override
+  String get appClipboardUnavailable => '無法存取剪貼簿。';
+
+  @override
+  String get appClipboardNoMatches => '剪貼簿中的套件名稱與任何已安裝的應用程式都不相符。';
+
+  @override
+  String get appClipboardMerge => '合併';
+
+  @override
+  String get appClipboardReplace => '取代';
+
+  @override
+  String appClipboardImportPrompt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '找到 $count 個相符的已安裝應用程式。要加入目前的選取清單，還是取代清單？',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已匯入 $count 個應用程式。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已複製 $count 個套件名稱。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get connectRetrying => '無法連線。請檢查網路。';
+
+  @override
+  String get failUnreachable => '無法連線到 Mozilla 的伺服器。請嘗試其他網路。';
+
+  @override
+  String get failUpstreamProxy => '無法透過上游代理連線到 Mozilla。請檢查代理是否正在執行。';
+
+  @override
+  String get failInsideVpn => '此網路已經通過 VPN。請將其關閉。';
+
+  @override
+  String get failRefused => 'Mozilla 伺服器拒絕了連線。請幾分鐘後再試。';
+
+  @override
+  String get failLocationRefused => '這個國家未對您的帳號開放。請選擇其他國家。';
+
+  @override
+  String get useRecommendedLocation => '使用推薦位置';
+
+  @override
+  String exitMismatch(String exit, String chosen) {
+    return '您選擇了$chosen，但您的 IP 位於$exit。';
+  }
+
+  @override
+  String get failSignIn => '此帳號的登入已過期。請在「帳號」頁面重新登入。';
+
+  @override
+  String get failQuota => '本月流量已用完。請新增另一個帳號。';
+
+  @override
+  String get failNotEntitled => 'Mozilla 不允許此帳號使用 VPN。請新增另一個帳號。';
+
+  @override
+  String get failRegion => 'Mozilla 不在您所在的國家提供服務。';
+
+  @override
+  String get failServer => 'Mozilla 服務暫時發生問題。應用程式會自動重試。';
+
+  @override
+  String get failNoAccount => '沒有可用的帳號。請開啟「帳號」頁面。';
+
+  @override
+  String get failTestSite => '已連線伺服器，但網站打不開。請換個國家試試。';
+
+  @override
+  String get failOther => '無法連線。請再試一次。';
+
+  @override
+  String get failNoInternet => '無網路連線。請檢查 Wi-Fi 或行動數據。';
+
+  @override
+  String get waitingForNetwork => '正在等待網路連線…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return '代理無法在連接埠 $port 上啟動。請選擇其他連接埠。';
+  }
+
+  @override
+  String get connectionSettings => '連線設定';
+
+  @override
+  String get appModeExclude => '排除所選應用程式';
+
+  @override
+  String get appModeInclude => '僅代理所選應用程式';
+
+  @override
+  String get appModeExcludeHint => '所選應用程式直接連線，不經過 VPN：例如會拒絕境外 IP 的銀行應用程式。';
+
+  @override
+  String get appModeIncludeHint => '只有所選應用程式經過 VPN；其他應用程式直接連線。';
+
+  @override
+  String get modeAllApps => '所有應用程式';
+
+  @override
+  String get modeAllAppsHint => '所有應用程式都經過 VPN';
+
+  @override
+  String get modeSelectedApps => '選取的應用程式';
+
+  @override
+  String get modeSelectedAppsHint => '僅選取的應用程式';
+
+  @override
+  String selectedAppsCount(String count) {
+    return '選取的應用程式  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => '手機的所有流量都經過 VPN。';
+
+  @override
+  String fromRegionList(String region) {
+    return '推薦：列於$region清單中';
+  }
+
+  @override
+  String get modeProxy => '代理';
+
+  @override
+  String get connectionMode => '連線模式';
+
+  @override
+  String get modeProxyHint => '只有已設定使用代理的應用程式會經過代理。';
+
+  @override
+  String get modeSystemProxyHint => 'Windows 和大多數應用程式都會經過代理。';
+
+  @override
+  String get modeSystemProxyHintOther => '瀏覽器和大多數應用程式都會經過代理。';
+
+  @override
+  String get suggestedApps => '推薦的應用程式';
+
+  @override
+  String get showSystemApps => '顯示系統應用程式';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已選取 $count 個推薦的應用程式',
+      one: '已選取 1 個推薦的應用程式',
+      zero: '推薦的應用程式都已選取',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => '自動';
+
+  @override
+  String get locationsSection => '位置';
+
+  @override
+  String get dnsSummaryOk => '加密 DNS 運作正常';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 個網域無法解析',
+      one: '1 個網域無法解析',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return '透過 $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '您網路的 DNS 對 $count 個網域回傳了過濾用的位址，本應用程式不會用它解析這些網域。',
+      one: '您網路的 DNS 對 1 個網域回傳了過濾用的位址，本應用程式不會用它解析這些網域。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => '結果：';
+
+  @override
+  String get dnsNetworkAnswer => '網路 DNS：';
+
+  @override
+  String get dnsFiltered => '已過濾';
+
+  @override
+  String get rulesSyntaxTitle => '每行一條規則';
+
+  @override
+  String get ruleDomain => '該網站及其子網域';
+
+  @override
+  String get ruleFull => '完全符合此網域';
+
+  @override
+  String get ruleKeyword => '包含此關鍵字的網域';
+
+  @override
+  String get ruleGeosite => 'Geo 檔案中某個標籤的網站';
+
+  @override
+  String get ruleGeoip => 'Geo 檔案中某個國家的位址';
+
+  @override
+  String get ruleIp => '單一 IP 或網段';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => '僅代理';
+
+  @override
+  String get noNetwork => '沒有網路連線。請開啟 Wi-Fi 或行動數據。';
+
+  @override
+  String get blockAds => '封鎖廣告';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return '另一個程式將系統代理改為 $address，流量不再經過 VPN。';
+  }
+
+  @override
+  String get systemProxyTakenOff => '另一個程式關閉了系統代理，流量不再經過 VPN。';
+
+  @override
+  String get setSystemProxyAgain => '重新設定';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return '$os 的所有流量都會經過 VPN。';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting => '正在等待安裝 TUN 服務的許可…';
+
+  @override
+  String get tunInstallCancelled => 'TUN 模式需要一次系統管理員權限。未取得權限，模式未變更。';
+
+  @override
+  String tunInstallFailed(String error) {
+    return '無法安裝 TUN 服務：$error';
+  }
+
+  @override
+  String get tunStarting => '正在開啟 TUN 模式…';
+
+  @override
+  String get tunFailed => 'TUN 模式未能開啟，正在重試…';
+
+  @override
+  String get tunLost => 'TUN 模式意外停止，正在重試…';
+
+  @override
+  String get tunNotRunning => 'TUN 服務未在執行，正在重試…';
+
+  @override
+  String get tunMissing => 'TUN 服務未安裝。';
+
+  @override
+  String get tunOutdated => 'TUN 服務比此應用程式舊。請重新安裝以使用 TUN 模式。';
+
+  @override
+  String get tunAppOutdated => 'TUN 服務比此應用程式新。請更新應用程式以使用 TUN 模式。';
+
+  @override
+  String get tunBusy => '另一個 SalviaVPN 副本正在使用 TUN 模式。';
+
+  @override
+  String get tunNoDriver => '系統的 TUN 驅動程式無法使用。請重新啟動電腦後再試一次。';
+
+  @override
+  String get tunInstall => '安裝';
+
+  @override
+  String get tunInstallAgain => '重新安裝';
+
+  @override
+  String get trayTunMode => 'TUN 模式（所有應用程式）';
+
+  @override
+  String get removeTunService => '移除 TUN 服務';
+
+  @override
+  String get removeTunServiceHint => '移除 TUN 模式使用的系統服務。再次選擇 TUN 時會重新安裝。';
+
+  @override
+  String get tunServiceRemoved => '已移除 TUN 服務。';
+
+  @override
+  String get tunInstallPrompt => 'SalviaVPN 想要安裝 TUN 模式的服務。';
+
+  @override
+  String get tunRemovePrompt => 'SalviaVPN 想要移除 TUN 模式的服務。';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return '無法移除 TUN 服務：$error';
+  }
+
+  @override
+  String get sectionTun => 'TUN 設定';
+
+  @override
+  String get tunPrograms => '繞過 VPN 的程式';
+
+  @override
+  String get tunProgramsHint => '它們直接連線，不經過 Mozilla。僅適用於不用 VPN 也能正常運作的程式。';
+
+  @override
+  String get tunProgramsEmpty => '還沒有程式。';
+
+  @override
+  String get addProgram => '新增程式';
+
+  @override
+  String get programFiles => '程式';
+
+  @override
+  String get tunProgramAll => '全部流量';
+
+  @override
+  String get tunProgramAllHint => '整個程式直接連線。';
+
+  @override
+  String get tunProgramUdp => '僅 UDP';
+
+  @override
+  String get tunProgramUdpHint => '僅其 UDP 直接連線；其餘流量經過 VPN。';
+
+  @override
+  String get udpNoticeSetting => 'UDP 被封鎖時提示';
+
+  @override
+  String udpNoticeBody(String program) {
+    return '$program 的 UDP 流量無法經過 VPN。';
+  }
+
+  @override
+  String get dontShowAgain => '不再顯示';
+
+  @override
+  String get addRunningProgram => '從正在執行的程式中選擇';
+
+  @override
+  String get addProgramFile => '選擇檔案…';
+
+  @override
+  String get addProgramName => '輸入名稱…';
+
+  @override
+  String get programNameHint =>
+      '程式的檔案名稱，例如 steam.exe；* 代表任意文字（steam* 即 Steam 的所有程式）。';
+
+  @override
+  String get runningProgramsEmpty => '沒有其他正在執行的程式。';
+
+  @override
+  String get tabLog => '記錄';
+
+  @override
+  String get tabConnections => '連線';
+
+  @override
+  String get connectionsEmpty => '尚無連線。';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count 個開啟';
+  }
+
+  @override
+  String get connTime => '時間';
+
+  @override
+  String get connRoute => '規則';
+
+  @override
+  String get connDestination => '目標';
+
+  @override
+  String get connInbound => '入站';
+
+  @override
+  String get connProtocol => '協定';
+
+  @override
+  String get connColumns => '欄';
+
+  @override
+  String get connTraffic => '流量';
+
+  @override
+  String get connDuration => '時長';
+
+  @override
+  String get connRouteVpn => '代理';
+
+  @override
+  String get connRouteDirect => '直連';
+
+  @override
+  String get connRouteBlocked => '已封鎖';
+
+  @override
+  String get connRoutePort => '連接埠被拒';
+
+  @override
+  String get connRouteFailed => '失敗';
+
+  @override
+  String get testRelay => '測試中繼狀態';
+
+  @override
+  String get relayTestTitle => '中繼狀態測試';
+
+  @override
+  String get relayTestHint => '僅檢查中繼，不向 Mozilla 傳送請求或帳戶資訊。';
+
+  @override
+  String get relayTestPassed => '中繼已就緒';
+
+  @override
+  String get relayTestFailed => '無法確認中繼狀態';
+
+  @override
+  String get relayTestCopy => '複製報告';
+
+  @override
+  String get relayTestInterrupted => '測試在收到完整結果前結束。';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint => '當您的網路封鎖 Mozilla 時，連線將經由 Cloudflare 的 WARP。';
+
+  @override
+  String get warpUnavailable => '此版本不包含 WARP。';
+
+  @override
+  String get warpServer => 'WARP 伺服器';
+
+  @override
+  String get warpSitesSee => '網站看到的';
+
+  @override
+  String get warpLog => 'WARP 記錄';
+
+  @override
+  String get warpHelped => '已透過 WARP 連線';
+
+  @override
+  String get warpNetwork => '您的網路';
+
+  @override
+  String get warpTest => '測試 WARP';
+
+  @override
+  String get warpTesting => '正在測試…';
+
+  @override
+  String get warpTestFailed => '不可用';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP 自身的出口';
+
+  @override
+  String get warpLogCopy => '複製記錄';
+
+  @override
+  String get warpLogClear => '清除記錄';
+
+  @override
+  String get warpPath => '連線路徑';
+
+  @override
+  String get warpOnlyWarnTitle => '僅使用 WARP？';
+
+  @override
+  String get warpOnlyWarn => '將不使用 Mozilla，所有連線都經過 WARP。確定嗎？';
+
+  @override
+  String get warpOnlyConfirm => '開啟';
+
+  @override
+  String get failWarp => 'WARP 正在尋找連線途徑。請稍候。';
+
+  @override
+  String get upstreamProxyTest => '測試';
+
+  @override
+  String get upstreamProxyWorks => '代理可用';
+
+  @override
+  String get upstreamProxyNoAnswer => '透過此代理沒有收到任何回應。請檢查位址、連接埠和登入資訊。';
+
+  @override
+  String get warpMode => 'WARP 模式';
+
+  @override
+  String get warpModeAuto => '自動';
+
+  @override
+  String get warpModeAutoHint => '先直接連線 Mozilla，不行再透過 WARP。';
+
+  @override
+  String get warpModeAlways => '始終透過 WARP';
+
+  @override
+  String get warpModeAlwaysHint => '與 Mozilla 的連線始終經過 WARP。';
+
+  @override
+  String get warpModeOnly => '僅 WARP';
+
+  @override
+  String get warpModeOnlyHint => '跳過 Mozilla，所有流量都經過 WARP。';
+
+  @override
+  String get warpModeOff => '關閉';
+
+  @override
+  String get warpModeOffHint => '不使用 WARP。';
+
+  @override
+  String get failWarpGaveUp => 'WARP 無法連線。請重試。';
+
+  @override
+  String get resetSettings => '重設設定';
+
+  @override
+  String get resetSettingsText => '確定要恢復為預設設定嗎？';
+
+  @override
+  String get reset => '重設';
+
+  @override
+  String get resetSettingsDone => '設定已重設';
+}
