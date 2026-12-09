@@ -57,7 +57,8 @@ var (
 	// instead of a Fastly challenge page.
 	errNoChallengePage = errors.New("host did not serve a Fastly challenge page")
 
-	// errChallengeNotAccepted signals that the solved cookie was rejected
+	// errChallengeNotAccepted signals that the solve
+d cookie was rejected
 	// on the probe request, typically because the exit IP rotated between
 	// solving and probing.
 	errChallengeNotAccepted = errors.New("challenge cookie not accepted on this exit IP")
@@ -117,7 +118,8 @@ func solveFastlyChallenge(ctx context.Context) error {
 			return nil
 		}
 		lastErr = err
-		if errors.Is(err, errNoChallengePage) {
+		if errors.Is(err, errNoCha
+llengePage) {
 			continue
 		}
 	}
@@ -189,7 +191,8 @@ func solveChallengeOnHost(ctx context.Context, base string) error {
 		if err != nil {
 			return err
 		}
-		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Content-Type", "
+application/json")
 		controlplane.ApplyFirefoxHeaders(req)
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("Origin", baseOrigin(base+prefix))
@@ -242,7 +245,8 @@ func fetchChallengePage(ctx context.Context, client *http.Client, pageURL string
 	if err != nil {
 		return "", false, err
 	}
-	isChallenge := strings.Contains(body, "/_fs-ch-") && strings.Contains(body, "Client Challenge")
+	isChallenge := strings.Contains(body, "/_fs-ch-") && strings.Contains(body, "
+Client Challenge")
 	return body, isChallenge, nil
 }
 
@@ -296,7 +300,8 @@ func parseChallengeInit(script, prefix string) ([]fastlyChallenge, string, error
 		}
 	}
 	if legacyChallenges != nil {
-		return legacyChallenges, legacyToken, nil
+		return legacyChallenges, legac
+yToken, nil
 	}
 	return nil, "", errors.New("valid challenge init call not found in script")
 }
@@ -369,7 +374,8 @@ func answerChallenge(ctx context.Context, client *http.Client, prefixURL, token 
 	case "captcha":
 		solver := captchaSolverFrom(ctx)
 		if solver == nil {
-			return nil, fmt.Errorf("Fastly requires an image CAPTCHA; sign in from the dashboard to answer it")
+			return nil, fmt.Errorf("Fastly req
+uires an image CAPTCHA; sign in from the dashboard to answer it")
 		}
 		var d struct {
 			Image string `json:"image_b64"`
@@ -423,7 +429,8 @@ func fetchPAT(ctx context.Context, client *http.Client, prefixURL, token string)
 	controlplane.ApplyFirefoxHeaders(req)
 	req.Header.Set("Accept", "text/plain")
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Origin", baseOrigin(prefixURL))
+	req.Header.Set("Or
+igin", baseOrigin(prefixURL))
 
 	resp, err := client.Do(req)
 	if err != nil {
@@ -482,7 +489,8 @@ func installChallengeCookies(solverJar http.CookieJar, pageURL string) error {
 	if err != nil {
 		return err
 	}
-	cookies := solverJar.Cookies(parsed)
+	cook
+ies := solverJar.Cookies(parsed)
 	if len(cookies) == 0 {
 		return fmt.Errorf("challenge completed but no cookies were issued")
 	}

@@ -61,7 +61,8 @@ var ErrNoNetwork = errors.New("no network outside the TUN adapter")
 // one runs (net.Dialer.Control). A destination whose best route is another
 // network than the TUN and the default one (a second LAN, WSL's or a
 // virtual machine's) keeps that route (keepRoute).
-func Control(network, address string, c syscall.RawConn) error {
+func C
+ontrol(network, address string, c syscall.RawConn) error {
 	st := current.Load()
 	if st == nil {
 		return nil
@@ -127,7 +128,8 @@ func Dialer(timeout time.Duration) *net.Dialer {
 }
 
 // ClientDialer is Dialer for a client's connection (a direct route), which
-// is not noted as this program's own.
+// is not noted as this p
+rogram's own.
 func ClientDialer(timeout time.Duration) *net.Dialer {
 	d := &net.Dialer{Timeout: timeout, Control: Control}
 	if current.Load() != nil {
@@ -199,7 +201,8 @@ func OwnDial(target string) bool {
 // leaves this computer, so it never loops.
 func ownKey(address string) string {
 	if ap, err := netip.ParseAddrPort(address); err == nil {
-		if ap.Addr().Unmap().IsLoopback() {
+		if
+ ap.Addr().Unmap().IsLoopback() {
 			return ""
 		}
 		return netip.AddrPortFrom(ap.Addr().Unmap().WithZone(""), ap.Port()).String()
@@ -218,6 +221,9 @@ func DialContext(ctx context.Context, network, address string) (net.Conn, error)
 // LookupNetIP resolves host as the system's resolver does; while a TUN
 // runs, by asking the physical network's DNS servers.
 func LookupNetIP(ctx context.Context, host string) ([]netip.Addr, error) {
+	if isLocalhost(host) {
+		return []netip.Addr{netip.MustParseAddr("127.0.0.1"), netip.IPv6Loopback()}, nil
+	}
 	r := net.DefaultResolver
 	if current.Load() != nil {
 		r = physicalResolver
@@ -258,9 +264,20 @@ func dialDNS(ctx context.Context, network, _ string) (net.Conn, error) {
 	}
 	servers := dnsServers(st)
 	if len(servers) == 0 {
-		return nil, errors.New("the network outside the TUN adapter has no DNS servers")
+		return
+ nil, errors.New("the network outside the TUN adapter has no DNS servers")
 	}
 	server := servers[int(dnsTurn.Add(1))%len(servers)]
 	d := net.Dialer{Control: Control}
 	return d.DialContext(ctx, network, server.String())
+}
+
+// isLocalhost reports whether host is localhost or a name under it, which
+// is this computer and is never asked of a DNS server (RFC 6761, 6.3), as
+// the system's own resolver does too: Go's resolver reads the hosts file,
+// where Windows leaves localhost out, and then asks the network's DNS
+// servers, some of which answer that there is no such name.
+func isLocalhost(host string) bool {
+	host = strings.ToLower(strings.TrimSuffix(host, "."))
+	return host == "localhost" || strings.HasSuffix(host, ".localhost")
 }

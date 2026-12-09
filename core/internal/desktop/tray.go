@@ -55,7 +55,8 @@ type trayApp struct {
 	lastReauth  int
 
 	failures     int       // consecutive failed polls
-	lastOwnStart time.Time // last attempt to run the service in-process
+	lastOwnStart time.Time // last attempt to run t
+he service in-process
 	sysproxy     systemProxySync
 	// folderRequest is the last open-folder count seen in the status.
 	folderRequest     uint64
@@ -113,7 +114,8 @@ func (a *trayApp) onReady() {
 	systray.SetOnTapped(a.openDashboard)
 
 	go a.handleClicks()
-	go a.start()
+	go a.st
+art()
 }
 
 func (a *trayApp) onExit() {
@@ -201,7 +203,8 @@ func (a *trayApp) servedByNewer() string {
 func (a *trayApp) actionFailed(title string, err error) {
 	logx.Warn("tray: %s err=%s", title, logx.Err(err))
 	a.mu.Lock()
-	a.actionErr, a.actionErrAt = title+": "+err.Error(), time.Now()
+	a.actionErr, a.actionErrAt = title+": "+err.Error(), time.N
+ow()
 	a.mu.Unlock()
 	notify(title, err.Error())
 }
@@ -271,7 +274,8 @@ func (a *trayApp) refresh() {
 		// single-instance lock (onExit restores the system proxy).
 		a.failures++
 		if a.failures >= 2 && newer != "" && !a.ownsService() {
-			logx.Info("tray: version %s no longer serves the data folder; this %s icon exits", newer, version.Current)
+			logx.Info("tray: version %s no longer serves the data folder; this %s icon exits", newer, versio
+n.Current)
 			systray.Quit()
 			return
 		}
@@ -332,7 +336,8 @@ func (a *trayApp) refresh() {
 	active := a.sysproxy.active() || hostApplies && want != ""
 	tip := st.Summary()
 	if st.Accounts["reauth_required"] > 0 {
-		// Windows shows no notifications, so the tooltip says it.
+		// Windows shows no no
+tifications, so the tooltip says it.
 		tip += " · sign-in needed"
 	}
 	if newer != "" {
@@ -402,7 +407,8 @@ func (a *trayApp) notifyChanges(st service.TrayStatus) {
 func (a *trayApp) handleClicks() {
 	// A mode item's clicks are forwarded with its mode.
 	modeClicks := make(chan string)
-	for mode, item := range a.mModes {
+	for mode,
+ item := range a.mModes {
 		go func(mode string, clicks <-chan struct{}) {
 			for range clicks {
 				modeClicks <- mode

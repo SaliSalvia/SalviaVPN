@@ -63,7 +63,8 @@ func trayMutexName(paths service.DataPaths) *uint16 {
 
 // notify does nothing on Windows. A toast needs a WinRT binding or a
 // hidden script host, and antivirus heuristics flag the latter; the tray
-// shows the state in its icon and tooltip, and the desktop app shows its
+// shows the state in its icon and tooltip, and the desktop app sho
+ws its
 // own notifications.
 func notify(title, body string) {}
 

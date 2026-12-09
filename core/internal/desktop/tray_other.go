@@ -1,13 +1,1 @@
-//go:build !windows && !linux
-
-package desktop
-
-import (
-	"errors"
-
-	"github.com/salvia-vpn/salvia-vpn-client/core/internal/service"
-)
-
-func RunTray(service.DataPaths, bool) error {
-	return errors.New("the tray icon is available on Windows and Linux; open the dashboard instead")
-}
+Too many requests to this site right now. Wait before retrying, or open a different source.

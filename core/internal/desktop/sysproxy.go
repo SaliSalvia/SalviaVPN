@@ -52,7 +52,8 @@ func (s *systemProxySync) update(st *service.TrayStatus) {
 
 	// Remove this program's setting that is no longer wanted: what this
 	// copy set, and what an earlier copy may have left behind for this
-	// address (only when it is not wanted now, or the current setting
+	// address (only when it is not wanted now, or the curre
+nt setting
 	// would be undone on every refresh).
 	if s.applied != "" && s.applied != want {
 		if err := restoreSystemProxy(s.applied); err != nil {
@@ -91,8 +92,8 @@ func (s *systemProxySync) update(st *service.TrayStatus) {
 }
 
 // watch looks, every takenCheck, whether another program replaced this
-// program's setting: VPN and proxy programs such as v2rayN, Clash, or
-// Hiddify set the system proxy when they connect, and may clear it when
+// program's setting: VPN and proxy programs such as v2rayN or Clash set
+// the system proxy when they connect, and may clear it when
 // they quit. It tells the service, and takes the setting back only when the
 // user asks (system_proxy_retake), never by itself: two programs that each
 // take it back would switch it every few seconds.
@@ -110,7 +111,8 @@ func (s *systemProxySync) watch(st *service.TrayStatus) {
 		return
 	}
 	s.checked = time.Now()
-	taken, by := systemProxyTaken(s.applied)
+	taken, by := systemProx
+yTaken(s.applied)
 	if taken && retake {
 		if err := setSystemProxy(s.applied); err != nil {
 			logx.Warn("setting the system proxy again failed err=%s", logx.Err(err))
@@ -168,7 +170,8 @@ func (s *systemProxySync) handOver(st *service.TrayStatus) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	// A setting for another address (the port changed) is not the other
+	// A setting for another addr
+ess (the port changed) is not the other
 	// copy's; it goes.
 	if _, want := wantedSystemProxy(st); s.applied != "" && s.applied != want {
 		if err := restoreSystemProxy(s.applied); err != nil {
