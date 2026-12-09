@@ -68,8 +68,7 @@ func ResolveDataPaths(override string) (DataPaths, error) {
 	}
 	return DataPaths{
 		Dir:        dir,
-		Config:     filepath.Join(dir, config.Fi
-leName),
+		Config:     filepath.Join(dir, config.FileName),
 		Status:     filepath.Join(dir, statusFileName),
 		Selection:  filepath.Join(dir, selectionFileName),
 		State:      filepath.Join(dir, stateFileName),
@@ -121,8 +120,7 @@ func OpenAccounts(paths DataPaths, cfg *config.Config) (*accounts.Store, []strin
 	}
 	enabled, changed := ReconcileAccountOrder(cfg, list)
 	if changed {
-		if err := config.Save(paths.Config, *cfg);
- err != nil {
+		if err := config.Save(paths.Config, *cfg); err != nil {
 			return nil, nil, fmt.Errorf("saving account order: %w", err)
 		}
 	}

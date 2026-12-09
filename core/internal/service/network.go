@@ -63,8 +63,7 @@ func configureDNS(cfg config.DNS) error {
 // configureAPIRelay sends the control-plane requests through the user's
 // relay at n.APIRelay when they cannot go directly (relayFallback). Shared
 // Guardian recovery has its own switch. Only the Firefox Accounts, Guardian,
-// server-list, geo-file, and flag requests are 
-affected; the VPN traffic
+// server-list, geo-file, and flag requests are affected; the VPN traffic
 // keeps talking to Mozilla's proxy directly. n.APIRelayECH hides the
 // relay's name with Encrypted Client Hello (echDialer).
 // lastWarpOnly and lastWarpAlways are network.warp_only and
@@ -112,8 +111,7 @@ func configureAPIRelay(n config.Network) error {
 	case proxyAddress != "":
 		logx.Info("connections to Mozilla and the control plane go through the upstream proxy=%s kind=%s", proxyAddress, proxyKind)
 	}
-	raw := strings.TrimSpace(n.APIRela
-yInUse())
+	raw := strings.TrimSpace(n.APIRelayInUse())
 	if raw != "" {
 		if err := config.ValidateRelay(raw); err != nil {
 			return err
@@ -169,8 +167,7 @@ yInUse())
 		}
 	}
 	transport := &relayFallback{
-		direct: control
-plane.QuickTransport(directWait),
+		direct: controlplane.QuickTransport(directWait),
 		relay:  &relayTransport{relay: relay, base: newRelayTLSFallback(base, n, relay.Hostname(), dialer.DialContext, nil)},
 	}
 	controlplane.SetTransport(transport)
@@ -222,8 +219,7 @@ func (t *relayFallback) RoundTrip(req *http.Request) (*http.Response, error) {
 		return resp, err
 	}
 	if first == t.direct {
-		t.useRel
-ay(why)
+		t.useRelay(why)
 	}
 	retry, _, retryErr := t.try(second, req)
 	if first == t.relay && retryErr == nil {
@@ -289,8 +285,7 @@ func (t *relayFallback) relayFirst() bool {
 	return true
 }
 
-fu
-nc (t *relayFallback) useRelay(why string) {
+func (t *relayFallback) useRelay(why string) {
 	network, _ := networkNow()
 	t.mu.Lock()
 	defer t.mu.Unlock()

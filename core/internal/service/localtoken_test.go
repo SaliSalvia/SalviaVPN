@@ -69,8 +69,7 @@ func TestDaemonShutdownStopsDashboardAndPublishesToken(t *testing.T) {
 	if len(token) != 64 || token != d.localToken {
 		t.Fatalf("published token %q does not match the daemon's", token)
 	}
-	addr := d.dashboard.listener.Addr(
-).String()
+	addr := d.dashboard.listener.Addr().String()
 
 	d.Shutdown()
 	select {
@@ -134,8 +133,7 @@ func TestAppExitNeedsLocalTokenAndHost(t *testing.T) {
 	d.ExitApp = func() { close(exited) }
 	if code := send(d.localToken); code != http.StatusOK {
 		t.Fatalf("with the exit hook: got %d, want 200", code)
-	
-}
+	}
 	select {
 	case <-exited:
 	case <-time.After(2 * time.Second):
@@ -188,8 +186,7 @@ func TestSetDashboardLogin(t *testing.T) {
 	}
 
 	// The user's own; a short password is refused.
-	if rec := set(d.localToken, `
-{"username":"me","password":"short"}`); rec.Code != http.StatusBadRequest {
+	if rec := set(d.localToken, `{"username":"me","password":"short"}`); rec.Code != http.StatusBadRequest {
 		t.Fatalf("a five-character password: %d %s", rec.Code, rec.Body.String())
 	}
 	rec = set(d.localToken, `{"username":"me","password":"secret12"}`)

@@ -66,8 +66,7 @@ type handshakeSeen struct {
 
 // startECHServer runs a TLS 1.3 server for testRelayName and
 // testPublicName with the given ECH keys (none: it does not take ECH). It
-// returns the dialer's base configuration (trusting the server)
-, its
+// returns the dialer's base configuration (trusting the server), its
 // address, and what it saw of each handshake.
 func startECHServer(t *testing.T, keys ...tls.EncryptedClientHelloKey) (*tls.Config, string, chan handshakeSeen) {
 	t.Helper()
@@ -125,8 +124,7 @@ func startECHServer(t *testing.T, keys ...tls.EncryptedClientHelloKey) (*tls.Con
 
 // testECHDialer reaches addr whatever address it is given, and gets its
 // key from lookup.
-func testECHDialer(t *testing.T, mode string, base *tls.Config, addr string, lookup func(context.Context, string) ([]byte, time.Duration, error)) *echDi
-aler {
+func testECHDialer(t *testing.T, mode string, base *tls.Config, addr string, lookup func(context.Context, string) ([]byte, time.Duration, error)) *echDialer {
 	t.Helper()
 	e, err := newECHDialer(testRelayName, config.Network{APIRelayECH: mode}, func(ctx context.Context, network, _ string) (net.Conn, error) {
 		return (&net.Dialer{}).DialContext(ctx, network, addr)
@@ -191,8 +189,7 @@ func TestRelayECHHidesTheRelaysName(t *testing.T) {
 		}
 	}
 	if calls.Load() != 1 {
-		
-t.Fatalf("looked the key up %d times", calls.Load())
+		t.Fatalf("looked the key up %d times", calls.Load())
 	}
 }
 
@@ -245,8 +242,7 @@ func TestRelayECHFallsBackOnlyWhenAllowed(t *testing.T) {
 			t.Fatalf("%s, require: %v", c.name, err)
 		}
 	}
-	// "No key" stands an hour, a lookup that got n
-o answer a minute: the
+	// "No key" stands an hour, a lookup that got no answer a minute: the
 	// next request does not wait for DNS again meanwhile.
 	calls.Store(0)
 	e := testECHDialer(t, config.RelayECHOn, base, addr, noKey)
@@ -301,8 +297,7 @@ func TestRelayECHKeyFromTheSettings(t *testing.T) {
 func TestParseECHSource(t *testing.T) {
 	_, list := echKey(t, 1)
 	for raw, want := range map[string]string{
-		"":          
-               "",
+		"":                         "",
 		"cloudflare-ech.com":       "name",
 		" crypto.cloudflare.com. ": "name",
 		base64Std(list):            "key",
@@ -366,8 +361,7 @@ func TestRelayECHRemembersALookupThatTimedOut(t *testing.T) {
 					cancel()
 				}
 				_, _ = e.currentKey(ctx)
-				cance
-l()
+				cancel()
 			}
 			if asked != c.attempts {
 				t.Fatalf("looked the key up %d times, want %d", asked, c.attempts)

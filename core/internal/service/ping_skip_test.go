@@ -55,8 +55,7 @@ func TestSlowLocationsAreSkippedForAWhile(t *testing.T) {
 		t.Fatalf("second measurement covered %v; want only the quick NL", measured)
 	}
 	if len(results) != 3 {
-		t.Fa
-talf("the answer lists %d locations; want all three, the skipped with their last figure", len(results))
+		t.Fatalf("the answer lists %d locations; want all three, the skipped with their last figure", len(results))
 	}
 	for _, r := range results {
 		if r.Code == "US" && (r.PingMS != 300 || !r.Cached) {
@@ -104,8 +103,7 @@ func TestMeasurementStartsWithLastFastestAndReportsProgress(t *testing.T) {
 		return out
 	}
 	d := &Daemon{
-		countries: []serverlist.Country{pi
-ngCountry("NL"), pingCountry("US"), pingCountry("JP"), pingCountry("DE")},
+		countries: []serverlist.Country{pingCountry("NL"), pingCountry("US"), pingCountry("JP"), pingCountry("DE")},
 		pings:     []proxy.LocationPing{{Code: "JP", PingMS: 40}, {Code: "US", PingMS: 90}, {Code: "NL", Error: "timeout"}},
 	}
 	var started []string
@@ -152,8 +150,7 @@ func TestUnansweredNetworkAndWarpSkipNothing(t *testing.T) {
 
 	_, _ = d.measureLocations(ctx, "token", nil, false, PingProgress{})
 	if _, _ = d.measureLocations(ctx, "token", nil, false, PingProgress{}); len(measured) != 2 {
-		t.Fatalf("after none answered, meas
-ured %v; want both", measured)
+		t.Fatalf("after none answered, measured %v; want both", measured)
 	}
 
 	// NL answers, US does not: US is skipped, until WARP carries the

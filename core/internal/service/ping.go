@@ -49,8 +49,7 @@ func (d *Daemon) PingAll(ctx context.Context, codes []string, fresh bool, progre
 	}
 	engine := d.currentEngine()
 	if engine == nil {
-		toke
-n, err := d.offPass(ctx)
+		token, err := d.offPass(ctx)
 		if err != nil {
 			return nil, time.Time{}, err
 		}
@@ -105,8 +104,7 @@ const (
 	// A location whose delay came out above slowPingMS, or that did not
 	// answer, is left out of the measurements for slowPingSkip. It is no
 	// candidate for the fastest, and testing it again costs the most time,
-	// waiting for its timeout. Its last figu
-re stays on the list. The skip
+	// waiting for its timeout. Its last figure stays on the list. The skip
 	// is short and belongs to one network: on another one, all are tested.
 	slowPingMS   = 210
 	slowPingSkip = 10 * time.Minute
@@ -161,8 +159,7 @@ func (d *Daemon) measureLocations(ctx context.Context, token string, codes []str
 		return aok && a < b
 	})
 	logx.Debug("testing the real delay through the tunnel locations=%d skipped_slow=%d target=%s", len(measure), len(targets)-len(measure), proxy.PingTarget)
-	if progr
-ess.Start != nil {
+	if progress.Start != nil {
 		order := make([]string, len(measure))
 		for i, target := range measure {
 			order[i] = strings.ToUpper(target.CountryCode)
@@ -228,8 +225,7 @@ ess.Start != nil {
 }
 
 // lastPings returns the most recent measurement, if any.
-func (d *Daemon) lastPings() ([]
-proxy.LocationPing, time.Time) {
+func (d *Daemon) lastPings() ([]proxy.LocationPing, time.Time) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	return append([]proxy.LocationPing(nil), d.pings...), d.pingedAt
