@@ -97,8 +97,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get justNow => 'bar
-u saja';
+  String get justNow => 'baru saja';
 
   @override
   String minutesAgo(int n) {
@@ -188,8 +187,7 @@ u saja';
       'Buat gratis di accounts.firefox.com, lalu kembali dan tekan Tambah akun.';
 
   @override
-  String get move
-Up => 'Naikkan';
+  String get moveUp => 'Naikkan';
 
   @override
   String get moveDown => 'Turunkan';
@@ -275,8 +273,7 @@ Up => 'Naikkan';
 
   @override
   String removeBody(String name) {
-    return '$name dan data login yang tersimp
-an akan dihapus dari komputer ini. Anda bisa menambahkannya lagi nanti.';
+    return '$name dan data login yang tersimpan akan dihapus dari komputer ini. Anda bisa menambahkannya lagi nanti.';
   }
 
   @override
@@ -366,8 +363,7 @@ an akan dihapus dari komputer ini. Anda bisa menambahkannya lagi nanti.';
 
   @override
   String stepEmailLink(String email) {
-    return 'Buka tautan konfirmasi yang dikirim Moz
-illa ke $email. Proses akan berlanjut otomatis.';
+    return 'Buka tautan konfirmasi yang dikirim Mozilla ke $email. Proses akan berlanjut otomatis.';
   }
 
   @override
@@ -431,8 +427,7 @@ illa ke $email. Proses akan berlanjut otomatis.';
   String get coreConnecting => 'Menghubungkan ke core…';
 
   @override
-  String get coreLost => 'Koneksi ke co
-re terputus. Mencoba lagi…';
+  String get coreLost => 'Koneksi ke core terputus. Mencoba lagi…';
 
   @override
   String get cantReachCore => 'Tidak dapat terhubung ke core';
@@ -530,8 +525,7 @@ re terputus. Mencoba lagi…';
   @override
   String get regionRu => 'Rusia';
 
-  @overrid
-e
+  @override
   String get regionAf => 'Afganistan';
 
   @override
@@ -622,8 +616,7 @@ e
   String get portBusy => 'Port ini juga sedang dipakai';
 
   @override
-  String get portInUse => 'Program 
-lain memakai port ini';
+  String get portInUse => 'Program lain memakai port ini';
 
   @override
   String get save => 'Simpan';
@@ -712,8 +705,7 @@ lain memakai port ini';
 
   @override
   String get noLocationAnswered =>
-      'Server diblokir di internet
- ini. Tekan tombol sambung di halaman utama; aplikasi akan menemukan sendiri jalan untuk melewati blokir. Lalu uji lagi.';
+      'Server diblokir di internet ini. Tekan tombol sambung di halaman utama; aplikasi akan menemukan sendiri jalan untuk melewati blokir. Lalu uji lagi.';
 
   @override
   String get dataUsage => 'Penggunaan data';
@@ -809,8 +801,7 @@ lain memakai port ini';
   @override
   String get clear => 'Bersihkan';
 
-  @ov
-erride
+  @override
   String get copyAll => 'Salin';
 
   @override
@@ -899,8 +890,7 @@ erride
       'Satu per baris: https://…/dns-query, tls://…, atau alamat IP.';
 
   @override
-  String get dnsFallback => 'Gunakan
- DNS sistem sebagai cadangan';
+  String get dnsFallback => 'Gunakan DNS sistem sebagai cadangan';
 
   @override
   String get testDns => 'Uji DNS';
@@ -981,8 +971,7 @@ erride
   String get listSourceCustom => 'Diatur manual';
 
   @override
-  String listsUpdat
-edAgo(String ago) {
+  String listsUpdatedAgo(String ago) {
     return 'Diperbarui $ago';
   }
 
@@ -1073,8 +1062,7 @@ edAgo(String ago) {
   String get personalRelay => 'Relai pribadi';
 
   @override
-  String get
- apiRelay => 'Server relay';
+  String get apiRelay => 'Server relay';
 
   @override
   String get apiRelayUse => 'Gunakan server relay';
@@ -1147,7 +1135,6 @@ edAgo(String ago) {
   @override
   String sleepMinutes(int count) {
     return '$count menit';
-
   }
 
   @override
@@ -1240,8 +1227,7 @@ edAgo(String ago) {
   String get updateCheckNoNetwork =>
       'Tidak dapat menghubungi GitHub. Periksa koneksi internet Anda lalu coba lagi.';
 
-  @over
-ride
+  @override
   String get updateNow => 'Perbarui';
 
   @override
@@ -1330,7 +1316,6 @@ ride
   @override
   String get recommendedLocation => 'Lokasi yang disarankan';
 
-
   @override
   String dataLeftOf(String limit) {
     return 'dari $limit';
@@ -1414,8 +1399,7 @@ ride
 
   @override
   String get failUpstreamProxy =>
-      'Tidak dapat menjangkau Mozilla melalui proxy upstream.
- Pastikan proxy berjalan.';
+      'Tidak dapat menjangkau Mozilla melalui proxy upstream. Pastikan proxy berjalan.';
 
   @override
   String get failInsideVpn =>
@@ -1442,6 +1426,549 @@ ride
       'Sesi masuk akun ini sudah kedaluwarsa. Masuk lagi di halaman Akun.';
 
   @override
-  String get failQuota => 'Kuota
+  String get failQuota => 'Kuota bulan ini habis. Tambahkan akun lain.';
 
-... [Content truncated]
+  @override
+  String get failNotEntitled =>
+      'Mozilla tidak mengizinkan akun ini memakai VPN. Tambahkan akun lain.';
+
+  @override
+  String get failRegion =>
+      'Mozilla tidak menyediakan layanannya di negara Anda.';
+
+  @override
+  String get failServer =>
+      'Layanan Mozilla sedang bermasalah sementara. Aplikasi akan mencoba lagi sendiri.';
+
+  @override
+  String get failNoAccount => 'Tidak ada akun yang siap. Buka halaman Akun.';
+
+  @override
+  String get failTestSite =>
+      'Terhubung ke server, tetapi situs tidak terbuka. Coba negara lain.';
+
+  @override
+  String get failOther => 'Tidak dapat terhubung. Coba lagi.';
+
+  @override
+  String get failNoInternet =>
+      'Tidak ada internet. Periksa Wi-Fi atau data seluler.';
+
+  @override
+  String get waitingForNetwork => 'Menunggu koneksi internet…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return 'Proxy tidak dapat dimulai di port $port. Pilih port lain.';
+  }
+
+  @override
+  String get connectionSettings => 'Pengaturan koneksi';
+
+  @override
+  String get appModeExclude => 'Kecualikan aplikasi terpilih';
+
+  @override
+  String get appModeInclude => 'Hanya aplikasi terpilih';
+
+  @override
+  String get appModeExcludeHint =>
+      'Aplikasi terpilih terhubung langsung, tidak lewat VPN; misalnya aplikasi bank yang menolak IP luar negeri.';
+
+  @override
+  String get appModeIncludeHint =>
+      'Hanya aplikasi terpilih yang lewat VPN; aplikasi lain terhubung langsung.';
+
+  @override
+  String get modeAllApps => 'Semua aplikasi';
+
+  @override
+  String get modeAllAppsHint => 'Semua aplikasi lewat VPN';
+
+  @override
+  String get modeSelectedApps => 'Aplikasi terpilih';
+
+  @override
+  String get modeSelectedAppsHint => 'Hanya aplikasi terpilih';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Aplikasi terpilih  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'Semua lalu lintas ponsel lewat VPN.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'Disarankan: ada di daftar $region';
+  }
+
+  @override
+  String get modeProxy => 'Proxy';
+
+  @override
+  String get connectionMode => 'Mode koneksi';
+
+  @override
+  String get modeProxyHint =>
+      'Hanya aplikasi yang diatur memakai proxy yang lewat proxy.';
+
+  @override
+  String get modeSystemProxyHint =>
+      'Windows dan sebagian besar aplikasi lewat proxy.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'Browser dan sebagian besar aplikasi lewat proxy.';
+
+  @override
+  String get suggestedApps => 'Aplikasi yang disarankan';
+
+  @override
+  String get showSystemApps => 'Tampilkan aplikasi sistem';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aplikasi yang disarankan dipilih',
+      one: '1 aplikasi yang disarankan dipilih',
+      zero: 'Aplikasi yang disarankan sudah dipilih',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'Otomatis';
+
+  @override
+  String get locationsSection => 'Lokasi';
+
+  @override
+  String get dnsSummaryOk => 'DNS terenkripsi berfungsi';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nama tidak dapat di-resolve',
+      one: '1 nama tidak dapat di-resolve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return 'melalui $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'DNS jaringan Anda menjawab $count nama dengan alamat pemblokiran. Aplikasi ini tidak memakai jawaban tersebut.',
+      one: 'DNS jaringan Anda menjawab 1 nama dengan alamat pemblokiran. Aplikasi ini tidak memakai jawaban tersebut.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'Jawaban:';
+
+  @override
+  String get dnsNetworkAnswer => 'DNS jaringan:';
+
+  @override
+  String get dnsFiltered => 'diblokir';
+
+  @override
+  String get rulesSyntaxTitle => 'Satu aturan per baris';
+
+  @override
+  String get ruleDomain => 'Situs dan subdomainnya';
+
+  @override
+  String get ruleFull => 'Persis nama ini';
+
+  @override
+  String get ruleKeyword => 'Nama yang mengandung kata ini';
+
+  @override
+  String get ruleGeosite => 'Situs dari sebuah tag di file geo';
+
+  @override
+  String get ruleGeoip => 'Alamat dari sebuah negara di file geo';
+
+  @override
+  String get ruleIp => 'Alamat atau jaringan';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'Hanya proxy';
+
+  @override
+  String get noNetwork =>
+      'Tidak ada koneksi internet. Nyalakan Wi-Fi atau data seluler.';
+
+  @override
+  String get blockAds => 'Blokir iklan';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'Program lain mengubah proxy sistem ke $address, jadi lalu lintas tidak melewati VPN.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'Program lain mematikan proxy sistem, jadi lalu lintas tidak melewati VPN.';
+
+  @override
+  String get setSystemProxyAgain => 'Atur lagi';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'Semua lalu lintas $os lewat VPN.';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting => 'Menunggu izin untuk memasang layanan TUN…';
+
+  @override
+  String get tunInstallCancelled =>
+      'Mode TUN memerlukan izin administrator sekali. Izin tidak diberikan, jadi mode tidak berubah.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'Tidak dapat memasang layanan TUN: $error';
+  }
+
+  @override
+  String get tunStarting => 'Menyalakan mode TUN…';
+
+  @override
+  String get tunFailed => 'Mode TUN tidak dapat menyala. Mencoba lagi…';
+
+  @override
+  String get tunLost => 'Mode TUN berhenti tiba-tiba. Mencoba lagi…';
+
+  @override
+  String get tunNotRunning => 'Layanan TUN tidak berjalan. Mencoba lagi…';
+
+  @override
+  String get tunMissing => 'Layanan TUN belum dipasang.';
+
+  @override
+  String get tunOutdated =>
+      'Layanan TUN lebih lama dari aplikasi ini. Pasang lagi untuk memakai mode TUN.';
+
+  @override
+  String get tunAppOutdated =>
+      'Layanan TUN lebih baru dari aplikasi ini. Perbarui aplikasi untuk memakai mode TUN.';
+
+  @override
+  String get tunBusy => 'Salinan lain SalviaVPN sedang memakai mode TUN.';
+
+  @override
+  String get tunNoDriver =>
+      'Driver TUN sistem tidak tersedia. Mulai ulang komputer lalu coba lagi.';
+
+  @override
+  String get tunInstall => 'Pasang';
+
+  @override
+  String get tunInstallAgain => 'Pasang lagi';
+
+  @override
+  String get trayTunMode => 'Mode TUN (semua aplikasi)';
+
+  @override
+  String get removeTunService => 'Hapus layanan TUN';
+
+  @override
+  String get removeTunServiceHint =>
+      'Menghapus layanan sistem yang dipakai mode TUN. Memilih TUN lagi akan memasangnya kembali.';
+
+  @override
+  String get tunServiceRemoved => 'Layanan TUN telah dihapus.';
+
+  @override
+  String get tunInstallPrompt =>
+      'SalviaVPN ingin memasang layanan untuk mode TUN.';
+
+  @override
+  String get tunRemovePrompt => 'SalviaVPN ingin menghapus layanan mode TUN.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'Tidak dapat menghapus layanan TUN: $error';
+  }
+
+  @override
+  String get sectionTun => 'Pengaturan TUN';
+
+  @override
+  String get tunPrograms => 'Program yang melewati VPN';
+
+  @override
+  String get tunProgramsHint =>
+      'Terhubung langsung, tidak lewat Mozilla. Hanya untuk program yang berfungsi tanpa VPN.';
+
+  @override
+  String get tunProgramsEmpty => 'Belum ada program.';
+
+  @override
+  String get addProgram => 'Tambah program';
+
+  @override
+  String get programFiles => 'Program';
+
+  @override
+  String get tunProgramAll => 'Semua lalu lintas';
+
+  @override
+  String get tunProgramAllHint => 'Seluruh program terhubung langsung.';
+
+  @override
+  String get tunProgramUdp => 'Hanya UDP';
+
+  @override
+  String get tunProgramUdpHint =>
+      'Hanya UDP-nya yang terhubung langsung; sisanya lewat VPN.';
+
+  @override
+  String get udpNoticeSetting => 'Pemberitahuan UDP yang diblokir';
+
+  @override
+  String udpNoticeBody(String program) {
+    return 'Lalu lintas UDP $program tidak lewat VPN.';
+  }
+
+  @override
+  String get dontShowAgain => 'Jangan tampilkan lagi';
+
+  @override
+  String get addRunningProgram => 'Dari program yang berjalan';
+
+  @override
+  String get addProgramFile => 'Pilih file…';
+
+  @override
+  String get addProgramName => 'Ketik nama…';
+
+  @override
+  String get programNameHint =>
+      'Nama file program, misalnya steam.exe; * berarti teks apa saja (steam* adalah semua program Steam).';
+
+  @override
+  String get runningProgramsEmpty => 'Tidak ada program lain yang berjalan.';
+
+  @override
+  String get tabLog => 'Log';
+
+  @override
+  String get tabConnections => 'Koneksi';
+
+  @override
+  String get connectionsEmpty => 'Belum ada koneksi.';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count terbuka';
+  }
+
+  @override
+  String get connTime => 'Waktu';
+
+  @override
+  String get connRoute => 'Aturan';
+
+  @override
+  String get connDestination => 'Tujuan';
+
+  @override
+  String get connInbound => 'Masuk';
+
+  @override
+  String get connProtocol => 'Protokol';
+
+  @override
+  String get connColumns => 'Kolom';
+
+  @override
+  String get connTraffic => 'Lalu lintas';
+
+  @override
+  String get connDuration => 'Durasi';
+
+  @override
+  String get connRouteVpn => 'Proxy';
+
+  @override
+  String get connRouteDirect => 'Langsung';
+
+  @override
+  String get connRouteBlocked => 'Diblokir';
+
+  @override
+  String get connRoutePort => 'Port ditolak';
+
+  @override
+  String get connRouteFailed => 'Gagal';
+
+  @override
+  String get testRelay => 'Uji kesehatan relai';
+
+  @override
+  String get relayTestTitle => 'Uji kesehatan relai';
+
+  @override
+  String get relayTestHint =>
+      'Hanya memeriksa relai. Tidak mengirim permintaan Mozilla atau informasi akun.';
+
+  @override
+  String get relayTestPassed => 'Relai siap';
+
+  @override
+  String get relayTestFailed => 'Kesehatan relai tidak dapat dipastikan';
+
+  @override
+  String get relayTestCopy => 'Salin laporan';
+
+  @override
+  String get relayTestInterrupted =>
+      'Pengujian berakhir sebelum hasil lengkap diterima.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Saat jaringan Anda memblokir Mozilla, koneksi melewati WARP dari Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'WARP tidak disertakan dalam versi ini.';
+
+  @override
+  String get warpServer => 'Server WARP';
+
+  @override
+  String get warpSitesSee => 'Yang dilihat situs';
+
+  @override
+  String get warpLog => 'Log WARP';
+
+  @override
+  String get warpHelped => 'Tersambung melalui WARP';
+
+  @override
+  String get warpNetwork => 'Jaringan Anda';
+
+  @override
+  String get warpTest => 'Uji WARP';
+
+  @override
+  String get warpTesting => 'Menguji…';
+
+  @override
+  String get warpTestFailed => 'Tidak berfungsi';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Jalur keluar WARP sendiri';
+
+  @override
+  String get warpLogCopy => 'Salin log';
+
+  @override
+  String get warpLogClear => 'Hapus log';
+
+  @override
+  String get warpPath => 'Jalur koneksi';
+
+  @override
+  String get warpOnlyWarnTitle => 'Pakai WARP saja?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla tidak akan dipakai, dan semua koneksi lewat WARP. Anda yakin?';
+
+  @override
+  String get warpOnlyConfirm => 'Nyalakan';
+
+  @override
+  String get failWarp => 'WARP sedang mencari jalur koneksi. Harap tunggu.';
+
+  @override
+  String get upstreamProxyTest => 'Uji';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy berfungsi';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Tidak ada balasan melalui proxy ini. Periksa alamat, port, dan info masuknya.';
+
+  @override
+  String get warpMode => 'Mode WARP';
+
+  @override
+  String get warpModeAuto => 'Otomatis';
+
+  @override
+  String get warpModeAutoHint =>
+      'Terhubung langsung ke Mozilla dulu, lalu lewat WARP jika gagal.';
+
+  @override
+  String get warpModeAlways => 'Selalu lewat WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Koneksi ke Mozilla selalu lewat WARP.';
+
+  @override
+  String get warpModeOnly => 'Hanya WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Mozilla dilewati dan semuanya lewat WARP.';
+
+  @override
+  String get warpModeOff => 'Mati';
+
+  @override
+  String get warpModeOffHint => 'WARP tidak dipakai.';
+
+  @override
+  String get failWarpGaveUp => 'WARP gagal tersambung. Coba lagi.';
+
+  @override
+  String get resetSettings => 'Atur ulang pengaturan';
+
+  @override
+  String get resetSettingsText => 'Yakin ingin kembali ke pengaturan bawaan?';
+
+  @override
+  String get reset => 'Atur ulang';
+
+  @override
+  String get resetSettingsDone => 'Pengaturan diatur ulang';
+}
