@@ -59,8 +59,7 @@ func EdgeSample(candidates []netip.Addr, n int) []netip.Addr {
 	return out
 }
 
-// EdgeCandidates
- returns the candidates a scan tries: all but excluded
+// EdgeCandidates returns the candidates a scan tries: all but excluded
 // (the servers' own addresses, in case one is among them).
 func EdgeCandidates(candidates, excluded []netip.Addr) []netip.Addr {
 	skip := make(map[netip.Addr]bool, len(excluded))
@@ -123,8 +122,7 @@ func ScanEdges(ctx context.Context, server string, candidates []netip.Addr, want
 						stop() // enough: the rest are not needed
 					}
 				}
-				if onR
-esult != nil && (err == nil || ctx.Err() == nil) {
+				if onResult != nil && (err == nil || ctx.Err() == nil) {
 					onResult(result)
 				}
 				mu.Unlock()
