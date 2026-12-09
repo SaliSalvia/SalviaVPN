@@ -52,8 +52,7 @@ class CoreProcess {
   /// beside the app (Windows, Linux), so the app is the only program there;
   /// beside the app's executable inside the bundle on macOS.
   static String executableFrom(List<String> args) {
-  
-  for (final a in args) {
+    for (final a in args) {
       if (a.startsWith('--core=')) return a.substring('--core='.length);
     }
     final sep = Platform.pathSeparator;
@@ -104,8 +103,7 @@ class CoreProcess {
     }
     if (_running) {
       // Started and still coming up; the next poll tries again.
-      throw const CoreUnavailable(
-CoreProblem.starting);
+      throw const CoreUnavailable(CoreProblem.starting);
     }
     if (_failedFast) {
       // It stopped right after starting: report why instead of looping.
@@ -158,8 +156,7 @@ CoreProblem.starting);
   Future<void> _start() async {
     _stderrFirst.clear();
     _stderrLast.clear();
-    _appError = null
-;
+    _appError = null;
     _startedAt = DateTime.now();
     // On Windows detachedWithStdio: no console window for the
     // console-subsystem core, and stdin stays a pipe that closes when this
@@ -214,8 +211,7 @@ CoreProblem.starting);
   }
 
   /// Ends the core if this app started it: asks it to exit, then closes its
-  /// stdin, which ends it 
-too.
+  /// stdin, which ends it too.
   Future<void> stop(CoreApi? api) async {
     final p = _process;
     if (p == null || !_running) return;
