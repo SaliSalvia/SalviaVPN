@@ -57,8 +57,7 @@ func TestTunnelAllowsTheLocalNetworkOnAnyPort(t *testing.T) {
 	}
 }
 
-// What leads nowhere is refused at 
-once, whatever the port or the routing; DNS
+// What leads nowhere is refused at once, whatever the port or the routing; DNS
 // is answered by the proxy, whichever server it is sent to.
 func TestTunnelRefusesDeadEnds(t *testing.T) {
 	d := newTestDaemon(t)
@@ -117,8 +116,7 @@ func TestNetworkChangeReconnects(t *testing.T) {
 	before := f.connects.Load()
 	d.NetworkChanged(true)
 	view, _ = d.StatusView()
-	if view.NetworkChangedA
-t.IsZero() || time.Since(view.NetworkChangedAt) > time.Minute {
+	if view.NetworkChangedAt.IsZero() || time.Since(view.NetworkChangedAt) > time.Minute {
 		t.Fatalf("network change time %v", view.NetworkChangedAt)
 	}
 	if err := lazyEcho(t, view.Proxy.Listen, "after"); err != nil {
@@ -176,8 +174,7 @@ func TestTunnelAllowsUDP(t *testing.T) {
 func TestTunnelAllowsUDPThroughWarp(t *testing.T) {
 	d := newTestDaemon(t)
 	if d.TunnelAllowsUDP("149.154.167.51", "599") {
-		t.Fat
-al("a port Mozilla does not carry is allowed without WARP")
+		t.Fatal("a port Mozilla does not carry is allowed without WARP")
 	}
 	proxy.SetWarpUDP(func(context.Context, string) (proxy.UDPTunnel, error) {
 		return nil, errors.New("not opened in this test")
