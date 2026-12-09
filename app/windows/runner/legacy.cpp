@@ -62,7 +62,8 @@ void Retarget(const std::wstring& folder, const wchar_t* file,
   const std::wstring path = folder + L"\\" + file;
   if (!Exists(path)) return;
   Microsoft::WRL::ComPtr<IShellLinkW> link;
-  if (FAILED(::CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER,
+  if (FAILED(::CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_I
+NPROC_SERVER,
                                 IID_PPV_ARGS(&link)))) {
     return;
   }
@@ -117,7 +118,8 @@ bool HandOff(const std::wstring& command_line) {
 
 void Migrate() {
   const std::wstring self = SelfPath();
-  if (::CompareStringOrdinal(NameOf(self).c_str(), -1, kNewExe, -1, TRUE) !=
+  if (::CompareStringOrdinal(NameOf(self).c_str(), -1, kNewExe, -1, 
+TRUE) !=
       CSTR_EQUAL) {
     return;
   }

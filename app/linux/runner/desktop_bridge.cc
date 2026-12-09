@@ -49,7 +49,8 @@ struct Indicator {
           dlsym(lib, "app_indicator_set_status"));
       set_icon = reinterpret_cast<IndicatorSetIcon>(
           dlsym(lib, "app_indicator_set_icon_full"));
-      set_title = reinterpret_cast<IndicatorSetTitle>(
+      set_titl
+e = reinterpret_cast<IndicatorSetTitle>(
           dlsym(lib, "app_indicator_set_title"));
       set_menu = reinterpret_cast<IndicatorSetMenu>(
           dlsym(lib, "app_indicator_set_menu"));
@@ -108,7 +109,8 @@ static void show_window(DesktopBridge* self) {
 }
 
 static void on_menu_item(GtkMenuItem* item, gpointer user_data) {
-  auto* self = static_cast<DesktopBridge*>(user_data);
+  auto* self = static_cast<DesktopBridge*>(u
+ser_data);
   int id = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(item), "id"));
   if (id > 0) {
     invoke(self, "trayMenu", fl_value_new_int(id));
@@ -152,7 +154,8 @@ static GtkWidget* build_menu(DesktopBridge* self, FlValue* items, bool rtl,
                       ? static_cast<int>(fl_value_get_int(id))
                       : 0;
       g_object_set_data(G_OBJECT(entry), "id", GINT_TO_POINTER(value));
-      // Connected after set_active, so building the menu sends nothing.
+      // Connected after set_active, so build
+ing the menu sends nothing.
       g_signal_connect(entry, "activate", G_CALLBACK(on_menu_item), self);
       if (first && *first == nullptr) {
         *first = entry;
@@ -207,7 +210,8 @@ static void set_tray(DesktopBridge* self, FlValue* args) {
   if (self->indicator == nullptr) {
     return;
   }
-  const gchar* icon = string_arg(args, "icon");
+  const 
+gchar* icon = string_arg(args, "icon");
   const gchar* tooltip = string_arg(args, "tooltip");
   if (self->icon_path != icon) {
     self->icon_path = icon;
@@ -259,7 +263,8 @@ static void notify(DesktopBridge* self, const gchar* title, const gchar* body) {
   if (self->bus == nullptr) {
     return;
   }
-  GVariantBuilder actions;
+  GVariantBui
+lder actions;
   g_variant_builder_init(&actions, G_VARIANT_TYPE("as"));
   g_variant_builder_add(&actions, "s", "default");
   g_variant_builder_add(&actions, "s", "Open");
@@ -308,7 +313,8 @@ static FlValue* pick_program(DesktopBridge* self, const gchar* title) {
   GtkFileChooserNative* chooser = gtk_file_chooser_native_new(
       title, self->window, GTK_FILE_CHOOSER_ACTION_OPEN, nullptr, nullptr);
   FlValue* picked = nullptr;
-  if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(chooser)) ==
+  if (gtk_native_dialog_run(G
+TK_NATIVE_DIALOG(chooser)) ==
       GTK_RESPONSE_ACCEPT) {
     g_autofree gchar* path =
         gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(chooser));
@@ -364,7 +370,8 @@ static void method_call_cb(FlMethodChannel*, FlMethodCall* call,
 static gboolean delete_event_cb(GtkWidget*, GdkEvent*, gpointer user_data) {
   auto* self = static_cast<DesktopBridge*>(user_data);
   if (self->allow_close) {
-    return FALSE;
+    
+return FALSE;
   }
   invoke(self, "closeRequested", nullptr);
   return TRUE;

@@ -85,15 +85,16 @@ VS_VERSION_INFO VERSIONINFO
  FILETYPE VFT_APP
  FILESUBTYPE 0x0L
 BEGIN
-    BLOCK "StringFileInfo"
+    BLOCK "StringFileInfo
+"
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "SalviaVPN" "\0"
+            VALUE "CompanyName", "Salvia" "\0"
             VALUE "FileDescription", "SalviaVPN" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "salvia-vpn" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 SalviaVPN" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Salvia" "\0"
             VALUE "OriginalFilename", "salvia-vpn.exe" "\0"
             VALUE "ProductName", "SalviaVPN" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
