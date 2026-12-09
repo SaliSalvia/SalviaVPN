@@ -26,8 +26,7 @@
 // it added but does not restore the ones it replaced (tried), which can
 // leave half of each version. The copy writes what happened to result.json
 // and starts the app again; the next core reads the result (Status.Last),
-// deletes the copy and the old fil
-es, and turns the proxy on again if it
+// deletes the copy and the old files, and turns the proxy on again if it
 // was on.
 //
 // Everything lives in the data folder's "update" folder:
@@ -99,8 +98,7 @@ var windowsPackage = appPackage{
 	unpack: unzip,
 }
 
-// thePackage is this system's: the Windows zip, or t
-he Linux or macOS
+// thePackage is this system's: the Windows zip, or the Linux or macOS
 // archive (untar.go; process_linux.go and process_darwin.go set it).
 var thePackage = windowsPackage
 
@@ -159,8 +157,7 @@ type Status struct {
 
 // Result is what an update run (Apply) did, for the next start.
 type Result struct {
-	From  s
-tring `json:"from"`
+	From  string `json:"from"`
 	To    string `json:"to"`
 	OK    bool   `json:"ok"`
 	Error string `json:"error,omitempty"`
@@ -212,8 +209,7 @@ type Options struct {
 	// DataDir is the app's data folder (user-data); the update keeps its
 	// files in its "update" folder.
 	DataDir string
-	// AppDir is the app's folder (AppDir): the a
-pp and core/, or the
+	// AppDir is the app's folder (AppDir): the app and core/, or the
 	// macOS app's bundle.
 	AppDir string
 	// Current is this version (version.Current).
@@ -271,8 +267,7 @@ func HasApp(appDir string) bool {
 // the same app (another core of an older start), it leaves everything as
 // it is.
 func New(opts Options) *Manager {
-	m := &Manager{opts: opts, dir: filepath.Join(opts.DataDir, "update"), baseURL: relea
-sesURL, status: Status{State: StateIdle}}
+	m := &Manager{opts: opts, dir: filepath.Join(opts.DataDir, "update"), baseURL: releasesURL, status: Status{State: StateIdle}}
 	if server := strings.TrimRight(os.Getenv(ServerEnv), "/"); server != "" {
 		m.baseURL = server + "/releases/download/"
 		if u, err := url.Parse(server); err == nil {
@@ -337,8 +332,7 @@ func (m *Manager) takeResult() *Result {
 	return &r
 }
 
-// clean removes what an earlier update left: the unpacked package (
-also an
+// clean removes what an earlier update left: the unpacked package (also an
 // unpacking that stopped halfway), the old files, its instructions, and the
 // copy of the core (which may still be exiting, so it is tried again for a
 // while).
@@ -413,8 +407,7 @@ func isVersion(name string) bool {
 	return true
 }
 
-// badRelease is a release that does not 
-check out: trying another way to
+// badRelease is a release that does not check out: trying another way to
 // download it would not help.
 type badRelease struct{ err error }
 
@@ -479,8 +472,7 @@ func (m *Manager) download(v string, source Source) {
 	}
 	if err != nil {
 		os.RemoveAll(m.versionDir(v))
-		m.setStatus(func(s *Status) { *s = Status{Stat
-e: StateFailed, Version: v, Error: err.Error(), Last: s.Last} })
+		m.setStatus(func(s *Status) { *s = Status{State: StateFailed, Version: v, Error: err.Error(), Last: s.Last} })
 		return
 	}
 	// Only the newest download is kept.
@@ -547,8 +539,7 @@ func (m *Manager) fetch(t http.RoundTripper, v string, source Source) error {
 	if err := os.WriteFile(filepath.Join(dir, packageFile), metadata, 0o644); err != nil {
 		return err
 	}
-	return os
-.Rename(part, filepath.Join(dir, name))
+	return os.Rename(part, filepath.Join(dir, name))
 }
 
 // get reads a small file.
@@ -610,8 +601,7 @@ func (m *Manager) getPackage(client *http.Client, u, file, want string) error {
 		return err
 	}
 	h := sha256.New()
-	_, err = io.Copy(io.MultiWriter(f, h, progress{m, stall}), io.LimitReader
-(resp.Body, maxPackageSize+1))
+	_, err = io.Copy(io.MultiWriter(f, h, progress{m, stall}), io.LimitReader(resp.Body, maxPackageSize+1))
 	if cerr := f.Close(); err == nil {
 		err = cerr
 	}
@@ -682,8 +672,7 @@ func ParseSums(data []byte) map[string]string {
 }
 
 // checkPackage checks a downloaded version again, as Install does just
-// before it installs, and returns its
- package.
+// before it installs, and returns its package.
 func (m *Manager) checkPackage(v string) (string, error) {
 	dir := m.versionDir(v)
 	sums, err := os.ReadFile(filepath.Join(dir, SumsFile))
@@ -750,8 +739,7 @@ func (m *Manager) Install(req InstallRequest) error {
 	return nil
 }
 
-// ownDataDir reports whether the app's argument a is "
---data-dir=" naming
+// ownDataDir reports whether the app's argument a is "--data-dir=" naming
 // this core's data folder: a copy started with it starts again with it.
 func (m *Manager) ownDataDir(a string) bool {
 	dir, ok := strings.CutPrefix(a, "--data-dir=")
@@ -813,8 +801,7 @@ func (m *Manager) prepare(req InstallRequest) error {
 
 // copyFile copies the executable at from to a new executable at to.
 func copyFile(from, to string) error {
-	if e
-rr := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
 		return err
 	}
 	in, err := os.Open(from)
