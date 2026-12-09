@@ -71,8 +71,7 @@ func renameReplacing(from, to string) error {
 		time.Sleep(wait)
 		wait *= 2
 	}
-	ret
-urn err
+	return err
 }
 
 // syncDir makes a rename in dir durable on POSIX; Windows has no directory

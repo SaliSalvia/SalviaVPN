@@ -66,8 +66,7 @@ func Wrap(conn net.Conn) net.Conn {
 	return WrapMode(conn, Mode())
 }
 
-// WrapMode applies one concrete fragmentation mode to a new connecti
-on.
+// WrapMode applies one concrete fragmentation mode to a new connection.
 func WrapMode(conn net.Conn, mode string) net.Conn {
 	switch mode {
 	case FirstByte, SNI, Record:
@@ -143,8 +142,7 @@ func records(p []byte) ([]byte, error) {
 // isClientHello reports whether p starts a TLS handshake record holding a
 // ClientHello.
 func isClientHello(p []byte) bool {
-	return len(p) > 5 &
-& p[0] == 0x16 && p[1] == 0x03 && p[5] == 0x01
+	return len(p) > 5 && p[0] == 0x16 && p[1] == 0x03 && p[5] == 0x01
 }
 
 // segments cuts p, a whole ClientHello record, the given way.

@@ -54,8 +54,7 @@ func Name() string { return active.Name() }
 
 // Authorize asks the active profile to authorize one request for a shared
 // endpoint. A nil result means this build does not use them.
-func Authorize(method, target string) url.Values { return a
-ctive.Authorize(method, target) }
+func Authorize(method, target string) url.Values { return active.Authorize(method, target) }
 
 // GuardianAlternateAddress returns an optional TCP address for Guardian.
 func GuardianAlternateAddress() string {
@@ -117,8 +116,7 @@ type Tunnel struct {
 	Env  []string
 }
 
-// Tunnels are the ways the WARP engin
-e reaches its gateways, in the order
+// Tunnels are the ways the WARP engine reaches its gateways, in the order
 // they are tried when none answers. The built-in profile has the engine's
 // own way alone.
 func Tunnels() []Tunnel {
@@ -168,8 +166,7 @@ func (noNetworks) Note(string, string)                                      {}
 func (noNetworks) Start(string, string) string                              { return "" }
 func (noNetworks) Ready(string, string, string)                             {}
 
-// networkProfile is Networks as a profile carries it, wi
-th plain types.
+// networkProfile is Networks as a profile carries it, with plain types.
 type networkProfile interface {
 	NetworkOperator(ctx context.Context, fetch func(ctx context.Context, url string) ([]byte, error)) (string, string, string)
 	NetworkNeeded(dir, key string) bool
@@ -214,8 +211,7 @@ func Prepare(ctx context.Context, register func(ctx context.Context, upstream st
 // time.
 func Prepares() bool {
 	_, ok := active.(interface {
-		Prepare(ctx context.Context, register func(ctx context.Conte
-xt, upstream string) error, upstream string) (string, error)
+		Prepare(ctx context.Context, register func(ctx context.Context, upstream string) error, upstream string) (string, error)
 	})
 	return ok
 }

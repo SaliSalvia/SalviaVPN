@@ -13,7 +13,7 @@ import (
 const SocketPath = "/var/run/salvia-vpn-tun.sock"
 
 // LaunchdLabel is the service's launchd job.
-const LaunchdLabel = "com.salvia.vpn.tun"
+const LaunchdLabel = "com.salvia.firefoxvpn.tun"
 
 // ServiceFile is the service's launchd job file.
 const ServiceFile = "/Library/LaunchDaemons/" + LaunchdLabel + ".plist"

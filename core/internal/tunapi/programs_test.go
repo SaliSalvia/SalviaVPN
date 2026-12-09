@@ -57,8 +57,7 @@ func TestTheSystemsOwnPrograms(t *testing.T) {
 		t.Skip("no system programs are known here")
 	}
 	for path, want := range cases {
-		if got := 
-SystemProgram(path); got != want {
+		if got := SystemProgram(path); got != want {
 			t.Errorf("SystemProgram(%q) = %v, want %v", path, got, want)
 		}
 	}

@@ -67,8 +67,7 @@ func Dial(ctx context.Context) (net.Conn, error) {
 // the service answers root and the users with the given user ids, and
 // others only CodeNotAllowed (Allowed). A socket left by a service that
 // ended is replaced.
-func Listen(users []string) (net.Li
-stener, error) {
+func Listen(users []string) (net.Listener, error) {
 	allowed := map[uint32]bool{}
 	for _, u := range users {
 		uid, err := strconv.ParseUint(u, 10, 32)
@@ -152,7 +151,6 @@ func Installed() (bool, error) {
 func fdOf(c net.Conn, f func(fd int) error) error {
 	sc, ok := c.(syscall.Conn)
 	if !ok {
-
 		return errors.New("not a socket")
 	}
 	raw, err := sc.SyscallConn()
