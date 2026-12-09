@@ -50,8 +50,7 @@ object CrashReport {
     fun collectExits(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         try {
-            va
-l am = context.getSystemService(ActivityManager::class.java) ?: return
+            val am = context.getSystemService(ActivityManager::class.java) ?: return
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val seen = prefs.getLong(SEEN, 0L)
             val exits = am.getHistoricalProcessExitReasons(context.packageName, 0, 5)
@@ -90,8 +89,7 @@ l am = context.getSystemService(ActivityManager::class.java) ?: return
         ) {
             return true
         }
-        val descri
-ption = exit.description ?: return false
+        val description = exit.description ?: return false
         return exit.reason == ApplicationExitInfo.REASON_OTHER &&
             USER_CLEANS.any { description.contains(it, ignoreCase = true) }
     }
@@ -132,8 +130,7 @@ ption = exit.description ?: return false
             watchdog.interrupt()
             if (lines.isEmpty()) return
             val text = lines.joinToString("\n", postfix = "\n")
-            File(CoreS
-ervice.dataDir(context).apply { mkdirs() }, LOG_FILE).appendText(text)
+            File(CoreService.dataDir(context).apply { mkdirs() }, LOG_FILE).appendText(text)
         } catch (e: Throwable) {
             append(context, "reading Android's log failed: $e\n")
         }
@@ -178,8 +175,7 @@ ervice.dataDir(context).apply { mkdirs() }, LOG_FILE).appendText(text)
         ApplicationExitInfo.REASON_INITIALIZATION_FAILURE -> "initialization failure"
         ApplicationExitInfo.REASON_LOW_MEMORY -> "low memory"
         ApplicationExitInfo.REASON_OTHER -> "other"
-        Ap
-plicationExitInfo.REASON_PERMISSION_CHANGE -> "permission change"
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE -> "permission change"
         ApplicationExitInfo.REASON_SIGNALED -> "signaled"
         ApplicationExitInfo.REASON_USER_STOPPED -> "user stopped"
         else -> "reason $code"
@@ -226,8 +222,7 @@ plicationExitInfo.REASON_PERMISSION_CHANGE -> "permission change"
         if (level != 20) note("memory warning from Android in $where: $name")
     }
 
-    
-private fun append(context: Context, text: String) {
+    private fun append(context: Context, text: String) {
         val dir = CoreService.dataDir(context).apply { mkdirs() }
         File(dir, FILE).appendText(text)
     }
