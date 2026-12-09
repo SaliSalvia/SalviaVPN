@@ -66,8 +66,7 @@ func run(p program) error {
 	var vi winversion.Info
 	vi.SetFileVersion(release)
 	vi.SetProductVersion(release)
-	for key, value := range map[st
-ring]string{
+	for key, value := range map[string]string{
 		winversion.ProductName:      "SalviaVPN",
 		winversion.FileDescription:  p.description,
 		winversion.OriginalFilename: p.name + ".exe",
