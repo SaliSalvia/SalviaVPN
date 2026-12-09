@@ -59,7 +59,6 @@ func usage() {
 }
 
 func fail(err error) int {
-	fmt.Fprintln(os.Stderr, "
-salvia-vpn-tun:", err)
+	fmt.Fprintln(os.Stderr, "salvia-vpn-tun:", err)
 	return exitFailed
 }
