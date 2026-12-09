@@ -35,6 +35,10 @@ func checkedFailure(code string) string {
 	if netstate.ReportedDown() {
 		return proxy.FailureNoNetwork
 	}
+	if warpActive.Load() {
+		// Through WARP: WARP, or its way to Mozilla.
+		return proxy.FailureWarp
+	}
 	if resolver.UpstreamProxy() != "" {
 		return proxy.FailureUpstreamProxy
 	}
@@ -54,7 +58,8 @@ func checkedFailure(code string) string {
 
 // insideVPNTTL is how long a network's answer stands: it is asked once
 // for a failing network, not at every retry.
-const insideVPNTTL = 10 * time.Minute
+const insideV
+PNTTL = 10 * time.Minute
 
 var insideVPNSeen struct {
 	sync.Mutex

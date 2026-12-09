@@ -57,7 +57,8 @@ func (d *Daemon) dnsTestTargets() [][2]string {
 	cfg := d.config()
 	targets := [][2]string{
 		{"api.accounts.firefox.com", "Firefox Accounts"},
-		{hostOf(cfg.Network.GuardianEndpoint), "Guardian (proxy pass)"},
+		{hostOf(cfg.Network.Guardia
+nEndpoint), "Guardian (proxy pass)"},
 		{"firefox.settings.services.mozilla.com", "Server list"},
 	}
 	upstream := "us.m1.fastly-masque.net"
@@ -123,7 +124,8 @@ func (d *Daemon) testDNS(ctx context.Context, servers []string) ([]dnsTestHost, 
 				out.SystemAddrs = addrStrings(sys)
 			}
 			out.Differs = len(out.Addrs) > 0 && len(out.SystemAddrs) > 0 && !overlap(out.Addrs, out.SystemAddrs)
-			out.Filtered = anyBlockPage(out.SystemAddrs)
+			out.Filtered = anyBlockPage(out.SystemAddr
+s)
 			results[i] = out
 		}(i, target[0], target[1])
 	}

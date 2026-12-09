@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -51,7 +52,8 @@ type exitView struct {
 	IPv6        string `json:"ipv6,omitempty"`
 	CountryCode string `json:"country_code"`
 	// CountryName is the name the server list gives the country code.
-	CountryName string `json:"country_name,omitempty"`
+	CountryName 
+string `json:"country_name,omitempty"`
 	City        string `json:"city,omitempty"`
 	Network     string `json:"network,omitempty"`
 	ProbeHost   string `json:"probe_host"`
@@ -99,7 +101,8 @@ type AccountView struct {
 	Enabled  bool   `json:"enabled"`
 	Active   bool   `json:"active"`
 	Status   string `json:"status"`
-	Reason   string `json:"reason,omitempty"`
+	Rea
+son   string `json:"reason,omitempty"`
 	// ReasonCode and ReasonDetail say the same for the apps, which put it
 	// in their own words (accounts.Why).
 	ReasonCode   string          `json:"reason_code,omitempty"`
@@ -127,12 +130,16 @@ type StatusView struct {
 	// app says so at once instead of waiting for a test to fail.
 	NoNetwork bool `json:"no_network,omitempty"`
 	// UpstreamProxy is the address of the user's SOCKS5 proxy while it is on.
-	UpstreamProxy string               `json:"upstream_proxy,omitempty"`
+	UpstreamProxy string `json:"upstream_proxy,omitempty"`
+	// Warp is the WARP engine: whether this build has it, and, while
+	// network.warp_enabled is on, whether its tunnel works now.
+	Warp          WarpStatus           `json:"warp"`
 	SelectionName string               `json:"selection_name,omitempty"`
 	Pass          *proxy.RuntimeStatus `json:"pass,omitempty"`
 	ActiveAccount *AccountView         `json:"active_account,omitempty"`
 	Exit          *exitView            `json:"exit,omitempty"`
-	// ExitMismatch is set when the user chose a country (not the
+	// ExitMismatch is set when the user chose a country (not
+ the
 	// recommended location or the fastest one) and the public IP is in
 	// another country (exitMismatch).
 	ExitMismatch *exitMismatchView           `json:"exit_mismatch,omitempty"`
@@ -166,7 +173,8 @@ type StatusView struct {
 	// Update is the desktop app's update (update.go), when this copy
 	// updates itself.
 	Update *update.Status `json:"update,omitempty"`
-	// AutoConnecting: the app's auto-connect tests the connection, and the
+	// AutoConnecting: the app's auto-co
+nnect tests the connection, and the
 	// system proxy waits for a passed test (autoconnect.go).
 	AutoConnecting bool `json:"auto_connecting,omitempty"`
 	// ConnectPending is an explicit app connection whose wake may still retry.
@@ -212,9 +220,11 @@ func (d *Daemon) StatusView() (StatusView, error) {
 	view.ConnectPending = d.connectAttempt != nil
 	view.ConnectFailure = d.connectFailure
 	view.Selection = cfg.Proxy.Country
-	view.NetworkChangedAt = d.networkChangedAt
+	view.NetworkChangedAt = d.networ
+kChangedAt
 	view.NoNetwork = netstate.ReportedDown()
 	view.UpstreamProxy = cfg.Network.UpstreamProxyInUse()
+	view.Warp = warpStatus(cfg.Network)
 	if code := strings.ToUpper(cfg.Proxy.Country); len(code) == 2 {
 		view.SelectionName = d.countryNameLocked(code)
 	}
@@ -260,7 +270,8 @@ func (d *Daemon) StatusView() (StatusView, error) {
 		view.ExitMismatch = exitMismatch(engine.cfg.Proxy, selected, view.Exit)
 		if at, code, err := engine.wakeFailure(); err != nil {
 			view.Proxy.WakeError, view.Proxy.WakeFailedAt = err.Error(), at
-			view.Proxy.WakeErrorCode = code
+			view.Proxy.WakeErrorCode = 
+code
 			if hint := proxy.GuardianFailureHint(err); hint != "" {
 				view.Proxy.WakeError += ". " + hint
 			}
@@ -323,7 +334,8 @@ func (d *Daemon) accountViews() ([]AccountView, error) {
 			Reason: acc.Reason, ReasonCode: acc.ReasonCode, ReasonDetail: acc.ReasonDetail,
 			RetryAt: acc.RetryAt, AddedAt: acc.AddedAt, Usage: acc.Usage,
 		}
-		if acc.Usage != nil && !acc.Usage.Unlimited && acc.Usage.LimitBytes > 0 {
+		if acc.
+Usage != nil && !acc.Usage.Unlimited && acc.Usage.LimitBytes > 0 {
 			v.UsedPercent = float64(acc.Usage.UsedBytes()) * 100 / float64(acc.Usage.LimitBytes)
 		}
 		views = append(views, v)
@@ -389,7 +401,8 @@ func (s *dashboardServer) handleSignInStart(w http.ResponseWriter, r *http.Reque
 	if in.AccountID != "" {
 		acc, err := s.d.store.Get(in.AccountID)
 		if err != nil {
-			writeError(w, http.StatusNotFound, "unknown account")
+			writeError(w, 
+http.StatusNotFound, "unknown account")
 			return
 		}
 		password, err := s.d.store.Password(acc.ID)
@@ -456,7 +469,8 @@ func (s *dashboardServer) handleSignInAnswer(w http.ResponseWriter, r *http.Requ
 }
 
 func (s *dashboardServer) handleSignInCancel(w http.ResponseWriter, r *http.Request) {
-	if session, ok := s.d.signins.get(r.PathValue("id")); ok {
+	if session, ok := s.d.signins.get(r.PathValu
+e("id")); ok {
 		session.cancel()
 	}
 	writeJSON(w, http.StatusOK, map[string]bool{"cancelled": true})
@@ -510,7 +524,8 @@ func (s *dashboardServer) handleSettingsPut(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]bool{"saved": true, "proxy_restarted": change.restartEngine, "dashboard_moved": change.restartDashboard})
+	writeJSON(w, http.StatusOK, map[string]bool{"saved": true, "proxy_restarted": change.restartEngine, "dashboard_moved": ch
+ange.restartDashboard})
 	if change.restartDashboard {
 		listen := in.Config.Dashboard.Listen
 		go func() {
@@ -518,6 +533,18 @@ func (s *dashboardServer) handleSettingsPut(w http.ResponseWriter, r *http.Reque
 			s.moveTo(listen)
 		}()
 	}
+}
+
+// handleSettingsReset puts the connection's settings back at their
+// defaults (config.ResetConnection) and applies them as a save does.
+func (s *dashboardServer) handleSettingsReset(w http.ResponseWriter, r *http.Request) {
+	change, err := s.d.updateSettings(config.ResetConnection(s.d.config()), nil)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	logx.Info("settings: the connection's settings were reset to their defaults")
+	writeJSON(w, http.StatusOK, map[string]bool{"saved": true, "proxy_restarted": change.restartEngine})
 }
 
 type locationView struct {
@@ -556,7 +583,8 @@ func (s *dashboardServer) handleLocations(w http.ResponseWriter, r *http.Request
 	pings, pingedAt := s.d.lastPings()
 	byCode := make(map[string]proxy.LocationPing, len(pings))
 	for _, p := range pings {
-		byCode[p.Code] = p
+		byCode[p.Code
+] = p
 	}
 	for i := range out {
 		if p, ok := byCode[out[i].Code]; ok {
@@ -567,7 +595,11 @@ func (s *dashboardServer) handleLocations(w http.ResponseWriter, r *http.Request
 }
 
 // handleLocationPing measures every location's latency; the result is
-// sorted by latency and kept for GET /locations.
+// sorted by latency and kept for GET /locations. With stream it answers in
+// NDJSON as the measurement goes: {type: start, codes} with the locations
+// measured, in order; {type: location, location} for each one as its
+// result comes; and last {type: result, result} with what the plain answer holds. A client that
+// closes the connection stops the measurement.
 func (s *dashboardServer) handleLocationPing(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		// Codes limits the test to these locations (the dashboard's tab).
@@ -575,17 +607,54 @@ func (s *dashboardServer) handleLocationPing(w http.ResponseWriter, r *http.Requ
 		// Fresh measures every location, slow ones too: a person pressed
 		// the button. Without it a measurement the page starts by itself
 		// keeps the last figure of a location that was slow lately.
-		Fresh bool `json:"fresh"`
+		Fresh  bool `json:"fresh"`
+		Stream bool `json:"stream"`
 	}
 	if !readJSON(w, r, &in) {
 		return
 	}
-	pings, pingedAt, err := s.d.PingAll(r.Context(), in.Codes, in.Fresh)
-	if err != nil {
-		writeError(w, http.StatusConflict, err.Error())
-		return
+	ctx, cancel := context.WithCancel(r.Context())
+	defer cancel()
+	var (
+		progress PingProgress
+		started  bool
+	)
+	encoder := json.NewEncoder(w)
+	emit := func(v any) {
+		if !started {
+			w.Header().Set("Content-Type", "application/x-ndjson")
+			w.Header().Set("Cache-Control", "no-store")
+			started = true
+		}
+		if encoder.Encode(v) != nil {
+			cancel()
+			return
+		}
+		if f, ok := w.(http.Flusher); ok {
+			f.Flush()
+		}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"locations": pings, "pinged_at": pingedAt, "target": proxy.PingTarget})
+	if in.Stream {
+		progress.Start = func(codes []string) {
+			emit(map[string]any{"type": "start", "codes": codes})
+		}
+		progress.Update = func(p proxy.LocationPing) {
+			emit(map[string]any{"type": "location", "location": p})
+		}
+	}
+	pings, pingedAt, err := s.d.PingAll(ctx, in.Codes, in.Fresh, progress)
+	result := map[string]any{"locations": pings, "pinged_at":
+ pingedAt, "target": proxy.PingTarget}
+	switch {
+	case err != nil && !started:
+		writeError(w, http.StatusConflict, err.Error())
+	case err != nil:
+		emit(map[string]any{"type": "error", "error": err.Error()})
+	case in.Stream:
+		emit(map[string]any{"type": "result", "result": result})
+	default:
+		writeJSON(w, http.StatusOK, result)
+	}
 }
 
 func (s *dashboardServer) handleConnectionTest(w http.ResponseWriter, r *http.Request) {
@@ -634,7 +703,8 @@ func (d *Daemon) ConnectionTest() (proxy.ConnectionTestResult, error) {
 
 // RefreshDelay measures the delay again for the status view, for an app showing
 // one that is high or old: it may be a moment's queue, such as the apps' rush
-// when the VPN comes on, and would stay until the next test. Unlike a connection
+// when the VPN comes on, and would stay until the next test. Unlike a connec
+tion
 // test it never wakes a sleeping proxy and looks for no public IP. One that fails
 // may be a queue too, so a whole test decides, whose result the app's state
 // follows: the way to Mozilla may have gone since the last test.
@@ -695,7 +765,8 @@ func (d *Daemon) autoTest(engine *proxyEngine, why string) {
 }
 
 // exitCheckTimeout and connectTimeout are config.ExitCheckTimeout and
-// config.ConnectTimeout; tests change them (0 skips the public IP check).
+// config.ConnectTimeout; tests change them 
+(0 skips the public IP check).
 var (
 	exitCheckTimeout = config.ExitCheckTimeout
 	connectTimeout   = config.ConnectTimeout
@@ -714,6 +785,19 @@ func (d *Daemon) runConnectionTest(engine *proxyEngine, controller *proxy.Contro
 			engine.releaseFunc()()
 		}
 	}
+	// Right after a network change a test fails while the new network's
+	// routes and address come up; the app would show the connection as
+	// broken for the seconds until the next test passed.
+	result = settleTest(result, func() bool {
+		return d.networkSettling() && d.currentEngine() == engine
+	}, func() (proxy.ConnectionTestResult, bool) {
+		again := engine.reserve()
+		if again == nil {
+			return proxy.ConnectionTestResult{}, false
+		}
+		defer engine.releaseFunc()()
+		return proxy.RunConnectionTest(again, proxy.ConnectionTestURL, exitCheckTimeout, proxy.ConnectionTestTimeout), true
+	})
 	if !result.OK {
 		result.ErrorCode = checkedFailure(result.ErrorCode)
 	}
@@ -730,7 +814,18 @@ func (d *Daemon) runConnectionTest(engine *proxyEngine, controller *proxy.Contro
 		logx.Warn("connection test failed reason=%s err=%s", why, result.Error)
 		return result
 	}
-	logx.Info("connection test passed reason=%s total_ms=%d tunnel_ms=%d ipv4=%s ipv6=%s place=%q", why, result.TotalMS, result.TunnelMS, result.ExitIPv4, result.ExitIPv6, exit.Place())
+	if !warpActive.Load() {
+		// Mozilla works now: WARP's identity is made for a day it does not.
+		go d.provisionWarp()
+	}
+	// The app asks for 
+a test as the proxy connects, right after the one
+	// the proxy runs itself: the same answer again is not logged twice.
+	logPass := logx.Info
+	if d.testPassRepeats(exit.Place(), time.Now()) {
+		logPass = logx.Debug
+	}
+	logPass("connection test passed reason=%s total_ms=%d tunnel_ms=%d ipv4=%s ipv6=%s place=%q", why, result.TotalMS, result.TunnelMS, result.ExitIPv4, result.ExitIPv6, exit.Place())
 	if selected, _ := engine.selection(); selected.CountryCode != "" && exit.CountryCode != "" && !strings.EqualFold(selected.CountryCode, exit.CountryCode) && !selected.IsRecommended() {
 		code := selected.CountryCode
 		logx.Warn("public IP country differs from the selected location configured_country_code=%s public_ip_country_code=%s", code, exit.CountryCode)
@@ -738,236 +833,56 @@ func (d *Daemon) runConnectionTest(engine *proxyEngine, controller *proxy.Contro
 	return result
 }
 
+// networkSettle is how long after a network change a failed connection
+// test is put down to the network settling and run again
+// (testSettleRetry apart): measured on phones, a test right after a
+// change of Wi-Fi or mobile data failed and the next, 5 to 10 s later,
+// passed.
+var (
+	networkSettle   = 20 * time.Second
+	testSettleRetry = 3 * time.Second
+)
+
+// networkSettling reports whether the network changed within networkSettle.
+func (d *Daemon) networkSettling() bool {
+	d.mu.Lock()
+	changed := d.networkChangedAt
+	d.mu.Unlock()
+	return !changed.IsZero() && time.Since(changed) < networkSettle
+}
+
+// settleTest runs a failed test again (again) while settling says the
+// network is still settling, and returns the last result: a pass, or the
+// failure that remained once it settled. again's false gives up.
+func settleTest(result proxy.ConnectionTestResult, settling func() bool, again func() (proxy.ConnectionTestResult, bool)) proxy.ConnectionTestResult {
+	for !result.OK && settling() {
+		logx.Debug("connection test failed while the network settles after a change; testing again in %s err=%s", testSettleRetry, result.Error)
+		time.Sleep(testSettleRetry)
+		next, ok := again()
+		if !ok {
+			break
+		}
+		
+result = next
+	}
+	return result
+}
+
+// testPassRepeats notes a passed connection test at place and reports
+// whether one passed at the same place less than a minute before.
+func (d *Daemon) testPassRepeats(place string, now time.Time) bool {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	repeats := place == d.testPassPlace && now.Sub(d.testPassAt) < time.Minute
+	d.testPassPlace, d.testPassAt = place, now
+	return repeats
+}
+
 // handleAppExit stops the proxy and ends the process hosting it (the tray).
 // Only local clients holding the local token may call it, so a browser on
 // another device cannot shut down a dashboard it would then lose.
 func (s *dashboardServer) handleAppExit(w http.ResponseWriter, r *http.Request) {
 	if !s.d.hasLocalToken(r) {
-		writeError(w, http.StatusForbidden, "only the program on this computer can exit it")
-		return
-	}
-	if s.d.ExitApp == nil {
-		writeError(w, http.StatusConflict, "this copy is not hosted by the tray or the desktop app; stop it where it runs (its terminal, or systemd)")
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]bool{"exiting": true})
-	go s.d.ExitApp()
-}
+		writeE
 
-// handleSystemProxy sets system_proxy.mode (set or clear; config validation
-// refuses anything else); the tray icon or the app mode applies it to
-// Windows.
-func (s *dashboardServer) handleSystemProxy(w http.ResponseWriter, r *http.Request) {
-	var in struct {
-		Mode string `json:"mode"`
-	}
-	if !readJSON(w, r, &in) {
-		return
-	}
-	if err := s.d.SetSystemProxy(in.Mode); err != nil {
-		writeError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]string{"mode": in.Mode})
-}
-
-// handleRetry drops the waits after failures (Daemon.RetryNow): the app
-// came to the front.
-func (s *dashboardServer) handleRetry(w http.ResponseWriter, r *http.Request) {
-	s.d.RetryNow()
-	writeJSON(w, http.StatusOK, map[string]bool{"retrying": true})
-}
-
-// handlePower turns the proxy on or off (Daemon.SetOn): off closes its
-// port and, with the system proxy set, gives Windows its previous setting
-// back (systemProxySync); the API keeps running. It is not stored. "auto"
-// with on is the app's auto-connect at startup (Daemon.AutoConnect).
-func (s *dashboardServer) handlePower(w http.ResponseWriter, r *http.Request) {
-	var in struct {
-		On   bool `json:"on"`
-		Auto bool `json:"auto"`
-	}
-	if !readJSON(w, r, &in) {
-		return
-	}
-	switch {
-	case in.On && in.Auto:
-		s.d.AutoConnect()
-	case in.On && s.d.hasLocalToken(r):
-		// The app's button: given up if it never reaches Mozilla. A
-		// browser (a server's dashboard) turns the proxy on for good.
-		s.d.Connect()
-	default:
-		s.d.SetOn(in.On)
-	}
-	writeJSON(w, http.StatusOK, map[string]bool{"on": in.On})
-}
-
-// handleOpenFolder shows the data folder in the file manager of this
-// computer's desktop. Only a browser on this computer may ask: from
-// another device it would open on a screen nobody sees.
-func (s *dashboardServer) handleOpenFolder(w http.ResponseWriter, r *http.Request) {
-	if host, _, err := net.SplitHostPort(r.RemoteAddr); err != nil || !net.ParseIP(host).IsLoopback() {
-		writeError(w, http.StatusForbidden, "the folder can only be opened from a browser on this computer")
-		return
-	}
-	if open := s.d.OpenFolder; open != nil {
-		if err := open(s.d.paths.Dir); err != nil {
-			writeError(w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		writeJSON(w, http.StatusOK, map[string]string{"result": "opened"})
-		return
-	}
-	s.d.folderRequests.Add(1)
-	writeJSON(w, http.StatusOK, map[string]string{"result": "asked the tray icon"})
-}
-
-// SystemProxyTaken is another program's setting in place of this program's
-// system proxy: By is the proxy address or setup script it points at, ""
-// when it turned the system proxy off.
-type SystemProxyTaken struct {
-	By string `json:"by"`
-}
-
-// SetSystemProxyTaken records another program's setting in place of this
-// program's system proxy, or nil once this program's is back; the process
-// applying the mode reports it.
-func (d *Daemon) SetSystemProxyTaken(t *SystemProxyTaken) {
-	d.systemProxyTaken.Store(t)
-}
-
-// SetSystemProxy stores system_proxy.mode. Set again while set asks to take
-// the system proxy back from a program that replaced it. The TUN mode only
-// where the process runs it.
-func (d *Daemon) SetSystemProxy(mode string) error {
-	if mode == config.SystemProxyTun && !d.TunSupported {
-		return errors.New("the TUN mode is not available here")
-	}
-	d.endAutoConnect()
-	cfg := d.config()
-	if cfg.SystemProxy.Mode == mode {
-		if mode == config.SystemProxySet {
-			d.systemProxyRetakes.Add(1)
-		}
-		return nil
-	}
-	d.systemProxyTaken.Store(nil)
-	cfg.SystemProxy.Mode = mode
-	if _, err := d.updateSettings(cfg, nil); err != nil {
-		return err
-	}
-	logx.Info("system proxy mode changed mode=%s", mode)
-	return nil
-}
-
-// handleSetLocation selects a location: a country code, "fastest", or ""
-// for the recommended location. It clears an exact server.
-func (s *dashboardServer) handleSetLocation(w http.ResponseWriter, r *http.Request) {
-	var in struct {
-		Country string `json:"country"`
-	}
-	if !readJSON(w, r, &in) {
-		return
-	}
-	if err := s.d.SetLocation(in.Country); err != nil {
-		writeError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]bool{"saved": true})
-}
-
-// SetLocation stores proxy.country and restarts the engine when it changed.
-// A given-up connect's failure (connect_failure) was about the location
-// before, so another location clears it.
-func (d *Daemon) SetLocation(country string) error {
-	prev := d.config()
-	cfg := prev
-	cfg.Proxy.Country = strings.TrimSpace(country)
-	if strings.EqualFold(cfg.Proxy.Country, serverlist.RecommendedCountryCode) {
-		cfg.Proxy.Country = ""
-	}
-	cfg.Proxy.Server = ""
-	if _, err := d.updateSettings(cfg, nil); err != nil {
-		return err
-	}
-	if cfg.Proxy != prev.Proxy {
-		d.mu.Lock()
-		d.connectFailure = ""
-		d.mu.Unlock()
-	}
-	return nil
-}
-
-func (s *dashboardServer) handleProxyRestart(w http.ResponseWriter, r *http.Request) {
-	s.d.RequestRestart()
-	writeJSON(w, http.StatusOK, map[string]bool{"restarting": true})
-}
-
-func (s *dashboardServer) handleLogs(w http.ResponseWriter, r *http.Request) {
-	after, _ := strconv.ParseUint(r.URL.Query().Get("after"), 10, 64)
-	writeJSON(w, http.StatusOK, map[string]any{"entries": logx.Logs.Since(after)})
-}
-
-// handleConnections lists the proxy's open connections and the last closed
-// ones, in the order they started.
-func (s *dashboardServer) handleConnections(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{"connections": s.d.conns.List()})
-}
-
-// handleConnectionsClear forgets the closed connections.
-func (s *dashboardServer) handleConnectionsClear(w http.ResponseWriter, _ *http.Request) {
-	s.d.conns.Clear()
-	writeJSON(w, http.StatusOK, map[string]any{"connections": s.d.conns.List()})
-}
-
-// handleLogStream streams new log entries as server-sent events.
-func (s *dashboardServer) handleLogStream(w http.ResponseWriter, r *http.Request) {
-	flusher, ok := w.(http.Flusher)
-	if !ok {
-		writeError(w, http.StatusInternalServerError, "streaming unsupported")
-		return
-	}
-	entries, unsubscribe := logx.Logs.Subscribe()
-	defer unsubscribe()
-	w.Header().Set("Content-Type", "text/event-stream")
-	w.Header().Set("X-Accel-Buffering", "no")
-	w.WriteHeader(http.StatusOK)
-	flusher.Flush()
-
-	keepalive := time.NewTicker(25 * time.Second)
-	defer keepalive.Stop()
-	for {
-		select {
-		case <-r.Context().Done():
-			return
-		case <-keepalive.C:
-			fmt.Fprint(w, ": keepalive\n\n")
-			flusher.Flush()
-		case entry := <-entries:
-			data, _ := json.Marshal(entry)
-			fmt.Fprintf(w, "id: %d\ndata: %s\n\n", entry.ID, data)
-			flusher.Flush()
-		}
-	}
-}
-
-func respondResult(w http.ResponseWriter, err error) {
-	if err != nil {
-		writeError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
-}
-
-func hostIsLoopbackListen(addr string) bool {
-	host, _, err := net.SplitHostPort(addr)
-	if err != nil {
-		return false
-	}
-	if host == "localhost" {
-		return true
-	}
-	ip := net.ParseIP(host)
-	return ip != nil && ip.IsLoopback()
-}
+... [Content truncated]

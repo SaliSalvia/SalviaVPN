@@ -23,8 +23,10 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/routing"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/securefile"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/serverlist"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/sysinfo"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/update"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/version"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/warp"
 )
 
 // engineStartRetry spaces attempts to start the proxy after an error that
@@ -46,7 +48,8 @@ const (
 	// every one turned off).
 	CodeNoAccounts = "no_accounts"
 	// CodeNoUsableAccount: there are accounts, but none can be used now
-	// (each waits for a quota reset or a new sign-in); the message counts
+	// (eac
+h waits for a quota reset or a new sign-in); the message counts
 	// them by status.
 	CodeNoUsableAccount = "no_usable_account"
 	// CodeStartFailed: the start failed for another reason and is retried
@@ -95,12 +98,33 @@ type engineState struct {
 // stopped, waiting for an account, or restarting after a settings change.
 type Daemon struct {
 	paths DataPaths
+	// The last passed connection test logged (testPassRepeats), under mu.
+	testPassPlace string
+	tes
+tPassAt    time.Time
 	// notices outlives engine restarts, so the dashboard can still explain
 	// a refused request after the proxy restarted.
 	notices *proxy.Notices
 	// conns lists the proxy's connections for the dashboard's Connections
 	// (memory only); it too outlives engine restarts.
 	conns *proxy.Connections
+	// usage counts the data used each day; nil in tests that build a
+	// Daemon by hand.
+	usage *usageRecorder
+	// edgeScan lets one spare-edge scan run at a time (edges.go).
+	edgeScan edgeScan
+	// operatorCache is the operator of the network (warp.go).
+	operatorCache operatorCache
+	// warpKey is the operator the WARP engine was started for (warp.go).
+	warpKey atomic.Pointer[string]
+	// warpRestart lets one restart of WARP on a new network run at a time.
+	warpRestart sync.Mutex
+	// warpIdle counts the proxy's turns on and off, so the WARP kept after
+	// one off (idleWarp) is stopped only if no turn came since.
+	warpIdle atomic.Uint64
+	// warpProvision registers WARP's identity ahead of time
+	// (warp_provision.go).
+	warpProvision warpProvision
 	// sessionKey signs the dashboard's session cookies.
 	sessionKey []byte
 	// autoTesting is set while an automatic connection test runs.
@@ -122,7 +146,8 @@ type Daemon struct {
 	// one keeps failing. It outlives engines, so a server that failed stays
 	// avoided across wakes and settings changes; a new process starts from
 	// the persisted choice, which the switch updated.
-	failover *proxy.ServerFailover
+	failover *proxy.ServerFailov
+er
 	signins  *signInRegistry
 	// signInProxy is the browser sign-in's proxy (signin_proxy.go).
 	signInProxy signInProxy
@@ -164,7 +189,8 @@ type Daemon struct {
 	// desktop app's core on Windows and Linux lists them).
 	RunningPrograms func() ([]RunningProgram, error)
 	// Updater installs new versions of the desktop app (update.go); nil
-	// when this copy does not update itself (update.Supported).
+	// when this copy does not update itself (upd
+ate.Supported).
 	Updater *update.Manager
 	// tun is the TUN mode's listener and state (tun.go).
 	tun struct {
@@ -216,7 +242,8 @@ type Daemon struct {
 	// networkChangedAt is when the network last changed: the phone's
 	// report, or a computer's networks (watchNetwork).
 	networkChangedAt time.Time
-	// networkChanges counts the phone's reports, so a reconnect for an
+	// networkChanges coun
+ts the phone's reports, so a reconnect for an
 	// older network stops (reconnectOnNewNetwork).
 	networkChanges atomic.Uint64
 	// flags guards downloading the flags the program does not carry
@@ -232,12 +259,15 @@ type Daemon struct {
 	pingPass *guardian.ProxyPassInfo
 	// pingSkip holds, by country code, until when a location that was slow
 	// or did not answer is left out of the measurements (slowPingSkip), on
-	// the network pingSkipNetwork; pingMu guards both.
+	// the way out pingSkipNetwork (the network, and whether through WARP);
+	// pingMu guards both.
 	pingSkip        map[string]time.Time
 	pingSkipNetwork string
 }
 
 func NewDaemon(paths DataPaths, forceVerbose bool) (*Daemon, error) {
+	// Writes cut short by a killed process leave their temporary files.
+	securefile.RemoveStale(paths.Dir)
 	cfg, err := LoadConfig(paths, forceVerbose)
 	if err != nil {
 		return nil, err
@@ -260,6 +290,7 @@ func NewDaemon(paths DataPaths, forceVerbose bool) (*Daemon, error) {
 		sessionKey:   sessionKey,
 		notices:      &proxy.Notices{},
 		conns:        &proxy.Connections{},
+		usage:        newUsageRecorder(paths.Usage),
 		routing:      routingState{wake: make(chan struct{}, 1)},
 		forceVerbose: forceVerbose,
 		store:        store,
@@ -267,13 +298,20 @@ func NewDaemon(paths DataPaths, forceVerbose bool) (*Daemon, error) {
 		pool:         proxy.NewAccountPool(store, mgr),
 		failover:     proxy.NewServerFailover(paths.Selection),
 		restart:      make(chan struct{}, 1),
-		stop:         make(chan struct{}),
+		stop:         make(chan stru
+ct{}),
 		finished:     make(chan struct{}),
 		cfg:          cfg,
 		state:        engineState{Phase: PhaseStarting, Message: "Starting", Since: time.Now()},
 	}
 	d.signins = newSignInRegistry(d)
 	d.loadSavedLocations()
+	loadEdges(paths.Edges)
+	// A recommended server that does not answer makes this device look for
+	// spare addresses of its own, in the background.
+	proxy.OnSpareEdgesNeeded(d.spareEdgesNeeded)
+	// The gateway WARP works with is kept for the operator (warp.go).
+	warp.SetOnReady(d.warpReady)
 	return d, nil
 }
 
@@ -293,6 +331,11 @@ func (d *Daemon) Run() error {
 	defer close(d.finished)
 	cfg := d.config()
 	logx.Info("service starting version=%s profile=%s data_dir=%s accounts=%d switch_threshold=%g%%", version.Current, evasion.Name(), d.paths.Dir, d.mgr.Len(), cfg.Accounts.SwitchThresholdPercent)
+	// Which system a report came from (Android's app logs the device).
+	if name := sysinfo.OS(); name != "" {
+		logx.Info("system os=%q arch=%s", name, runtime.GOARCH)
+	}
+	logx.Info("settings %s", settingsSummary(cfg))
 	token, err := newLocalToken()
 	if err != nil {
 		return err
@@ -309,6 +352,7 @@ func (d *Daemon) Run() error {
 			// desktop app tells the user and offers another port.
 			return fmt.Errorf("starting the dashboard: %w", err)
 		}
+
 		// Published only once this instance owns the dashboard address, so
 		// a second instance that fails to start cannot replace it.
 		if err := securefile.WritePrivate(d.paths.LocalToken, []byte(token)); err != nil {
@@ -331,6 +375,7 @@ func (d *Daemon) Run() error {
 	d.applyRouting(d.config().Routing)
 	go d.runRoutingUpdates()
 	go d.watchNetwork()
+	go d.recordUsage()
 	d.superviseEngine()
 	d.CloseTunListener()
 	d.signInProxy.close()
@@ -350,6 +395,12 @@ func (d *Daemon) Shutdown() {
 	case <-time.After(15 * time.Second):
 		logx.Warn("service shutdown timed out")
 	}
+	d.stopWarpProvision()
+	warp.Default.Stop()
+	// The phone's process hosts the next start too: with the engine gone,
+	// that one must not take WARP for carrying the connections (it then
+	// never started the engine, and sent them to its closed port).
+	warpActive.Store(false)
 }
 
 // superviseEngine keeps the proxy engine running: it starts the engine,
@@ -357,7 +408,8 @@ func (d *Daemon) Shutdown() {
 // asleep and contacts Mozilla only when first used (sleep.go). While no
 // network is connected (network.wait_for_network) it does not start and
 // starts as soon as one connects.
-func (d *Daemon) superviseEngine() {
+func (d *Daemon) su
+perviseEngine() {
 	var connectedAt time.Time
 	for {
 		select {
@@ -401,6 +453,7 @@ func (d *Daemon) superviseEngine() {
 			d.mu.Unlock()
 			close(engineStopped)
 			engine.stop()
+			d.noteEngineUsage(engine)
 			if stopping {
 				return
 			}
@@ -427,7 +480,8 @@ func (d *Daemon) superviseEngine() {
 			// Retried like other errors, in case the other program lets
 			// the port go; a new proxy.listen restarts at once.
 			wait = engineStartRetry
-			d.setStateCode(engineState{Phase: PhaseError, Message: err.Error() + ". Choose another SOCKS5 listen address in Settings", Code: CodeProxyPortInUse, Address: inUse.Address, RetryAt: time.Now().Add(wait)})
+			d.setStateCode(eng
+ineState{Phase: PhaseError, Message: err.Error() + ". Choose another SOCKS5 listen address in Settings", Code: CodeProxyPortInUse, Address: inUse.Address, RetryAt: time.Now().Add(wait)})
 			logx.Error("starting the proxy failed: its address is in use; retrying retry_in=%s listen=%s", wait, inUse.Address)
 		default:
 			wait = engineStartRetry
@@ -479,7 +533,8 @@ func (d *Daemon) waitForNetwork() bool {
 		select {
 		case <-ticker.C:
 			if !d.mustWaitForNetwork() {
-				logx.Info("network connected; starting the proxy")
+				logx.Info("n
+etwork connected; starting the proxy")
 				return true
 			}
 		case <-d.restart:
@@ -511,6 +566,11 @@ func (d *Daemon) setOn(on bool) {
 	d.mu.Unlock()
 	if changed {
 		logx.Info("proxy turned on=%t", on)
+		if on {
+			d.warpIdle.Add(1) // WARP kept since it was turned off is used again
+		} else {
+			d.idleWarp()
+		}
 		d.RequestRestart()
 	}
 }
@@ -540,7 +600,8 @@ func (d *Daemon) PrivateDashboardAddress() string {
 // address of the listener this daemon's engine holds (on loopback for a
 // listen address on every interface), and its login. addr is "" while no
 // engine listens, so nothing is sent to another program that may hold the
-// configured port. The phone's VPN mode sends its connections there.
+// configured port. The phone's VPN mode se
+nds its connections there.
 func (d *Daemon) ProxyEndpoint() (addr, user, password string) {
 	cfg := d.config()
 	engine := d.currentEngine()
@@ -576,14 +637,53 @@ func (d *Daemon) networkChange(up bool) {
 	d.networkChangedAt = time.Now()
 	d.mu.Unlock()
 	logx.Info("network changed connected=%t", up)
+	netstate.SetLabel("") // another network: its operator is asked again
+	d.forgetOperator()
+	if !up {
+		warp.NoteNetworkLost()
+	}
+	if d.isOff() {
+		// WARP kept while the proxy is off (idleWarp) belonged to the
+		// network that is gone.
+		d.endIdleWarp(d.warpIdle.Load(), "the network changed while the proxy is off")
+	}
 	if !up {
 		return
+	}
+	// Another network: Mozilla's server's own address and the user's
+	// transport may work again.
+	proxy.ForgetEdgeFailures()
+	// Another network may let Mozilla through directly again; one that
+	// needed WARP before goes through it at the next connection. Through
+	// WARP alone, WARP starts aga
+in on the new network, with the gateways
+	// that worked on its operator.
+	only := warpOnly(d.config().Network)
+	always := warpAlways(d.config().Network)
+	if !only && !always {
+		dropWarp(d.config().Network)
 	}
 	engine := d.currentEngine()
 	if engine == nil {
 		d.RequestRestart() // a start waiting for the network goes on
 		return
 	}
+	if only {
+		// The session through WARP stays; WARP itself starts again, and
+		// the test once it has a tunnel (warpReady) clears a failure the
+		// change left.
+		go d.restartWarp(change)
+		if engine.currentController() == nil {
+			engine.wakeAgainNow()
+		}
+		return
+	}
+	if always {
+		// Mozilla stays behind WARP: WARP starts again on the new network,
+		// and the session follows once it has a tunnel (below).
+		go d.restartWarp(change)
+	}
+	engine.resetTransport()
 	controller := engine.currentController()
 	if controller == nil {
 		// Asleep: the next connection connects on the new network, without
@@ -605,7 +705,7 @@ var (
 // network (Wi-Fi to Ethernet, another Wi-Fi, an address renewed), none, or
 // one back, so the proxy reconnects at once instead of finding out
 // connection by connection. The phone reports its own (NetworkChanged), and
-// where the networks cannot be read nothing is watched.
+// where the networks cannot be read (macOS) nothing is watched.
 func (d *Daemon) watchNetwork() {
 	if runtime.GOOS == "android" {
 		return
@@ -624,7 +724,8 @@ func (d *Daemon) watchNetwork() {
 		}
 		now, ok := networkNow()
 		if !ok || now == last {
-			continue
+			contin
+ue
 		}
 		last = now
 		d.networkChange(now != "")
@@ -680,7 +781,8 @@ func (d *Daemon) ExitCountry() string {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	if d.exit != nil && len(d.exit.CountryCode) == 2 {
-		return strings.ToUpper(d.exit.CountryCode)
+		return strings.ToUpper(d.exit.CountryCo
+de)
 	}
 	return ""
 }
@@ -759,7 +861,8 @@ func (d *Daemon) config() config.Config {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	cfg := d.cfg
-	cfg.Accounts.Order = append([]config.AccountRef(nil), d.cfg.Accounts.Order...)
+	cfg.Accounts.Order = append([]config.A
+ccountRef(nil), d.cfg.Accounts.Order...)
 	return cfg
 }
 
@@ -826,6 +929,7 @@ func (d *Daemon) addSignedInAccount(email, password string, token *fxa.TokenResp
 	acc, created, err := d.store.Add(email, &fxa.SavedTokens{
 		AccessToken:  token.AccessToken,
 		RefreshToken: token.RefreshToken,
+
 		Scope:        token.Scope,
 		ObtainedAt:   now,
 		ExpiresIn:    token.ExpiresIn,
@@ -849,242 +953,6 @@ func (d *Daemon) addSignedInAccount(email, password string, token *fxa.TokenResp
 		return acc, err
 	}
 	if err := d.refreshAccountUsage(acc.ID, false); err != nil {
-		logx.Debug("reading the new account's quota failed account=%s err=%s", logx.Email(acc.Name()), logx.Err(err))
-	}
-	return acc, nil
-}
+		logx.De
 
-// removeAccount deletes an account and its credentials.
-func (d *Daemon) removeAccount(id string) error {
-	if _, err := d.store.Get(id); err != nil {
-		return fmt.Errorf("unknown account %s", id)
-	}
-	if err := d.store.Remove(id); err != nil {
-		return err
-	}
-	d.pool.Forget(id)
-	logx.Info("account removed id=%s", id)
-	return d.accountsChanged()
-}
-
-// setAccountOrder replaces the priority order; ids must name exactly the
-// stored accounts.
-func (d *Daemon) setAccountOrder(ids []string) error {
-	d.mu.Lock()
-	current := make(map[string]config.AccountRef, len(d.cfg.Accounts.Order))
-	for _, ref := range d.cfg.Accounts.Order {
-		current[ref.ID] = ref
-	}
-	if len(ids) != len(current) {
-		d.mu.Unlock()
-		return errors.New("the order must list every account exactly once")
-	}
-	order := make([]config.AccountRef, 0, len(ids))
-	seen := make(map[string]bool, len(ids))
-	for _, id := range ids {
-		ref, ok := current[id]
-		if !ok || seen[id] {
-			d.mu.Unlock()
-			return errors.New("the order must list every account exactly once")
-		}
-		seen[id] = true
-		order = append(order, ref)
-	}
-	d.cfg.Accounts.Order = order
-	d.mu.Unlock()
-	return d.accountsChanged()
-}
-
-// setAccountEnabled takes an account in or out of rotation.
-func (d *Daemon) setAccountEnabled(id string, enabled bool) error {
-	d.mu.Lock()
-	found := false
-	for i := range d.cfg.Accounts.Order {
-		if d.cfg.Accounts.Order[i].ID == id {
-			d.cfg.Accounts.Order[i].Enabled = enabled
-			found = true
-		}
-	}
-	d.mu.Unlock()
-	if !found {
-		return fmt.Errorf("unknown account %s", id)
-	}
-	if err := d.saveConfig(); err != nil {
-		return err
-	}
-	return d.accountsChanged()
-}
-
-// activateAccount makes id the active account now, switching the running
-// engine to it.
-func (d *Daemon) activateAccount(id string) error {
-	enabled := false
-	for _, acc := range d.mgr.Accounts() {
-		if acc.ID == id {
-			enabled = true
-		}
-	}
-	if !enabled {
-		return errors.New("only enabled accounts can be activated")
-	}
-	if err := d.mgr.Activate(id); err != nil {
-		return err
-	}
-	logx.Info("account activated from the dashboard id=%s", id)
-	if engine := d.currentEngine(); engine != nil {
-		go d.switchAccount(engine)
-	} else {
-		d.RequestRestart()
-	}
-	return nil
-}
-
-// refreshAccountUsage allows a pass request only on an explicit refresh.
-func (d *Daemon) refreshAccountUsage(id string, manual bool) error {
-	acc, err := d.store.Get(id)
-	if err != nil {
-		return err
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), proxy.PassRenewTimeout)
-	defer cancel()
-	auth, err := d.pool.AuthFor(acc)
-	if err != nil {
-		return err
-	}
-	if auth, err = proxy.FreshRuntimeAuth(ctx, auth); err != nil {
-		return err
-	}
-	fetchUsage := guardian.FetchProxyUsage
-	if manual {
-		fetchUsage = guardian.RefreshProxyUsage
-	}
-	usage, err := fetchUsage(ctx, d.config().Network.GuardianEndpoint, auth.Token.AccessToken)
-	if err != nil {
-		return err
-	}
-	reading := proxy.AccountUsage(usage)
-	if _, err := d.mgr.ObserveUsage(id, reading); err == nil {
-		return nil
-	}
-	// Disabled accounts are not managed; record the usage directly.
-	return d.store.SaveUsage(id, reading)
-}
-
-func (d *Daemon) saveConfig() error {
-	return config.Save(d.paths.Config, d.config())
-}
-
-// settingsChange describes what an accepted settings update requires.
-type settingsChange struct {
-	restartEngine    bool
-	restartDashboard bool
-}
-
-// updateSettings validates and saves a new configuration, applies what can
-// change live, and reports what needs a restart. The account order is not
-// changed here.
-func (d *Daemon) updateSettings(next config.Config, newPassword *string) (settingsChange, error) {
-	d.mu.Lock()
-	prev := d.cfg
-	d.mu.Unlock()
-
-	next.Version = config.CurrentVersion
-	next.Proxy.AllowLocked = false // ignored; see config.Proxy
-	next.Accounts.Order = prev.Accounts.Order
-	next.Dashboard.Enabled = prev.Dashboard.Enabled
-	next.Dashboard.Username = strings.TrimSpace(next.Dashboard.Username)
-	switch {
-	case next.Dashboard.Username == "":
-		next.Dashboard.PasswordHash = ""
-	case newPassword != nil && *newPassword != "":
-		hash, err := HashDashboardPassword(*newPassword)
-		if err != nil {
-			return settingsChange{}, err
-		}
-		next.Dashboard.PasswordHash = hash
-	case prev.Dashboard.PasswordHash != "":
-		next.Dashboard.PasswordHash = prev.Dashboard.PasswordHash
-	default:
-		return settingsChange{}, errors.New("set a password for the dashboard username")
-	}
-	if !d.privateDashboard && dashboardExposedWithoutLogin(next) {
-		return settingsChange{}, errors.New("set a dashboard username and password before opening the dashboard to other devices")
-	}
-	next.Tun.Programs = config.CleanTunPrograms(next.Tun.Programs)
-	next.Network = config.SettleUpstreamProxy(prev.Network, next.Network)
-	// Another region: its preset rules replace the old region's in the
-	// Direct list; the user's own rules stay.
-	if next.Routing.Region != prev.Routing.Region {
-		next.Routing.Direct = routing.SwapRegionRules(prev.Routing.Region, next.Routing.Region, next.Routing.Direct)
-		// One of the offered list sets follows the region (its usual one);
-		// lists set by hand stay.
-		if _, offered := routing.SourceOf(next.Routing.GeoSiteURL, next.Routing.GeoIPURL); offered {
-			src := routing.RegionSource(next.Routing.Region)
-			next.Routing.GeoSiteURL, next.Routing.GeoIPURL = src.GeoSiteURL, src.GeoIPURL
-		}
-	}
-	if err := next.Validate(); err != nil {
-		return settingsChange{}, err
-	}
-	dnsChanged := !slices.Equal(next.DNS.Servers, prev.DNS.Servers) || next.DNS.FallbackToSystem != prev.DNS.FallbackToSystem
-	networkChanged := next.Network != prev.Network
-	if dnsChanged {
-		if err := configureDNS(next.DNS); err != nil {
-			return settingsChange{}, fmt.Errorf("invalid dns.servers: %w", err)
-		}
-	}
-	if networkChanged {
-		if err := configureAPIRelay(next.Network); err != nil {
-			return settingsChange{}, fmt.Errorf("invalid network.api_relay: %w", err)
-		}
-	}
-	if err := config.Save(d.paths.Config, next); err != nil {
-		return settingsChange{}, err
-	}
-	if dnsChanged || networkChanged {
-		guardian.ClearTokenRouteCache()
-	}
-	d.mu.Lock()
-	d.cfg = next
-	d.mu.Unlock()
-	// Before the engine restarts on it; the location pings take it too.
-	proxy.SetUpstreamIPVersion(next.Proxy.IPVersion)
-
-	logx.Verbose.Store(next.Logging.Verbose || d.forceVerbose)
-	d.mgr.SetPolicy(accounts.Policy{ThresholdPercent: next.Accounts.SwitchThresholdPercent})
-	change := settingsChange{
-		restartEngine:    next.Proxy != prev.Proxy || next.Network != prev.Network,
-		restartDashboard: !d.privateDashboard && next.Dashboard.Listen != prev.Dashboard.Listen,
-	}
-	logx.Info("settings saved restart_proxy=%v restart_dashboard=%v", change.restartEngine, change.restartDashboard)
-	if routingChanged(next.Routing, prev.Routing) {
-		// Applied live: new connections take the new route.
-		d.applyRouting(next.Routing)
-		d.wakeRouting()
-	}
-	if change.restartEngine {
-		if next.Proxy.Country != prev.Proxy.Country || next.Proxy.Server != prev.Proxy.Server {
-			// A new location must not reuse the persisted hostname.
-			_ = removeFile(d.paths.Selection)
-		}
-		d.RequestRestart()
-	}
-	return change, nil
-}
-
-// dashboardExposedWithoutLogin reports a dashboard reachable from other
-// devices without credentials.
-func dashboardExposedWithoutLogin(cfg config.Config) bool {
-	if cfg.Dashboard.Username != "" {
-		return false
-	}
-	host, _, err := net.SplitHostPort(cfg.Dashboard.Listen)
-	if err != nil {
-		return false
-	}
-	if host == "localhost" {
-		return false
-	}
-	ip := net.ParseIP(host)
-	return ip == nil || !ip.IsLoopback()
-}
+... [Content truncated]

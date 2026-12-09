@@ -67,7 +67,8 @@ func TestSettingsApplyDNS(t *testing.T) {
 		t.Fatal("a host name without a scheme must be rejected")
 	}
 	cfg.DNS.Servers = []string{}
-	if _, err := d.updateSettings(cfg, nil); err != nil {
+	if _, err := d.updateSettings(cfg, nil); err != nil 
+{
 		t.Fatal(err)
 	}
 	if !resolver.Current().System() {

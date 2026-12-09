@@ -13,6 +13,7 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/logx"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/proxy"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/serverlist"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/warp"
 )
 
 // errNoAccounts reports that the service has no enabled account to use.
@@ -48,10 +49,13 @@ type proxyEngine struct {
 	// tunSOCKS serves the TUN listener's connections (tun.go).
 	tunSOCKS  *proxy.SOCKSServer
 	transport string
-	// fellBackToH2 is set when HTTP/3 was configured but did not connect,
-	// so the engine uses HTTP/2 (connectEngine).
-	fellBackToH2 atomic.Bool
-	startedAt    time.Time
+	// lastController is the last cont
+roller the engine ran, kept after it
+	// sleeps: its transport, which may differ from proxy.transport when
+	// that did not connect (proxy.TransportOrder), is where the next wake
+	// starts. Nil before the first connection and after a network change.
+	lastController atomic.Pointer[proxy.Controller]
+	startedAt      time.Time
 	// selected and selectionSource are guarded by idle.mu: before the
 	// first wake they show the expected choice (expectedSelection), which
 	// the first wake replaces with the real one.
@@ -91,8 +95,7 @@ func (d *Daemon) startEngine() (*proxyEngine, error) {
 		upstream: proxy.ControllerConfig{
 			Guardian:   cfg.Network.GuardianEndpoint,
 			Timeout:    connectTimeout,
-			UseH3:      engineTransport(cfg) == "h3",
-			UseH1:      engineTransport(cfg) == "h1",
+			Transports: proxy.TransportOrder(engineTransport(cfg)),
 			Sessions:   cfg.Proxy.UpstreamConnections,
 			StatusFile: d.paths.Status,
 			Accounts:   d.pool,
@@ -103,7 +106,8 @@ func (d *Daemon) startEngine() (*proxyEngine, error) {
 		startedAt:  time.Now(),
 	}
 	engine.selected, engine.selectionSource = d.expectedSelection(cfg)
-	engine.idle.lastUsed, engine.idle.sleeping = engine.startedAt, engine.startedAt
+	engine.idle.lastUsed, engine.idle.
+sleeping = engine.startedAt, engine.startedAt
 	routed := proxy.NewRoutedOpener(&engineUpstream{d: d, engine: engine})
 	routed.SetRouter(d.currentRouter())
 	engine.routed = routed
@@ -138,7 +142,8 @@ func chosenCountry(p config.Proxy) bool {
 }
 
 // expectedSelection is the location the status shows before the first
-// wake: the configured server, or the persisted choice when it suits the
+// wake: the configured server, or the persisted choice when it suits 
+the
 // configured country. It reads only local files.
 func (d *Daemon) expectedSelection(cfg config.Config) (proxy.Candidate, string) {
 	if server := strings.TrimSpace(cfg.Proxy.Server); server != "" {
@@ -195,7 +200,8 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 
 	fastest := server == "" && strings.EqualFold(country, proxy.FastestCountry)
 	if fastest {
-		country = d.resolveFastestCountry(ctx, pass.RawToken)
+		country = d.resolveFa
+stestCountry(ctx, pass.RawToken)
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -216,6 +222,25 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 			selected, fromState, standIn = next, false, true
 		}
 	}
+	// Through WARP the recommended location's anycast address leads to the
+	// Fastly site nearest WARP's exit, which can be far from the user (Ghana
+	// once, tested 2026-11-27): a fixed location instead, in the country of
+	// the Cloudflare data center WARP leaves from (Frankfurt: Germany) when
+	// Mozilla has one there, else in Europe.
+	if server == "" && country == "" && warpActive.Load() && !standIn {
+		codes := recommendedFallbackCountries
+		if colo, ok := warp.ColoOf(warp.Default.Info().Colo); ok {
+			codes = append([]string{colo.Country}, codes...)
+		}
+		for _, code := range codes {
+			if servers := proxy.LocationCandidates(countries, code); len(servers) > 0 {
+				logx.Info("WARP: using a fixed location for the recommended one from=%s to=%s country=%s",
+					selected.Addr, servers[0].Addr, code)
+				selected, fromState, standIn = servers[0], false, true
+				break
+			}
+		}
+	}
 	selectionSource := "single_available_location"
 	switch {
 	case standIn:
@@ -223,7 +248,8 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 	case server != "":
 		selectionSource = "configured_proxy"
 	case fromState:
-		selectionSource = "persisted"
+		selectionSource = "persiste
+d"
 	case fastest:
 		selectionSource = "fastest_location"
 	case country != "":
@@ -251,17 +277,10 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 	withPass := upstream
 	withPass.Auth, withPass.Pass = auth, pass
 	controller, err := proxy.NewController(withPass)
-	if err != nil && ctx.Err() == nil && upstream.UseH3 {
-		// Networks that filter QUIC (UDP), as in Iran, often let the same
-		// server through over TCP: HTTP/2 for this engine instead.
-		logx.Warn("HTTP/3 did not connect; using HTTP/2 instead proxy=%s err=%s", selected.Addr, logx.Err(err))
-		upstream.UseH3, withPass.UseH3 = false, false
-		controller, err = proxy.NewController(withPass)
-		if err == nil {
-			e.fellBackToH2.Store(true)
-		}
-	}
-	if err != nil && ctx.Err() == nil && fallback != nil && !standIn && !e.upstream.UseH3 && selected.IsRecommended() {
+	// With WARP standing by, a failed direct connection goes to WARP rather
+	// than another location's server: a network that blocks one blocks all.
+	if err != nil && ctx.Err() == nil && fallback != nil && !standIn && selected.IsRecommended() &&
+		(!warpWanted(cfg.Network) || warpActive.Load()) {
 		if next, ok := upstream.Failover.StandInAfterTimeout(fallback(), selected, err); ok {
 			if nextURL, urlErr := proxy.NormalizeURL(next.Addr); urlErr == nil {
 				logx.Info("recommended server timed out on first connect; trying a stand-in from=%s to=%s", selected.Addr, next.Addr)
@@ -278,7 +297,8 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 		}
 	}
 	if err != nil {
-		// A server that keeps failing to connect gives way to another of
+		// A server that keeps f
+ailing to connect gives way to another of
 		// the location, saved as the persisted choice that the next wake
 		// selects.
 		if next, ok := upstream.Failover.Failed(upstream.Location, fallbackList(upstream.Fallback), selected, err); ok {
@@ -298,10 +318,15 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 	e.selected, e.selectionSource = selected, selectionSource
 	e.idle.mu.Unlock()
 
-	logx.Info("connected to Mozilla upstream=%s account=%s proxy_pass_exp=%s transport=%s upstream_conns=%d",
-		selected.Addr, logx.Email(d.pool.ActiveName()), pass.ExpiresAt().Format(time.RFC3339), engineTransport(cfg), cfg.Proxy.UpstreamConnections)
-	logx.Info("upstream selected configured_country=%q configured_country_code=%s proxy=%s selection_source=%s upstream_session_establish_latency=%s",
-		selected.CountryNameOrUnknown(), selected.CountryCodeOrUnknown(), selected.Addr, selectionSource, time.Since(sessionStart).Round(time.Millisecond))
+	// Servers whose handshake failed before this one answered: one figure
+	// here rather than a line each.
+	failed := ""
+	if n := proxy.TakeUpstreamHandshakeFailures(); n > 0 {
+		failed = fmt.Sprintf(" failed_tls_handshakes=%d", n)
+	}
+	logx.Info("connected to Mozilla upstream=%s location=%s selection_source=%s transport=%s account=%s session_took=%s proxy_pass_exp=%s%s",
+		selected.Addr, selected.CountryCodeOrUnknown(), selectionSource, controller.Transport(), logx.Email(d.pool.ActiveName()),
+		time.Since(sessionStart).Round(time.Millisecond), pass.ExpiresAt().Format(time.RFC3339), failed)
 	return controller, nil
 }
 
@@ -316,7 +341,8 @@ func (d *Daemon) reconnectEngine(ctx context.Context, e *proxyEngine) (*proxy.Co
 		return nil, err
 	}
 	if e.upstream.Failover != nil {
-		if selected, _ := e.selection(); selected.Addr != "" && selected.Addr != e.upstream.Server.Addr {
+		if selected, _ := e.selection(); selected.Addr != "
+" && selected.Addr != e.upstream.Server.Addr {
 			if proxyURL, err := proxy.NormalizeURL(selected.Addr); err == nil {
 				e.upstream.Server, e.upstream.ProxyURL = selected, proxyURL
 			}
@@ -324,6 +350,7 @@ func (d *Daemon) reconnectEngine(ctx context.Context, e *proxyEngine) (*proxy.Co
 	}
 	cfg := e.upstream
 	cfg.Auth, cfg.Pass = auth, pass
+	cfg.Transports = e.wakeTransports()
 	controller, err := proxy.NewController(cfg)
 	if err != nil {
 		if next, ok := cfg.Failover.Failed(cfg.Location, fallbackList(cfg.Fallback), cfg.Server, err); ok {
@@ -373,7 +400,8 @@ func (d *Daemon) recommendedFallback() []proxy.Candidate {
 	codes = append(codes, recommendedFallbackCountries...)
 
 	var out []proxy.Candidate
-	seen := make(map[string]bool)
+	seen := make(map[string]bool
+)
 	locations := 0
 	for _, code := range codes {
 		code = strings.ToUpper(strings.TrimSpace(code))
@@ -420,6 +448,7 @@ func (d *Daemon) runController(engine *proxyEngine, controller *proxy.Controller
 		return false
 	}
 	engine.controller = controller
+	engine.lastController.Store(controller)
 	engine.idle.sleeping = time.Time{}
 	engine.idle.wakeErr, engine.idle.wakeCode, engine.idle.wakeFailedAt = nil, "", time.Time{}
 	engine.idle.wakeRetryAt, engine.idle.wakeFailures, engine.idle.wakeLasting = time.Time{}, 0, false
@@ -431,7 +460,8 @@ func (d *Daemon) runController(engine *proxyEngine, controller *proxy.Controller
 
 // stop closes the listener and the upstream sessions; open tunnels end.
 // A wake that finishes afterwards closes its controller (runController).
-func (e *proxyEngine) stop() {
+func (e *p
+roxyEngine) stop() {
 	_ = e.listener.Close()
 	e.idle.mu.Lock()
 	e.idle.stopped = true
@@ -485,7 +515,8 @@ func (d *Daemon) refreshLocations(cfg config.Config) []serverlist.Country {
 }
 
 func (d *Daemon) filterLocations(countries []serverlist.Country, version string) []serverlist.Country {
-	countries, dropped := serverlist.Filter(countries, serverlist.Environment{FirefoxVersion: version})
+	countries, dropped := serverlist.Filter(countries, serverlist.Environmen
+t{FirefoxVersion: version})
 	for _, record := range dropped {
 		logx.Debug("server-list record skipped country_code=%s filter=%q reason=%s", record.Code, record.Expression, record.Reason)
 	}
@@ -546,20 +577,37 @@ func (d *Daemon) firefoxVersion() string {
 	return version
 }
 
-// engineTransport is proxy.transport, or "h2" for HTTP/3 through an
+// engineTransport is proxy.t
+ransport, or "h2" for HTTP/3 through an
 // upstream proxy: a SOCKS5 connection is TCP, and QUIC is not.
 func engineTransport(cfg config.Config) string {
-	if cfg.Network.UpstreamProxyInUse() != "" && cfg.Proxy.Transport == "h3" {
+	if (cfg.Network.UpstreamProxyInUse() != "" || warpActive.Load()) && cfg.Proxy.Transport == "h3" {
 		return "h2"
 	}
 	return cfg.Proxy.Transport
 }
 
 // currentTransport is the transport the engine uses: proxy.transport, or
-// "h2" after HTTP/3 did not connect.
+// another when that did not connect.
 func (e *proxyEngine) currentTransport() string {
-	if e.fellBackToH2.Load() {
-		return "h2"
+	if c := e.lastController.Load(); c != nil {
+		return c.Transport()
 	}
 	return e.transport
+}
+
+// wakeTransports is the order the next wake tries: from the last
+// controller's transport, else proxy.transport's.
+func (e *proxyEngine) wakeTransports() []string {
+	if c := e.lastController.Load(); c != nil {
+		return c.Transports()
+	}
+	return proxy.TransportOrder(e.transport)
+}
+
+// resetTransport goes back to proxy.transport, on another network.
+func (e *proxyEngine) resetTransport() {
+	if c := e.lastController.Swap(nil); c != nil {
+		c.ResetTransport()
+	}
 }

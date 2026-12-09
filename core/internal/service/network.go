@@ -19,7 +19,9 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/guardian"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/hellosplit"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/logx"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/proxy"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/resolver"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/warp"
 )
 
 const apiRelayDialTimeout = 20 * time.Second
@@ -61,19 +63,57 @@ func configureDNS(cfg config.DNS) error {
 // configureAPIRelay sends the control-plane requests through the user's
 // relay at n.APIRelay when they cannot go directly (relayFallback). Shared
 // Guardian recovery has its own switch. Only the Firefox Accounts, Guardian,
-// server-list, geo-file, and flag requests are affected; the VPN traffic
+// server-list, geo-file, and flag requests are 
+affected; the VPN traffic
 // keeps talking to Mozilla's proxy directly. n.APIRelayECH hides the
 // relay's name with Encrypted Client Hello (echDialer).
+// lastWarpOnly and lastWarpAlways are network.warp_only and
+// network.warp_always as configureAPIRelay last applied them.
+var lastWarpOnly, lastWarpAlways atomic.Bool
+
 func configureAPIRelay(n config.Network) error {
 	hellosplit.Set(n.HelloSplit)
-	proxyAddress := n.UpstreamProxyInUse()
-	if err := resolver.SetUpstreamProxy(proxyAddress, n.UpstreamProxyUsername, n.UpstreamProxyPassword); err != nil {
+	if err := proxy.SetEdge(n.Edge); err != nil {
+		return fmt.Errorf("network.edge: %w", err)
+	}
+	if lastWarpOnly.Swap(warpOnly(n)) != warpOnly(n) {
+		// In or out of WARP alone: the next connection decides again.
+		warpActive.Store(false)
+	}
+	if lastWarpAlways.Swap(warpAlways(n)) != warpAlways(n) {
+		// In or out of "always through WARP": back on Automatic, the next
+		// connection tries directly first again, instead of staying on the
+		// WARP the other mode used. The engine keeps running, and is used
+		// at once when the direct connection does not get through.
+		warpActive.Store(false)
+	}
+	if !warpWanted(n) && !warpOnly(n) {
+		// Turned off, or an upstream proxy took its place.
+		warpActive.Store(false)
+		warp.Default.Stop()
+	}
+	proxyKind, proxyAddress, username, password, viaWarp := warpRoute(n)
+	if err := resolver.SetUpstreamProxy(proxyKind, proxyAddress, username, password); err != nil {
 		return err
 	}
-	if proxyAddress != "" {
-		logx.Info("connections to Mozilla and the control plane go through the upstream proxy=%s", proxyAddress)
+	// The sites the routing rules send through WARP alone (routing.warp),
+	// and UDP: to the ports Mozilla does not carry (calls), or all of it
+	// when WARP alone is used.
+	if viaWarp {
+		proxy.SetWarpDial(warpDialer(proxyAddress))
+		proxy.SetWarpUDP(warpUDPOpener(proxyAddress), warpOnly(n))
+	} else {
+		proxy.SetWarpDial(nil)
+		proxy.SetWarpUDP(nil, false)
 	}
-	raw := strings.TrimSpace(n.APIRelayInUse())
+	switch {
+	case viaWarp:
+		logx.Info("connections to Mozilla and the control plane go through WARP socks=%s", proxyAddress)
+	case proxyAddress != "":
+		logx.Info("connections to Mozilla and the control plane go through the upstream proxy=%s kind=%s", proxyAddress, proxyKind)
+	}
+	raw := strings.TrimSpace(n.APIRela
+yInUse())
 	if raw != "" {
 		if err := config.ValidateRelay(raw); err != nil {
 			return err
@@ -129,7 +169,8 @@ func configureAPIRelay(n config.Network) error {
 		}
 	}
 	transport := &relayFallback{
-		direct: controlplane.QuickTransport(directWait),
+		direct: control
+plane.QuickTransport(directWait),
 		relay:  &relayTransport{relay: relay, base: newRelayTLSFallback(base, n, relay.Hostname(), dialer.DialContext, nil)},
 	}
 	controlplane.SetTransport(transport)
@@ -181,7 +222,8 @@ func (t *relayFallback) RoundTrip(req *http.Request) (*http.Response, error) {
 		return resp, err
 	}
 	if first == t.direct {
-		t.useRelay(why)
+		t.useRel
+ay(why)
 	}
 	retry, _, retryErr := t.try(second, req)
 	if first == t.relay && retryErr == nil {
@@ -247,7 +289,8 @@ func (t *relayFallback) relayFirst() bool {
 	return true
 }
 
-func (t *relayFallback) useRelay(why string) {
+fu
+nc (t *relayFallback) useRelay(why string) {
 	network, _ := networkNow()
 	t.mu.Lock()
 	defer t.mu.Unlock()

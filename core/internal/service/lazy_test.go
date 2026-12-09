@@ -59,7 +59,8 @@ type lazyControlPlane struct {
 func (c *lazyControlPlane) RoundTrip(r *http.Request) (*http.Response, error) { return c.handle(r) }
 
 func lazyPassToken() string {
-	claims := fmt.Sprintf(`{"iat":%d,"exp":%d}`, time.Now().Truncate(time.Hour).Unix(), time.Now().Truncate(time.Hour).Add(2*time.Hour).Unix())
+	claims := fmt.Sprintf(`{"iat":%d,"exp":%d}`, time.Now().Truncate(time.Hour).Unix(), time.Now().Truncate(time.Hou
+r).Add(2*time.Hour).Unix())
 	return "e30." + base64.RawURLEncoding.EncodeToString([]byte(claims)) + ".local-only"
 }
 
@@ -114,7 +115,8 @@ func newLazyFixture(t *testing.T) *lazyFixture {
 		switch {
 		case r.Method == http.MethodGet && r.URL.Host == "firefox.settings.services.mozilla.com" && strings.HasSuffix(r.URL.Path, "/collections/vpn-serverlist/records"):
 			f.serverLists.Add(1)
-			servers := fmt.Sprintf(`{"hostname":%q,"port":%s}`, host, port)
+			servers := fmt.Sprintf(`{"hostname":%q,"port":%s}`, host, po
+rt)
 			if dead := f.deadServer.Load(); dead != nil {
 				deadHost, deadPort, _ := net.SplitHostPort(*dead)
 				servers = fmt.Sprintf(`{"hostname":%q,"port":%s},`, deadHost, deadPort) + servers
@@ -155,7 +157,8 @@ func runLazyDaemon(t *testing.T) (*Daemon, *lazyFixture) {
 	d := newTestDaemon(t)
 	f := newLazyFixture(t)
 	addTestAccount(t, d, "user")
-	select { // the account change asked for a start; Run starts anyway
+	select { // the account change asked for a start;
+ Run starts anyway
 	case <-d.restart:
 	default:
 	}
@@ -220,7 +223,8 @@ func TestEngineStartsAsleepAndConnectsOnFirstUse(t *testing.T) {
 	// What the tray and the app mode read to apply system_proxy.mode
 	// "set": a running phase and the listen address.
 	tray := decodeBody[TrayStatus](t, newDashboardClient(t, d).do(http.MethodGet, "/api/status", nil))
-	if tray.State.Phase != PhaseRunning || tray.Proxy == nil || tray.Proxy.Listen == "" || tray.Proxy.SleepingSince.IsZero() {
+	if tray.State.Phase != Ph
+aseRunning || tray.Proxy == nil || tray.Proxy.Listen == "" || tray.Proxy.SleepingSince.IsZero() {
 		t.Fatalf("an asleep proxy counts as running for the system proxy: %+v %+v", tray.State, tray.Proxy)
 	}
 	if data, err := os.ReadFile(d.paths.Status); err != nil || !strings.Contains(string(data), `"reason": "sleeping"`) {
@@ -269,7 +273,8 @@ func TestConnectionTestWakesProxy(t *testing.T) {
 	}
 }
 
-// A failed wake is reported, and client connections do not retry it for a
+// A failed wake is reported, and client connections do not retry it 
+for a
 // while; a requested test does.
 func TestFailedWakeWaitsBeforeRetrying(t *testing.T) {
 	d, f := runLazyDaemon(t)
@@ -311,7 +316,8 @@ func TestFailedWakeWaitsBeforeRetrying(t *testing.T) {
 
 // After a failure not known to last, connections wait but a requested
 // test tries again at once.
-func TestTransientWakeFailureLetsTestsRetry(t *testing.T) {
+func TestTransientWakeFailureLetsTestsRetry
+(t *testing.T) {
 	d, f := runLazyDaemon(t)
 	f.guardianFails.Store(true)
 	view, _ := d.StatusView()
@@ -367,6 +373,7 @@ func TestProxyOffClosesThePortAndOnReopensIt(t *testing.T) {
 }
 
 // With the proxy off, a latency measurement gets a pass of its own and
+
 // keeps it for the next one.
 func TestPingWhileOffUsesAPassOfItsOwn(t *testing.T) {
 	d, f := runLazyDaemon(t)
@@ -374,10 +381,10 @@ func TestPingWhileOffUsesAPassOfItsOwn(t *testing.T) {
 	waitMessage(t, d, PhaseOff, "Proxy off")
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
-	if _, _, err := d.PingAll(ctx, nil, false); err != nil {
+	if _, _, err := d.PingAll(ctx, nil, false, PingProgress{}); err != nil {
 		t.Fatalf("ping while off: %v", err)
 	}
-	if _, _, err := d.PingAll(ctx, nil, false); err != nil {
+	if _, _, err := d.PingAll(ctx, nil, false, PingProgress{}); err != nil {
 		t.Fatalf("second ping while off: %v", err)
 	}
 	if m := f.passes.Load(); m != 1 {
@@ -427,7 +434,8 @@ func TestHTTP3FallsBackToHTTP2(t *testing.T) {
 	go func() { done <- d.Run() }()
 	t.Cleanup(func() {
 		d.Shutdown()
-		<-done
+		<-
+done
 	})
 	waitMessage(t, d, PhaseRunning, "Proxy running")
 	view, _ := d.StatusView()
@@ -479,7 +487,8 @@ func TestWakeMovesToAnotherServerOfTheLocation(t *testing.T) {
 	if err := lazyEcho(t, view.Proxy.Listen, "next server"); err != nil {
 		t.Fatalf("the next wake uses the other server: %v", err)
 	}
-	if view, _ = d.StatusView(); view.Proxy == nil || view.Proxy.Upstream != f.upstream || view.Proxy.CountryCode != "NL" {
+	if view, _ = d.StatusView(); view.Proxy == nil || view.Proxy.Upstream
+ != f.upstream || view.Proxy.CountryCode != "NL" {
 		t.Fatalf("connected: %+v", view.Proxy)
 	}
 }
@@ -515,5 +524,48 @@ func TestFirstWakeTriesStandInWhenRecommendedServerTimesOut(t *testing.T) {
 	}
 	if persisted, ok := proxy.PersistedSelection(d.paths.Selection, ""); !ok || persisted.Addr != rec {
 		t.Fatalf("stand-in replaced the persisted choice: %+v", persisted)
+	}
+}
+
+// With stream, POST /api/locations/ping answers as the measurement goes:
+// the order, each location, and the result last.
+func TestLocationPingStreamsEachLocation(t *testing.T) {
+	d, _ := runLazyDaemon(t)
+	d.SetOn(false)
+	waitMessage(t, d, PhaseOff, "Proxy off")
+	oldPing := pingLocations
+	t.Cleanup(func() { pingLocations = oldPing })
+	pingLocations = func(_ context.Context, targets []proxy.Candidate, _ string, update func(proxy.LocationPing)) []proxy.LocationPing {
+		var out []
+proxy.LocationPing
+		for i, c := range targets {
+			p := proxy.LocationPing{Code: c.CountryCode, PingMS: int64(10 * (i + 1))}
+			update(p)
+			out = append(out, p)
+		}
+		return out
+	}
+	c := newDashboardClient(t, d)
+	response := c.do(http.MethodPost, "/api/locations/ping", map[string]any{"fresh": true, "stream": true})
+	if response.Code != http.StatusOK || response.Header().Get("Content-Type") != "application/x-ndjson" {
+		t.Fatalf("status %d, type %q", response.Code, response.Header().Get("Content-Type"))
+	}
+	var types []string
+	locations := 0
+	for _, line := range strings.Split(strings.TrimSpace(response.Body.String()), "\n") {
+		var event struct {
+			Type string `json:"type"`
+		}
+		if err := json.Unmarshal([]byte(line), &event); err != nil {
+			t.Fatalf("line %q: %v", line, err)
+		}
+		if event.Type == "location" {
+			locations++
+			continue
+		}
+		types = append(types, event.Type)
+	}
+	if strings.Join(types, ",") != "start,result" || locations == 0 {
+		t.Fatalf("events %v with %d locations; want start, the locations, then result", types, locations)
 	}
 }
