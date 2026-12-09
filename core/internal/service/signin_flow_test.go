@@ -65,7 +65,8 @@ func TestSignInVerificationCountsOnlyRejectedCodes(t *testing.T) {
 			path: "/v1/session/verify_code", step: stepEmailCode, finalStep: stepDone,
 			replies: []reply{
 				wrongEmail, wrongEmail, wrongEmail, wrongEmail,
-				{status: http.StatusNotAcceptable, code: signInBlocked, text: "security check blocked code verification"},
+				{sta
+tus: http.StatusNotAcceptable, code: signInBlocked, text: "security check blocked code verification"},
 				network,
 				{status: http.StatusServiceUnavailable, text: "could not verify the code right now"},
 				{status: http.StatusBadRequest, body: `{"errno":107}`, text: "Enter only the digits"},
@@ -107,6 +108,7 @@ func TestSignInVerificationCountsOnlyRejectedCodes(t *testing.T) {
 					return nil, fmt.Errorf("unexpected verification request %s %s", r.Method, r.URL.Path)
 				}
 				n := int(calls.Add(1))
+
 				if n > len(tc.replies) {
 					return nil, fmt.Errorf("unexpected verification attempt %d", n)
 				}
@@ -170,7 +172,8 @@ func TestBrowserSignInWaitsForConfirmation(t *testing.T) {
 		err    error
 	}
 	unconfirmed := reply{status: http.StatusOK, body: `{"verified":false,"sessionVerified":false,"emailVerified":true}`}
-	confirmed := reply{status: http.StatusOK, body: `{"verified":true,"sessionVerified":true,"emailVerified":true}`}
+	confirmed := reply{status: http.StatusOK, body: `{"verified":true,"sessionVerified":
+true,"emailVerified":true}`}
 	cases := []struct {
 		name    string
 		replies []reply
@@ -217,7 +220,8 @@ func TestBrowserSignInWaitsForConfirmation(t *testing.T) {
 		done := make(chan error, 1)
 		go func() { done <- s.waitSessionConfirmed(ctx, strings.Repeat("ab", 32)) }()
 		waitForCondition(t, 2*time.Second, func() bool {
-			return strings.Contains(s.snapshot().Message, "confirmed in the browser")
+			return strings.Contains(s.snapshot().Message, "confirmed in the brows
+er")
 		})
 		cancel()
 		if err := <-done; !errors.Is(err, context.Canceled) {

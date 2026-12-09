@@ -52,7 +52,8 @@ type echDialer struct {
 	reported string
 }
 
-func newECHDialer(host string, n config.Network, dial func(context.Context, string, string) (net.Conn, error)) (*echDialer, error) {
+func newECHDialer(host string, n config.Network, dial func(contex
+t.Context, string, string) (net.Conn, error)) (*echDialer, error) {
 	name, key, err := config.ParseECHSource(n.APIRelayECHConfig)
 	if err != nil {
 		return nil, err
@@ -122,7 +123,8 @@ func (e *echDialer) handshake(ctx context.Context, network, address string, key 
 
 // withoutECH connects without ECH in "on" mode, and refuses in "require"
 // mode.
-func (e *echDialer) withoutECH(ctx context.Context, network, address string, why error) (net.Conn, error) {
+func (e *
+echDialer) withoutECH(ctx context.Context, network, address string, why error) (net.Conn, error) {
 	if e.require {
 		e.trace("ech_required", time.Now(), why)
 		e.report("refused", why)
@@ -193,7 +195,8 @@ func (e *echDialer) currentKey(ctx context.Context) ([]byte, error) {
 	return key, nil
 }
 
-func (e *echDialer) setKey(key []byte, ttl time.Duration) {
+fu
+nc (e *echDialer) setKey(key []byte, ttl time.Duration) {
 	e.mu.Lock()
 	e.key, e.keyErr, e.expires = key, nil, time.Now().Add(ttl)
 	e.mu.Unlock()

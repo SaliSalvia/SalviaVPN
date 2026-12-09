@@ -64,7 +64,8 @@ func TestRelayTLS12RecoversStalledHTTPAndFollowsNetworkChanges(t *testing.T) {
 	request(http.MethodGet)
 	request(http.MethodPost) // The successful read-only probe selected TLS 1.2.
 	if modern.Load() != 1 || legacy.Load() != 2 {
-		t.Fatal("the successful TLS mode was not reused")
+		t.Fatal("the successful TLS 
+mode was not reused")
 	}
 	network = "network-two"
 	request(http.MethodGet)
@@ -128,7 +129,8 @@ func TestRelayTLSHeaderBudgetDoesNotCutOffResponseBody(t *testing.T) {
 		case <-r.Context().Done():
 		}
 	}))
-	defer server.Close()
+	
+defer server.Close()
 	u, _ := url.Parse(server.URL)
 	base := server.Client().Transport.(*http.Transport).Clone()
 	route := newRelayTLSFallback(base, config.Network{APIRelayECH: config.RelayECHOff}, u.Hostname(), (&net.Dialer{}).DialContext, nil).(*relayTLSFallback)
@@ -174,7 +176,8 @@ func TestRelayTLSRetryIsLimitedToOneAttemptAndPreservesFinalError(t *testing.T) 
 	}
 }
 
-func TestRelayHealthDetectsKnownDNSFilteringAddresses(t *testing.T) {
+func TestRelayHealthDetectsKnownDNSFilteringAddresse
+s(t *testing.T) {
 	for _, ip := range []string{"10.10.34.34", "10.10.34.35", "10.10.34.36", "::ffff:10.10.34.34"} {
 		t.Run(ip, func(t *testing.T) {
 			probe := newRelayHealthTest(config.Network{})

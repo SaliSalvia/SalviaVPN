@@ -68,7 +68,8 @@ func TestServerListIsSavedAndUsedOffline(t *testing.T) {
 		Countries []serverlist.Country `json:"countries"`
 	}{time.Now().Add(-serverListFreshFor - time.Second), cached})
 	if err != nil {
-		t.Fatal(err)
+		t.Fa
+tal(err)
 	}
 	if err := os.WriteFile(paths.ServerList, stale, 0600); err != nil {
 		t.Fatal(err)

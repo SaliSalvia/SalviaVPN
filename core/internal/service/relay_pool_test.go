@@ -52,7 +52,8 @@ func TestParseRelayNodesKeepsOnlyUsableEntries(t *testing.T) {
 
 // A fronted node cannot carry headers or a status code, so everything the
 // target said has to survive inside the envelope instead.
-func TestEnvelopeNodeCarriesTheTargetThroughAFront(t *testing.T) {
+func TestEnvelope
+NodeCarriesTheTargetThroughAFront(t *testing.T) {
 	evasion.Register(stubProfile{})
 	t.Cleanup(func() { evasion.Register(nil) })
 
@@ -104,7 +105,8 @@ func TestEnvelopeNodeCarriesTheTargetThroughAFront(t *testing.T) {
 	}
 	req.Header.Set("Authorization", "Bearer fixture")
 	resp, err := transport.RoundTrip(req)
-	if err != nil {
+	if err 
+!= nil {
 		t.Fatal(err)
 	}
 	defer resp.Body.Close()
@@ -161,7 +163,8 @@ func TestEnvelopeNodeTreatsAnUnusableAnswerAsFailure(t *testing.T) {
 			}))
 			defer server.Close()
 			node := relayNode{id: "front", kind: relayKindEnvelope, url: mustURL(t, server.URL), weight: 1}
-			req, _ := http.NewRequest(http.MethodGet, "https://vpn.mozilla.org/api/v1/fpn/token", nil)
+			req, _ :
+= http.NewRequest(http.MethodGet, "https://vpn.mozilla.org/api/v1/fpn/token", nil)
 			resp, err := (&relayPoolTransport{node: node, base: server.Client().Transport}).RoundTrip(req)
 			if err == nil {
 				resp.Body.Close()

@@ -15,6 +15,7 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/fxa"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/logx"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/proxy"
+	"github.com/salvia-vpn/salvia-vpn-client/core/internal/resolver"
 )
 
 const (
@@ -58,7 +59,8 @@ type signInView struct {
 	// password (the steps after it confirm the sign-in), so an app can let
 	// a password manager save them only then.
 	PasswordAccepted bool      `json:"password_accepted,omitempty"`
-	Captcha          string    `json:"captcha,omitempty"`
+	Captcha          stri
+ng    `json:"captcha,omitempty"`
 	AccountID        string    `json:"account_id,omitempty"`
 	Updated          time.Time `json:"updated"`
 }
@@ -120,7 +122,8 @@ func (r *signInRegistry) start(email, password string) (signInView, error) {
 var sessionTokenPattern = regexp.MustCompile(`^[0-9a-f]{64}$`)
 
 // startBrowser begins a sign-in from a session token the app's webview
-// captured on accounts.firefox.com (the WebChannel fxaccounts:login
+// c
+aptured on accounts.firefox.com (the WebChannel fxaccounts:login
 // message). Nothing is asked of the person here: the webview already
 // took the password and any confirmation; only the token exchange and
 // the account's storage are left.
@@ -168,8 +171,10 @@ const (
 	signInWrongCode       = "wrong_code"            // the emailed code was refused
 	signInWrongTOTP       = "wrong_totp"            // the authenticator code was refused
 	signInTooManyCodes    = "too_many_codes"        // the sign-in gave up after wrong codes
-	signInTimedOut        = "timed_out"             // nobody answered in time
+	signInTimedOut        = "timed_out"             // nobody answ
+ered in time
 	signInNetwork         = "network"               // Mozilla could not be reached
+	signInDNS             = "dns"                   // the DNS servers failed, the system's is not used
 	signInBlocked         = "blocked"               // Fastly's bot check refused the sign-in
 	signInTokenBlocked    = "token_blocked"         // Fastly refused the final direct token exchange
 )
@@ -220,7 +225,8 @@ func (s *signIn) ask(ctx context.Context, step, message string, problem signInPr
 	}
 }
 
-func (s *signIn) run(ctx context.Context, d *Daemon, email, password string) {
+func (s *signIn) run(ctx context.Context, d *Daemon, email, password string
+) {
 	defer s.cancel()
 	accountID, err := s.signIn(ctx, d, email, password)
 	s.finish(email, accountID, err)
@@ -273,7 +279,8 @@ func (s *signIn) waitSessionConfirmed(ctx context.Context, sessionToken string) 
 		verified, err := fxa.SessionVerified(ctx, sessionToken)
 		switch {
 		case err == nil && verified:
-			return nil
+			return 
+nil
 		case fxa.Errno(err) != 0:
 			return err
 		case err != nil:
@@ -339,7 +346,8 @@ func (s *signIn) browserSignIn(ctx context.Context, d *Daemon, email, sessionTok
 	if err != nil {
 		return "", err
 	}
-	return acc.ID, nil
+	retur
+n acc.ID, nil
 }
 
 func (s *signIn) signIn(ctx context.Context, d *Daemon, email, password string) (string, error) {
@@ -391,7 +399,8 @@ func (s *signIn) signIn(ctx context.Context, d *Daemon, email, password string) 
 	// The sign-in session is not needed once the tokens exist; left alive
 	// it shows as "unknown" in the account's connected services.
 	if err := fxa.DestroySession(ctx, resp.SessionToken); err != nil {
-		logx.Warn("ending the sign-in session failed email=%s err=%s", logx.Email(email), logx.Err(err))
+	
+	logx.Warn("ending the sign-in session failed email=%s err=%s", logx.Email(email), logx.Err(err))
 	}
 	acc, err := d.addSignedInAccount(email, password, token)
 	if err != nil {
@@ -441,12 +450,13 @@ func (s *signIn) verify(ctx context.Context, email string, resp *fxa.LoginRespon
 		switch {
 		case failure.code == signInBlocked:
 			problem = signInProblem{signInBlocked, "Mozilla's security check blocked code verification. Try again."}
-		case failure.code == signInNetwork:
+		case failure.code == signInNetwork, failure.code == signInDNS:
 			problem = failure
 		case failure.code == signInThrottled:
 			return err
 		case status >= 500 && status < 600:
-			problem = signInProblem{"", "Mozilla could not verify the code right now. Try again."}
+			problem = signInProblem{"", "Mozilla could not ve
+rify the code right now. Try again."}
 		case fxa.Errno(err) == 107: // invalid input format
 			problem = signInProblem{"", "Enter only the digits of the verification code and try again."}
 		default:
@@ -491,11 +501,15 @@ func signInFailure(err error) signInProblem {
 	case errors.Is(err, errSignInTimedOut):
 		return signInProblem{signInTimedOut, "The sign-in took too long. Start it again."}
 	case errors.Is(err, errSignInTokenBlocked):
-		return signInProblem{signInTokenBlocked, "Mozilla did not complete the final step of adding the account (HTTP 406)."}
+		return signInProblem{signInTokenBlocked, "
+Mozilla did not complete the final step of adding the account (HTTP 406)."}
 	case errors.Is(err, fxa.ErrChallengeBlocked):
 		return signInProblem{signInBlocked, "Mozilla's security check refused this sign-in from here. Sign in with the browser in the SalviaVPN app instead."}
 	case fxa.HTTPStatus(err) == http.StatusTooManyRequests:
 		return signInProblem{signInThrottled, "Too many attempts. Wait a while and try again."}
+	}
+	if errors.Is(err, resolver.ErrServersOnly) {
+		return signInProblem{signInDNS, "DNS did not answer. Turn on the system DNS in Settings, or reset the settings."}
 	}
 	if code := proxy.FailureCode(err); code == proxy.FailureNoNetwork || code == proxy.FailureUnreachable || fxa.HTTPStatus(err) == http.StatusRequestTimeout {
 		return signInProblem{signInNetwork, fxa.Message(err)}

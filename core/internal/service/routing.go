@@ -59,7 +59,8 @@ type routingView struct {
 	// Source is the offered list set the lists come from ("" for lists
 	// set by hand); Sources are the offered ones.
 	Source    string             `json:"source"`
-	Sources   []routing.Source   `json:"sources"`
+	Sources   [
+]routing.Source   `json:"sources"`
 	Active    bool               `json:"active"`
 	Summary   string             `json:"summary,omitempty"`
 	Error     string             `json:"error,omitempty"`
@@ -85,7 +86,7 @@ func (d *Daemon) applyRouting(cfg config.Routing) {
 	var router *routing.Router
 	var problem string
 	if cfg.Enabled {
-		built, err := routing.New(routing.Config{Dir: d.paths.RoutingDir, Direct: cfg.Direct, Block: cfg.Block, ResolveDomains: cfg.ResolveDomains})
+		built, err := routing.New(routing.Config{Dir: d.paths.RoutingDir, Direct: cfg.Direct, Block: cfg.Block, Warp: cfg.Warp, ResolveDomains: cfg.ResolveDomains})
 		if err != nil {
 			problem = err.Error()
 			logx.Warn("routing is on but everything goes through the proxy until its lists load err=%s", problem)
@@ -99,7 +100,8 @@ func (d *Daemon) applyRouting(cfg config.Routing) {
 	// Lists that are present and current but miss a tag a rule needs are
 	// the wrong lists: the source record may be absent, so the usual
 	// staleness and source checks both say there is nothing to do, and
-	// routing would stay broken until the files simply aged out. Ask for
+	// routing would stay broken until the files simply aged
+ out. Ask for
 	// one download instead.
 	needsLists := problem != "" && router == nil
 	if needsLists {
@@ -156,15 +158,17 @@ func (d *Daemon) TunnelAllows(host, port string) bool {
 
 // tunnelDeadEnd reports an address that leads nowhere through the VPN: the VPN
 // interface's own, a filtering DNS's answer from before the VPN started, or a
-// fake address forgotten since (its name is gone with a restart).
+// fake address forgotten
+ since (its name is gone with a restart).
 func tunnelDeadEnd(ip netip.Addr) bool {
 	return tun.IsVPNAddress(ip) || tun.IsFilterAddress(ip) || tun.IsFake(ip)
 }
 
 // TunnelAllowsUDP reports whether the VPN sends UDP to host:port to the proxy:
-// DNS, which the proxy answers itself; a port the VPN carries (VPNUDPPorts); or
-// a destination the routing sends directly. An address that is not on the
-// internet (the local network, multicast) never is, nor one that leads nowhere.
+// DNS, which the proxy answers itself; a port the VPN carries (VPNUDPPorts),
+// or any port while WARP carries the connections; or a destination the
+// routing sends directly. An address that is not on the internet (the local
+// network, multicast) never is, nor one that leads nowhere.
 func (d *Daemon) TunnelAllowsUDP(host, port string) bool {
 	if port == proxy.DNSPort {
 		return true
@@ -180,6 +184,11 @@ func (d *Daemon) TunnelAllowsUDP(host, port string) bool {
 			if uint16(n) >= r.From && uint16(n) <= r.To {
 				return true
 			}
+		}
+		// While WARP carries the connections, UDP to any port goes through
+		// it (calls); QUIC keeps to tun.quic, as through Mozilla.
+		if proxy.WarpCarriesUDP() && (n != 443 || d.config().Tun.QUIC) {
+			return true
 		}
 	}
 	r := d.currentRouter()
@@ -197,7 +206,22 @@ func (d *Daemon) VPNUDPPorts() []proxy.PortRange {
 	if d.config().Tun.QUIC {
 		return ports
 	}
-	return slices.DeleteFunc(ports, func(r proxy.PortRange) bool { return r.From == 443 && r.To == 443 })
+	return slices.DeleteFunc(ports, func(r proxy.PortRange) bool { return r.From == 443 && r.To == 44
+3 })
+}
+
+// TunUDPPorts are the UDP ports the computer's TUN sends to the core: those
+// the VPN carries (VPNUDPPorts), or, while WARP carries the connections,
+// every one but QUIC's (443, unless tun.quic): calls and games on other
+// ports go through WARP (TunnelAllowsUDP decides each packet again).
+func (d *Daemon) TunUDPPorts() []proxy.PortRange {
+	if !proxy.WarpCarriesUDP() {
+		return d.VPNUDPPorts()
+	}
+	if d.config().Tun.QUIC {
+		return []proxy.PortRange{{From: 1, To: 65535}}
+	}
+	return []proxy.PortRange{{From: 1, To: 442}, {From: 444, To: 65535}}
 }
 
 func (d *Daemon) currentRouter() *routing.Router {
@@ -245,7 +269,8 @@ func (d *Daemon) runRoutingUpdates() {
 func (d *Daemon) updateRoutingLists() error {
 	d.routing.mu.Lock()
 	if d.routing.updating {
-		d.routing.mu.Unlock()
+		d.routing.mu.Unl
+ock()
 		return nil
 	}
 	d.routing.updating = true
@@ -307,7 +332,8 @@ func (s *dashboardServer) handleRoutingUpdate(w http.ResponseWriter, r *http.Req
 		writeError(w, http.StatusBadGateway, err.Error())
 		return
 	}
-	writeJSON(w, http.StatusOK, s.d.routingView())
+	writ
+eJSON(w, http.StatusOK, s.d.routingView())
 }
 
 // destinationTest is POST /api/routing/test: where a destination goes.
@@ -362,7 +388,8 @@ func (d *Daemon) testDestination(ctx context.Context, host, port string) destina
 		out.Route, out.Rule, out.Resolved = decision.Action.String(), decision.Rule, decision.Resolved
 	}
 	switch {
-	case out.Route != routing.Proxy.String() || port == "" || proxy.PortAllowed(port):
+	case out.Route != routing.Proxy.String() || port == "" || proxy.PortAllowed(
+port):
 	case port == proxy.DNSPort:
 		out.Note = strings.TrimSpace(out.Note + " DNS to port 53 is answered by this program, with DNS over HTTPS through Mozilla.")
 	default:
@@ -419,6 +446,7 @@ func (d *Daemon) routingView() routingView {
 
 // routingFiles are the other geosite files the rules name (ext:), such as
 // iran.dat, downloaded with the two lists.
-func routingFiles(cfg config.Routing) []routing.ExtraFile {
+func 
+routingFiles(cfg config.Routing) []routing.ExtraFile {
 	return routing.FilesFor(append(append([]string{}, cfg.Direct...), cfg.Block...))
 }

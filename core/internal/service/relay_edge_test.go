@@ -54,7 +54,8 @@ func TestRelayDomainFallbackPreservesRelayRequestAndCachesRoute(t *testing.T) {
 			posts.Add(1)
 			body, _ := io.ReadAll(r.Body)
 			if string(body) != "fixture-body" {
-				t.Error("cached route changed the POST body")
+				t.Error("cached route chang
+ed the POST body")
 			}
 		}
 		io.WriteString(w, "ready")
@@ -108,6 +109,7 @@ func TestRelayDomainFallbackPreservesRelayRequestAndCachesRoute(t *testing.T) {
 
 func TestRelayDomainRetriesAreBoundedAndSafe(t *testing.T) {
 	for _, tc := range []struct {
+
 		name, method string
 		failure      error
 		want         int
@@ -148,7 +150,8 @@ func TestRelayDomainDoesNotApplyToUnrelatedHostsOrRequiredECH(t *testing.T) {
 func TestRelayDomainCachedRouteDoesNotExtendItsLifetime(t *testing.T) {
 	expires := time.Now().Add(time.Minute)
 	route := &relayTLSFallback{preferred: "edge", until: expires, networkKey: "test", wait: time.Second, network: func() string { return "test" },
-		primary: relayTLSRoundTripFunc(func(*http.Request) (*http.Response, error) { t.Error("cached route was not used"); return nil, io.EOF }),
+		primary: relayTLSRoundTripFunc(func(*http.Request) (*http.Response, error) { t.Error("cach
+ed route was not used"); return nil, io.EOF }),
 		tls12:   relayTLSRoundTripFunc(func(*http.Request) (*http.Response, error) { t.Error("cached route was not used"); return nil, io.EOF }),
 		edge: relayTLSRoundTripFunc(func(*http.Request) (*http.Response, error) {
 			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("ready"))}, nil
@@ -190,7 +193,8 @@ func TestRelayHealthCanRecoverWorkerDNSFailureThroughDomain(t *testing.T) {
 		}
 		result := probe.run(t.Context(), "https://"+edgeFixtureHost+"/?secret=fixture", nil)
 		if !result.OK {
-			t.Fatalf("alternate health route failed: %+v", result)
+			t.Fatalf("alternate health route failed: %+v", re
+sult)
 		}
 		var selected bool
 		for _, step := range result.Steps {

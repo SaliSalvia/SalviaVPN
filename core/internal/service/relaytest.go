@@ -79,7 +79,8 @@ type relayHealthTest struct {
 	tls     *tls.Config
 }
 
-func newRelayHealthTest(n config.Network) *relayHealthTest {
+func newRelayHealthTest(n config.Net
+work) *relayHealthTest {
 	return &relayHealthTest{
 		network: n,
 		lookup:  resolver.LookupNetIP,
@@ -123,7 +124,8 @@ func (t *relayHealthTest) run(parent context.Context, raw string, emit func(rela
 		}
 		addresses := make([]string, 0, min(len(ips), 8))
 		for _, ip := range ips {
-			switch ip.Unmap().String() {
+			switch ip.Unmap().S
+tring() {
 			case "10.10.34.34", "10.10.34.35", "10.10.34.36":
 				if !relayEdgeEligible(t.network, host) {
 					report.add("dns", "error", "blocked_dns", "DNS returned a known Iranian filtering address instead of the relay. Try another DNS service or a relay on a custom domain/PHP host.")
@@ -172,7 +174,8 @@ func (t *relayHealthTest) run(parent context.Context, raw string, emit func(rela
 		case "tls12":
 			detail = "TLS 1.2 connected; the certificate was verified."
 		case "edge_retry":
-			status, code, detail = "info", "retry", "The relay could not be reached normally; retrying through chatgpt.com with the relay's SNI and HTTP Host."
+			stat
+us, code, detail = "info", "retry", "The relay could not be reached normally; retrying through chatgpt.com with the relay's SNI and HTTP Host."
 		case "edge_selected":
 			status, detail = "info", "Using the relay's previously successful connection through chatgpt.com."
 		case "tls_edge":
@@ -218,7 +221,8 @@ func (t *relayHealthTest) run(parent context.Context, raw string, emit func(rela
 			observe("tls", started, err)
 			if err != nil {
 				raw.Close()
-				return nil, err
+			
+	return nil, err
 			}
 			return conn, nil
 		}
@@ -262,7 +266,8 @@ func (t *relayHealthTest) run(parent context.Context, raw string, emit func(rela
 		return report.finish(false, host)
 	}
 	var health struct {
-		Relay   string `json:"relay"`
+		Relay   string `json:
+"relay"`
 		Version int    `json:"version"`
 		Ready   bool   `json:"ready"`
 	}
@@ -306,7 +311,8 @@ func relayTestError(err error) (string, string) {
 		return "certificate", "The TLS certificate does not match the relay hostname."
 	case errors.As(err, &invalid):
 		return "certificate", "The TLS certificate is invalid or outside its validity period."
-	case errors.As(err, &ech):
+	case errors.As(e
+rr, &ech):
 		return "ech_rejected", "The server did not accept the ECH configuration."
 	case errors.As(err, &record):
 		return "tls_record", "The endpoint did not answer with a valid TLS record."
@@ -346,7 +352,8 @@ func relayHealthHTTPError(resp *http.Response, body []byte) (string, string) {
 	case 429:
 		detail = "The relay or its hosting service is rate limiting requests."
 	case 301, 302, 303, 307, 308:
-		detail = "The address redirects to another page. Redirects are not followed by the relay test."
+		detail = "The address redirects to another page. Redirects are n
+ot followed by the relay test."
 	case 404:
 		detail = "The relay address or health endpoint was not found."
 	case 500, 502, 503, 504:
