@@ -69,8 +69,7 @@ func (r *release) sign() {
 		sum := sha256.Sum256(data)
 		fmt.Fprintf(&sums, "%s  %s\n", hex.EncodeToString(sum[:]), name)
 	}
-	r.files[SumsFil
-e] = []byte(sums.String())
+	r.files[SumsFile] = []byte(sums.String())
 	r.files[SigFile] = []byte(base64.StdEncoding.EncodeToString(ed25519.Sign(r.priv, r.files[SumsFile])) + "\n")
 }
 
@@ -139,8 +138,7 @@ func write(t *testing.T, path, content string) {
 	}
 }
 
-func read(t 
-*testing.T, path string) string {
+func read(t *testing.T, path string) string {
 	t.Helper()
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -199,8 +197,7 @@ func TestPortableAndInstalledCopiesDownloadTheZip(t *testing.T) {
 		}
 		// Asking again changes nothing; a new start finds it downloaded.
 		if err := m.Download("1.2.3"); err != nil || m.Status().State != StateReady {
-			t.Fatalf("again: %v %+v
-", err, m.Status())
+			t.Fatalf("again: %v %+v", err, m.Status())
 		}
 		if s := newManager(appDir, dataDir).Status(); s.State != StateReady || s.Version != "1.2.3" {
 			t.Fatalf("installed=%v: after a restart %+v", installed, s)
@@ -259,8 +256,7 @@ func TestAStalledDownloadFails(t *testing.T) {
 		<-release
 	}))
 	t.Cleanup(srv.Close)
-	t.Cleanup
-(func() { close(release) })
+	t.Cleanup(func() { close(release) })
 	t.Setenv(ServerEnv, srv.URL)
 	stallTimeout = 200 * time.Millisecond
 	t.Cleanup(func() { stallTimeout = time.Minute })
@@ -319,8 +315,7 @@ func TestADownloadChangedOnDiskIsNotInstalled(t *testing.T) {
 func installed(t *testing.T, appDir, dataDir string, args ...string) pending {
 	t.Helper()
 	m := newManager(appDir, dataDir)
-	if err := m.Download
-("1.2.3"); err != nil {
+	if err := m.Download("1.2.3"); err != nil {
 		t.Fatal(err)
 	}
 	if s := waitState(t, m); s.State != StateReady {
@@ -375,8 +370,7 @@ func TestInstallPassesOnlyTheAppsOwnArguments(t *testing.T) {
 	m.Download("1.2.3")
 	waitState(t, m)
 	if err := m.Install(InstallRequest{Version: "1.2.3", PID: 1, Args: []string{"--data-dir=C:\\elsewhere"}}); err == nil {
-		t.Fatal("ac
-cepted")
+		t.Fatal("accepted")
 	}
 	if err := m.Install(InstallRequest{Version: "1.2.4", PID: 1}); err == nil {
 		t.Fatal("installed a version that was not downloaded")
@@ -432,8 +426,7 @@ func TestSwapReplacesTheAppsFilesAndKeepsTheRest(t *testing.T) {
 		"salvia-vpn.exe":           "app 1.2.3",
 		"data/app.so":             "assets 1.2.3",
 		"core/salvia-vpn-core.exe": "core 1.2.3",
-		"core/
-salvia-vpn-tun.exe":  "tun 1.2.3",
+		"core/salvia-vpn-tun.exe":  "tun 1.2.3",
 		"user-data/config.json":   "the user's settings",
 		"notes.txt":               "the user's own file",
 	} {
@@ -493,8 +486,7 @@ func TestAFailedSwapPutsTheOldVersionBack(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 	after := snapshot(t, appDir)
-	
-for name, content := range before {
+	for name, content := range before {
 		if after[name] != content {
 			t.Errorf("%s = %q, want %q", name, after[name], content)
 		}
@@ -555,8 +547,7 @@ func TestSupportedNeedsAKeyAVersionAndTheApp(t *testing.T) {
 	if Supported(appDir, dataDir, "0.0.0") == "" {
 		t.Error("supported for a development build")
 	}
-	if Supported(t.TempDir(),
- dataDir, "1.0.0") == "" && platformSupported {
+	if Supported(t.TempDir(), dataDir, "1.0.0") == "" && platformSupported {
 		t.Error("supported without the app")
 	}
 	// Windows wants the app's own user-data; Linux and macOS a folder on
