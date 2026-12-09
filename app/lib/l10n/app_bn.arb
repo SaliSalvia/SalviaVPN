@@ -41,8 +41,7 @@
   "lowQuotaNotice": "এই অ্যাকাউন্টের ডেটা প্রায় শেষ। আরেকটি অ্যাকাউন্ট যোগ করলে আরও {size} পাবেন।",
   "noAccounts": "এখনও কোনো অ্যাকাউন্ট নেই",
   "noAccountsHint": "সংযোগ করতে একটি Firefox Account যোগ করুন।",
-  "delayTestFailed": "সার্ভারগুলোর বিলম্ব মাপা যায়নি। ইন্টারনেট পরীক্ষা করুন।"
-,
+  "delayTestFailed": "সার্ভারগুলোর বিলম্ব মাপা যায়নি। ইন্টারনেট পরীক্ষা করুন।",
   "delayFromLastTest": "আগের পরীক্ষা থেকে",
   "createAccountTitle": "Firefox Account নেই?",
   "createAccountHint": "accounts.firefox.com-এ বিনামূল্যে একটি তৈরি করুন, তারপর এখানে ফিরে “অ্যাকাউন্ট যোগ করুন” চাপুন।",
@@ -84,8 +83,7 @@
   "continueLabel": "চালিয়ে যান",
   "done": "সম্পন্ন",
   "close": "বন্ধ",
-  "noBrowserT
-itle": "এই ডিভাইসে কোনো ব্রাউজার নেই",
+  "noBrowserTitle": "এই ডিভাইসে কোনো ব্রাউজার নেই",
   "noBrowserText": "এই ঠিকানাটি আপনার ফোন বা কম্পিউটারে খুলুন:",
   "cancel": "বাতিল",
   "tryAgain": "আবার চেষ্টা করুন",
@@ -114,7 +112,6 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "signInWrongTotp": "কোড ভুল। অথেনটিকেটর অ্যাপ এখন যে কোড দেখাচ্ছে সেটি লিখুন।",
   "signInTooManyCodes": "অনেকগুলো ভুল কোড। আবার শুরু থেকে সাইন ইন করুন।",
   "signInTimedOut": "সাইন ইনে অনেক সময় লেগেছে। আবার শুরু করুন।",
-
   "signInNetwork": "Mozilla-তে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
   "signInDns": "DNS সাড়া দেয়নি। সেটিংসে সিস্টেম DNS চালু করুন, অথবা সেটিংস রিসেট করুন।",
   "coreConnecting": "কোরের সাথে সংযোগ হচ্ছে…",
@@ -163,8 +160,7 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "rememberChoice": "আমার পছন্দ মনে রাখুন",
   "minimizeToTray": "ট্রে-তে লুকান",
   "quit": "বেরিয়ে যান",
-  "trayOpen": "খুলুন"
-,
+  "trayOpen": "খুলুন",
   "trayQuit": "বেরিয়ে যান",
   "trayProxyOnly": "শুধু প্রক্সি সার্ভিস",
   "traySetSystemProxy": "সিস্টেম প্রক্সি সেট করুন",
@@ -203,8 +199,7 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "testingDelay": "পরীক্ষা চলছে… এতে এক মিনিট লাগতে পারে",
   "search": "খুঁজুন",
   "noAnswer": "সাড়া নেই",
-  "noLocationAnswered": "এই ইন্টারনেটে সার্ভারগুলো ব্লক করা। প্রধান পাতায় সংয
-োগ বোতাম চাপুন; অ্যাপ নিজেই ব্লক এড়ানোর পথ খুঁজে নেবে। তারপর আবার পরীক্ষা করুন।",
+  "noLocationAnswered": "এই ইন্টারনেটে সার্ভারগুলো ব্লক করা। প্রধান পাতায় সংযোগ বোতাম চাপুন; অ্যাপ নিজেই ব্লক এড়ানোর পথ খুঁজে নেবে। তারপর আবার পরীক্ষা করুন।",
   "dataUsage": "ডেটা ব্যবহার",
   "usageToday": "আজ",
   "usageYesterday": "গতকাল",
@@ -251,8 +246,7 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "backupImportTitle": "এই অ্যাকাউন্টগুলো যোগ করবেন?",
   "backupAccountExists": "আগে থেকেই আছে; ফাইল থেকে সাইন ইন হবে",
   "backupImportAction": "যোগ করুন",
-  
-"backupImported": "{count, plural, other{{count}টি অ্যাকাউন্ট যোগ হয়েছে}}",
+  "backupImported": "{count, plural, other{{count}টি অ্যাকাউন্ট যোগ হয়েছে}}",
   "sectionDns": "DNS",
   "dnsPreset": "DNS সার্ভার",
   "dnsSystem": "সিস্টেম",
@@ -294,7 +288,6 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "routeDirect": "সরাসরি যায়",
   "routeProxy": "VPN দিয়ে যায়",
   "routeBlock": "ব্লক করা",
-
   "ruleMatched": "নিয়ম: {rule}",
   "portRefusedNote": "Mozilla-র প্রক্সি এই পোর্টে সংযোগ করে না।",
   "sectionAdvanced": "উন্নত",
@@ -328,8 +321,7 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "listenAddress": "প্রক্সি অ্যাক্সেস",
   "listenLocal": "127.0.0.1 · শুধু এই ডিভাইস",
   "listenAll": "0.0.0.0 · সব নেটওয়ার্ক (LAN)",
-  "proxyUsername": "প্রক্সি
- ইউজারনেম",
+  "proxyUsername": "প্রক্সি ইউজারনেম",
   "proxyPassword": "প্রক্সি পাসওয়ার্ড",
   "proxyLoginHint": "প্রক্সি ব্যবহার করতে অ্যাপগুলোকে এই ইউজারনেম ও পাসওয়ার্ড দিতে হবে। পাসওয়ার্ড ছাড়া চালাতে দুটোই খালি রাখুন।",
   "loginBothOrNone": "দুটোই পূরণ করুন, অথবা দুটোই খালি রাখুন।",
@@ -369,8 +361,7 @@ itle": "এই ডিভাইসে কোনো ব্রাউজার ন�
   "updateInstalling": "সংস্করণ {version} ইনস্টল হচ্ছে। অ্যাপটি বন্ধ হয়ে আবার খুলবে।",
   "updateFailed": "সংস্করণ {version}-এ আপডেট করা গেল না।",
   "updateDone": "সংস্করণ {version}-এ আপডেট হয়েছে।",
-  "updateRolled
-Back": "সংস্করণ {version}-এ আপডেট শেষ হয়নি, তাই অ্যাপটি আগের সংস্করণে ফিরে গেছে।",
+  "updateRolledBack": "সংস্করণ {version}-এ আপডেট শেষ হয়নি, তাই অ্যাপটি আগের সংস্করণে ফিরে গেছে।",
   "repoNotSet": "GitHub রিপোজিটরি এখনও সেট করা হয়নি।",
   "sourceCode": "সোর্স কোড",
   "tapToConnect": "সংযোগ করতে ক্লিক করুন",
@@ -407,8 +398,7 @@ Back": "সংস্করণ {version}-এ আপডেট শেষ হয়�
   "appClipboardExported": "{count, plural, other{{count}টি প্যাকেজ নাম কপি করা হয়েছে।}}",
   "connectRetrying": "সংযোগ করা যায়নি। ইন্টারনেট পরীক্ষা করুন।",
   "failUnreachable": "Mozilla-র সার্ভারে পৌঁছানো যায়নি। অন্য ইন্টারনেট সংযোগ ব্যবহার করে দেখুন।",
- 
- "failUpstreamProxy": "আপস্ট্রিম প্রক্সির মাধ্যমে Mozilla-য় পৌঁছানো যায়নি। প্রক্সিটি চালু আছে কি না দেখুন।",
+  "failUpstreamProxy": "আপস্ট্রিম প্রক্সির মাধ্যমে Mozilla-য় পৌঁছানো যায়নি। প্রক্সিটি চালু আছে কি না দেখুন।",
   "failInsideVpn": "এই ইন্টারনেট আগে থেকেই একটি VPN দিয়ে যায়। সেটি বন্ধ করুন।",
   "failRefused": "Mozilla-র সার্ভার সংযোগ প্রত্যাখ্যান করেছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।",
   "failLocationRefused": "এই দেশটি আপনার অ্যাকাউন্টের জন্য খোলা নয়। অন্য দেশ বেছে নিন।",
@@ -435,8 +425,7 @@ Back": "সংস্করণ {version}-এ আপডেট শেষ হয়�
   "modeSelectedApps": "নির্বােবিত অ্যাপ",
   "modeSelectedAppsHint": "শুধু নির্বােবিত অ্যাপ",
   "selectedAppsCount": "নির্বােবিত অ্যাপ  {count}",
-  "allTrafficThroughVpn": "ফোনের সব ট্রাফিক
- VPN দিয়ে যায়।",
+  "allTrafficThroughVpn": "ফোনের সব ট্রাফিক VPN দিয়ে যায়।",
   "fromRegionList": "প্রস্তাবিত: {region}-এর তালিকায় আছে",
   "modeProxy": "প্রক্সি",
   "connectionMode": "সংযোগ মোড",
@@ -470,8 +459,7 @@ Back": "সংস্করণ {version}-এ আপডেট শেষ হয়�
   "systemProxyTakenOff": "অন্য একটি প্রোগ্রাম সিস্টেম প্রক্সি বন্ধ করে দিয়েছে, তাই ট্রাফিক VPN দিয়ে যাচ্ছে না।",
   "setSystemProxyAgain": "আবার সেট করুন",
   "modeTun": "TUN",
-  "modeTunHint
-": "{os}-এর সব ট্রাফিক VPN দিয়ে যায়।",
+  "modeTunHint": "{os}-এর সব ট্রাফিক VPN দিয়ে যায়।",
   "osWindows": "Windows",
   "osLinux": "Linux",
   "osMacos": "macOS",
@@ -505,8 +493,7 @@ Back": "সংস্করণ {version}-এ আপডেট শেষ হয়�
   "tunProgramAll": "সব ট্রাফিক",
   "tunProgramAllHint": "পুরো প্রোগ্রাম সরাসরি সংযোগ করে।",
   "tunProgramUdp": "শুধু UDP",
-  "tunProgramUdpHint": "শুধু এর U
-DP সরাসরি যায়; বাকিটা VPN দিয়ে।",
+  "tunProgramUdpHint": "শুধু এর UDP সরাসরি যায়; বাকিটা VPN দিয়ে।",
   "udpNoticeSetting": "আটকে যাওয়া UDP-র নোটিশ",
   "udpNoticeBody": "{program}-এর UDP ট্রাফিক VPN দিয়ে যায় না।",
   "dontShowAgain": "আর দেখাবেন না",
@@ -555,8 +542,7 @@ DP সরাসরি যায়; বাকিটা VPN দিয়ে।",
   "warpLogCopy": "লগ কপি করুন",
   "warpLogClear": "লগ মুছুন",
   "warpPath": "সংযোগের পথ",
-  "warpOnlyWarnTitle": "শুধু
- WARP চালু করবেন?",
+  "warpOnlyWarnTitle": "শুধু WARP চালু করবেন?",
   "warpOnlyWarn": "Mozilla ব্যবহার হবে না, আর সব সংযোগ WARP দিয়ে যাবে। আপনি কি নিশ্চিত?",
   "warpOnlyConfirm": "চালু করুন",
   "failWarp": "WARP সংযোগের পথ খুঁজছে। অনুগ্রহ করে অপেক্ষা করুন।",
