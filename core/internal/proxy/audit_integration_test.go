@@ -61,8 +61,7 @@ func TestAuditSOCKSConnectAndRenewal(t *testing.T) {
 			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.Method != http.MethodConnect || r.ProtoMajor != map[string]int{"h2": 2, "h3": 3}[protocol] {
 					http.Error(w, "CONNECT protocol mismatch", http.StatusBadRequest)
-	
-				return
+					return
 				}
 				switch r.Header.Get("Proxy-Authorization") {
 				case "Bearer local-pass-before":
@@ -111,8 +110,7 @@ func TestAuditSOCKSConnectAndRenewal(t *testing.T) {
 					body = `{"access_token":"local-access-after","expires_in":3600,"scope":"profile","token_type":"bearer"}`
 				case r.URL.String() == "https://guardian.invalid/api/v1/fpn/token" && r.Method == http.MethodGet && r.Header.Get("Authorization") == "Bearer local-access-after":
 					guardianRequests.Add(1)
-				
-	body = `{"token":"` + newPass + `"}`
+					body = `{"token":"` + newPass + `"}`
 					header.Set("X-Quota-Limit", "5000")
 					header.Set("X-Quota-Remaining", "4000")
 				default:
@@ -166,8 +164,7 @@ func TestAuditSOCKSConnectAndRenewal(t *testing.T) {
 			deadline := time.Now().Add(3 * time.Second)
 			for {
 				controller.mu.Lock()
-				renewed := controller.current.rawTok
-en == newPass
+				renewed := controller.current.rawToken == newPass
 				controller.mu.Unlock()
 				if renewed {
 					break
@@ -208,8 +205,7 @@ func auditLocalSession(t *testing.T, protocol string, handler http.Handler) prox
 	tlsConfig := fixture.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
 	tlsConfig.NextProtos = []string{protocol}
 	if protocol == "h2" {
-		// A local HTTP debugger ca
-n replace certificates even on loopback.
+		// A local HTTP debugger can replace certificates even on loopback.
 		// Keep the upstream TLS byte stream in-process; SOCKS5 clients and
 		// the HTTP origin still use real loopback TCP sockets.
 		clientPipe, serverPipe := net.Pipe()
@@ -262,8 +258,7 @@ func auditEcho(t *testing.T, conn net.Conn, value string) {
 		t.Fatal(err)
 	}
 	buf := make([]byte, len(value))
-	if _, err := io.ReadFull(conn, buf); err != nil 
-|| string(buf) != value {
+	if _, err := io.ReadFull(conn, buf); err != nil || string(buf) != value {
 		t.Fatalf("persistent SOCKS stream failed: %v", err)
 	}
 }

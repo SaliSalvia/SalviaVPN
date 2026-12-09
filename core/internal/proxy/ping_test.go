@@ -62,7 +62,6 @@ func TestFastestLocationSkipsFailedLocations(t *testing.T) {
 		{Code: "GB", Error: "timeout"},
 		{Code: "DE", PingMS: 90},
 	}
-
 	if best, ok := FastestLocation(results); !ok || best.Code != "DE" {
 		t.Fatalf("fastest = %+v, %v", best, ok)
 	}
@@ -131,8 +130,7 @@ func TestTunnelMeterTimesConnectThroughEachLocation(t *testing.T) {
 	meter := TunnelMeter("pass-token")
 	d, err := meter(context.Background(), Candidate{Addr: "us.example:2499"})
 	if err != nil || d < 30*time.Millisecond {
-		t.Fatalf("us: %
-v, %v", d, err)
+		t.Fatalf("us: %v, %v", d, err)
 	}
 	us := sessions["us.example"]
 	if us.opens.Load() != pingAttempts || !us.closed.Load() || us.targets[0] != PingTarget {
@@ -183,8 +181,7 @@ func TestPingLocationsMeasuresOnceAndReportsEachLocation(t *testing.T) {
 		*n.(*int)++
 		switch target.CountryCode {
 		case "US":
-			return 50 * time.Millisec
-ond, nil
+			return 50 * time.Millisecond, nil
 		case "JP":
 			return 0, &proxyConnectHTTPError{statusCode: http.StatusForbidden}
 		}

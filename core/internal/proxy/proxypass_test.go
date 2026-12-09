@@ -63,8 +63,7 @@ func TestFetchProxyPassDoesNotRetryRegionRefusalBeyondTheDoubledPath(t *testing.
 		return coreResponse(r, http.StatusUnavailableForLegalReasons, "region", nil), nil
 	})
 
-	_, err := fetchProxyPassCtx(context.Background(), "https://gua
-rdian.invalid", "access")
+	_, err := fetchProxyPassCtx(context.Background(), "https://guardian.invalid", "access")
 	if !errors.Is(err, guardian.ErrRegionUnavailable) || calls.Load() != 2 {
 		t.Fatalf("expected two region refusals (original and doubled path), got calls=%d err=%v", calls.Load(), err)
 	}
@@ -104,8 +103,7 @@ func TestAcquireUsablePassActivatesOnNotEntitledWithoutRefresh(t *testing.T) {
 func TestAcquireUsablePassRefusesExhaustedQuota(t *testing.T) {
 	pass := coreFixtureJWT(10 * time.Minute)
 	setCoreControlPlane(t, func(r *http.Request) (*http.Response, error) {
-		header :
-= make(http.Header)
+		header := make(http.Header)
 		header.Set("X-Quota-Limit", "100")
 		header.Set("X-Quota-Remaining", "0")
 		header.Set("X-Quota-Reset", "2026-11-01T00:00:00Z")
