@@ -54,8 +54,7 @@ class AppSettings extends ChangeNotifier {
   String dismissedUpdate = '';
   DateTime? dismissedUpdateAt;
 
- 
- /// How long a closed update notice stays away before it reminds again.
+  /// How long a closed update notice stays away before it reminds again.
   static const updateNoticeSnooze = Duration(days: 3);
 
   /// Whether the notice of [version] stays away now: the user closed it
@@ -101,8 +100,7 @@ class AppSettings extends ChangeNotifier {
   /// protocol. Kept in this file.
   Set<String> hiddenConnectionColumns = {'inbound', 'traffic', 'duration'};
 
-  /// The app's languages, in the or
-der the language menus list them.
+  /// The app's languages, in the order the language menus list them.
   /// 'zh' is Simplified and 'zh_Hant' Traditional Chinese.
   static const supportedLanguages = [
     'en',
@@ -166,8 +164,7 @@ der the language menus list them.
   static const regions = ['ir', 'cn', 'ru', 'af', 'tr', 'id', 'br', ''];
 
   /// Prefer the current network country, then the SIM's country, then the
-  /// system country. A known unsupported count
-ry means no regional bypass:
+  /// system country. A known unsupported country means no regional bypass:
   /// an Iranian SIM roaming in another country must not imply Iran.
   static String regionForCountries(Iterable<String?> countries) {
     for (final value in countries) {
@@ -219,8 +216,7 @@ ry means no regional bypass:
         s.firstRun = j['welcome_done'] != true;
         s.showPublicIp = j['show_public_ip'] == true;
         s.showAppModeSwitch = j['show_app_mode_switch'] == true;
- 
-       s.signInMethod =
+        s.signInMethod =
             SignInMethod.values.asNameMap()[j['signin_method']] ??
             s.signInMethod;
         if (j['dismissed_update'] case final String v) s.dismissedUpdate = v;
@@ -268,8 +264,7 @@ ry means no regional bypass:
     return s;
   }
 
-  void update
-({
+  void update({
     String? language,
     ThemeMode? themeMode,
     CloseAction? closeAction,
@@ -315,8 +310,7 @@ ry means no regional bypass:
         announcementAcknowledged ?? this.announcementAcknowledged;
     this.firstRun = firstRun ?? this.firstRun;
     this.language = language ?? this.language;
-    this.themeMode = the
-meMode ?? this.themeMode;
+    this.themeMode = themeMode ?? this.themeMode;
     this.closeAction = closeAction ?? this.closeAction;
     this.signInMethod = signInMethod ?? this.signInMethod;
     notifyListeners();
