@@ -60,8 +60,7 @@ func (r ExitProbeResult) IP() string {
 }
 
 // Place describes the exit for people: the country code, then the city and
-// network when known
-, such as "NL, Amsterdam, Example Hosting".
+// network when known, such as "NL, Amsterdam, Example Hosting".
 func (r ExitProbeResult) Place() string {
 	parts := []string{r.CountryCode}
 	for _, p := range []string{r.City, r.Network} {
@@ -114,8 +113,7 @@ func VerifyExit(opener tunnelOpener, timeout time.Duration) (ExitProbeResult, er
 
 // askDetails asks the services in urls, in order, for the exit's city and
 // network; the first that names a city answers.
-func askDetails(opener tunnelOpener, url
-s []string, timeout time.Duration) (ExitProbeResult, error) {
+func askDetails(opener tunnelOpener, urls []string, timeout time.Duration) (ExitProbeResult, error) {
 	var errs []error
 	for _, u := range urls {
 		result, err := verifyExitAt(opener, u, timeout)
@@ -174,8 +172,7 @@ func verifyExitAt(opener tunnelOpener, rawURL string, timeout time.Duration) (Ex
 		DisableKeepAlives:   true,
 		TLSHandshakeTimeout: timeout,
 		TLSClientConfig: &tls.Config{
-	
-		MinVersion: tls.VersionTLS12,
+			MinVersion: tls.VersionTLS12,
 			RootCAs:    exitProbeRoots,
 		},
 		DialContext: func(ctx context.Context, _, authority string) (net.Conn, error) {
@@ -236,8 +233,7 @@ func openTunnelContext(ctx context.Context, opener tunnelOpener, authority strin
 
 	select {
 	case result := <-resultCh:
-		return result.conn, result.
-err
+		return result.conn, result.err
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	}
@@ -287,8 +283,7 @@ func jsonString(payload map[string]any, key string) string {
 	return value
 }
 
-func firstNonEmpty(values ...string) stri
-ng {
+func firstNonEmpty(values ...string) string {
 	for _, value := range values {
 		if strings.TrimSpace(value) != "" {
 			return value

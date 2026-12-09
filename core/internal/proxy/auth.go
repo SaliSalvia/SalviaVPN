@@ -62,6 +62,5 @@ func (a *runtimeAuth) accessTokenValid(now time.Time) bool {
 		return false
 	}
 	expiry := a.ObtainedAt.Add(time.Duration(a.Token.ExpiresIn) * time.Second)
-	return now.Before(expiry.Add(-oauthRe
-freshLead))
+	return now.Before(expiry.Add(-oauthRefreshLead))
 }

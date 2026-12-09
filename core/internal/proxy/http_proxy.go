@@ -52,7 +52,7 @@ func (s *SOCKSServer) serveHTTP(client *bufferedConn, clientAddr string, start t
 	}
 	if s.Auth != nil && !s.Auth.matchBasic(req.Header.Get("Proxy-Authorization")) {
 		logx.Warn("HTTP proxy client rejected: %s client=%s", errSOCKSAuth, clientAddr)
-		writeHTTPError(client, http.StatusProxyAuthRequired, "The proxy needs the username and password set in Settings.", `Basic realm="SalviaVPN"`)
+		writeHTTPError(client, http.StatusProxyAuthRequired, "The proxy needs the username and password set in Settings.", `Basic realm="Salvia VPN"`)
 		return
 	}
 	if s.handshakeTimeout > 0 {
@@ -60,8 +60,7 @@ func (s *SOCKSServer) serveHTTP(client *bufferedConn, clientAddr string, start t
 	}
 
 	if req.Method == http.MethodConnect {
-		target := w
-ithDefaultPort(req.Host, "443")
+		target := withDefaultPort(req.Host, "443")
 		upstream, err := s.openTarget(client, target, clientAddr, s.inbound("http"))
 		if err != nil {
 			writeHTTPError(client, httpStatusFor(err), httpErrorText(target, err), "")
@@ -112,7 +111,6 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 	if egress.OwnDial(target) {
 		if loop, warn := loops.note(target, time.Now()); loop {
 			host, _, _ := net.SplitHostPort(target)
-
 			s.Notices.record(NoticeLoop, "", host)
 			if warn {
 				logx.Warn("a loop: this program's own connections come back to its proxy as a client's (client=%s target=%s), so nothing connects; a program sends this program's own traffic into the proxy: in PassWall2 turn Localhost Proxy off, in another VPN program's TUN mode let salvia-vpn-core connect directly", clientAddr, logx.Target(target))
@@ -156,8 +154,7 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 	logx.Debug("upstream tunnel open failed client=%s target=%s err=%s", clientAddr, logx.Target(target), logx.Err(err))
 	if errors.Is(err, context.Canceled) || isNotConnected(err) ||
 		errors.Is(err, errRebuildCoolingDown) || errors.Is(err, ErrNoUsableSession) {
-		// The client gave up waiting (close
-d its connection), or the
+		// The client gave up waiting (closed its connection), or the
 		// program could not connect to Mozilla, or waits to try again
 		// after a failure: each is logged once where it happened (with a
 		// countdown that changes every second, these would not even
@@ -210,8 +207,7 @@ func httpErrorText(target string, err error) string {
 	case errors.Is(err, ErrNoUsableSession):
 		return "No account can supply a connection right now; see the dashboard."
 	}
-	return "The connection t
-hrough Mozilla's proxy failed."
+	return "The connection through Mozilla's proxy failed."
 }
 
 func writeHTTPError(w io.Writer, status int, text, authenticate string) {

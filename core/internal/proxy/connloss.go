@@ -75,8 +75,7 @@ func (c *watchedConn) failure() error {
 }
 
 // connLossWindow is how far back reportConnectionLost counts the losses of
-// a server's co
-nnection, and connLossPattern how many losses within it,
+// a server's connection, and connLossPattern how many losses within it,
 // after a short life each (connShortLife on average), show a network that
 // keeps cutting the connection rather than a one-off drop.
 const (
@@ -134,8 +133,7 @@ func reportConnectionLost(proxyHost string, remote net.Addr, lived time.Duration
 			proxyHost, ip, lived.Round(time.Second), reason, tunnels, len(recent), average.Round(time.Second), logx.Err(err))
 		return
 	}
-	logx.Warn("upstream con
-nection lost proxy=%s ip=%s after=%s reason=%q tunnels=%d err=%s",
+	logx.Warn("upstream connection lost proxy=%s ip=%s after=%s reason=%q tunnels=%d err=%s",
 		proxyHost, ip, lived.Round(time.Second), reason, tunnels, logx.Err(err))
 }
 

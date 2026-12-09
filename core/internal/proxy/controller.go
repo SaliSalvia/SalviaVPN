@@ -61,8 +61,7 @@ type ControllerConfig struct {
 	ChosenLocation bool
 	// Server is the server ProxyURL points to, with its location data.
 	Server Candidate
-	// Location lists the servers of the selected loc
-ation
+	// Location lists the servers of the selected location
 	// (LocationCandidates), and Failover moves the upstream among them
 	// when Server keeps failing. Both are unset for a server set by hand.
 	Location []Candidate
@@ -118,8 +117,7 @@ type Controller struct {
 	server   Candidate
 	proxyURL *url.URL
 
-	// Guarded by mu: the latest quota s
-tate and the outcome of the last
+	// Guarded by mu: the latest quota state and the outcome of the last
 	// renewal, reported in the status file without any secret.
 	usage          *guardian.ProxyUsage
 	lastError      string
@@ -174,8 +172,7 @@ func NewController(cfg ControllerConfig) (*Controller, error) {
 	}
 	// A pool stays on the server it was made for: after a failover, the
 	// slots it replenishes belong to a session being drained.
-	factory := func(target *url.URL, token string) (
-proxySession, error) {
+	factory := func(target *url.URL, token string) (proxySession, error) {
 		if sessions == 1 {
 			return baseFactory(target, token)
 		}
@@ -249,8 +246,7 @@ func (c *Controller) OpenTunnelForClient(authority, clientKey string) (net.Conn,
 	return c.openTunnel(authority, clientKey)
 }
 
-func (c *Controller) openTunn
-el(authority, clientKey string) (net.Conn, error) {
+func (c *Controller) openTunnel(authority, clientKey string) (net.Conn, error) {
 	// cause is the session's failure that rebuilds answer; lastErr may also
 	// be a rebuild's own error.
 	var lastErr, cause error
@@ -321,8 +317,7 @@ el(authority, clientKey string) (net.Conn, error) {
 		}
 
 		// Every tunnel open when a session dies fails at once: the first
-		// tells, the others
- would repeat it. A session this program closed
+		// tells, the others would repeat it. A session this program closed
 		// (after "upstream connection lost", or found unhealthy) was told
 		// already.
 		if c.firstToReport(failedSession) && !closedByUs(lastErr) {
@@ -372,8 +367,7 @@ func (c *Controller) firstToReport(ms *managedSession) bool {
 // refused too (a location the account may not use, or a refused
 // destination), so the client gets the refusal and the session goes on
 // serving the others.
-func (c *Controller) refusedAgain(ms *managedSession
-, err error) bool {
+func (c *Controller) refusedAgain(ms *managedSession, err error) bool {
 	var connectErr *proxyConnectHTTPError
 	if !errors.As(err, &connectErr) ||
 		(connectErr.statusCode != http.StatusForbidden && connectErr.statusCode != http.StatusProxyAuthRequired) {
@@ -450,8 +444,7 @@ func (c *Controller) swapSession(newSession proxySession, rawToken string, expir
 	old := c.current
 	c.current = &managedSession{
 		session:   newSession,
-		rawToken: 
- rawToken,
+		rawToken:  rawToken,
 		expiresAt: expiresAt,
 		accepting: true,
 		server:    c.server.Addr,
@@ -518,8 +511,7 @@ func (c *Controller) Reconnect() error {
 	// renewal, a rebuild, or a second Reconnect): the new session would
 	// otherwise carry an older pass than the one it replaces.
 	c.mu.Lock()
-	if c.closed || c.current != old || old.rawTo
-ken != token {
+	if c.closed || c.current != old || old.rawToken != token {
 		c.mu.Unlock()
 		_ = session.Close()
 		if c.isClosed() {
@@ -591,8 +583,7 @@ func (c *Controller) failOver(from Candidate, err error) bool {
 // anycastThroughProxy reports whether addr is the recommended location's
 // anycast server while a proxy (WARP's, or the user's) carries the
 // connections: it then leads to the Fastly site nearest the proxy's egress,
-// which can be far from the user (Ghana through WARP), so a stand-in
- in
+// which can be far from the user (Ghana through WARP), so a stand-in in
 // Europe is kept instead of returning to it.
 func anycastThroughProxy(addr string) bool {
 	if resolver.UpstreamProxy() == "" {
@@ -666,8 +657,7 @@ func (c *Controller) hasUsableSessionOtherThan(failedSession *managedSession, no
 
 func (c *Controller) updateCurrentSessionToken(token string, expiresAt time.Time) error {
 	c.mu.Lock()
-	defer c.
-mu.Unlock()
+	defer c.mu.Unlock()
 	if c.closed || c.current == nil || !c.current.accepting || !time.Now().Before(c.current.expiresAt) {
 		return ErrNoUsableSession
 	}
@@ -742,8 +732,7 @@ func (c *Controller) nearSwitch() bool {
 	if usage == nil || usage.Unlimited || usage.Limit <= 0 {
 		return false
 	}
-	switch
-At := usage.Limit
+	switchAt := usage.Limit
 	if c.accounts != nil {
 		switchAt = int64(float64(usage.Limit) * c.accounts.mgr.Policy().ThresholdPercent / 100)
 	}

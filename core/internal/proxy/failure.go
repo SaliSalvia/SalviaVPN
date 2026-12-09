@@ -30,7 +30,7 @@ const (
 	FailureUnreachable = "unreachable"
 	// FailureInsideVPN: as unreachable, on a device whose own internet
 	// already leaves through a VPN's exit (Fastly's network: another
-	// SalviaVPN, on this device or one whose proxy it uses), which lets
+	// Salvia VPN, on this device or one whose proxy it uses), which lets
 	// only web ports through, not Mozilla's proxy port.
 	FailureInsideVPN = "inside_vpn"
 	// FailureUpstreamProxy: as unreachable, through the user's own SOCKS5
@@ -46,8 +46,7 @@ const (
 	// kept refusing the tunnel (CONNECT 403 or 407) with a proxy pass
 	// fetched after the first refusal: Mozilla does not let this account
 	// use this location (LocationRefusedError).
-	Failu
-reLocationRefused = "location_refused"
+	FailureLocationRefused = "location_refused"
 	// FailureSignIn: the account must sign in again.
 	FailureSignIn = "sign_in"
 	// FailureQuota: the account's monthly data is used up.
@@ -101,8 +100,7 @@ func FailureCode(err error) string {
 	case errors.As(err, &noAccount):
 		return FailureNoAccount
 	case errors.Is(err, guardian.ErrServer):
-		return Failur
-eServer
+		return FailureServer
 	case errors.As(err, &locationErr):
 		return FailureLocationRefused
 	// A rebuild that waits carries its cause, which decides.

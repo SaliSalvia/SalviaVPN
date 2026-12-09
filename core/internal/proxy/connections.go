@@ -66,8 +66,7 @@ func (l *Connections) begin(inbound, client, target string) *trackedConn {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	l.nextID++
-	t := &trackedConn{c: Connection{ID: l.nextID, Start: time.Now(), Inbound
-: inbound, Client: client, Target: target, Network: "tcp"}}
+	t := &trackedConn{c: Connection{ID: l.nextID, Start: time.Now(), Inbound: inbound, Client: client, Target: target, Network: "tcp"}}
 	if l.open == nil {
 		l.open = map[uint64]*trackedConn{}
 	}
@@ -146,7 +145,6 @@ func (l *Connections) failed(t *trackedConn, target string, err error) {
 	case errors.Is(err, ErrBlockedByRule):
 		route = RouteBlocked
 	case portRefused(target, err), errors.Is(err, ErrUDPPort):
-
 		route = RoutePort
 	}
 	l.mu.Lock()
