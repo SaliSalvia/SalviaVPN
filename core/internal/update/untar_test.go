@@ -71,8 +71,7 @@ func writeTar(t *testing.T, files ...tarFile) string {
 }
 
 // The release's archive: one salvia-vpn folder, whose contents go into
-// the folder, executables staying e
-xecutable. GNU tar's "./" entry first
+// the folder, executables staying executable. GNU tar's "./" entry first
 // changes nothing.
 func TestUntarUnpacksTheAppFolder(t *testing.T) {
 	file := writeTar(t,
@@ -127,8 +126,7 @@ func TestUntarKeepsLinksWithinTheApp(t *testing.T) {
 }
 
 func TestUntarRefusesNamesOutsideTheFolderAndLinks(t *testing.T) {
-	for _
-, bad := range [][]tarFile{
+	for _, bad := range [][]tarFile{
 		{tarRegular("../evil", "x")},
 		{tarRegular("salvia-vpn/../../evil", "x")},
 		// Inside the archive, but outside the folder once its top is cut.
@@ -171,8 +169,7 @@ func TestALinuxReleaseInstalls(t *testing.T) {
 	appDir, dataDir := appFolder(t, "1.0.0", false)
 	write(t, filepath.Join(appDir, "salvia-vpn"), "app 1.0.0")
 	p := installed(t, appDir, dataDir)
-	if read(t, filepath.Join(p.Package, "core", "salvia-vpn-core")) != "core 1.2
-.3" || read(t, filepath.Join(p.Package, "salvia-vpn")) != "app 1.2.3" {
+	if read(t, filepath.Join(p.Package, "core", "salvia-vpn-core")) != "core 1.2.3" || read(t, filepath.Join(p.Package, "salvia-vpn")) != "app 1.2.3" {
 		t.Fatalf("unpacked into %s", p.Package)
 	}
 }
@@ -218,8 +215,7 @@ func TestAppDirIsTheFolderThatHoldsTheCore(t *testing.T) {
 	}{
 		{windowsPackage, "/Users/a/SalviaVPN/core/salvia-vpn-core.exe", "/Users/a/SalviaVPN"},
 		{linuxPackage, "/home/a/.local/opt/salvia-vpn/core/salvia-vpn-core", "/home/a/.local/opt/salvia-vpn"},
-		{macPackage, "/Applications/SalviaVPN.app/Contents/MacOS/salvia-vpn-core", "/Applications/SalviaVPN.a
-pp"},
+		{macPackage, "/Applications/SalviaVPN.app/Contents/MacOS/salvia-vpn-core", "/Applications/SalviaVPN.app"},
 	} {
 		thePackage = c.pkg
 		if got := AppDir(filepath.FromSlash(c.exe)); got != filepath.FromSlash(c.want) {
