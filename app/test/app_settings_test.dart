@@ -54,8 +54,7 @@ void main() {
     s.update(
       language: 'fa',
       themeMode: ThemeMode.dark,
-      closeAction: Clo
-seAction.tray,
+      closeAction: CloseAction.tray,
       signInMethod: SignInMethod.browser,
       firstRun: false,
       autostart: false,
@@ -102,8 +101,7 @@ seAction.tray,
         .writeAsStringSync('{"language": "xx", "theme": "neon", "close": 7}');
     final s = await AppSettings.load(dir.path);
     expect(s.language, '');
-    expect(s.themeMode, The
-meMode.system);
+    expect(s.themeMode, ThemeMode.system);
     expect(s.closeAction, CloseAction.ask);
     expect(s.signInMethod, SignInMethod.api);
   });
