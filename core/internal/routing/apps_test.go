@@ -63,8 +63,7 @@ func TestAppListRefusesAPageWithoutPackages(t *testing.T) {
 	}
 }
 
-// GitHub not answering, the list comes throug
-h jsDelivr.
+// GitHub not answering, the list comes through jsDelivr.
 func TestAppListFallsBackToTheMirror(t *testing.T) {
 	var asked []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

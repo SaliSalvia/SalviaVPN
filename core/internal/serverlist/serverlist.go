@@ -58,8 +58,7 @@ type Country struct {
 	Locked bool `json:"locked,omitempty"`
 	// FilterExpression is the Remote Settings JEXL filter that decides
 	// whether this record applies to a client (Firefox version, region).
-	FilterE
-xpression string `json:"filter_expression,omitempty"`
+	FilterExpression string `json:"filter_expression,omitempty"`
 }
 
 type remoteSettingsResponse struct {
@@ -132,8 +131,7 @@ func printServerList(countries []Country) {
 				fmt.Printf("    Server: %s:%d\n", srv.Hostname, port)
 				for _, proto := range srv.Protocols {
 					switch proto.Name {
-		
-			case "connect":
+					case "connect":
 						scheme := proto.Scheme
 						if scheme == "" {
 							scheme = "https"

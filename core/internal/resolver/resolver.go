@@ -58,8 +58,7 @@ func IsBlockPage(addr netip.Addr) bool {
 
 // server answers queries for one configured DNS server.
 type server interface {
-	lookup(ctx conte
-xt.Context, host string) ([]netip.Addr, time.Duration, error)
+	lookup(ctx context.Context, host string) ([]netip.Addr, time.Duration, error)
 	// lookup6 asks for the IPv6 addresses alone (AAAA).
 	lookup6(ctx context.Context, host string) ([]netip.Addr, time.Duration, error)
 	// exchange sends a DNS message and returns the reply as it is.
@@ -124,8 +123,7 @@ func parseServer(spec string) (server, error) {
 	case strings.HasPrefix(lower, "https://"):
 		u, err := url.Parse(spec)
 		if err != nil || u.Host == "" {
-			return nil, fmt.Errorf("invalid DNS-over-HTTPS URL %q", 
-spec)
+			return nil, fmt.Errorf("invalid DNS-over-HTTPS URL %q", spec)
 		}
 		if u.Path == "" || u.Path == "/" {
 			u.Path = "/dns-query"
@@ -181,8 +179,7 @@ func hostPort(s, defaultPort string) (string, string, error) {
 }
 
 // System reports whether the resolver only uses the system resolver.
-func (r *Resolver) System() bool { return r == nil || len(r
-.servers) == 0 }
+func (r *Resolver) System() bool { return r == nil || len(r.servers) == 0 }
 
 // String describes the configuration for logs.
 func (r *Resolver) String() string {
@@ -250,8 +247,7 @@ const ipv6Key = "[ipv6] "
 // LookupIPv6 resolves host's IPv6 addresses alone. Lookup asks the servers
 // for them only when a name has no IPv4 address; a connection kept to IPv6
 // (tcp6, udp6) asks here.
-func (r *Resolver) LookupIPv6(ctx context.Context, host string) (Result, erro
-r) {
+func (r *Resolver) LookupIPv6(ctx context.Context, host string) (Result, error) {
 	host = strings.TrimSuffix(strings.ToLower(strings.TrimSpace(host)), ".")
 	if addr, err := netip.ParseAddr(strings.Trim(host, "[]")); err == nil {
 		return Result{Addrs: KeepFamily("ip6", []netip.Addr{addr}), Source: "literal"}, nil
@@ -306,8 +302,7 @@ func (r *Resolver) lookupWithSystem(ctx context.Context, host string) (Result, e
 			r.serversFailed = time.Now()
 		} else {
 			r.serversFailed = time.Time{}
-			r.cache[host] = cacheEntry{addrs: result.Addrs, source: result.Source, expires: time
-.Now().Add(clampTTL(ttl))}
+			r.cache[host] = cacheEntry{addrs: result.Addrs, source: result.Source, expires: time.Now().Add(clampTTL(ttl))}
 		}
 		r.mu.Unlock()
 		servers <- answer{result, err}
@@ -393,7 +388,6 @@ func (r *Resolver) raceWith(ctx context.Context, host string, lookup func(server
 		addrs  []netip.Addr
 		ttl    time.Duration
 		source string
-
 		err    error
 	}
 	answers := make(chan answer, len(r.servers))
@@ -461,8 +455,7 @@ func systemLookup(ctx context.Context, host string) (Result, error) {
 	return Result{Addrs: addrs, Source: "system"}, nil
 }
 
-// DialContext resolves the host of addre
-ss and connects to its addresses
+// DialContext resolves the host of address and connects to its addresses
 // in turn.
 func (r *Resolver) DialContext(ctx context.Context, network, address string) (net.Conn, error) {
 	return r.dial(ctx, 0, network, address)
@@ -521,8 +514,7 @@ func (r *Resolver) dial(ctx context.Context, wait time.Duration, network, addres
 // "tcp4", "udp4", and "ip4", IPv6 alone for "tcp6", "udp6", and "ip6", all
 // of them else.
 func KeepFamily(network string, addrs []netip.Addr) []netip.Addr {
-	if !strings.HasSuffix(network, "4") && !strings.HasSuffix(ne
-twork, "6") {
+	if !strings.HasSuffix(network, "4") && !strings.HasSuffix(network, "6") {
 		return addrs
 	}
 	v4 := strings.HasSuffix(network, "4")
@@ -592,8 +584,7 @@ func dialRace(ctx context.Context, dial dialFunc, network, port string, addrs []
 	start := func() {
 		a := addrs[started]
 		started++
-		
-running++
+		running++
 		go func() {
 			conn, err := dial(ctx, network, net.JoinHostPort(a.String(), port))
 			results <- result{conn, err, a}
@@ -683,8 +674,7 @@ func Set(r *Resolver) { current.Store(r) }
 // Current returns the installed resolver (nil means the system resolver).
 func Current() *Resolver { return current.Load() }
 
-// 
-Dial connects through the upstream proxy when one is set, otherwise through
+// Dial connects through the upstream proxy when one is set, otherwise through
 // the installed resolver.
 func Dial(ctx context.Context, network, address string) (net.Conn, error) {
 	if p := upstream.Load(); p != nil {
@@ -735,8 +725,7 @@ func SetUpstreamProxy(kind, address, username, password string) error {
 	}
 	dial, err := NewProxyDialer(kind, address, username, password)
 	if err != nil {
-		r
-eturn err
+		return err
 	}
 	upstream.Store(&upstreamProxy{address: address, dial: dial})
 	return nil
@@ -796,8 +785,7 @@ func LookupNetIP(ctx context.Context, host string) ([]netip.Addr, error) {
 // LookupNetIPBoth resolves host's IPv4 and IPv6 addresses at once (the
 // IPv6 ones with LookupIPv6) and interleaves them, IPv4 first: the order
 // to try them in when both versions are welcome (dual-stack, RFC 8305).
-// It
- fails only when neither version has an address.
+// It fails only when neither version has an address.
 func LookupNetIPBoth(ctx context.Context, host string) ([]netip.Addr, error) {
 	return Current().lookupBoth(ctx, host)
 }
@@ -867,8 +855,7 @@ func DialBoth(ctx context.Context, address string) (net.Conn, error) {
 
 // LookupNetIPFamily is LookupNetIP kept to network's IP version (see
 // KeepFamily); the IPv6 addresses come from LookupIPv6.
-func LookupNetIPFamily(ctx context.Context, host, netwo
-rk string) ([]netip.Addr, error) {
+func LookupNetIPFamily(ctx context.Context, host, network string) ([]netip.Addr, error) {
 	if strings.HasSuffix(network, "6") {
 		result, err := Current().LookupIPv6(ctx, host)
 		if err != nil {
@@ -930,8 +917,7 @@ func (s *streamServer) lookup(ctx context.Context, host string) ([]netip.Addr, t
 }
 
 func (s *streamServer) lookup6(ctx context.Context, host string) ([]netip.Addr, time.Duration, error) {
-	addr
-s, err := s.r.LookupNetIP(ctx, "ip6", host)
+	addrs, err := s.r.LookupNetIP(ctx, "ip6", host)
 	return addrs, 0, err
 }
 

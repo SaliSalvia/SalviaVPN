@@ -61,8 +61,7 @@ func AppListDue(dir, region string, maxAge time.Duration) bool {
 	return err != nil || time.Since(info.ModTime()) >= maxAge
 }
 
-// DownloadAppList fetches region
-'s app list with client into dir, from the
+// DownloadAppList fetches region's app list with client into dir, from the
 // first of links' addresses for it that answers with one. The file is
 // replaced only by a complete list of package names.
 func DownloadAppList(ctx context.Context, client *http.Client, dir, region string) error {
@@ -130,8 +129,7 @@ func ReadAppList(dir, region string) []string {
 // parseAppList returns the list's package names; none when it is not a
 // list. An entry whose package is not a package name is left out.
 func parseAppList(data []byte) []string {
-	var
- list struct {
+	var list struct {
 		Apps []string `json:"apps"`
 	}
 	if json.Unmarshal(data, &list) != nil {

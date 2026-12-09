@@ -53,8 +53,7 @@ var knownFiles = []ExtraFile{{IranFile, IranFileURL}}
 
 // FilesFor lists the other geosite files that rules name and this program
 // can download, to download with the two lists.
-func Fil
-esFor(rules []string) []ExtraFile {
+func FilesFor(rules []string) []ExtraFile {
 	var out []ExtraFile
 	for _, f := range knownFiles {
 		prefix := "ext:" + strings.ToLower(f.Name) + ":"
@@ -118,6 +117,5 @@ func SwapRegionRules(from, to string, direct []string) []string {
 			rest = append(rest, r)
 		}
 	}
-	
-return WithRegionRules(to, rest)
+	return WithRegionRules(to, rest)
 }

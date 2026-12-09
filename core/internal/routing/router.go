@@ -77,8 +77,7 @@ func parseRule(text string) (rule, error) {
 		switch kind {
 		case ruleGeoSite, ruleGeoIP:
 			if value == "" {
-				return rule{}, fmt.Errorf("%q: a tag is neede
-d", text)
+				return rule{}, fmt.Errorf("%q: a tag is needed", text)
 			}
 			return rule{kind, strings.ToLower(value)}, nil
 		case ruleExt:
@@ -130,8 +129,7 @@ type Config struct {
 	Warp []string
 	// ResolveDomains looks a name up when no domain rule matched, to apply
 	// IP rules to it, with the lookup the caller passes (through Mozilla in
-	// the proxy, so a filtered network's DNS cannot answe
-r with its block
+	// the proxy, so a filtered network's DNS cannot answer with its block
 	// page address).
 	ResolveDomains bool
 }
@@ -205,7 +203,6 @@ func New(cfg Config) (*Router, error) {
 				return nil, err
 			}
 			parsed[i] = append(parsed[i], r)
-
 			switch r.kind {
 			case ruleGeoSite:
 				siteTags[r.value] = true
@@ -273,8 +270,7 @@ func New(cfg Config) (*Router, error) {
 				if set == nil {
 					return nil, fmt.Errorf("%s has no tag %q", file, tag)
 				}
-				m.names, m.sets = a
-ppend(m.names, name), append(m.sets, set)
+				m.names, m.sets = append(m.names, name), append(m.sets, set)
 				summary = append(summary, fmt.Sprintf("%s=%d", name, set.Len()))
 			case ruleGeoIP:
 				set := geoips[rl.value]
@@ -332,8 +328,7 @@ func (r *Router) Explain(ctx context.Context, host string, lookup LookupFunc) De
 	if rule := r.warp.matchName(host); rule != "" {
 		return Decision{Action: Warp, Rule: rule}
 	}
-	if !
-r.resolve || lookup == nil || (!r.block.hasIPRules() && !r.direct.hasIPRules() && !r.warp.hasIPRules()) {
+	if !r.resolve || lookup == nil || (!r.block.hasIPRules() && !r.direct.hasIPRules() && !r.warp.hasIPRules()) {
 		return Decision{Action: Proxy}
 	}
 	ctx, cancel := context.WithTimeout(ctx, lookupTimeout)

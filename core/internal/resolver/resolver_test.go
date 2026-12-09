@@ -77,8 +77,7 @@ func startUDPDNS(t *testing.T, ip [4]byte) string {
 			if err != nil {
 				return
 			}
-			_, _ = pc.WriteTo(an
-swerFor(t, buf[:n], ip, 60), addr)
+			_, _ = pc.WriteTo(answerFor(t, buf[:n], ip, 60), addr)
 		}
 	}()
 	return pc.LocalAddr().String()
@@ -140,8 +139,7 @@ func TestUDPLookupAndDial(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ln, err := net.Listen("tcp",
- "127.0.0.1:0")
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -202,8 +200,7 @@ func TestSystemAndLiterals(t *testing.T) {
 	}
 }
 
-// Every server's failure stays an error, so a caller can tell a devi
-ce
+// Every server's failure stays an error, so a caller can tell a device
 // without a route from other failures.
 func TestServerErrorsKeepTheCause(t *testing.T) {
 	err := fmt.Errorf("resolving vpn.mozilla.org failed: %w", serverErrors{
@@ -257,8 +254,7 @@ func TestDialWithinLimitsTheConnection(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
 	start := time.Now()
-	// 192.0.2.0/24 is reserved for
- documentation: nothing answers there.
+	// 192.0.2.0/24 is reserved for documentation: nothing answers there.
 	conn, err := r.DialWithin(ctx, 300*time.Millisecond, "tcp", "192.0.2.1:9")
 	if err == nil {
 		conn.Close()
@@ -326,8 +322,7 @@ func TestFastServersAreNotJoinedByTheSystem(t *testing.T) {
 	}
 }
 
-// Where a network blo
-cks the servers, a name does not wait for them: the
+// Where a network blocks the servers, a name does not wait for them: the
 // system answers after systemAfter, and at once while they are known to fail.
 func TestSlowServersDoNotHoldTheSystemsAnswer(t *testing.T) {
 	var asked atomic.Int32
@@ -379,8 +374,7 @@ func TestABlockPageWaitsForTheServers(t *testing.T) {
 	}
 }
 
-func TestIsBlo
-ckPage(t *testing.T) {
+func TestIsBlockPage(t *testing.T) {
 	for addr, want := range map[string]bool{
 		"10.10.34.35":                 true,
 		"127.0.0.1":                   true,
