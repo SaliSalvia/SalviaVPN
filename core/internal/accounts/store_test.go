@@ -60,7 +60,8 @@ func TestManagerKeepsDeviceRecord(t *testing.T) {
 	}
 }
 
-func TestStoredAutomaticRetryRequiresManualSignIn(t *testing.T) {
+func
+ TestStoredAutomaticRetryRequiresManualSignIn(t *testing.T) {
 	store, err := OpenStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)

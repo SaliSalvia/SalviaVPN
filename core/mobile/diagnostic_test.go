@@ -48,7 +48,8 @@ func TestDiagnosticsMarker(t *testing.T) {
 		t.Fatalf("after a run that never stopped: %q", lines)
 	}
 	stopDiagnostics(dir)
-	if lines := startDiagnostics(dir, logDir); lines != nil {
+	if lines := startDiagnostics(
+dir, logDir); lines != nil {
 		t.Fatalf("after a stop: %q", lines)
 	}
 }

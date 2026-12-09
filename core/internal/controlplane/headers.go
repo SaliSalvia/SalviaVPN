@@ -40,11 +40,13 @@ func FirefoxUserAgent() string {
 }
 
 // firefoxPlatform is the system part of Firefox's User-Agent: Firefox
-// reports Windows 11 as NT 10.0.
+// reports Windows 11 as NT 10.0 and every Mac as Intel, 10.15.
 func firefoxPlatform(goos, goarch string) string {
 	switch goos {
 	case "windows", "android":
 		return "Windows NT 10.0; Win64; x64"
+	case "darwin":
+		return "Macintosh; Intel Mac OS X 10.15"
 	}
 	if goarch == "arm64" {
 		return "X11; Linux aarch64"
@@ -56,7 +58,8 @@ func firefoxPlatform(goos, goarch string) string {
 func ApplyFirefoxHeaders(req *http.Request) {
 	req.Header.Set("User-Agent", FirefoxUserAgent())
 	req.Header.Set("Accept", "*/*")
-	// Keep net/http from adding gzip as the sole encoding. That header was
+	// Keep net/http from adding gzip a
+s the sole encoding. That header was
 	// associated with HTTP 406 on the HTTP/1.1 OAuth path in live A/B tests.
 	req.Header.Set("Accept-Encoding", "identity")
 }

@@ -55,7 +55,8 @@ func QuickTransport(wait time.Duration) *http.Transport {
 	return quickTransport(wait, hellosplit.Wrap)
 }
 
-// QuickTransportWithMode fixes the ClientHello mode for an individual route.
+// QuickTransportWithMode fixes the ClientHello mode for an individual rou
+te.
 func QuickTransportWithMode(wait time.Duration, mode string) *http.Transport {
 	return quickTransport(wait, func(conn net.Conn) net.Conn { return hellosplit.WrapMode(conn, mode) })
 }
@@ -100,7 +101,8 @@ var firefoxSessions = utls.NewLRUClientSessionCache(64)
 // hello within wait, the way to Mozilla's servers looking like the Firefox
 // the User-Agent names (package firefoxtls). It offers HTTP/1.1 alone:
 // net/http speaks HTTP/2 only over its own TLS.
-func firefoxTLS(connect func(ctx context.Context, network, address string) (net.Conn, error), wait time.Duration) func(ctx context.Context, network, address string) (net.Conn, error) {
+func firefoxTLS(connect func(ctx context.Context, network, address string) (net.Conn, error), wai
+t time.Duration) func(ctx context.Context, network, address string) (net.Conn, error) {
 	return func(ctx context.Context, network, address string) (net.Conn, error) {
 		conn, err := dialFirefoxTLS(ctx, network, address, connect, wait, firefoxSessions, "http/1.1")
 		if err != nil {
@@ -154,7 +156,8 @@ func dial(ctx context.Context, network, address string) (net.Conn, error) {
 var client = func() *http.Client {
 	jar, err := cookiejar.New(nil)
 	if err != nil {
-		panic(fmt.Sprintf("creating control plane cookie jar: %v", err))
+		panic(fmt.Sprintf("creating con
+trol plane cookie jar: %v", err))
 	}
 	return &http.Client{
 		Timeout:   clientTimeout,
@@ -213,7 +216,8 @@ func Transport() http.RoundTripper {
 	return client.Transport
 }
 
-// UsesDefaultTransport reports whether no external transport has been installed.
+// U
+sesDefaultTransport reports whether no external transport has been installed.
 func UsesDefaultTransport() bool { return client.Transport == defaultTransport }
 
 // Do sends req with the shared control plane client.

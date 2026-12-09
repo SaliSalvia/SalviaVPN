@@ -71,7 +71,8 @@ var endSession struct {
 }
 
 var registerEndSessionClass = sync.OnceValues(func() (*uint16, error) {
-	name, _ := windows.UTF16PtrFromString("SalviaVPNCoreEndSession")
+	name, _ := windows.UTF16PtrFromString("SalviaVPNC
+oreEndSession")
 	cls := wndClassExW{
 		wndProc:   windows.NewCallback(endSessionWndProc),
 		className: name,
@@ -146,7 +147,8 @@ func startEndSessionWindow(onEnd func()) (uintptr, func(), error) {
 			endSession.onEnd = nil
 			endSession.mu.Unlock()
 			// DefWindowProc destroys the window on WM_CLOSE.
-			procPostMessageW.Call(hwnd, wmClose, 0, 0)
+			procPostMessageW.Call(hwnd, 
+wmClose, 0, 0)
 		}
 		return hwnd, stop, nil
 	case err := <-failed:

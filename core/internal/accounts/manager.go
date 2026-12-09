@@ -68,7 +68,8 @@ type Manager struct {
 	store     *Store
 	policy    Policy
 	order     []string
-	accounts  map[string]*Account
+	accoun
+ts  map[string]*Account
 	active    string
 	statePath string
 	now       func() time.Time
@@ -144,7 +145,8 @@ func (m *Manager) Reload(order []string) error {
 	return nil
 }
 
-// Len returns the number of enabled accounts.
+// Len returns the number of enable
+d accounts.
 func (m *Manager) Len() int {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -215,7 +217,8 @@ func (m *Manager) otherUsableLocked(id string, now time.Time) bool {
 // threshold with quota still left.
 func leftAtThreshold(acc *Account) bool {
 	return acc.Status == StatusReserved && acc.ReasonCode == ReasonQuotaThreshold &&
-		acc.Usage != nil && !acc.Usage.Unlimited && acc.Usage.RemainingBytes > 0
+		acc.Usage != nil && !acc.Usage.Unlimited && ac
+c.Usage.RemainingBytes > 0
 }
 
 // Activate makes id the active account and marks it ready.
@@ -273,7 +276,8 @@ func (m *Manager) ObserveUsage(id string, usage Usage) (reached bool, err error)
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	acc, ok := m.accounts[id]
-	if !ok {
+	if !
+ok {
 		return false, fmt.Errorf("unknown account %s", id)
 	}
 	if usage.CheckedAt.IsZero() {
@@ -326,7 +330,8 @@ func (m *Manager) mark(id string, status Status, why Why, retryAt time.Time) err
 	}
 	acc.Status, acc.Reason, acc.RetryAt = status, why.Text, retryAt
 	acc.ReasonCode, acc.ReasonDetail = why.Code, why.Detail
-	return m.store.SaveState(*acc)
+	ret
+urn m.store.SaveState(*acc)
 }
 
 func (m *Manager) reserveLocked(acc *Account, why Why, resetAt time.Time) {
@@ -381,7 +386,8 @@ func (m *Manager) noUsableLocked() *NoUsableAccountError {
 		counts[acc.Status]++
 		if (acc.Status == StatusReserved || acc.Status == StatusUnavailable) && !acc.RetryAt.IsZero() {
 			if err.RetryAt.IsZero() || acc.RetryAt.Before(err.RetryAt) {
-				err.RetryAt = acc.RetryAt
+				err.RetryAt = acc.R
+etryAt
 			}
 		}
 	}

@@ -54,7 +54,8 @@ func WithRenewalTunnel(ctx context.Context, dial func(context.Context, string) (
 // routes. A write that may have reached the destination is not sent twice.
 func TryRenewalTunnel(req *http.Request) (resp *http.Response, err error, handled bool) {
 	tunnel, _ := req.Context().Value(tunnelClientKey{}).(*http.Client)
-	if tunnel == nil || req.URL.Scheme != "https" {
+	if tu
+nnel == nil || req.URL.Scheme != "https" {
 		return nil, nil, false
 	}
 	if route, ok := Transport().(interface{ AllowsRenewalTunnel() bool }); !UsesDefaultTransport() &&

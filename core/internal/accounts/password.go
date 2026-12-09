@@ -79,7 +79,8 @@ func (s *Store) Password(id string) (string, error) {
 }
 
 // HasPassword reports whether the account has a stored password.
-func (s *Store) HasPassword(id string) bool {
+func (s *Store) Has
+Password(id string) bool {
 	if validID(id) != nil {
 		return false
 	}
@@ -148,7 +149,8 @@ func decryptPassword(key []byte, blob string) (string, error) {
 	return string(plain), nil
 }
 
-func newAEAD(key []byte) (cipher.AEAD, error) {
+func newAEAD(key []byte) (cipher.A
+EAD, error) {
 	block, err := aes.NewCipher(key)
 	if err != nil {
 		return nil, err

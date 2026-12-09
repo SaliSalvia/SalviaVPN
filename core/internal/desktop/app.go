@@ -58,7 +58,8 @@ const (
 // Codes of the "app-error: <code> <detail>" line that an -app run that
 // failed writes to the standard error, for the app to act on.
 const (
-	// AppErrorAlreadyRunning: the detail is the data folder.
+	// AppErrorAlreadyRunning: t
+he detail is the data folder.
 	AppErrorAlreadyRunning = "already_running"
 	// AppErrorDashboardPortInUse: the detail is the dashboard.listen
 	// address another program holds.
@@ -111,7 +112,8 @@ func ReportAppError(w io.Writer, err error) int {
 var lineBreaks = strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ")
 
 // oneLine puts s on one line.
-func oneLine(s string) string { return lineBreaks.Replace(s) }
+func oneLine(s string) string { re
+turn lineBreaks.Replace(s) }
 
 // appPollInterval spaces the status reads that apply the system proxy
 // mode.
@@ -156,12 +158,13 @@ func RunApp(paths service.DataPaths, verbose bool) error {
 	if tunOK && listsPrograms {
 		d.RunningPrograms = runningPrograms
 	}
-	// The app's own updates (Windows and Linux): this core is in core/ of
-	// the app's folder. After
+	// The app's own updates (Windows, Linux, macOS): this core is in core/
+	// of the app's folder, or in the macOS bundle's Contents/MacOS. After
 	// an update, an older TUN service updates itself.
 	refreshTun := false
 	if exe, err := os.Executable(); err == nil {
-		appDir := update.AppDir(exe)
+		appDir :
+= update.AppDir(exe)
 		if update.HasApp(appDir) {
 			if err := update.Migrate(appDir); err != nil {
 				logx.Warn("app: moving the app from its old name failed err=%s", logx.Err(err))
@@ -219,7 +222,8 @@ func RunApp(paths service.DataPaths, verbose bool) error {
 		logx.Warn("app: watching for the end of the Windows session failed err=%s", logx.Err(err))
 	}
 	defer stopEnd()
-	return runHosted(d, stop.ch,
+	r
+eturn runHosted(d, stop.ch,
 		func(ctx context.Context) {
 			// The TUN closes before the service stops (runHosted waits for
 			// this function), so the core's connections never fall into it.
@@ -232,7 +236,10 @@ func RunApp(paths service.DataPaths, verbose bool) error {
 					sync.run(ctx)
 				}
 			}()
-			sysproxy.follow(ctx, func() (service.TrayStatus, error) { return pollStatus(client) }, appPollInterval)
+			// The status is read from the service in this process, not
+			// through its API: the same view, without a request every
+			// interval.
+			sysproxy.follow(ctx, func() (service.TrayStatus, error) { return daemonTrayStatus(d) }, appPollInterval)
 			<-tunDone
 		},
 		cleanup)
@@ -281,7 +288,8 @@ func runHosted(svc hostedService, stop <-chan string, loop func(context.Context)
 	return err
 }
 
-// stopRequest carries the first reason to stop; later requests are
+// stopRequest carries 
+the first reason to stop; later requests are
 // dropped.
 type stopRequest struct {
 	once sync.Once
