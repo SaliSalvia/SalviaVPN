@@ -1,36 +1,38 @@
-successfully downloaded text file (SHA: 310b4df66b773e5563608573603334b88ca3373e)<div align="center" dir="ltr">
+<div align="center" dir="ltr">
 
 [🇺🇸 English](../../README.md) &nbsp;/&nbsp; **🇮🇷 فارسی** &nbsp;/&nbsp; [🇨🇳 简体中文](README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](README_ru.md)
 
 </div>
 <br>
 
-<p align="center"><img src="../images/logo.png" width="360" alt="SalviaVPN"></p>
+<p align="center"><img src="../images/logo.png" width="128" alt="Salvia VPN"></p>
 
-<h1 align="center">SalviaVPN</h1>
+<h1 align="center">Salvia VPN</h1>
 
-<p align="center" dir="rtl"><b>پروژه غیررسمی.</b> &rlm;SalviaVPN یک پروژه مستقل است. موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ ارتباطی با آن ندارد. <a href="#سلب-مسئولیت">سلب مسئولیت</a> را ببینید.</p>
+<p align="center" dir="rtl"><b>پروژه غیررسمی.</b> &rlm;Salvia VPN یک پروژه مستقل است. موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ ارتباطی با آن ندارد. <a href="#سلب-مسئولیت">سلب مسئولیت</a> را ببینید.</p>
 
 <div align="center">
 
-[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/SalviaVPN/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
-[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/SalviaVPN?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
-[![License](https://img.shields.io/github/license/SaliSalvia/SalviaVPN?style=flat-square&label=License)](../../LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/salvia-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
+[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/salvia-vpn-client?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
+[![License](https://img.shields.io/github/license/SaliSalvia/salvia-vpn-client?style=flat-square&label=License)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-SalviaVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/SalviaVPNClient)
 
 </div>
 
 <div dir="rtl">
 
-## &rlm;SalviaVPN چیست؟
+## &rlm;Salvia VPN چیست؟
 
-&rlm;**SalviaVPN** یک VPN رایگان و متن‌باز است که با حساب فایرفاکس (Firefox Account) کار می‌کند. اینترنت شما را از سرورهای موزیلا، روی زیرساخت **Fastly**، و با تونل‌های امن **HTTP/2 و HTTP/3** عبور می‌دهد.
+&rlm;**Salvia VPN** یک VPN رایگان و متن‌باز است که با حساب فایرفاکس (Firefox Account) کار می‌کند. اینترنت شما را از سرورهای موزیلا، روی زیرساخت **Fastly**، و با تونل‌های امن **HTTP/2 و HTTP/3** عبور می‌دهد.
 
-&rlm;برای **اندروید، ویندوز و لینوکس**؛ کاملا رایگان، بدون تبلیغات.
+&rlm;برای **اندروید، ویندوز، مک و لینوکس**؛ کاملا رایگان، بدون تبلیغات.
+
+<p align="center"><a href="https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="../screenshots/main.webp" width="720" alt="Salvia VPN"></a></p>
 
 ## 🚀 امکانات اصلی
 
-✈️ چندپلتفرمی: اندروید، ویندوز و لینوکس
+✈️ چندپلتفرمی: اندروید، ویندوز، مک و لینوکس
 
 📺 اندروید TV: قابل استفاده با کنترل تلویزیون
 
@@ -56,6 +58,14 @@ successfully downloaded text file (SHA: 310b4df66b773e5563608573603334b88ca3373e
 
 🔄 آپدیت خودکار
 
+## 📸 تصاویر
+
+<p align="center" dir="ltr">
+<img src="../screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
+<img src="../screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
+<img src="../screenshots/phone_03.webp" width="240" alt="Settings">
+</p>
+
 ## 📥 دانلود مستقیم
 
 <table>
@@ -63,10 +73,11 @@ successfully downloaded text file (SHA: 310b4df66b773e5563608573603334b88ca3373e
 <tr><th>سیستم‌عامل</th><th>دانلود</th></tr>
 </thead>
 <tbody align="right">
-<tr><td>اندروید</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
-<tr><td>اندروید TV</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
-<tr><td>ویندوز</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
-<tr><td rowspan="2">لینوکس</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Linux-amd64.tar.gz"><img src="https://img.shields.io/badge/App-amd64-e36209?logo=linux&logoColor=white" alt="App amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Linux-arm64.tar.gz"><img src="https://img.shields.io/badge/App-ARM64-e36209?logo=linux&logoColor=white" alt="App ARM64"></a></td></tr>
+<tr><td>اندروید</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
+<tr><td>اندروید TV</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
+<tr><td>ویندوز</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
+<tr><td>مک</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
+<tr><td rowspan="2">لینوکس</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-amd64.tar.gz"><img src="https://img.shields.io/badge/App-amd64-e36209?logo=linux&logoColor=white" alt="App amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-arm64.tar.gz"><img src="https://img.shields.io/badge/App-ARM64-e36209?logo=linux&logoColor=white" alt="App ARM64"></a></td></tr>
 <tr><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-amd64.tar.gz"><img src="https://img.shields.io/badge/Core-amd64-f0883e?logo=linux&logoColor=white" alt="Core amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-arm64.tar.gz"><img src="https://img.shields.io/badge/Core-ARM64-f6a35e?logo=linux&logoColor=white" alt="Core ARM64"></a></td></tr>
 </tbody>
 </table>
@@ -84,14 +95,16 @@ successfully downloaded text file (SHA: 310b4df66b773e5563608573603334b88ca3373e
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
 ```
 
 <div dir="rtl">
 
 ### 🌐 پنل تحت وب
 
-برای سرورهای لینوکس، SalviaVPN یک **پنل تحت وب** دارد که در هر مرورگری باز می‌شود و همه امکانات برنامه را دارد: مدیریت حساب‌ها و حجم، انتخاب سرور و تست تاخیر، تست اتصال، لاگ زنده، و همه تنظیمات.
+برای سرورهای لینوکس، Salvia VPN یک **پنل تحت وب** دارد که در هر مرورگری باز می‌شود و همه امکانات برنامه را دارد: مدیریت حساب‌ها و حجم، انتخاب سرور و تست تاخیر، تست اتصال، لاگ زنده، و همه تنظیمات.
+
+<p align="center"><img src="../screenshots/web.webp" width="720" alt="Web panel"></p>
 
 - **آدرس پنل:** `http://SERVER-IP:10820/app/`&lrm;، با نام کاربری و رمز. آدرس دقیق در پایان نصب نمایش داده می‌شود.
 - **پروکسی:** SOCKS5 و HTTP روی پورت `10810`، با نام کاربری و رمز جدا.
@@ -105,7 +118,7 @@ curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.s
 ```text
 $ sudo salvia-vpn
 
-  SalviaVPN
+  Salvia VPN
   ────────────────────────────────────────────────────────────────────────────
     Service     ● running
     Autostart   on
