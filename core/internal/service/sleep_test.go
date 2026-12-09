@@ -67,8 +67,7 @@ func TestIdleSleepAndWake(t *testing.T) {
 		t.Fatal("a sleeping proxy reports no pass and since when it sleeps")
 	}
 
-	// Connections arriving together
- wake it once.
+	// Connections arriving together wake it once.
 	var wg sync.WaitGroup
 	releases := make(chan func(), 5)
 	for i := 0; i < 5; i++ {
