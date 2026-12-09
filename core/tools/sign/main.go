@@ -63,7 +63,6 @@ func run(keygen, keyFile string, public bool, files []string) error {
 		data, err := os.ReadFile(f)
 		if err != nil {
 			return err
-
 		}
 		sig := base64.StdEncoding.EncodeToString(ed25519.Sign(priv, data))
 		if err := os.WriteFile(f+".sig", []byte(sig+"\n"), 0o644); err != nil {
