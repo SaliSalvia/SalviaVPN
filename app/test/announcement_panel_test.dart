@@ -54,8 +54,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.getRect(find.byKey(pageKey)), page);
-      expect(tester.getRect(find.text('Co
-nnect')), connect);
+      expect(tester.getRect(find.text('Connect')), connect);
       expect(find.text('Service notice'), findsOneWidget);
       final card = tester.getRect(
         find.byKey(const ValueKey('announcement-card')),
@@ -116,8 +115,7 @@ nnect')), connect);
         find.textContaining('https://example.invalid/status'),
         findsOneWidget,
       );
-     
- expect(settings.announcementAcknowledged, isEmpty);
+      expect(settings.announcementAcknowledged, isEmpty);
       expect(store.visible, hasLength(1));
       await tester.pumpWidget(const SizedBox());
       Updates.reset();
