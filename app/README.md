@@ -36,8 +36,7 @@ with `core/salvia-vpn-core`, and `linux/runner/desktop_bridge.cc` is the
 native side of the same channel.
 
 - The tray icon is an AppIndicator, loaded at run time
-  (`libayatana-appindicator3` or `libappindicator3`); without i
-t the app
+  (`libayatana-appindicator3` or `libappindicator3`); without it the app
   still runs, and minimizing to the tray minimizes the window instead. An
   AppIndicator has only a menu: its first entry (Open) also answers a middle
   click.
@@ -75,8 +74,7 @@ can write to. A new version replaces the app where it is, keeping
 old one. On macOS the
 data is in `~/Library/Application Support/SalviaVPN`, on Linux in
 `~/.local/share/salvia-vpn`; a file named `portable` next to the app keeps
-it in `user-data` besid
-e it there too.
+it in `user-data` beside it there too.
 
 Arguments: `--data-dir=<path>` (overrides the above) and `--core=<path>`
 (default: `salvia-vpn-core.exe` next to the app).
@@ -112,8 +110,7 @@ Arguments: `--data-dir=<path>` (overrides the above) and `--core=<path>`
 ## Android
 
 The core runs in the app's process: `core/mobile` built by gomobile into
-`android/app/libs/core.aar` (not in Git; see `co
-re/doc/DEVELOPMENT.md`),
+`android/app/libs/core.aar` (not in Git; see `core/doc/DEVELOPMENT.md`),
 started by a foreground service (`CoreService.kt`) with a lasting
 notification whose Stop action ends the service and the app. Its data is in
 the app's private storage (`files/core`). The UI talks to it through the
@@ -140,8 +137,7 @@ dropped without a word, so an app's QUIC falls back to TCP after a moment.
 Settings, Routing, "Apps and the VPN" chooses which apps use it: all but
 the checked ones, or only the checked ones. In the first mode the apps
 on the routing region's list (salvia-org/android-direct-apps, kept by hand
-there with each app's names, category, and stores; GPL
--3.0, so the core
+there with each app's names, category, and stores; GPL-3.0, so the core
 downloads it with the routing lists rather than the app shipping it; Iran
 and Russia have one) are left out too unless unchecked. The service follows Android's default
 network (ConnectivityManager) and tells the core (`mobile.NetworkChanged`),
@@ -173,8 +169,7 @@ there with 404), for example `JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1
 English (bundled Inter UI font), Persian (right to left, Vazirmatn font under the SIL Open Font
 License, `assets/fonts/OFL.txt`, dates in the Solar Hijri calendar),
 Chinese, and Russian. Strings are in
-`lib/l10n/app_*.arb`; `flutter gen-l10n` (or any build) gene
-rates
+`lib/l10n/app_*.arb`; `flutter gen-l10n` (or any build) generates
 `lib/l10n/app_localizations*.dart`.
 
 Persian is written without hamza or tanween marks, as it is in everyday use:
@@ -212,8 +207,7 @@ shield in white, for the app's tray (`assets/tray`) and the core's
   on macOS, `scripts/build-macos.sh` (output in `dist/Salvia-VPN-<version>-macOS.dmg`).
 - Work on the UI without a real core or accounts:
 
-  `
-``
+  ```
   dart run tool/fake_core.dart <data-dir> [port]
   flutter run -d windows --dart-entrypoint-args=--data-dir=<data-dir>
   ```
