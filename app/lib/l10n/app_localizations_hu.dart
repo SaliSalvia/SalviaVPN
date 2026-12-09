@@ -10,7 +10,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'SalviaVPN';
+  String get appTitle => 'Salvia VPN';
 
   @override
   String get navOverview => 'Áttekintés';
@@ -93,8 +93,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String milliseconds(int value) {
-    return '$value 
-ms';
+    return '$value ms';
   }
 
   @override
@@ -186,8 +185,7 @@ ms';
 
   @override
   String get createAccountHint =>
-      'Hozzon
- létre egyet ingyen az accounts.firefox.com oldalon, majd térjen vissza, és nyomja meg a Fiók hozzáadása gombot.';
+      'Hozzon létre egyet ingyen az accounts.firefox.com oldalon, majd térjen vissza, és nyomja meg a Fiók hozzáadása gombot.';
 
   @override
   String get moveUp => 'Feljebb';
@@ -262,7 +260,6 @@ ms';
   @override
   String get reasonNotEntitled =>
       'A Mozilla elutasította ezt a fiókot; később újrapróbálkozunk.';
-
 
   @override
   String get more => 'Továbbiak';
@@ -357,8 +354,7 @@ ms';
   }
 
   @override
-  String get stepTotp => 'Írja be a hitelesítő alkalmaz
-ásban látható kódot.';
+  String get stepTotp => 'Írja be a hitelesítő alkalmazásban látható kódot.';
 
   @override
   String stepUnblockCode(String email) {
@@ -420,8 +416,7 @@ ms';
   String get signInTooManyCodes =>
       'Túl sok hibás kód. Kezdje elölről a bejelentkezést.';
 
-  @o
-verride
+  @override
   String get signInTimedOut =>
       'A bejelentkezés túl sokáig tartott. Kezdje újra.';
 
@@ -509,8 +504,7 @@ verride
   String get sectionConnection => 'Kapcsolat';
 
   @override
-  String get lo
-calProxy => 'Helyi proxy';
+  String get localProxy => 'Helyi proxy';
 
   @override
   String get systemProxy => 'Rendszerproxy';
@@ -600,8 +594,7 @@ calProxy => 'Helyi proxy';
 
   @override
   String proxyPortInUse(String port) {
-    return 'A(z) $port portot e
-gy másik program használja, ezért a proxy nem tud elindulni.';
+    return 'A(z) $port portot egy másik program használja, ezért a proxy nem tud elindulni.';
   }
 
   @override
@@ -681,8 +674,7 @@ gy másik program használja, ezért a proxy nem tud elindulni.';
   }
 
   @override
-  String get noticeCommand => 'Ezt a kapcsolattípust a
- VPN nem támogatja.';
+  String get noticeCommand => 'Ezt a kapcsolattípust a VPN nem támogatja.';
 
   @override
   String noticeTimes(int count, String time) {
@@ -771,8 +763,7 @@ gy másik program használja, ezért a proxy nem tud elindulni.';
   String get usageMonth => 'Utolsó 30 nap';
 
   @override
-  String usagePage(int page, int pages)
- {
+  String usagePage(int page, int pages) {
     return '$page. oldal / $pages';
   }
 
@@ -862,8 +853,7 @@ gy másik program használja, ezért a proxy nem tud elindulni.';
 
   @override
   String backupSaved(String name) {
-    
-return 'Mentve: $name';
+    return 'Mentve: $name';
   }
 
   @override
@@ -956,8 +946,7 @@ return 'Mentve: $name';
 
   @override
   String get directRulesHint =>
-      'A lista webh
-elyei és címei VPN nélkül, közvetlenül a saját internetkapcsolatán nyílnak meg. A választott ország szabályai már itt vannak: sorokat adhat hozzá, módosíthat vagy törölhet. Másik ország választása lecseréli őket annak szabályaira.';
+      'A lista webhelyei és címei VPN nélkül, közvetlenül a saját internetkapcsolatán nyílnak meg. A választott ország szabályai már itt vannak: sorokat adhat hozzá, módosíthat vagy törölhet. Másik ország választása lecseréli őket annak szabályaira.';
 
   @override
   String get restoreRegionRules => 'Az ország szabályainak visszaállítása';
@@ -1036,8 +1025,7 @@ elyei és címei VPN nélkül, közvetlenül a saját internetkapcsolatán nyíl
 
   @override
   String get tlsFragmentAutoHint =>
-      'Más módszereket próbál k
-i, ha a szokásos kapcsolat sikertelen.';
+      'Más módszereket próbál ki, ha a szokásos kapcsolat sikertelen.';
 
   @override
   String get tlsFragmentOff => 'Kikapcsolva';
@@ -1106,8 +1094,7 @@ i, ha a szokásos kapcsolat sikertelen.';
       'A Mozillához vezető kapcsolat ezen a proxyn megy át, azokhoz a hálózatokhoz, amelyek letiltják vagy lassítják a Mozillát.\nHa a proxy ezen az eszközön fut, hagyja ki a VPN-ből.';
 
   @override
-  String g
-et upstreamProxyInvalid =>
+  String get upstreamProxyInvalid =>
       'Adja meg a proxy címét, például 127.0.0.1.';
 
   @override
@@ -1190,8 +1177,7 @@ et upstreamProxyInvalid =>
 
   @override
   String numberInvalid(int min, int max) {
-    return 'Adjon meg egy számot $min és $max között
-';
+    return 'Adjon meg egy számot $min és $max között';
   }
 
   @override
@@ -1279,8 +1265,7 @@ et upstreamProxyInvalid =>
 
   @override
   String updateRolledBack(String version) {
-    return 'A(z) $version
- verzióra frissítés nem fejeződött be, ezért az alkalmazás visszaállt az előző verzióra.';
+    return 'A(z) $version verzióra frissítés nem fejeződött be, ezért az alkalmazás visszaállt az előző verzióra.';
   }
 
   @override
@@ -1367,7 +1352,6 @@ et upstreamProxyInvalid =>
   @override
   String get appClipboardImport => 'Importálás a vágólapról';
 
-
   @override
   String get appClipboardExport => 'Exportálás a vágólapra';
 
@@ -1396,6 +1380,613 @@ et upstreamProxyInvalid =>
   }
 
   @override
-  String appC
+  String appClipboardImported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alkalmazás importálva.',
+    );
+    return '$_temp0';
+  }
 
-... [Content truncated]
+  @override
+  String appClipboardExported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count csomagnév másolva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get connectRetrying =>
+      'Nem sikerült csatlakozni. Ellenőrizze az internetet.';
+
+  @override
+  String get failUnreachable =>
+      'Nem sikerült elérni a Mozilla szervereit. Próbáljon másik internetkapcsolatot.';
+
+  @override
+  String get failUpstreamProxy =>
+      'Nem sikerült elérni a Mozillát a felsőbb szintű proxyn keresztül. Ellenőrizze, hogy fut-e.';
+
+  @override
+  String get failInsideVpn =>
+      'Ez az internet már egy VPN-en keresztül megy. Kapcsolja ki.';
+
+  @override
+  String get failRefused =>
+      'A Mozilla szervere elutasította a kapcsolatot. Próbálja újra néhány perc múlva.';
+
+  @override
+  String get failLocationRefused =>
+      'Ez az ország nem érhető el a fiókja számára. Válasszon másik országot.';
+
+  @override
+  String get useRecommendedLocation => 'Az ajánlott helyszín használata';
+
+  @override
+  String exitMismatch(String exit, String chosen) {
+    return 'Ezt választotta: $chosen, de az IP-címe ezt mutatja: $exit.';
+  }
+
+  @override
+  String get failSignIn =>
+      'A fiók bejelentkezése lejárt. Jelentkezzen be újra a Fiókok oldalon.';
+
+  @override
+  String get failQuota =>
+      'Az e havi adatkeret elfogyott. Adjon hozzá egy másik fiókot.';
+
+  @override
+  String get failNotEntitled =>
+      'A Mozilla nem engedi, hogy ez a fiók használja a VPN-t. Adjon hozzá egy másik fiókot.';
+
+  @override
+  String get failRegion =>
+      'A Mozilla nem nyújtja szolgáltatását az Ön országában.';
+
+  @override
+  String get failServer =>
+      'A Mozilla szolgáltatásában átmeneti hiba van. Az alkalmazás magától újrapróbálja.';
+
+  @override
+  String get failNoAccount =>
+      'Egyik fiók sem áll készen. Nyissa meg a Fiókok oldalt.';
+
+  @override
+  String get failTestSite =>
+      'Csatlakozott a szerverhez, de az oldalak nem nyílnak meg. Próbáljon másik országot.';
+
+  @override
+  String get failOther => 'Nem sikerült csatlakozni. Próbálja újra.';
+
+  @override
+  String get failNoInternet =>
+      'Nincs internet. Ellenőrizze a Wi-Fit vagy a mobiladatot.';
+
+  @override
+  String get waitingForNetwork => 'Várakozás az internetkapcsolatra…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return 'A proxy nem tudott elindulni a(z) $port porton. Válasszon másik portot.';
+  }
+
+  @override
+  String get connectionSettings => 'Kapcsolati beállítások';
+
+  @override
+  String get appModeExclude => 'Kijelöltek VPN nélkül';
+
+  @override
+  String get appModeInclude => 'Csak a kijelöltek VPN-nel';
+
+  @override
+  String get appModeExcludeHint =>
+      'A kijelölt alkalmazások közvetlenül csatlakoznak, nem a VPN-en át: például a külföldi címeket elutasító banki alkalmazások.';
+
+  @override
+  String get appModeIncludeHint =>
+      'Csak a kijelölt alkalmazások mennek a VPN-en át; a többiek közvetlenül csatlakoznak.';
+
+  @override
+  String get modeAllApps => 'Minden alkalmazás';
+
+  @override
+  String get modeAllAppsHint => 'Minden alkalmazás a VPN-en megy';
+
+  @override
+  String get modeSelectedApps => 'Kiválasztott alkalmazások';
+
+  @override
+  String get modeSelectedAppsHint => 'Csak a kiválasztott alkalmazások';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Kiválasztott alkalmazások  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'A telefon teljes forgalma a VPN-en megy.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'Javasolt: szerepel a(z) $region listán';
+  }
+
+  @override
+  String get modeProxy => 'Proxy';
+
+  @override
+  String get connectionMode => 'Kapcsolati mód';
+
+  @override
+  String get modeProxyHint =>
+      'Csak a proxy használatára beállított alkalmazások mennek rajta át.';
+
+  @override
+  String get modeSystemProxyHint =>
+      'A Windows és a legtöbb alkalmazás a proxyn át megy.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'A böngészők és a legtöbb alkalmazás a proxyn át megy.';
+
+  @override
+  String get suggestedApps => 'Javasolt alkalmazások';
+
+  @override
+  String get showSystemApps => 'Rendszeralkalmazások megjelenítése';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count javasolt alkalmazás kijelölve',
+      one: '1 javasolt alkalmazás kijelölve',
+      zero: 'A javasolt alkalmazások már ki vannak jelölve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'Automatikus';
+
+  @override
+  String get locationsSection => 'Helyszínek';
+
+  @override
+  String get dnsSummaryOk => 'A titkosított DNS működik';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nevet nem sikerült feloldani',
+      one: '1 nevet nem sikerült feloldani',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return 'ezen át: $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'A hálózat DNS-e $count névre szűrő címet adott vissza. Ezeknél az alkalmazás nem használja ezt a DNS-t.',
+      one: 'A hálózat DNS-e 1 névre szűrő címet adott vissza. Ennél az alkalmazás nem használja ezt a DNS-t.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'Válasz:';
+
+  @override
+  String get dnsNetworkAnswer => 'Hálózati DNS:';
+
+  @override
+  String get dnsFiltered => 'szűrt';
+
+  @override
+  String get rulesSyntaxTitle => 'Soronként egy szabály';
+
+  @override
+  String get ruleDomain => 'Az oldal és aldomainjei';
+
+  @override
+  String get ruleFull => 'Pontosan ez a név';
+
+  @override
+  String get ruleKeyword => 'A szót tartalmazó nevek';
+
+  @override
+  String get ruleGeosite => 'Egy címke oldalai a geo-fájlokban';
+
+  @override
+  String get ruleGeoip => 'Egy ország címei a geo-fájlokban';
+
+  @override
+  String get ruleIp => 'Egy cím vagy hálózat';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'Csak proxy';
+
+  @override
+  String get noNetwork =>
+      'Nincs internetkapcsolat. Kapcsolja be a Wi-Fit vagy a mobiladatot.';
+
+  @override
+  String get blockAds => 'Hirdetések tiltása';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'Egy másik program a rendszerproxyt erre állította: $address, így a forgalom nem a VPN-en megy.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'Egy másik program kikapcsolta a rendszerproxyt, így a forgalom nem a VPN-en megy.';
+
+  @override
+  String get setSystemProxyAgain => 'Beállítás újra';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'A $os teljes forgalma a VPN-en át megy.';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting =>
+      'Várakozás az engedélyre a TUN-szolgáltatás telepítéséhez…';
+
+  @override
+  String get tunInstallCancelled =>
+      'A TUN módhoz egyszer rendszergazdai engedély kell. Az engedély nem érkezett meg, ezért a mód nem változott.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'A TUN-szolgáltatás telepítése nem sikerült: $error';
+  }
+
+  @override
+  String get tunStarting => 'A TUN mód indul…';
+
+  @override
+  String get tunFailed => 'A TUN mód nem indult el. Újrapróbálkozás…';
+
+  @override
+  String get tunLost => 'A TUN mód váratlanul leállt. Újrapróbálkozás…';
+
+  @override
+  String get tunNotRunning => 'A TUN-szolgáltatás nem fut. Újrapróbálkozás…';
+
+  @override
+  String get tunMissing => 'A TUN-szolgáltatás nincs telepítve.';
+
+  @override
+  String get tunOutdated =>
+      'A TUN-szolgáltatás régebbi, mint ez az alkalmazás. A TUN mód használatához telepítse újra.';
+
+  @override
+  String get tunAppOutdated =>
+      'A TUN-szolgáltatás újabb, mint ez az alkalmazás. A TUN mód használatához frissítse az alkalmazást.';
+
+  @override
+  String get tunBusy =>
+      'Az Salvia VPN egy másik példánya használja a TUN módot.';
+
+  @override
+  String get tunNoDriver =>
+      'A rendszer TUN-illesztőprogramja nem érhető el. Indítsa újra a számítógépet, és próbálja újra.';
+
+  @override
+  String get tunInstall => 'Telepítés';
+
+  @override
+  String get tunInstallAgain => 'Újratelepítés';
+
+  @override
+  String get trayTunMode => 'TUN mód (minden alkalmazás)';
+
+  @override
+  String get removeTunService => 'A TUN-szolgáltatás eltávolítása';
+
+  @override
+  String get removeTunServiceHint =>
+      'Eltávolítja a rendszerszolgáltatást, amelyet a TUN mód használ. A TUN újbóli választása újra telepíti.';
+
+  @override
+  String get tunServiceRemoved => 'A TUN-szolgáltatás eltávolítva.';
+
+  @override
+  String get tunInstallPrompt =>
+      'Az Salvia VPN telepíteni szeretné a TUN mód szolgáltatását.';
+
+  @override
+  String get tunRemovePrompt =>
+      'Az Salvia VPN el szeretné távolítani a TUN mód szolgáltatását.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'A TUN-szolgáltatás eltávolítása nem sikerült: $error';
+  }
+
+  @override
+  String get sectionTun => 'TUN-beállítások';
+
+  @override
+  String get tunPrograms => 'VPN-t megkerülő programok';
+
+  @override
+  String get tunProgramsHint =>
+      'Közvetlenül csatlakoznak, nem a Mozillán át. Csak VPN nélkül is működő programokhoz.';
+
+  @override
+  String get tunProgramsEmpty => 'Még nincs program.';
+
+  @override
+  String get addProgram => 'Program hozzáadása';
+
+  @override
+  String get programFiles => 'Programok';
+
+  @override
+  String get tunProgramAll => 'Teljes forgalom';
+
+  @override
+  String get tunProgramAllHint => 'A teljes program közvetlenül csatlakozik.';
+
+  @override
+  String get tunProgramUdp => 'Csak UDP';
+
+  @override
+  String get tunProgramUdpHint =>
+      'Csak az UDP-je csatlakozik közvetlenül; a többi a VPN-en át megy.';
+
+  @override
+  String get udpNoticeSetting => 'Értesítés letiltott UDP-ről';
+
+  @override
+  String udpNoticeBody(String program) {
+    return 'A(z) $program UDP-forgalma nem megy át a VPN-en.';
+  }
+
+  @override
+  String get dontShowAgain => 'Ne mutassa többé';
+
+  @override
+  String get addRunningProgram => 'A futó programok közül';
+
+  @override
+  String get addProgramFile => 'Fájl kiválasztása…';
+
+  @override
+  String get addProgramName => 'Név beírása…';
+
+  @override
+  String get programNameHint =>
+      'Egy program fájlneve, például steam.exe; a * bármilyen szöveget jelent (a steam* az összes Steam-program).';
+
+  @override
+  String get runningProgramsEmpty => 'Más program nem fut.';
+
+  @override
+  String get tabLog => 'Napló';
+
+  @override
+  String get tabConnections => 'Kapcsolatok';
+
+  @override
+  String get connectionsEmpty => 'Még nincs kapcsolat.';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count nyitott';
+  }
+
+  @override
+  String get connTime => 'Idő';
+
+  @override
+  String get connRoute => 'Szabály';
+
+  @override
+  String get connDestination => 'Cél';
+
+  @override
+  String get connInbound => 'Bejövő';
+
+  @override
+  String get connProtocol => 'Protokoll';
+
+  @override
+  String get connColumns => 'Oszlopok';
+
+  @override
+  String get connTraffic => 'Forgalom';
+
+  @override
+  String get connDuration => 'Időtartam';
+
+  @override
+  String get connRouteVpn => 'Proxy';
+
+  @override
+  String get connRouteDirect => 'Közvetlen';
+
+  @override
+  String get connRouteBlocked => 'Letiltva';
+
+  @override
+  String get connRoutePort => 'Port elutasítva';
+
+  @override
+  String get connRouteFailed => 'Sikertelen';
+
+  @override
+  String get testRelay => 'Átjátszó ellenőrzése';
+
+  @override
+  String get relayTestTitle => 'Átjátszó állapotvizsgálata';
+
+  @override
+  String get relayTestHint =>
+      'Csak az átjátszót ellenőrzi. Nem küld Mozilla-kérést vagy fiókadatokat.';
+
+  @override
+  String get relayTestPassed => 'Az átjátszó kész';
+
+  @override
+  String get relayTestFailed => 'Az átjátszó állapota nem igazolható';
+
+  @override
+  String get relayTestCopy => 'Jelentés másolása';
+
+  @override
+  String get relayTestInterrupted =>
+      'A teszt a teljes eredmény beérkezése előtt véget ért.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Ha a hálózata blokkolja a Mozillát, a kapcsolat a Cloudflare WARP-ján keresztül megy.';
+
+  @override
+  String get warpUnavailable => 'Ez a verzió nem tartalmazza a WARP-ot.';
+
+  @override
+  String get warpServer => 'WARP-szerver';
+
+  @override
+  String get warpSitesSee => 'Amit az oldalak látnak';
+
+  @override
+  String get warpLog => 'WARP-napló';
+
+  @override
+  String get warpHelped => 'WARP-on keresztül csatlakozva';
+
+  @override
+  String get warpNetwork => 'Az Ön hálózata';
+
+  @override
+  String get warpTest => 'WARP tesztelése';
+
+  @override
+  String get warpTesting => 'Tesztelés…';
+
+  @override
+  String get warpTestFailed => 'Nem működött';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'A WARP saját kijárata';
+
+  @override
+  String get warpLogCopy => 'Napló másolása';
+
+  @override
+  String get warpLogClear => 'Napló törlése';
+
+  @override
+  String get warpPath => 'A kapcsolat útja';
+
+  @override
+  String get warpOnlyWarnTitle => 'Csak WARP legyen?';
+
+  @override
+  String get warpOnlyWarn =>
+      'A Mozilla nem lesz használatban, és minden kapcsolat WARP-on át megy. Biztos?';
+
+  @override
+  String get warpOnlyConfirm => 'Bekapcsolás';
+
+  @override
+  String get failWarp => 'A WARP utat keres a csatlakozáshoz. Kérjük, várjon.';
+
+  @override
+  String get upstreamProxyTest => 'Teszt';
+
+  @override
+  String get upstreamProxyWorks => 'A proxy működik';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Ezen a proxyn át nem jött válasz. Ellenőrizze a címet, a portot és a belépési adatokat.';
+
+  @override
+  String get warpMode => 'WARP mód';
+
+  @override
+  String get warpModeAuto => 'Automatikus';
+
+  @override
+  String get warpModeAutoHint =>
+      'Először közvetlenül a Mozillához csatlakozik, ha az nem sikerül, WARP-on át.';
+
+  @override
+  String get warpModeAlways => 'Mindig WARP-on át';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'A Mozillához vezető kapcsolat mindig WARP-on át megy.';
+
+  @override
+  String get warpModeOnly => 'Csak WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'A Mozilla kimarad, és minden WARP-on át megy.';
+
+  @override
+  String get warpModeOff => 'Ki';
+
+  @override
+  String get warpModeOffHint => 'A WARP nincs használatban.';
+
+  @override
+  String get failWarpGaveUp => 'A WARP nem tudott csatlakozni. Próbálja újra.';
+
+  @override
+  String get resetSettings => 'Beállítások visszaállítása';
+
+  @override
+  String get resetSettingsText =>
+      'Biztosan vissza szeretne térni az alapértelmezett beállításokhoz?';
+
+  @override
+  String get reset => 'Visszaállítás';
+
+  @override
+  String get resetSettingsDone => 'A beállítások visszaálltak';
+}

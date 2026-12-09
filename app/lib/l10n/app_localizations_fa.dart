@@ -10,7 +10,7 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get appTitle => 'SalviaVPN';
+  String get appTitle => 'Salvia VPN';
 
   @override
   String get navOverview => 'نمای کلی';
@@ -99,8 +99,7 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get justNow => 'همین الان';
 
-  @overri
-de
+  @override
   String minutesAgo(int n) {
     return '$n دقیقه پیش';
   }
@@ -191,8 +190,7 @@ de
   String get moveUp => 'بالا بردن';
 
   @override
-  String get
- moveDown => 'پایین بردن';
+  String get moveDown => 'پایین بردن';
 
   @override
   String get statusActive => 'فعال';
@@ -279,8 +277,7 @@ de
     return '$name و اطلاعات ورود ذخیره‌شده آن از این کامپیوتر حذف می‌شود. بعدا می‌توانید دوباره اضافه‌اش کنید.';
   }
 
-  @
-override
+  @override
   String get unlimitedQuota => 'حجم نامحدود';
 
   @override
@@ -374,8 +371,7 @@ override
   String get signInFailed => 'حساب اضافه نشد.';
 
   @override
-  String g
-et signInCancelled => 'ورود لغو شد.';
+  String get signInCancelled => 'ورود لغو شد.';
 
   @override
   String get signInNoAccount => 'هیچ Firefox Account با این ایمیل وجود ندارد.';
@@ -441,8 +437,7 @@ et signInCancelled => 'ورود لغو شد.';
   String get startingCore => 'در حال اجرای هسته…';
 
   @override
-  String get retr
-y => 'تلاش دوباره';
+  String get retry => 'تلاش دوباره';
 
   @override
   String errNoCore(String path) {
@@ -546,8 +541,7 @@ y => 'تلاش دوباره';
   String get regionNone => 'هیچ‌کدام';
 
   @override
-  String get saved => 'ذخیر
-ه شد';
+  String get saved => 'ذخیره شد';
 
   @override
   String get dataFolder => 'پوشه داده';
@@ -637,8 +631,7 @@ y => 'تلاش دوباره';
 
   @override
   String get welcomeBody =>
-      'زبان و کشورتان
- را انتخاب کنید. سایت‌های کشورتان مستقیم و بدون VPN باز می‌شوند؛ سریع‌تر است و از حجم کم نمی‌کند.';
+      'زبان و کشورتان را انتخاب کنید. سایت‌های کشورتان مستقیم و بدون VPN باز می‌شوند؛ سریع‌تر است و از حجم کم نمی‌کند.';
 
   @override
   String get start => 'شروع';
@@ -724,8 +717,7 @@ y => 'تلاش دوباره';
   @override
   String get usageNone => 'هنوز مصرفی ثبت نشده است.';
 
- 
- @override
+  @override
   String get usageDown => 'دانلود';
 
   @override
@@ -829,8 +821,7 @@ y => 'تلاش دوباره';
   @override
   String get signInMethod => 'روش ورود';
 
- 
- @override
+  @override
   String get signInMethodBrowser => 'ورود با مرورگر';
 
   @override
@@ -923,8 +914,7 @@ y => 'تلاش دوباره';
   String get ipVersionV4 => 'فقط IPv4';
 
   @override
-  String get ipVersionV6 
-=> 'فقط IPv6';
+  String get ipVersionV6 => 'فقط IPv6';
 
   @override
   String get tunMtu => 'MTU';
@@ -1008,8 +998,7 @@ y => 'تلاش دوباره';
 
   @override
   String ruleMatched(String rule) {
-    return 'ق
-انون: $rule';
+    return 'قانون: $rule';
   }
 
   @override
@@ -1088,8 +1077,7 @@ y => 'تلاش دوباره';
 
   @override
   String get upstreamProxyHint =>
-      'اتصال به موزیلا از این پروکسی عبور می‌کند؛ برای شبکه‌هایی که موزیلا را مسدود یا کند می
-‌کنند.\nاگر پروکسی روی همین دستگاه است، آن را از VPN خارج کنید.';
+      'اتصال به موزیلا از این پروکسی عبور می‌کند؛ برای شبکه‌هایی که موزیلا را مسدود یا کند می‌کنند.\nاگر پروکسی روی همین دستگاه است، آن را از VPN خارج کنید.';
 
   @override
   String get upstreamProxyInvalid =>
@@ -1174,7 +1162,6 @@ y => 'تلاش دوباره';
   @override
   String numberInvalid(int min, int max) {
     return 'عددی از $min تا $max وارد کنید';
-
   }
 
   @override
@@ -1266,8 +1253,7 @@ y => 'تلاش دوباره';
   }
 
   @override
-  S
-tring get repoNotSet => 'آدرس مخزن گیت‌هاب هنوز تنظیم نشده است.';
+  String get repoNotSet => 'آدرس مخزن گیت‌هاب هنوز تنظیم نشده است.';
 
   @override
   String get sourceCode => 'کد منبع';
@@ -1359,7 +1345,6 @@ tring get repoNotSet => 'آدرس مخزن گیت‌هاب هنوز تنظیم �
   String get appClipboardNoMatches =>
       'نام‌های بسته در کلیپ‌بورد با هیچ برنامه نصب‌شده‌ای مطابقت ندارند.';
 
-
   @override
   String get appClipboardMerge => 'ادغام';
 
@@ -1436,8 +1421,7 @@ tring get repoNotSet => 'آدرس مخزن گیت‌هاب هنوز تنظیم �
 
   @override
   String get failNotEntitled =>
-      'این حساب از طرف موزیلا اجازه VPN ندارد. 
-حساب دیگری اضافه کنید.';
+      'این حساب از طرف موزیلا اجازه VPN ندارد. حساب دیگری اضافه کنید.';
 
   @override
   String get failRegion => 'سرویس موزیلا در کشور شما ارائه نمی‌شود.';
@@ -1465,6 +1449,513 @@ tring get repoNotSet => 'آدرس مخزن گیت‌هاب هنوز تنظیم �
 
   @override
   String proxyStartFailed(String port) {
-    
+    return 'پروکسی روی پورت $port اجرا نشد. پورت دیگری انتخاب کنید.';
+  }
 
-... [Content truncated]
+  @override
+  String get connectionSettings => 'تنظیمات اتصال';
+
+  @override
+  String get appModeExclude => 'اتصال مستقیم برنامه‌های انتخاب‌شده';
+
+  @override
+  String get appModeInclude => 'فقط برنامه‌های انتخاب‌شده از VPN';
+
+  @override
+  String get appModeExcludeHint =>
+      'برنامه‌های انتخاب‌شده مستقیم وصل می‌شوند، نه از VPN؛ مثلا اپ‌های بانکی که آدرس خارجی را نمی‌پذیرند.';
+
+  @override
+  String get appModeIncludeHint =>
+      'فقط برنامه‌های انتخاب‌شده از VPN عبور می‌کنند؛ بقیه مستقیم وصل می‌شوند.';
+
+  @override
+  String get modeAllApps => 'تمام برنامه‌ها';
+
+  @override
+  String get modeAllAppsHint => 'عبور تمام برنامه‌ها از VPN';
+
+  @override
+  String get modeSelectedApps => 'برنامه‌های انتخابی';
+
+  @override
+  String get modeSelectedAppsHint => 'فقط برنامه‌های انتخاب‌شده';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'برنامه‌های انتخاب‌شده  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn => 'کل ترافیک گوشی از VPN عبور می‌کند.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'پیشنهادی: در فهرست $region';
+  }
+
+  @override
+  String get modeProxy => 'پروکسی';
+
+  @override
+  String get connectionMode => 'حالت اتصال';
+
+  @override
+  String get modeProxyHint =>
+      'فقط برنامه‌هایی که برای پروکسی تنظیم شده‌اند از آن استفاده می‌کنند.';
+
+  @override
+  String get modeSystemProxyHint =>
+      'ویندوز و بیشتر برنامه‌ها از پروکسی عبور می‌کنند.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'مرورگرها و بیشتر برنامه‌ها از پروکسی عبور می‌کنند.';
+
+  @override
+  String get suggestedApps => 'برنامه‌های پیشنهادی';
+
+  @override
+  String get showSystemApps => 'نمایش برنامه‌های سیستمی';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count برنامه پیشنهادی انتخاب شد',
+      zero: 'برنامه‌های پیشنهادی از قبل انتخاب شده‌اند',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'خودکار';
+
+  @override
+  String get locationsSection => 'لوکیشن‌ها';
+
+  @override
+  String get dnsSummaryOk => 'DNS رمزنگاری‌شده کار می‌کند';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نام پیدا نشد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return 'از طریق $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'DNS شبکه شما برای $count نام آدرس فیلترینگ داد. این برنامه برای آن‌ها از آن استفاده نمی‌کند.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'پاسخ:';
+
+  @override
+  String get dnsNetworkAnswer => 'DNS شبکه:';
+
+  @override
+  String get dnsFiltered => 'فیلتر شده';
+
+  @override
+  String get rulesSyntaxTitle => 'هر خط یک قانون';
+
+  @override
+  String get ruleDomain => 'سایت و زیردامنه‌هایش';
+
+  @override
+  String get ruleFull => 'دقیقا همین نام';
+
+  @override
+  String get ruleKeyword => 'نام‌هایی که این کلمه را دارند';
+
+  @override
+  String get ruleGeosite => 'سایت‌های یک برچسب در فایل‌های Geo';
+
+  @override
+  String get ruleGeoip => 'آدرس‌های یک کشور در فایل‌های Geo';
+
+  @override
+  String get ruleIp => 'یک آدرس یا یک شبکه';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'فقط پروکسی';
+
+  @override
+  String get noNetwork =>
+      'اتصال اینترنت برقرار نیست. اینترنت موبایل یا Wi-Fi را روشن کنید.';
+
+  @override
+  String get blockAds => 'مسدود کردن تبلیغات';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'برنامه دیگری پروکسی سیستم را روی $address گذاشته و ترافیک از VPN نمی‌رود.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'برنامه دیگری پروکسی سیستم را خاموش کرده و ترافیک از VPN نمی‌رود.';
+
+  @override
+  String get setSystemProxyAgain => 'دوباره تنظیم کن';
+
+  @override
+  String get modeTun => 'حالت TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'کل ترافیک $os از VPN عبور می‌کند.';
+  }
+
+  @override
+  String get osWindows => 'ویندوز';
+
+  @override
+  String get osLinux => 'لینوکس';
+
+  @override
+  String get osMacos => 'مک';
+
+  @override
+  String get tunInstallWaiting => 'در انتظار اجازه برای نصب سرویس TUN…';
+
+  @override
+  String get tunInstallCancelled =>
+      'حالت TUN یک بار اجازه Administrator لازم دارد. این اجازه داده نشد و حالت عوض نشد.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'نصب سرویس TUN ممکن نشد: $error';
+  }
+
+  @override
+  String get tunStarting => 'در حال روشن کردن حالت TUN…';
+
+  @override
+  String get tunFailed => 'حالت TUN روشن نشد؛ دوباره تلاش می‌شود…';
+
+  @override
+  String get tunLost => 'حالت TUN ناگهان خاموش شد؛ دوباره تلاش می‌شود…';
+
+  @override
+  String get tunNotRunning => 'سرویس TUN اجرا نمی‌شود؛ دوباره تلاش می‌شود…';
+
+  @override
+  String get tunMissing => 'سرویس TUN نصب نیست.';
+
+  @override
+  String get tunOutdated =>
+      'سرویس TUN از این برنامه قدیمی‌تر است. برای استفاده از حالت TUN دوباره نصبش کنید.';
+
+  @override
+  String get tunAppOutdated =>
+      'سرویس TUN از این برنامه جدیدتر است. برای استفاده از حالت TUN برنامه را به‌روز کنید.';
+
+  @override
+  String get tunBusy => 'حالت TUN را نسخه دیگری از Salvia VPN استفاده می‌کند.';
+
+  @override
+  String get tunNoDriver =>
+      'درایور TUN سیستم در دسترس نیست. سیستم را ری‌استارت کنید و دوباره امتحان کنید.';
+
+  @override
+  String get tunInstall => 'نصب';
+
+  @override
+  String get tunInstallAgain => 'نصب دوباره';
+
+  @override
+  String get trayTunMode => 'حالت TUN (همه برنامه‌ها)';
+
+  @override
+  String get removeTunService => 'حذف سرویس TUN';
+
+  @override
+  String get removeTunServiceHint =>
+      'سرویس سیستمی که حالت TUN از آن استفاده می‌کند حذف می‌شود. با انتخاب دوباره حالت TUN، دوباره نصب می‌شود.';
+
+  @override
+  String get tunServiceRemoved => 'سرویس TUN حذف شد.';
+
+  @override
+  String get tunInstallPrompt => 'برای حالت TUN، سرویس Salvia VPN باید نصب شود.';
+
+  @override
+  String get tunRemovePrompt =>
+      'برای حذف حالت TUN، سرویس Salvia VPN باید حذف شود.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'حذف سرویس TUN ممکن نشد: $error';
+  }
+
+  @override
+  String get sectionTun => 'تنظیمات TUN';
+
+  @override
+  String get tunPrograms => 'برنامه‌های بدون VPN';
+
+  @override
+  String get tunProgramsHint =>
+      'مستقیم وصل می‌شوند، نه از موزیلا؛ فقط برای برنامه‌هایی که بدون VPN کار می‌کنند.';
+
+  @override
+  String get tunProgramsEmpty => 'هنوز برنامه‌ای اضافه نشده است.';
+
+  @override
+  String get addProgram => 'افزودن برنامه';
+
+  @override
+  String get programFiles => 'برنامه‌ها';
+
+  @override
+  String get tunProgramAll => 'همه ترافیک';
+
+  @override
+  String get tunProgramAllHint => 'کل برنامه مستقیم وصل می‌شود.';
+
+  @override
+  String get tunProgramUdp => 'فقط UDP';
+
+  @override
+  String get tunProgramUdpHint =>
+      'فقط ترافیک UDP آن مستقیم وصل می‌شود؛ بقیه از VPN عبور می‌کند.';
+
+  @override
+  String get udpNoticeSetting => 'اعلان مسدود شدن UDP';
+
+  @override
+  String udpNoticeBody(String program) {
+    return 'ترافیک UDP برنامه $program از VPN عبور نمی‌کند.';
+  }
+
+  @override
+  String get dontShowAgain => 'دیگر نشان نده';
+
+  @override
+  String get addRunningProgram => 'از برنامه‌های در حال اجرا';
+
+  @override
+  String get addProgramFile => 'انتخاب فایل…';
+
+  @override
+  String get addProgramName => 'نوشتن نام…';
+
+  @override
+  String get programNameHint =>
+      'نام فایل برنامه، مثل steam.exe؛ علامت * یعنی هر متنی (steam* یعنی همه برنامه‌های Steam).';
+
+  @override
+  String get runningProgramsEmpty => 'برنامه دیگری در حال اجرا نیست.';
+
+  @override
+  String get tabLog => 'لاگ';
+
+  @override
+  String get tabConnections => 'اتصال‌ها';
+
+  @override
+  String get connectionsEmpty => 'هنوز اتصالی نیست.';
+
+  @override
+  String connectionsOpen(int count) {
+    return 'باز: $count';
+  }
+
+  @override
+  String get connTime => 'زمان';
+
+  @override
+  String get connRoute => 'قانون';
+
+  @override
+  String get connDestination => 'مقصد';
+
+  @override
+  String get connInbound => 'ورودی';
+
+  @override
+  String get connProtocol => 'پروتکل';
+
+  @override
+  String get connColumns => 'ستون‌ها';
+
+  @override
+  String get connTraffic => 'حجم';
+
+  @override
+  String get connDuration => 'مدت';
+
+  @override
+  String get connRouteVpn => 'پروکسی';
+
+  @override
+  String get connRouteDirect => 'مستقیم';
+
+  @override
+  String get connRouteBlocked => 'مسدود';
+
+  @override
+  String get connRoutePort => 'پورت غیرمجاز';
+
+  @override
+  String get connRouteFailed => 'ناموفق';
+
+  @override
+  String get testRelay => 'تست سلامت رله';
+
+  @override
+  String get relayTestTitle => 'تست سلامت رله';
+
+  @override
+  String get relayTestHint =>
+      'فقط خود رله بررسی می‌شود؛ درخواستی به موزیلا یا اطلاعات حساب ارسال نمی‌شود.';
+
+  @override
+  String get relayTestPassed => 'رله آماده است';
+
+  @override
+  String get relayTestFailed => 'سلامت رله تایید نشد';
+
+  @override
+  String get relayTestCopy => 'کپی گزارش';
+
+  @override
+  String get relayTestInterrupted => 'تست پیش از دریافت نتیجه کامل متوقف شد.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'وقتی موزیلا در اینترنت شما مسدود شده باشد، اتصال از طریق WARP کلودفلر برقرار می‌شود.';
+
+  @override
+  String get warpUnavailable => 'WARP در این نسخه نیست.';
+
+  @override
+  String get warpServer => 'سرور WARP';
+
+  @override
+  String get warpSitesSee => 'کشوری که سایت‌ها می‌بینند';
+
+  @override
+  String get warpLog => 'لاگ WARP';
+
+  @override
+  String get warpHelped => 'با کمک WARP وصل شد';
+
+  @override
+  String get warpNetwork => 'اینترنت شما';
+
+  @override
+  String get warpTest => 'تست WARP';
+
+  @override
+  String get warpTesting => 'در حال تست…';
+
+  @override
+  String get warpTestFailed => 'کار نکرد';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'خروجی خود WARP';
+
+  @override
+  String get warpLogCopy => 'کپی لاگ';
+
+  @override
+  String get warpLogClear => 'پاک کردن لاگ';
+
+  @override
+  String get warpPath => 'مسیر اتصال';
+
+  @override
+  String get warpOnlyWarnTitle => 'فقط WARP روشن شود؟';
+
+  @override
+  String get warpOnlyWarn =>
+      'از موزیلا استفاده نمی‌شود و همه کانکشن‌ها از WARP می‌روند. مطمئن هستید؟';
+
+  @override
+  String get warpOnlyConfirm => 'روشن شود';
+
+  @override
+  String get failWarp => 'WARP در حال پیدا کردن راه اتصال است. لطفا صبر کنید.';
+
+  @override
+  String get upstreamProxyTest => 'تست';
+
+  @override
+  String get upstreamProxyWorks => 'پروکسی کار می‌کند';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'از این پروکسی جوابی نیامد. آدرس، پورت و نام کاربری و رمز را بررسی کنید.';
+
+  @override
+  String get warpMode => 'حالت WARP';
+
+  @override
+  String get warpModeAuto => 'خودکار';
+
+  @override
+  String get warpModeAutoHint =>
+      'اول مستقیم به موزیلا وصل می‌شود؛ اگر نشد، از WARP.';
+
+  @override
+  String get warpModeAlways => 'همیشه از WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'اتصال به موزیلا همیشه از WARP می‌گذرد.';
+
+  @override
+  String get warpModeOnly => 'فقط WARP';
+
+  @override
+  String get warpModeOnlyHint => 'موزیلا کنار می‌رود و همه چیز از WARP می‌رود.';
+
+  @override
+  String get warpModeOff => 'خاموش';
+
+  @override
+  String get warpModeOffHint => 'از WARP استفاده نمی‌شود.';
+
+  @override
+  String get failWarpGaveUp => 'WARP وصل نشد. دوباره امتحان کنید.';
+
+  @override
+  String get resetSettings => 'تنظیم مجدد به حالت پیش‌فرض';
+
+  @override
+  String get resetSettingsText =>
+      'آیا مطمئن هستید که می‌خواهید به تنظیمات پیش‌فرض برگردید؟';
+
+  @override
+  String get reset => 'تنظیم مجدد';
+
+  @override
+  String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
+}
