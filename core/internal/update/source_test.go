@@ -58,8 +58,7 @@ func TestManifestDownloadUsesExactURLsAndSurvivesRestart(t *testing.T) {
 		t.Fatalf("package: %q %v", pkg, err)
 	}
 	unpacked := t.TempDir()
-	if err := thePackage.
-unpack(pkg, unpacked); err != nil {
+	if err := thePackage.unpack(pkg, unpacked); err != nil {
 		t.Fatal(err)
 	}
 	if read(t, filepath.Join(unpacked, thePackage.app)) != "app 1.2.3" {
@@ -114,8 +113,7 @@ func TestFixedPackageNeedsASignedMatchingVersion(t *testing.T) {
 			s := waitState(t, m)
 			valid := mode == "matching" || mode == "legacy alias"
 			if (s.State == StateReady) != valid {
-				t.Fatalf("%s: %+v", mod
-e, s)
+				t.Fatalf("%s: %+v", mode, s)
 			}
 			if !valid {
 				if _, err := os.Stat(m.versionDir(r.version)); !os.IsNotExist(err) {
