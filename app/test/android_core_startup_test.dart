@@ -52,7 +52,8 @@ void main() {
     },
   );
 
-  test('surfaces a native startup failure instead of waiting for the API', () {
+  test('surfaces a native 
+startup failure instead of waiting for the API', () {
     messenger.setMockMethodCallHandler(channel, (call) async {
       return switch (call.method) {
         'isRunning' => false,

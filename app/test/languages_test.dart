@@ -48,7 +48,8 @@ void main() {
       fa.reasonSignInRequired,
     );
     expect(
-      accountReason(fa, account('signin_failed', 'failed', 'bad password'), 95),
+      accountReason(fa, account('signin_failed', 'failed', 'bad passwo
+rd'), 95),
       fa.reasonSignInRequired,
     );
     // A reason this app does not know: the core's words.

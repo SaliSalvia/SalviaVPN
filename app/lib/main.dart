@@ -36,7 +36,7 @@ Future<void> main(List<String> args) async {
     },
     retryStoppedCore: () async => process.retryNow(),
     // The TUN mode's service, beside the core.
-    tunService: Platform.isWindows || Platform.isLinux
+    tunService: Platform.isWindows || Platform.isLinux || Platform.isMacOS
         ? TunService.besideCore(process.executable)
         : null,
   )..start();
@@ -49,8 +49,9 @@ Future<void> main(List<String> args) async {
   final navigatorKey = GlobalKey<NavigatorState>();
   // Before the desktop's: a version installed at the start goes first.
   Updates.start(core, settings, args: args);
-  if (Platform.isWindows || Platform.isLinux) {
-    DesktopIntegration(
+  if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
+   
+ DesktopIntegration(
       core: core,
       settings: settings,
       process: process,

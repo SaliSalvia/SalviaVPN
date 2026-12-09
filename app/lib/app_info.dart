@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,7 +15,7 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 
 /// The GitHub repository, "owner/name", for the source link and the update
 /// check.
-const githubRepo = 'SaliSalvia/SalviaVPN';
+const githubRepo = 'salvialife/salvia-vpn-client';
 
 /// The update manifest and its mirror. A build may name others
 /// (--dart-define=UPDATE_MANIFEST_URL=..., UPDATE_MANIFEST_MIRROR=...) to
@@ -22,13 +23,11 @@ const githubRepo = 'SaliSalvia/SalviaVPN';
 /// the one every installed app reads.
 const updateManifestUrl = String.fromEnvironment(
   'UPDATE_MANIFEST_URL',
-  defaultValue:
-      'https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/.github/updates.json',
+  defaultValue: 'https://raw.githubusercontent.com/salvia-org/update-manifests/main/salvia-vpn-client/updates.json',
 );
 const updateManifestMirror = String.fromEnvironment(
   'UPDATE_MANIFEST_MIRROR',
-  defaultValue:
-      'https://cdn.jsdelivr.net/gh/salisalvia/salviavpn@main/.github/updates.json',
+  defaultValue: 'https://cdn.jsdelivr.net/gh/salvia-org/update-manifests@main/salvia-vpn-client/updates.json',
 );
 
 /// A release server used instead of GitHub, to try updates with a local
@@ -37,7 +36,7 @@ const updateManifestMirror = String.fromEnvironment(
 /// files, which the core downloads from it too (core/internal/update,
 /// ServerEnv).
 String get updateServer =>
-    (Platform.environment['SALVIA_VPN_UPDATE_SERVER'] ?? '').replaceFirst(
+    (Platform.environment['ARMAN_VPN_UPDATE_SERVER'] ?? '').replaceFirst(
       RegExp(r'/+$'),
       '',
     );
@@ -47,12 +46,14 @@ String get updateServer =>
 String linuxName(String platformVersion) =>
     'Linux-${platformVersion.contains('arm64') ? 'arm64' : 'amd64'}.tar.gz';
 
-/// The name part of the release file that [os]'s app installs or downloads
-/// (`SalviaVPN-<version>-<part>`); a release that has it was built for
+/// The name part of the release file that [os]'s app installs or download
+s
+/// (`Salvia-VPN-<version>-<part>`); a release that has it was built for
 /// [os]. null for another system.
 String? releaseFilePart(String os) => switch (os) {
   'windows' => 'Windows-x64.zip',
   'linux' => linuxName(Platform.version),
+  'macos' => 'macOS.tar.gz',
   'android' => 'Android-universal.apk',
   _ => null,
 };
@@ -87,9 +88,13 @@ Future<Release?> checkForUpdate({
     ..connectionTimeout = const Duration(seconds: 15)
     ..findProxy = (_) =>
         proxy == null || srv.isNotEmpty ? 'DIRECT' : 'PROXY $proxy; DIRECT';
+  // A manifest that could not be fetched for want of a network, kept so
+  // that a failed check says so instead of only "unavailable".
+  final offline = <Exception>[];
   try {
     final system = os ?? Platform.operatingSystem;
-    var metadata = await _updateMetadata(
+    var 
+metadata = await _updateMetadata(
       client,
       manifestUrl ?? (srv.isEmpty ? updateManifestUrl : '$srv/$updatesFile'),
       system,
@@ -97,6 +102,7 @@ Future<Release?> checkForUpdate({
       repo,
       check,
       current,
+      offline,
     );
     final mirror =
         updatesMirror ??
@@ -110,10 +116,12 @@ Future<Release?> checkForUpdate({
         repo,
         check,
         current,
+        offline,
       );
     }
     if (metadata == null) {
       if (system == 'android') {
+        if (offline.isNotEmpty) throw offline.last;
         throw const HttpException('Android update metadata is unavailable');
       }
       return await _latestRelease(client, srv, repo, current, system);
@@ -136,7 +144,7 @@ Future<Release?> checkForUpdate({
         ? 'https://github.com/$repo/releases'
         : '$srv/releases';
     final part = releaseFilePart(system);
-    final file = part == null ? 'SHA256SUMS.txt' : 'SalviaVPN-$wanted-$part';
+    final file = part == null ? 'SHA256SUMS.txt' : 'Salvia-VPN-$wanted-$part';
     if (!await _published(client, '$releases/download/v$wanted/$file')) {
       throw HttpException('version $wanted is not published yet');
     }
@@ -148,7 +156,8 @@ Future<Release?> checkForUpdate({
 
 /// [os]'s version in [updates], the decoded [updatesFile]:
 /// "major.minor.patch", else null.
-String? versionFor(Object? updates, String os) {
+String? versionFor(Object? updates, String os) 
+{
   final v = updates is Map<String, Object?> ? updates[os] : null;
   return v is String && RegExp(r'^\d+\.\d+\.\d+$').hasMatch(v) ? v : null;
 }
@@ -163,6 +172,7 @@ Future<({Release release, List<Announcement> announcements})?> _updateMetadata(
   String repo,
   UpdateCheck check,
   String current,
+  List<Exception> offline,
 ) async {
   try {
     final (status, body) = await _get(client, url);
@@ -196,10 +206,19 @@ Future<({Release release, List<Announcement> announcements})?> _updateMetadata(
       release: Release(version, '$base/releases/tag/v$version'),
       announcements: <Announcement>[],
     );
+  } on Exception catch (e) {
+    if (isNetworkError(e)) offline.add(e);
+    return null;
   } catch (_) {
     return null;
   }
 }
+
+/// Whether [e] is a missing network rather than a bad answer: no
+/// connection, a timeout, or a refused handshake.
+bool isNetworkError(Object e) =>
+    e is SocketException || e is TimeoutException || e is TlsException;
+
 
 /// The latest release on GitHub (GitHub's API), when newer than [current].
 Future<Release?> _latestRelease(
@@ -250,12 +269,14 @@ Future<Release?> _latestRelease(
           arch: 'Android-$arch.apk',
       },
       'linux' => {'amd64': 'Linux-amd64.tar.gz', 'arm64': 'Linux-arm64.tar.gz'},
+      'macos' => {'archive': 'macOS.tar.gz', 'installer': 'macOS.dmg'},
       _ => <String, String>{},
     };
     final downloads = <String, Object?>{};
     for (final entry in parts.entries) {
-      final fixed = 'SalviaVPN-${entry.value}';
-      final versioned = 'SalviaVPN-$version-${entry.value}';
+      final fixed = 'Salvia-VPN-${entry.value}';
+      final
+ versioned = 'Salvia-VPN-$version-${entry.value}';
       final file = assets.containsKey(fixed) ? fixed : versioned;
       if (assets.containsKey(file)) {
         downloads[entry.key] = {'file': file, 'url': assets[file]};
@@ -312,7 +333,8 @@ Future<(int, String)> _get(
     ..set(HttpHeaders.acceptHeader, accept)
     ..set(HttpHeaders.userAgentHeader, 'salvia-vpn/$appVersion');
   final res = await req.close().timeout(const Duration(seconds: 20));
-  final bytes = BytesBuilder(copy: false);
+  final bytes = B
+ytesBuilder(copy: false);
   await for (final chunk in res.timeout(const Duration(seconds: 20))) {
     if (bytes.length + chunk.length > 512 * 1024) {
       throw const FormatException('Update metadata is too large');

@@ -63,7 +63,8 @@ class Release {
     if (downloads.isEmpty) return null;
     final key = archiveKey(
       os ?? Platform.operatingSystem,
-      platformVersion ?? Platform.version,
+      platformVersion ?? Platform.
+version,
     );
     final asset = downloads[key];
     if (asset == null) {
@@ -79,6 +80,7 @@ class Release {
 
 String archiveKey(String os, String platformVersion) => switch (os) {
   'windows' => 'archive-x64',
+  'macos' => 'archive',
   'linux' => platformVersion.contains('arm64') ? 'arm64' : 'amd64',
   'android' => 'universal',
   _ => '',
@@ -126,7 +128,8 @@ String? _manifestFileUrl(Object? url, Object? file, Object? base) {
       .toString();
 }
 
-/// Resolve the public compact manifest into the same complete record used
+/// Resolve the public c
+ompact manifest into the same complete record used
 /// by the cache and the core's update API. The core receives exact URLs;
 /// it does not need to interpret the public manifest again.
 Release? _manifestRelease(Object? value, Map<String, Object?>? releases) {
@@ -180,7 +183,8 @@ Release? releaseFromJson(Object? value) {
       (value['mandatory'] != null && value['mandatory'] is! bool)) {
     return null;
   }
-  final assets = value['downloads'];
+  final assets = value['downloads'
+];
   final downloads = <String, ReleaseDownload>{};
   if (assets != null) {
     if (assets is! Map<String, Object?> ||
@@ -238,7 +242,8 @@ Release? releaseForCheck(
     return null;
   }
   // A manual check must not hide a required stable update when the
-  // user has not installed that version yet.
+  // user has not installed that vers
+ion yet.
   return stable.mandatory && newerVersion(stable.version, current)
       ? releaseFromJson({...latest.toJson(), 'mandatory': true})
       : latest;

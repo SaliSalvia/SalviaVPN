@@ -36,7 +36,8 @@ with `core/salvia-vpn-core`, and `linux/runner/desktop_bridge.cc` is the
 native side of the same channel.
 
 - The tray icon is an AppIndicator, loaded at run time
-  (`libayatana-appindicator3` or `libappindicator3`); without it the app
+  (`libayatana-appindicator3` or `libappindicator3`); without i
+t the app
   still runs, and minimizing to the tray minimizes the window instead. An
   AppIndicator has only a menu: its first entry (Open) also answers a middle
   click.
@@ -74,7 +75,8 @@ can write to. A new version replaces the app where it is, keeping
 old one. On macOS the
 data is in `~/Library/Application Support/SalviaVPN`, on Linux in
 `~/.local/share/salvia-vpn`; a file named `portable` next to the app keeps
-it in `user-data` beside it there too.
+it in `user-data` besid
+e it there too.
 
 Arguments: `--data-dir=<path>` (overrides the above) and `--core=<path>`
 (default: `salvia-vpn-core.exe` next to the app).
@@ -110,7 +112,8 @@ Arguments: `--data-dir=<path>` (overrides the above) and `--core=<path>`
 ## Android
 
 The core runs in the app's process: `core/mobile` built by gomobile into
-`android/app/libs/core.aar` (not in Git; see `core/doc/DEVELOPMENT.md`),
+`android/app/libs/core.aar` (not in Git; see `co
+re/doc/DEVELOPMENT.md`),
 started by a foreground service (`CoreService.kt`) with a lasting
 notification whose Stop action ends the service and the app. Its data is in
 the app's private storage (`files/core`). The UI talks to it through the
@@ -136,9 +139,11 @@ an app sees a refusal as a reset just after it connected; refused UDP is
 dropped without a word, so an app's QUIC falls back to TCP after a moment.
 Settings, Routing, "Apps and the VPN" chooses which apps use it: all but
 the checked ones, or only the checked ones. In the first mode the apps
-on the routing region's list (hiddify/Android-GFW-Apps, GPL-3.0, so the
-core downloads it with the routing lists rather than the app shipping it)
-are left out too unless unchecked. The service follows Android's default
+on the routing region's list (salvia-org/android-direct-apps, kept by hand
+there with each app's names, category, and stores; GPL
+-3.0, so the core
+downloads it with the routing lists rather than the app shipping it; Iran
+and Russia have one) are left out too unless unchecked. The service follows Android's default
 network (ConnectivityManager) and tells the core (`mobile.NetworkChanged`),
 which reconnects to Mozilla at once on a new network. When
 the proxy is shared with the LAN the home page shows the address other
@@ -168,7 +173,8 @@ there with 404), for example `JAVA_TOOL_OPTIONS="-Dhttps.proxyHost=127.0.0.1
 English (bundled Inter UI font), Persian (right to left, Vazirmatn font under the SIL Open Font
 License, `assets/fonts/OFL.txt`, dates in the Solar Hijri calendar),
 Chinese, and Russian. Strings are in
-`lib/l10n/app_*.arb`; `flutter gen-l10n` (or any build) generates
+`lib/l10n/app_*.arb`; `flutter gen-l10n` (or any build) gene
+rates
 `lib/l10n/app_localizations*.dart`.
 
 Persian is written without hamza or tanween marks, as it is in everyday use:
@@ -188,29 +194,26 @@ See [Routing](../core/doc/CONFIGURATION.md#routing) for the selection rules.
 
 ## Icons
 
-The app icon source is `tool/app_icon.png`: the supplied transparent chip,
-orbit, and wordmark. The Android Quick Settings source is
-`tool/quick_settings_icon.png`, cropped to a monochrome shield mark for the
-small tile. Run `python tool/app_icons.py` (Pillow) to write both Android
-launcher variants and the Quick Settings icon, the Android TV banner, the
-Windows `app_icon.ico`, the Linux `app_icon.png`, the app's own
-`assets/logo.png`, the web dashboard's `icon.png`, and the core's
-`appicon.ico` (its executable). The same script draws the tray icons, which
-show connection state and are not made from the app icon artwork (16 px
-cannot show it): the shield in white on a dark tile with a dot in the
-state's color, for the app's tray (`assets/tray`) and the core's
-(`core/internal/desktop/tray`). The documentation logo in
-`docs/images/logo.png` remains separate.
+Every icon of the program comes from `tool/app_icon.png` (the fox shield,
+1024 px, transparent): `python tool/app_icons.py` (Pillow) writes the
+Android launcher icon (adaptive, over a blue gradient, and the older PNG),
+the Windows `app_icon.ico`, the web dashboard's `icon.png`, and the core's
+`appicon.ico` (its executable). The same script draws
+the tray icons, which show the connection state and are not made from the
+art (16 px cannot show it): a disk in the state's color with the logo's
+shield in white, for the app's tray (`assets/tray`) and the core's
+(`core/internal/desktop/tray`).
 
 ## Development
 
 - Build a release folder with the core: `scripts\build-windows.ps1` from
-  the repository root (output in `dist\SalviaVPN-<version>\`); on Linux,
-  `scripts/build-linux.sh` (output in `dist/SalviaVPN-<version>-Linux-<amd64|arm64>.tar.gz`);
-  on macOS, `scripts/build-macos.sh` (output in `dist/SalviaVPN-<version>-macOS.dmg`).
+  the repository root (output in `dist\Salvia-VPN-<version>\`); on Linux,
+  `scripts/build-linux.sh` (output in `dist/Salvia-VPN-<version>-Linux-<amd64|arm64>.tar.gz`);
+  on macOS, `scripts/build-macos.sh` (output in `dist/Salvia-VPN-<version>-macOS.dmg`).
 - Work on the UI without a real core or accounts:
 
-  ```
+  `
+``
   dart run tool/fake_core.dart <data-dir> [port]
   flutter run -d windows --dart-entrypoint-args=--data-dir=<data-dir>
   ```

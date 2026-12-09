@@ -52,7 +52,8 @@ void main() {
 
   test('Wi-Fi without a network country uses the SIM country', () async {
     countries = {'network_country': '', 'sim_country': 'cn'};
-    final settings = AppSettings()..firstRun = true;
+    final settings = AppSettings()..firstRun = tr
+ue;
     await AndroidCore.prepareFirstRunRouting(settings, systemCountry: 'US');
     expect(settings.firstRunRegion, 'cn');
     expect(settings.language, isEmpty);
