@@ -54,8 +54,7 @@ func exchangeSessionWithOAuthCode(ctx context.Context, hawkID string, hawkKey []
 	if resp.StatusCode == http.StatusNotAcceptable {
 		// The original token request and this alternate grant share recovery.
 		logx.Info("OAuth authorization returned HTTP 406")
-		return nil
-, nil
+		return nil, nil
 	}
 	if resp.StatusCode != http.StatusOK {
 		return nil, oauthCodeError(resp, "OAuth authorization")
@@ -109,8 +108,7 @@ func newOAuthJSONRequest(ctx context.Context, target string, body []byte) (*http
 	req.Header.Set("Sec-Fetch-Mode", "no-cors")
 	req.Header.Set("Sec-Fetch-Site", "none")
 	req.Header.Set("Priority", "u=4")
-	r
-eturn req, nil
+	return req, nil
 }
 
 // OAuth errors may include the code or verifier. Retain the errno for

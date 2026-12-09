@@ -51,8 +51,7 @@ const (
 	// email was typed in another letter case than the account's, which the
 	// password's key stretching depends on. The error names the account's
 	// own spelling.
-	
-fxaErrnoIncorrectEmailCase = 120
+	fxaErrnoIncorrectEmailCase = 120
 )
 
 type LoginResponse struct {
@@ -113,8 +112,7 @@ func (e *fxaAPIError) Is(target error) bool {
 	return false
 }
 
-func newFxaAPIE
-rror(status int, body []byte) *fxaAPIError {
+func newFxaAPIError(status int, body []byte) *fxaAPIError {
 	var parsed struct {
 		Errno int    `json:"errno"`
 		Email string `json:"email"`
@@ -166,8 +164,7 @@ func (b *fxaResponseBody) Close() error {
 }
 
 // on406 can try an alternate request when the original returns 406. It
-// receives th
-e number of completed challenge solves. A nil response and
+// receives the number of completed challenge solves. A nil response and
 // error leave the original challenge path available.
 func fxaDoWith406Fallback(ctx context.Context, newRequest func() (*http.Request, error), on406 func(context.Context, int) (*http.Response, error)) (response *http.Response, err error) {
 	requestCtx := ctx
@@ -224,8 +221,7 @@ func fxaDoWith406Fallback(ctx context.Context, newRequest func() (*http.Request,
 			return nil, fmt.Errorf("%w: still HTTP 406 after %d solved challenges", ErrChallengeBlocked, solved)
 		}
 
-		logx.Info("the account server answered HTTP 406 (Fastly's bot check); solving its ch
-allenge attempt=%d", solved+1)
+		logx.Info("the account server answered HTTP 406 (Fastly's bot check); solving its challenge attempt=%d", solved+1)
 		if err := solveFastlyChallenge(requestCtx); err != nil {
 			if requestCtx.Err() != nil {
 				return nil, requestCtx.Err()
@@ -275,8 +271,7 @@ func fxaLoginAttempt(ctx context.Context, email, originalEmail, password, verifi
 
 	body := map[string]string{
 		"email":  email,
-		"au
-thPW": hex.EncodeToString(authPW),
+		"authPW": hex.EncodeToString(authPW),
 	}
 	if originalEmail != "" {
 		body["originalLoginEmail"] = originalEmail
@@ -337,8 +332,7 @@ func fxaVerifySession(ctx context.Context, sessionToken, code string) error {
 		}
 		req, err := http.NewRequestWithContext(ctx, http.MethodPost, verifyURL, strings.NewReader(string(bodyJSON)))
 		if err != nil {
-			retu
-rn nil, fmt.Errorf("creating verify code request: %w", err)
+			return nil, fmt.Errorf("creating verify code request: %w", err)
 		}
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Authorization", authHeader)
@@ -393,8 +387,7 @@ func SessionVerified(ctx context.Context, sessionToken string) (bool, error) {
 		Verified *bool `json:"verified"`
 	}
 	if err := json.Unmarshal(data, &status); err != nil || status.Verified == nil {
-		return false, errors.New("unexpected sessio
-n status response")
+		return false, errors.New("unexpected session status response")
 	}
 	return *status.Verified, nil
 }
@@ -451,8 +444,7 @@ func fxaOAuthToken(ctx context.Context, sessionToken string, sendHTTP2 func(*htt
 
 	tokenURL := fxaAuthServer + "/oauth/token"
 
-	newRequest := func(ctx context.Co
-ntext) (*http.Request, error) {
+	newRequest := func(ctx context.Context) (*http.Request, error) {
 		authHeader, err := hawkHeader("POST", tokenURL, hawkID, hawkKey, string(bodyJSON))
 		if err != nil {
 			return nil, fmt.Errorf("generating hawk header: %w", err)
@@ -509,8 +501,7 @@ func tryOAuthTokenHTTP2(ctx context.Context, newRequest func(context.Context) (*
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		if !errors.Is(err, controlplane.ErrD
-irectHTTP2Unavailable) {
+		if !errors.Is(err, controlplane.ErrDirectHTTP2Unavailable) {
 			logx.Info("direct OAuth HTTP/2 retry ended without an HTTP response")
 		}
 		return nil, nil
@@ -575,8 +566,7 @@ func requestOAuthRefresh(ctx context.Context, newRequest func(string) (*http.Req
 	}
 	return fxaDoWith406Fallback(ctx, func() (*http.Request, error) {
 		return newRequest(primary)
-	}, func(ctx context.Context, sol
-ved int) (*http.Response, error) {
+	}, func(ctx context.Context, solved int) (*http.Response, error) {
 		if solved != 0 {
 			return nil, nil
 		}

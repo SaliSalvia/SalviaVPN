@@ -57,7 +57,6 @@ func TestChallengeCookiesReachAlternateOAuthWithoutOtherHosts(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		response.Bod
-y.Close()
+		response.Body.Close()
 	}
 }

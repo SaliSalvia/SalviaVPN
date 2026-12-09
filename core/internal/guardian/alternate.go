@@ -48,8 +48,7 @@ func newFragmentClients() map[string]*http.Client {
 // another address. Anything less would hand Guardian a connection no
 // Firefox ever makes, which is the one thing this route cannot afford.
 func alternateTransport() *http.Transport {
-	t := controlplane.QuickTransportTo(
-3*time.Second, hellosplit.Off, evasion.GuardianAlternateAddress())
+	t := controlplane.QuickTransportTo(3*time.Second, hellosplit.Off, evasion.GuardianAlternateAddress())
 	t.ResponseHeaderTimeout = 8 * time.Second
 	t.IdleConnTimeout = 30 * time.Second
 	return t
@@ -104,8 +103,7 @@ func doTokenRoutes(req *http.Request, relay tokenAttempt) (*http.Response, error
 	return tryTokenRoutes(req, routes, tokenRoutesCache.Load(), network)
 }
 
-func tryTokenRoutes(req *http.Requ
-est, routes []tokenAttempt, cache *tokenRouteCache, network string) (*http.Response, error) {
+func tryTokenRoutes(req *http.Request, routes []tokenAttempt, cache *tokenRouteCache, network string) (*http.Response, error) {
 	personalRelay := routes[len(routes)-1].name == "personal-relay"
 	var preferred savedTokenRoute
 	if cache != nil && network != "" {
@@ -157,8 +155,7 @@ est, routes []tokenAttempt, cache *tokenRouteCache, network string) (*http.Respo
 			}
 			// Which way the request got through: when the direct route
 			// answers after others failed, a log that says nothing leaves
-			// the 
-reader to guess what carried it. The same way as the last
+			// the reader to guess what carried it. The same way as the last
 			// time, again and again (every pass renewal), says nothing new.
 			logRouteReached(route.name, evasion.Name(), strings.Join(outcomes, " "))
 			if directResp != nil {
@@ -225,8 +222,7 @@ func (b *preferredRelayBody) Close() error {
 	return b.ReadCloser.Close()
 }
 
-// dialTimedOut reports a connection that was n
-ever established: the address
+// dialTimedOut reports a connection that was never established: the address
 // took the packets and answered nothing. Anything the hello carries is
 // irrelevant to it.
 func dialTimedOut(err error) bool {
