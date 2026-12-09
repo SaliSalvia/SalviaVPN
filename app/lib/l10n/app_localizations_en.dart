@@ -100,8 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get justNow => 'just now';
 
   @override
-  S
-tring minutesAgo(int n) {
+  String minutesAgo(int n) {
     return '$n min ago';
   }
 
@@ -192,7 +191,6 @@ tring minutesAgo(int n) {
   String get moveUp => 'Move up';
 
   @override
-
   String get moveDown => 'Move down';
 
   @override
@@ -276,8 +274,7 @@ tring minutesAgo(int n) {
 
   @override
   String removeBody(String name) {
-    return '$name and its saved sign-in will be removed from this
- computer. You can add it again later.';
+    return '$name and its saved sign-in will be removed from this computer. You can add it again later.';
   }
 
   @override
@@ -370,8 +367,7 @@ tring minutesAgo(int n) {
     return 'Open the confirmation link Mozilla emailed to $email. This continues by itself.';
   }
 
-  @over
-ride
+  @override
   String get signInFailed => 'The account was not added.';
 
   @override
@@ -437,8 +433,7 @@ ride
   @override
   String get cantReachCore => 'Can\'t reach the core';
 
-  @overr
-ide
+  @override
   String get startingCore => 'Starting the core…';
 
   @override
@@ -538,8 +533,7 @@ ide
   String get regionTr => 'Turkey';
 
   @override
-  String get regionId => 'I
-ndonesia';
+  String get regionId => 'Indonesia';
 
   @override
   String get regionBr => 'Brazil';
@@ -635,7 +629,6 @@ ndonesia';
   String get appPort => 'App port';
 
   @override
-
   String get welcomeTitle => 'Welcome';
 
   @override
@@ -720,8 +713,7 @@ ndonesia';
   String get dataUsage => 'Data usage';
 
   @override
-  Str
-ing get usageToday => 'Today';
+  String get usageToday => 'Today';
 
   @override
   String get usageYesterday => 'Yesterday';
@@ -827,8 +819,7 @@ ing get usageToday => 'Today';
   String get switchThreshold => 'Switch account at';
 
   @override
-  String
- get switchThresholdHint =>
+  String get switchThresholdHint =>
       'The next account takes over when this share of the quota is used.';
 
   @override
@@ -916,8 +907,7 @@ ing get usageToday => 'Today';
   String get ipVersion => 'IP version';
 
   @override
-  String get ipVersionAuto => 'Auto (IPv4, then IPv6)
-';
+  String get ipVersionAuto => 'Auto (IPv4, then IPv6)';
 
   @override
   String get ipVersionDual => 'Both at once (dual-stack)';
@@ -1000,8 +990,7 @@ ing get usageToday => 'Today';
   String get destinationHint => 'A name, an address, or a URL';
 
   @override
-  String g
-et check => 'Check';
+  String get check => 'Check';
 
   @override
   String get routeDirect => 'Goes directly';
@@ -1083,7 +1072,6 @@ et check => 'Check';
   @override
   String get apiRelayHint =>
       'Your own Cloudflare Worker, or relay.php on your own host.\nUsed only when Mozilla doesn\'t answer directly: the sign-in, accounts, and server list go through it, not the VPN traffic.';
-
 
   @override
   String get upstreamProxy => 'Upstream proxy';
@@ -1170,7 +1158,6 @@ et check => 'Check';
   String get totalTraffic => 'Total traffic';
 
   @override
-
   String get verboseLogs => 'Detailed logs';
 
   @override
@@ -1261,8 +1248,7 @@ et check => 'Check';
   }
 
   @override
-  String updat
-eFailed(String version) {
+  String updateFailed(String version) {
     return 'Couldn\'t update to version $version.';
   }
 
@@ -1357,8 +1343,7 @@ eFailed(String version) {
   String get bypassApps => 'Per-app proxy';
 
   @override
-  S
-tring get appClipboardImport => 'Import from Clipboard';
+  String get appClipboardImport => 'Import from Clipboard';
 
   @override
   String get appClipboardExport => 'Export to Clipboard';
@@ -1433,8 +1418,7 @@ tring get appClipboardImport => 'Import from Clipboard';
       'This country isn\'t open to your account. Choose another country.';
 
   @override
-  String get useRecommendedLocati
-on => 'Use the recommended location';
+  String get useRecommendedLocation => 'Use the recommended location';
 
   @override
   String exitMismatch(String exit, String chosen) {
@@ -1461,6 +1445,539 @@ on => 'Use the recommended location';
       'Mozilla\'s service has a temporary problem. The app tries again by itself.';
 
   @override
-  String ge
+  String get failNoAccount => 'No account is ready. Open the Accounts page.';
 
-... [Content truncated]
+  @override
+  String get failTestSite =>
+      'Connected to the server, but sites don\'t open. Try another country.';
+
+  @override
+  String get failOther => 'Couldn\'t connect. Try again.';
+
+  @override
+  String get failNoInternet => 'No internet. Check Wi-Fi or mobile data.';
+
+  @override
+  String get waitingForNetwork => 'Waiting for an internet connection…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return 'The proxy couldn\'t start on port $port. Choose another port.';
+  }
+
+  @override
+  String get connectionSettings => 'Connection settings';
+
+  @override
+  String get appModeExclude => 'Bypass selected apps';
+
+  @override
+  String get appModeInclude => 'Proxy selected apps';
+
+  @override
+  String get appModeExcludeHint =>
+      'Selected apps connect directly, not through the VPN: for example banking apps that refuse foreign addresses.';
+
+  @override
+  String get appModeIncludeHint =>
+      'Only the selected apps go through the VPN; the others connect directly.';
+
+  @override
+  String get modeAllApps => 'All apps';
+
+  @override
+  String get modeAllAppsHint => 'All apps go through the VPN';
+
+  @override
+  String get modeSelectedApps => 'Selected apps';
+
+  @override
+  String get modeSelectedAppsHint => 'Only the selected apps';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Selected apps  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'All of the phone\'s traffic goes through the VPN.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'Suggested: on the $region list';
+  }
+
+  @override
+  String get modeProxy => 'Proxy';
+
+  @override
+  String get connectionMode => 'Connection mode';
+
+  @override
+  String get modeProxyHint =>
+      'Only apps set up to use the proxy go through it.';
+
+  @override
+  String get modeSystemProxyHint =>
+      'Windows and most apps go through the proxy.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'Browsers and most apps go through the proxy.';
+
+  @override
+  String get suggestedApps => 'Suggested apps';
+
+  @override
+  String get showSystemApps => 'Show system apps';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suggested apps selected',
+      one: '1 suggested app selected',
+      zero: 'The suggested apps are already selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'Automatic';
+
+  @override
+  String get locationsSection => 'Locations';
+
+  @override
+  String get dnsSummaryOk => 'Encrypted DNS works';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count names did not resolve',
+      one: '1 name did not resolve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return 'via $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Your network\'s DNS answered $count names with a filtering address. This app does not use it for them.',
+      one: 'Your network\'s DNS answered 1 name with a filtering address. This app does not use it for them.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'Answer:';
+
+  @override
+  String get dnsNetworkAnswer => 'Network DNS:';
+
+  @override
+  String get dnsFiltered => 'filtered';
+
+  @override
+  String get rulesSyntaxTitle => 'One rule per line';
+
+  @override
+  String get ruleDomain => 'The site and its subdomains';
+
+  @override
+  String get ruleFull => 'Exactly this name';
+
+  @override
+  String get ruleKeyword => 'Names that contain the word';
+
+  @override
+  String get ruleGeosite => 'Sites of a tag in the geo files';
+
+  @override
+  String get ruleGeoip => 'Addresses of a country in the geo files';
+
+  @override
+  String get ruleIp => 'An address or a network';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'Proxy only';
+
+  @override
+  String get noNetwork =>
+      'No internet connection. Turn on Wi-Fi or mobile data.';
+
+  @override
+  String get blockAds => 'Block ads';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'Another program set the system proxy to $address, so traffic doesn\'t go through the VPN.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'Another program turned the system proxy off, so traffic doesn\'t go through the VPN.';
+
+  @override
+  String get setSystemProxyAgain => 'Set it again';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'All $os traffic goes through the VPN.';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting =>
+      'Waiting for permission to install the TUN service…';
+
+  @override
+  String get tunInstallCancelled =>
+      'TUN mode needs administrator permission once. It wasn\'t given, so the mode didn\'t change.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'Couldn\'t install the TUN service: $error';
+  }
+
+  @override
+  String get tunStarting => 'Starting TUN mode…';
+
+  @override
+  String get tunFailed => 'TUN mode couldn\'t start. Trying again…';
+
+  @override
+  String get tunLost => 'TUN mode stopped unexpectedly. Trying again…';
+
+  @override
+  String get tunNotRunning => 'The TUN service isn\'t running. Trying again…';
+
+  @override
+  String get tunMissing => 'The TUN service isn\'t installed.';
+
+  @override
+  String get tunOutdated =>
+      'The TUN service is older than this app. Install it again to use TUN mode.';
+
+  @override
+  String get tunAppOutdated =>
+      'The TUN service is newer than this app. Update the app to use TUN mode.';
+
+  @override
+  String get tunBusy => 'Another copy of SalviaVPN is using TUN mode.';
+
+  @override
+  String get tunNoDriver =>
+      'The system\'s TUN driver isn\'t available. Restart the computer and try again.';
+
+  @override
+  String get tunInstall => 'Install';
+
+  @override
+  String get tunInstallAgain => 'Install again';
+
+  @override
+  String get trayTunMode => 'TUN mode (all apps)';
+
+  @override
+  String get removeTunService => 'Remove the TUN service';
+
+  @override
+  String get removeTunServiceHint =>
+      'Removes the system service that TUN mode uses. Choosing TUN again installs it again.';
+
+  @override
+  String get tunServiceRemoved => 'The TUN service was removed.';
+
+  @override
+  String get tunInstallPrompt =>
+      'SalviaVPN wants to install the service for TUN mode.';
+
+  @override
+  String get tunRemovePrompt =>
+      'SalviaVPN wants to remove the service for TUN mode.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'Couldn\'t remove the TUN service: $error';
+  }
+
+  @override
+  String get sectionTun => 'TUN settings';
+
+  @override
+  String get tunPrograms => 'Programs that bypass the VPN';
+
+  @override
+  String get tunProgramsHint =>
+      'They connect directly, not through Mozilla. Only for programs that work without a VPN.';
+
+  @override
+  String get tunProgramsEmpty => 'No programs yet.';
+
+  @override
+  String get addProgram => 'Add program';
+
+  @override
+  String get programFiles => 'Programs';
+
+  @override
+  String get tunProgramAll => 'All traffic';
+
+  @override
+  String get tunProgramAllHint => 'The whole program connects directly.';
+
+  @override
+  String get tunProgramUdp => 'UDP only';
+
+  @override
+  String get tunProgramUdpHint =>
+      'Only its UDP connects directly; the rest goes through the VPN.';
+
+  @override
+  String get udpNoticeSetting => 'Notice when UDP is blocked';
+
+  @override
+  String udpNoticeBody(String program) {
+    return '$program\'s UDP traffic can\'t go through the VPN.';
+  }
+
+  @override
+  String get dontShowAgain => 'Don\'t show again';
+
+  @override
+  String get addRunningProgram => 'From running programs';
+
+  @override
+  String get addProgramFile => 'Choose a file…';
+
+  @override
+  String get addProgramName => 'Type a name…';
+
+  @override
+  String get programNameHint =>
+      'A program\'s file name, such as steam.exe; * stands for any text (steam* is every Steam program).';
+
+  @override
+  String get runningProgramsEmpty => 'No other programs are running.';
+
+  @override
+  String get tabLog => 'Log';
+
+  @override
+  String get tabConnections => 'Connections';
+
+  @override
+  String get connectionsEmpty => 'No connections yet.';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count open';
+  }
+
+  @override
+  String get connTime => 'Time';
+
+  @override
+  String get connRoute => 'Rule';
+
+  @override
+  String get connDestination => 'Destination';
+
+  @override
+  String get connInbound => 'Inbound';
+
+  @override
+  String get connProtocol => 'Protocol';
+
+  @override
+  String get connColumns => 'Columns';
+
+  @override
+  String get connTraffic => 'Traffic';
+
+  @override
+  String get connDuration => 'Duration';
+
+  @override
+  String get connRouteVpn => 'Proxy';
+
+  @override
+  String get connRouteDirect => 'Direct';
+
+  @override
+  String get connRouteBlocked => 'Blocked';
+
+  @override
+  String get connRoutePort => 'Port refused';
+
+  @override
+  String get connRouteFailed => 'Failed';
+
+  @override
+  String get testRelay => 'Test relay health';
+
+  @override
+  String get relayTestTitle => 'Relay health test';
+
+  @override
+  String get relayTestHint =>
+      'Checks only the relay. No Mozilla request or account information is sent.';
+
+  @override
+  String get relayTestPassed => 'Relay is ready';
+
+  @override
+  String get relayTestFailed => 'Relay health could not be confirmed';
+
+  @override
+  String get relayTestCopy => 'Copy report';
+
+  @override
+  String get relayTestInterrupted =>
+      'The test ended before a complete result was received.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'When your network blocks Mozilla, the connection goes through Cloudflare\'s WARP.';
+
+  @override
+  String get warpUnavailable => 'WARP is not included in this build.';
+
+  @override
+  String get warpServer => 'WARP server';
+
+  @override
+  String get warpSitesSee => 'Sites see';
+
+  @override
+  String get warpLog => 'WARP log';
+
+  @override
+  String get warpHelped => 'Connected through WARP';
+
+  @override
+  String get warpNetwork => 'Your network';
+
+  @override
+  String get warpTest => 'Test WARP';
+
+  @override
+  String get warpTesting => 'Testing…';
+
+  @override
+  String get warpTestFailed => 'Did not work';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP\'s own exit';
+
+  @override
+  String get warpLogCopy => 'Copy the log';
+
+  @override
+  String get warpLogClear => 'Clear the log';
+
+  @override
+  String get warpPath => 'Connection path';
+
+  @override
+  String get warpOnlyWarnTitle => 'Use WARP only?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla won\'t be used, and all connections will go through WARP. Are you sure?';
+
+  @override
+  String get warpOnlyConfirm => 'Turn on';
+
+  @override
+  String get failWarp => 'WARP is finding a way through. Please wait.';
+
+  @override
+  String get upstreamProxyTest => 'Test';
+
+  @override
+  String get upstreamProxyWorks => 'The proxy works';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Nothing came back through this proxy. Check the address, the port, and the login.';
+
+  @override
+  String get warpMode => 'WARP mode';
+
+  @override
+  String get warpModeAuto => 'Automatic';
+
+  @override
+  String get warpModeAutoHint =>
+      'Connects to Mozilla directly first, and through WARP if that fails.';
+
+  @override
+  String get warpModeAlways => 'Always through WARP';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'The connection to Mozilla always goes through WARP.';
+
+  @override
+  String get warpModeOnly => 'WARP only';
+
+  @override
+  String get warpModeOnlyHint =>
+      'Mozilla is skipped and everything goes through WARP.';
+
+  @override
+  String get warpModeOff => 'Off';
+
+  @override
+  String get warpModeOffHint => 'WARP isn\'t used.';
+
+  @override
+  String get failWarpGaveUp => 'WARP couldn\'t connect. Try again.';
+
+  @override
+  String get resetSettings => 'Reset settings';
+
+  @override
+  String get resetSettingsText =>
+      'Are you sure you want to go back to the default settings?';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get resetSettingsDone => 'Settings reset';
+}
