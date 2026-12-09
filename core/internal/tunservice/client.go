@@ -67,8 +67,7 @@ func askService(m tunapi.Message, want string) error {
 	return nil
 }
 
-func waitRemoved(limit tim
-e.Duration) error {
+func waitRemoved(limit time.Duration) error {
 	deadline := time.Now().Add(limit)
 	for {
 		installed, err := tunapi.Installed()

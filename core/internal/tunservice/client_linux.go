@@ -42,7 +42,7 @@ func runElevated(_ string, args ...string) error {
 		return ErrCancelled
 	case pkexecNotAuthorized:
 		if noPromptAgent(string(out)) {
-			return fmt.Errorf("no password prompt could open here: the app was not started from the desktop (but from a terminal or over SSH, for one); start SalviaVPN from the applications menu, or install the service in a terminal: sudo %q install", self)
+			return fmt.Errorf("no password prompt could open here: the app was not started from the desktop (but from a terminal or over SSH, for one); start Salvia VPN from the applications menu, or install the service in a terminal: sudo %q install", self)
 		}
 		if text := strings.TrimSpace(string(out)); text != "" {
 			return fmt.Errorf("the administrator permission was refused: %s", text)
@@ -59,8 +59,7 @@ func runElevated(_ string, args ...string) error {
 // the program does not belong to a desktop session that runs one (it was
 // started from a terminal or over SSH), so pkexec tried the terminal's
 // prompt, and there is no terminal either.
-func noPromp
-tAgent(output string) bool {
+func noPromptAgent(output string) bool {
 	return strings.Contains(output, "textual authentication agent") ||
 		strings.Contains(output, "No authentication agent found")
 }

@@ -70,8 +70,7 @@ func TestEndToEnd(t *testing.T) {
 			t.Fatal(err)
 		}
 		reply, err := receive(time.Minute)
-		if 
-err != nil {
+		if err != nil {
 			t.Fatal(err)
 		}
 		if reply.Type != want {
@@ -118,8 +117,7 @@ err != nil {
 	// connection leaves outside the TUN.
 	code := sh(t, "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://1.1.1.1/")
 	if !seen.has("1.1.1.1:443") || (code != "200" && code != "301") {
-		t.Errorf("https
-://1.1.1.1/ gave %q; the stand-in saw %v", code, seen.list())
+		t.Errorf("https://1.1.1.1/ gave %q; the stand-in saw %v", code, seen.list())
 	}
 	fake := systemLookup(t, "example.com")
 	code = sh(t, "curl -sS -m 20 -o /dev/null -w '%{http_code}' --resolve example.com:443:"+fake+" https://example.com/")
@@ -159,8 +157,7 @@ err != nil {
 			t.Logf("a call sent directly: %s", out)
 		}
 	} else {
-	
-	t.Log("no python3: UDP is not checked")
+		t.Log("no python3: UDP is not checked")
 	}
 
 	ask(tunapi.Message{Type: tunapi.TypeClose}, tunapi.TypeClosed)
@@ -219,8 +216,7 @@ func dnsCommand(tun string) string {
 	if runtime.GOOS == "darwin" {
 		return "scutil --dns | grep -m 5 nameserver"
 	}
-	return "resolvectl status " + tun 
-+ " | head -8"
+	return "resolvectl status " + tun + " | head -8"
 }
 
 // networkState is what the TUN changes and must put back: the default
@@ -301,8 +297,7 @@ func serveSOCKS(c net.Conn, seen *targets) {
 		return
 	}
 	c.Write([]byte{5, 2})
-	if h 
-:= read(2); h == nil || read(int(h[1])) == nil {
+	if h := read(2); h == nil || read(int(h[1])) == nil {
 		return
 	}
 	if l := read(1); l == nil || read(int(l[0])) == nil {
