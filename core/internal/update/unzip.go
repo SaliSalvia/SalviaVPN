@@ -79,8 +79,7 @@ func unzipFile(f *zip.File, dest string) error {
 	if f.UncompressedSize64 > 4*maxPackageSize {
 		return errors.New("too large")
 	}
-	if err := os.M
-kdirAll(filepath.Dir(dest), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
 		return err
 	}
 	in, err := f.Open()
