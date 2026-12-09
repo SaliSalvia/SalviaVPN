@@ -71,8 +71,7 @@ class _DelayApi implements CoreApi {
   @override
   Future<CoreStatus> status() async => CoreStatus.fromJson({
     'state': {'phase': 'running', 'message': 'Proxy running'},
-    'proxy': <String
-, Object?>{},
+    'proxy': <String, Object?>{},
     'last_test': {
       'ok': passed,
       'at': DateTime.now().subtract(age).toUtc().toIso8601String(),
@@ -144,7 +143,6 @@ void main() {
       expect(await measured(api), 0);
     });
   });
-
 
   // The core's auto-connect tests by itself; the app adds none meanwhile.
   test('no tests of its own while the core auto-connects', () async {
