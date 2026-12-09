@@ -44,9 +44,9 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=Salvia
-AppPublisherURL=https://github.com/salvia-vpn/salvia-vpn-client
-AppSupportURL=https://github.com/salvia-vpn/salvia-vpn-client/issues
-AppUpdatesURL=https://github.com/salvia-vpn/salvia-vpn-client/releases
+AppPublisherURL=https://github.com/SaliSalvia/SalviaVPN
+AppSupportURL=https://github.com/SaliSalvia/SalviaVPN/issues
+AppUpdatesURL=https://github.com/SaliSalvia/SalviaVPN/releases
 VersionInfoVersion={#AppVersion}
 DefaultDirName={code:DefaultDir}
 ; The folder is asked on the first install only; an update goes where the
