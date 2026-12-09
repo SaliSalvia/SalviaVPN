@@ -63,12 +63,13 @@ func Apply(dataDir string) error {
 	appDir := p.AppDir
 	if err != nil {
 		result.Error = err.Error()
-		logx.Error("update: failed err=%s", logx.Err(err))
+		logx.Error("u
+pdate: failed err=%s", logx.Err(err))
 	} else {
 		logx.Info("update: installed version=%s", p.To)
 		appDir = relocate(appDir)
 		// What the system keeps about the app: Windows' list of installed
-		// apps shows the new version of a copy Setup installed;
+		// apps shows the new version of a copy Setup installed; on macOS
 		// the bundle loses the mark of a downloaded app.
 		if merr := markInstalled(appDir, p.To); merr != nil {
 			logx.Warn("update: telling the system about the new version failed err=%s", logx.Err(merr))
@@ -117,7 +118,8 @@ func renameRetry(from, to string) error {
 var kept = map[string]bool{"user-data": true, "portable": true, "unins000.exe": true, "unins000.dat": true}
 
 // swap puts each file and folder of newDir in appDir in place of the one of
-// the same name, which moves to backupDir; anything else in appDir stays.
+// the same name, which moves to backupDir; anything else in ap
+pDir stays.
 // All are renames on one drive, so a swap takes a moment and the old files
 // stay whole. On a failure everything is moved back, and the error says
 // what failed.

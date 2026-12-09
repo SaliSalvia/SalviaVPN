@@ -33,7 +33,7 @@ import (
 
 // Config is the device.
 type Config struct {
-	// Name is the adapter's name, as the network settings show it; some
+	// Name is the adapter's name, as the network settings show it; macOS
 	// names it itself (utunN).
 	Name string
 	// Inet4 is the adapter's address; Inet6, when valid, its IPv6 address,
@@ -52,7 +52,8 @@ type Config struct {
 type Handler struct {
 	// DNS answers a DNS query in wire format. It runs on the packet path
 	// and must not block.
-	DNS func(query []byte) ([]byte, error)
+	DNS func(quer
+y []byte) ([]byte, error)
 	// TCP takes a connection an app opened, in a goroutine of its own; it
 	// must Accept or Refuse it.
 	TCP func(f *Flow)
@@ -105,7 +106,8 @@ func (f *PacketFlow) Write(b []byte, from netip.AddrPort) error {
 func (f *PacketFlow) SetReadDeadline(t time.Time) error { return f.conn.SetReadDeadline(t) }
 
 // Close ends the flow.
-func (f *PacketFlow) Close() error { return f.conn.Close() }
+func (f *PacketFlow) Close() error { 
+return f.conn.Close() }
 
 // Flow is a TCP connection an app opened through the device. The app's
 // handshake completes only when the flow is accepted, so a destination
@@ -184,7 +186,8 @@ func Open(cfg Config) (*Device, error) {
 		return nil, errors.New("tunstack: the handler is incomplete")
 	}
 	finder := control.NewDefaultInterfaceFinder()
-	networks, err := tun.NewNetworkUpdateMonitor(singLogger{})
+	networ
+ks, err := tun.NewNetworkUpdateMonitor(singLogger{})
 	if err != nil {
 		return nil, err
 	}
@@ -245,7 +248,8 @@ func (d *Device) Start() error {
 		return fmt.Errorf("creating the TCP/IP stack: %w", err)
 	}
 	if err := s.Start(); err != nil {
-		return fmt.Errorf("starting the TCP/IP stack: %w", err)
+		return fmt.Errorf("star
+ting the TCP/IP stack: %w", err)
 	}
 	d.stack = s
 	if err := d.tun.Start(); err != nil {
@@ -312,7 +316,8 @@ func (h *handler) NewConnectionEx(_ context.Context, conn net.Conn, source, dest
 }
 
 // NewPacketConnectionEx gets the UDP flows JudgeFlow took.
-func (h *handler) NewPacketConnectionEx(_ context.Context, conn N.PacketConn, source, _ M.Socksaddr, onClose N.CloseHandlerFunc) {
+func 
+(h *handler) NewPacketConnectionEx(_ context.Context, conn N.PacketConn, source, _ M.Socksaddr, onClose N.CloseHandlerFunc) {
 	if h.h.UDP != nil {
 		h.h.UDP(&PacketFlow{Source: source.AddrPort(), conn: conn})
 	}

@@ -64,7 +64,8 @@ func inject(ep *channel.Endpoint, b []byte) {
 		proto = header.IPv6ProtocolNumber
 	}
 	pkt := stack.NewPacketBuffer(stack.PacketBufferOptions{Payload: buffer.MakeWithData(b)})
-	ep.InjectInbound(proto, pkt)
+	ep.InjectInb
+ound(proto, pkt)
 	pkt.DecRef()
 }
 
@@ -144,7 +145,8 @@ func (f *fakeTun) sawUnreachable() bool {
 			continue
 		}
 		ip := header.IPv4(b)
-		if ip.TransportProtocol() != header.ICMPv4ProtocolNumber {
+		if ip.Transport
+Protocol() != header.ICMPv4ProtocolNumber {
 			continue
 		}
 		m := header.ICMPv4(ip.Payload())
@@ -211,7 +213,8 @@ func startDeviceOf(t *testing.T, h Handler) (*fakeTun, *stack.Stack, *Device) {
 	if err := d.Start(); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { _ = d.Close() })
+	t.
+Cleanup(func() { _ = d.Close() })
 	return f, computer(t, f.client), d
 }
 
@@ -277,7 +280,8 @@ func TestTCPGoesToTheHandlerAndBack(t *testing.T) {
 			t.Fatalf("the handler saw %s, want %s", f.Destination, dst)
 		}
 		if want := hostV4.Addr(); dst.Addr().Is4() && f.Source.Addr() != want {
-			t.Fatalf("the flow comes from %s, want %s", f.Source, want)
+	
+		t.Fatalf("the flow comes from %s, want %s", f.Source, want)
 		}
 	}
 }
@@ -333,7 +337,8 @@ func TestDNSToAnyServerIsAnswered(t *testing.T) {
 	}
 	a := reply.Answers[0].Body.(*dnsmessage.AResource)
 	addr := netip.AddrFrom4(a.A)
-	if name, ok := dns.Name(addr); !ok || name != "example.com" {
+	if name, ok := dns.Name(addr); !ok || name 
+!= "example.com" {
 		t.Fatalf("the answer %s stands for %q", addr, name)
 	}
 }
@@ -398,7 +403,8 @@ func TestTakenUDPGoesToTheHandlerAndBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer quic.Close()
-	if _, err := quic.Write([]byte("quic initial")); err != nil {
+	if _, err := quic
+.Write([]byte("quic initial")); err != nil {
 		t.Fatal(err)
 	}
 	deadline := time.Now().Add(3 * time.Second)
@@ -467,7 +473,8 @@ func TestResetFlowsJudgesARefusedPortAgain(t *testing.T) {
 
 // Other UDP is refused with an ICMP port unreachable, so apps fall back to
 // TCP at once (QUIC to HTTPS over TCP).
-func TestOtherUDPIsRefused(t *testing.T) {
+func 
+TestOtherUDPIsRefused(t *testing.T) {
 	f, s := startDevice(t, echoHandler(faketun.NewDesktopFakeDNS(), make(chan *Flow, 4)))
 	conn, err := gonet.DialUDP(s, nil, &tcpip.FullAddress{NIC: 1, Addr: tcpip.AddrFrom4([4]byte{1, 2, 3, 4}), Port: 443}, ipv4.ProtocolNumber)
 	if err != nil {

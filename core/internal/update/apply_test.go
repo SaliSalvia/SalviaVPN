@@ -49,7 +49,7 @@ func readResult(t *testing.T, dataDir string) Result {
 
 func TestApplySwapsAPortableCopyAndStartsTheApp(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
 	appDir, dataDir := appFolder(t, "1.0.0", false)
@@ -72,7 +72,8 @@ func TestApplySwapsAPortableCopyAndStartsTheApp(t *testing.T) {
 		t.Fatalf("started %v", f.started)
 	}
 	if _, err := os.Stat(filepath.Join(dataDir, "update", "pending.json")); !errors.Is(err, os.ErrNotExist) {
-		t.Fatal("the instructions stayed")
+		t.Fatal("the ins
+tructions stayed")
 	}
 	// The new version's core reads the result and cleans up.
 	m := New(Options{DataDir: dataDir, AppDir: appDir, Current: "1.2.3"})
@@ -88,7 +89,7 @@ func TestApplySwapsAPortableCopyAndStartsTheApp(t *testing.T) {
 // uninstaller, and gets its new version in Windows' list.
 func TestApplySwapsAnInstalledCopyAndSetsItsVersion(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
 	appDir, dataDir := appFolder(t, "1.0.0", true)
@@ -110,7 +111,7 @@ func TestApplySwapsAnInstalledCopyAndSetsItsVersion(t *testing.T) {
 // list keeps its version.
 func TestAFailedApplyStartsTheOldVersion(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
 	appDir, dataDir := appFolder(t, "1.0.0", true)
@@ -128,7 +129,8 @@ func TestAFailedApplyStartsTheOldVersion(t *testing.T) {
 	if err := Apply(dataDir); err == nil {
 		t.Fatal("no error")
 	}
-	if read(t, filepath.Join(appDir, "core", "salvia-vpn-core.exe")) != "core 1.0.0" || read(t, filepath.Join(appDir, "data", "app.so")) != "assets 1.0.0" {
+	if read(t, filepath.Join(appDir, "core", "salvia-vpn-core.exe")) != "core 1.0.0" || read(t, filepath.Join(appDir, "data"
+, "app.so")) != "assets 1.0.0" {
 		t.Fatal("the old version is not back")
 	}
 	if r := readResult(t, dataDir); r.OK || !strings.Contains(r.Error, "data") {
@@ -141,7 +143,7 @@ func TestAFailedApplyStartsTheOldVersion(t *testing.T) {
 
 func TestApplyLeavesARunningAppAlone(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
 	appDir, dataDir := appFolder(t, "1.0.0", false)
@@ -162,7 +164,7 @@ func TestApplyLeavesARunningAppAlone(t *testing.T) {
 
 func TestWaitForExitWaitsForRealProcesses(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	// This process does not exit: the wait times out. A process id that
 	// does not exist counts as exited.
@@ -176,7 +178,7 @@ func TestWaitForExitWaitsForRealProcesses(t *testing.T) {
 
 func TestOnlyOneUpdateOfAnAppRunsAtATime(t *testing.T) {
 	if !platformSupported {
-		t.Skip("Windows and Linux only")
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	dataDir := t.TempDir()
 	unlock, err := lockApp(dataDir)
@@ -198,8 +200,9 @@ func TestOnlyOneUpdateOfAnAppRunsAtATime(t *testing.T) {
 // Beside another update of the same data folder, Apply does nothing: that
 // update starts the app again.
 func TestApplyLeavesTheAppToAnotherUpdate(t *testing.T) {
-	if !platformSupported {
-		t.Skip("Windows and Linux only")
+	if !platform
+Supported {
+		t.Skip("Windows, Linux, and macOS only")
 	}
 	newRelease(t, "1.2.3").serve(t)
 	appDir, dataDir := appFolder(t, "1.0.0", false)
