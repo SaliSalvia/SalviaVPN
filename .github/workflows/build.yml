@@ -1,10 +1,9 @@
 # Tests every push and pull request. A tag "v<version>" (the version in
-# app/pubspec.yaml) also builds Windows, Android, Linux, and the Linux
+# app/pubspec.yaml) also builds Windows, macOS, Android, Linux, and the Linux
 # core, and publishes them as a GitHub release, each file twice: under a
 # fixed name, which the README's releases/latest/download links fetch, and
-# with the version in its name (SalviaVPN-1.2.3-Android-arm64-v8a.apk),
-# which the release notes and older installed apps use during the update
-# manifest transition. "Run workflow" builds without
+# with the version in its name (Salvia-VPN-1.2.3-Android-arm64-v8a.apk),
+# which older installed apps use during the update manifest transition. "Run workflow" builds without
 # publishing. The same tag publishes the container image
 # (.github/workflows/docker.yml): the Linux core, not the desktop app.
 #
@@ -41,7 +40,7 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 env:
-  FLUTTER_VERSION: 3.50.0
+  FLUTTER_VERSION: 3.50.1
   GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
 
 jobs:
@@ -140,34 +139,34 @@ jobs:
         run: choco upgrade innosetup -y --no-progress
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: windows-x86_64.zip=windows-x64
       - name: Build profile
         uses: ./.github/actions/build-profile
         with:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
-      - name: WARP engine
-        uses: ./.github/actions/warp-engine
-        with:
-          platforms: windows-x86_64.zip=windows-x64
       - name: Build
         shell: pwsh
         env:
           # The key updates are signed with (scripts/signing-key.ps1): the
           # core and the TUN service take only updates it signed; without
           # it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
-          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: ./scripts/build-windows.ps1
       - name: Release names
         shell: pwsh
         run: |
           $v = '${{ needs.test.outputs.version }}'
           New-Item -ItemType Directory out | Out-Null
-          Move-Item "dist/SalviaVPN-$v-Windows-x64.zip" out/SalviaVPN-Windows-x64.zip
-          Move-Item "dist/SalviaVPN-$v-Windows-Setup-x64.exe" out/SalviaVPN-Windows-Setup-x64.exe
+          Move-Item "dist/Salvia-VPN-$v-Windows-x64.zip" out/Salvia-VPN-Windows-x64.zip
+          Move-Item "dist/Salvia-VPN-$v-Windows-Setup-x64.exe" out/Salvia-VPN-Windows-Setup-x64.exe
       - uses: actions/upload-artifact@v7
         with:
           name: windows
@@ -216,21 +215,21 @@ jobs:
           printf 'storeFile=../release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > app/android/key.properties
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
       - name: Build profile
         uses: ./.github/actions/build-profile
         with:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
-      - name: WARP engine
-        uses: ./.github/actions/warp-engine
-        with:
-          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
       - name: Build
         env:
           # The key the build profile is built with, when there is one.
-          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: |
           v='${{ needs.test.outputs.version }}'
           mkdir -p app/android/app/libs
@@ -279,10 +278,10 @@ jobs:
           mkdir -p ../out
           flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/SalviaVPN-Android-$abi.apk"
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/Salvia-VPN-Android-$abi.apk"
           done
           flutter build apk --release --dart-define=APP_VERSION=$v
-          cp build/app/outputs/flutter-apk/app-release.apk ../out/SalviaVPN-Android-universal.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../out/Salvia-VPN-Android-universal.apk
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
@@ -313,7 +312,7 @@ jobs:
       - name: Build
         env:
           # The key the build profile is built with, when there is one.
-          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux-core.sh
       - uses: actions/upload-artifact@v7
         with:
@@ -379,29 +378,29 @@ jobs:
           test ! -e /opt/salvia-vpn-tun
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
+      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
+      - name: WARP engine
+        uses: ./.github/actions/warp-engine
+        with:
+          platforms: ${{ matrix.arch == 'amd64' && 'linux-x86_64.tar.gz=linux-amd64' || 'linux-arm64.tar.gz=linux-arm64' }}
       - name: Build profile
         uses: ./.github/actions/build-profile
         with:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      # The WARP engine for this platform, pinned (.github/actions/warp-engine).
-      - name: WARP engine
-        uses: ./.github/actions/warp-engine
-        with:
-          platforms: ${{ matrix.arch == 'amd64' && 'linux-x86_64.tar.gz=linux-amd64' || 'linux-arm64.tar.gz=linux-arm64' }}
       - name: Build
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
-          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux.sh
       - name: Release name
         run: |
           mkdir out
-          mv "dist/SalviaVPN-${{ needs.test.outputs.version }}-Linux-${{ matrix.arch }}.tar.gz" "out/SalviaVPN-Linux-${{ matrix.arch }}.tar.gz"
+          mv "dist/Salvia-VPN-${{ needs.test.outputs.version }}-Linux-${{ matrix.arch }}.tar.gz" "out/Salvia-VPN-Linux-${{ matrix.arch }}.tar.gz"
       - uses: actions/upload-artifact@v7
         with:
           name: linux-desktop-${{ matrix.arch }}
@@ -457,12 +456,14 @@ jobs:
         run: |
           go build -tags with_gvisor -o "$RUNNER_TEMP/salvia-vpn-tun" ./cmd/salvia-vpn-tun
           sudo "$RUNNER_TEMP/salvia-vpn-tun" install
-          sudo launchctl print system/com.salvia.vpn.tun | head -20
+          sudo launchctl print system/com.salvia.firefoxvpn.tun | head -20
           "$RUNNER_TEMP/salvia-vpn-tun" uninstall
-          for i in $(seq 20); do sudo launchctl print system/com.salvia.vpn.tun >/dev/null 2>&1 || break; sleep 0.5; done
-          if sudo launchctl print system/com.salvia.vpn.tun >/dev/null 2>&1; then echo "the job is still loaded"; exit 1; fi
-          test ! -e /Library/LaunchDaemons/com.salvia.vpn.tun.plist
-          test ! -e "/Library/Application Support/SalviaVPN TUN"
+          for i in $(seq 20); do sudo launchctl print system/com.salvia.firefoxvpn.tun >/dev/null 2>&1 || break; sleep 0.5; done
+          if sudo launchctl print system/com.salvia.firefoxvpn.tun >/dev/null 2>&1; then echo "the job is still loaded"; exit 1; fi
+          test ! -e /Library/LaunchDaemons/com.salvia.firefoxvpn.tun.plist
+          test ! -e "/Library/Application Support/Salvia VPN TUN"
+      # The optional build profile, when this repository has the secrets for
+      # one; without them this does nothing and the ordinary client is built.
       # The WARP engine for this platform, pinned (.github/actions/warp-engine).
       - name: WARP engine
         uses: ./.github/actions/warp-engine
@@ -478,9 +479,9 @@ jobs:
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
-          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-macos.sh
       # The app's own update, end to end: the app just built, in
       # /Applications, updates itself to a test release on loopback
@@ -503,8 +504,8 @@ jobs:
       - name: Release name
         run: |
           mkdir out
-          mv "dist/SalviaVPN-${{ needs.test.outputs.version }}-macOS.dmg" out/SalviaVPN-macOS.dmg
-          mv "dist/SalviaVPN-${{ needs.test.outputs.version }}-macOS.tar.gz" out/SalviaVPN-macOS.tar.gz
+          mv "dist/Salvia-VPN-${{ needs.test.outputs.version }}-macOS.dmg" out/Salvia-VPN-macOS.dmg
+          mv "dist/Salvia-VPN-${{ needs.test.outputs.version }}-macOS.tar.gz" out/Salvia-VPN-macOS.tar.gz
       - uses: actions/upload-artifact@v7
         with:
           name: macos
@@ -529,16 +530,21 @@ jobs:
         with:
           path: release
           merge-multiple: true
-      # A copy of each file with the version after the program's name. The
-      # unversioned names stay for releases/latest/download/, the versioned
-      # ones for links that pin a release.
+      # A copy of each file with the version after the program's name; and
+      # the app's files under their names before 1.0.9 (Firefox-VPN-*),
+      # which the update and the Android Download button of those versions
+      # look for.
       - name: Versioned names
         working-directory: release
         run: |
           v="${GITHUB_REF_NAME#v}"
           for f in *; do
             case "$f" in
-              SalviaVPN-*) cp "$f" "SalviaVPN-$v-${f#SalviaVPN-}" ;;
+              Salvia-VPN-*)
+                rest="${f#Salvia-VPN-}"
+                cp "$f" "Salvia-VPN-$v-$rest"
+                cp "$f" "Firefox-VPN-$rest"
+                cp "$f" "Firefox-VPN-$v-$rest" ;;
               salvia-vpn-core-*) cp "$f" "salvia-vpn-core-$v-${f#salvia-vpn-core-}" ;;
             esac
           done
@@ -547,28 +553,29 @@ jobs:
         working-directory: release
         run: |
           sha256sum * > SHA256SUMS.txt
-          printf '# SalviaVPN version: %s\n' "${GITHUB_REF_NAME#v}" >> SHA256SUMS.txt
+          printf '# Salvia VPN version: %s\n' "${GITHUB_REF_NAME#v}" >> SHA256SUMS.txt
           cat SHA256SUMS.txt
       # The Windows app installs a new version only when the release key
       # signed this list (core/internal/update): SHA256SUMS.txt.sig.
       - name: Sign the checksums
         working-directory: core
         env:
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
         run: |
-          if [ -z "$SALVIA_VPN_SIGNING_KEY" ]; then
-            echo "::error::no release key (the secret SALVIA_VPN_SIGNING_KEY): the apps could not install this release"
+          if [ -z "$ARMAN_VPN_SIGNING_KEY" ]; then
+            echo "::error::no release key (the secret ARMAN_VPN_SIGNING_KEY): the apps could not install this release"
             exit 1
           fi
           go run ./tools/sign ../release/SHA256SUMS.txt
-      # The notes are the README's download table only, linking to this
-      # release's files.
+      # The notes are the README's download table only, linking to the
+      # newest release's files (releases/latest/download), so an old
+      # release's table also fetches the newest.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash scripts/release-notes.sh "$GITHUB_REF_NAME" > notes.md
+          bash scripts/release-notes.sh > notes.md
           gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "SalviaVPN ${{ needs.test.outputs.version }}" \
+            --title "Salvia VPN ${{ needs.test.outputs.version }}" \
             --notes-file notes.md

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Installs or updates SalviaVPN from the newest release on GitHub:
+# Installs or updates Salvia VPN from the newest release on GitHub:
 #
-#   curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
 #
 # Without an argument it decides by itself:
-#   - Linux with a graphical session: the app, for the current user (no
-#     sudo);
+#   - macOS, or Linux with a graphical session: the app, for the current
+#     user (no sudo);
 #   - Linux without a graphical session, or run as root: the core alone as
 #     a systemd service with the web dashboard (it asks sudo for that);
 #   - a Linux SSH session could be either, so it asks;
-#   - when SalviaVPN is already installed, it asks: update (the default)
+#   - when Salvia VPN is already installed, it asks: update (the default)
 #     or remove, and on remove whether to delete the accounts too.
 # Questions are read from the terminal; without one (automation) the
 # default answer is taken, so a rerun updates. Accounts and settings stay.
@@ -24,7 +24,7 @@
 #   core/scripts/install-systemd.sh
 set -euo pipefail
 
-REPO="SaliSalvia/SalviaVPN"
+REPO="SaliSalvia/salvia-vpn-client"
 RAW="https://raw.githubusercontent.com/$REPO/main/install.sh"
 VERSION="${VERSION:-latest}"
 if [ "$VERSION" = "latest" ]; then
@@ -61,13 +61,19 @@ SERVICE_ENV=()
 # The Linux app's places, for the current user.
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 APP_DIR="$HOME/.local/opt/salvia-vpn"
-DESKTOP_FILE="$DATA_HOME/applications/com.salvia.vpn.desktop"
+DESKTOP_FILE="$DATA_HOME/applications/com.salvia.firefoxvpn.desktop"
 AUTOSTART_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/salvia-vpn.desktop"
 APP_DATA="$DATA_HOME/salvia-vpn"
+
+# The macOS app's.
+MAC_APP="Salvia VPN.app"
+MAC_AGENT="$HOME/Library/LaunchAgents/com.salvia.firefoxvpn.plist"
+MAC_DATA="$HOME/Library/Application Support/Salvia VPN"
 
 # The TUN mode's service, which the app installs for the whole computer the
 # first time the mode is chosen (core/cmd/salvia-vpn-tun).
 TUN_LINUX="/opt/salvia-vpn-tun/salvia-vpn-tun"
+TUN_MAC="/Library/Application Support/Salvia VPN TUN/salvia-vpn-tun"
 
 # The same before 1.0.9 (LEGACY_NAME): an install or an update moves them
 # to the new names, a removal removes them.
@@ -77,7 +83,10 @@ LEGACY_APP_DIR="$HOME/.local/opt/$LEGACY_ID-client"
 LEGACY_APP_EXE="$LEGACY_APP_DIR/$LEGACY_ID"
 LEGACY_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/$LEGACY_ID-client.desktop"
 LEGACY_APP_DATA="$DATA_HOME/$LEGACY_ID-client"
+LEGACY_MAC_APP="$LEGACY_NAME.app"
+LEGACY_MAC_DATA="$HOME/Library/Application Support/$LEGACY_NAME Client"
 LEGACY_TUN_LINUX="/opt/$LEGACY_ID-tun/$LEGACY_ID-tun"
+LEGACY_TUN_MAC="/Library/Application Support/$LEGACY_NAME TUN/$LEGACY_ID-tun"
 
 # Colors and symbols when the output is a terminal (and NO_COLOR is not
 # set); plain text otherwise, for logs and automation.
@@ -97,7 +106,7 @@ esac
 rule() { local i; for ((i = 0; i < $1; i++)); do printf '%s' "$LINE"; done; }
 
 banner() {
-  printf '\n  %s%sSalviaVPN%s %sinstaller%s\n' "$BOLD" "$FOX" "$OFF" "$DIM" "$OFF"
+  printf '\n  %s%sSalvia VPN%s %sinstaller%s\n' "$BOLD" "$FOX" "$OFF" "$DIM" "$OFF"
   printf '  %s%s%s\n' "$DIM" "$(rule 34)" "$OFF"
   field "System" "$(os_name)"
   field "Processor" "$(processor_name)"
@@ -116,7 +125,9 @@ processor_name() {
 
 # os_name: this system's name and version, such as "Ubuntu 24.04.1 LTS".
 os_name() {
-  if [ -r /etc/os-release ]; then
+  if [ "$OS" = "Darwin" ]; then
+    printf '%s %s\n' "$(sw_vers -productName 2>/dev/null || echo macOS)" "$(sw_vers -productVersion 2>/dev/null)"
+  elif [ -r /etc/os-release ]; then
     (. /etc/os-release && echo "${PRETTY_NAME:-${NAME:-Linux}}")
   else
     uname -sr
@@ -216,7 +227,15 @@ choose() {
 }
 
 has_app() {
-  [ -x "$APP_DIR/salvia-vpn" ] || [ -x "$LEGACY_APP_EXE" ]
+  if [ "$OS" = "Darwin" ]; then
+    local app
+    for app in "$MAC_APP" "$LEGACY_MAC_APP"; do
+      [ ! -d "/Applications/$app" ] && [ ! -d "$HOME/Applications/$app" ] || return 0
+    done
+    return 1
+  else
+    [ -x "$APP_DIR/salvia-vpn" ] || [ -x "$LEGACY_APP_EXE" ]
+  fi
 }
 
 # has_service: the service, also under its name before 1.0.9 (unless
@@ -313,7 +332,7 @@ public_ip() {
 }
 
 install_server() {
-  [ "$OS" = "Linux" ] || die "the service is for Linux"
+  [ "$OS" = "Linux" ] || die "the service is for Linux; on macOS, install the app: curl -fsSL $RAW | bash"
   command -v systemctl >/dev/null 2>&1 || die "systemd is required"
   # Administrator rights first: without them nothing else is asked.
   need_sudo
@@ -350,7 +369,7 @@ install_server() {
   ok "the service runs, and starts with the server"
 
   if [ "$fresh" = 0 ]; then
-    printf '\n  %s%s SalviaVPN is updated and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+    printf '\n  %s%s Salvia VPN is updated and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
     log "The panel and the proxy keep their addresses and logins."
     command_menu
     return
@@ -374,7 +393,7 @@ install_server() {
   ok "each behind its own login"
   [ "$lan" != "$wan" ] || lan=""
 
-  printf '\n  %s%s SalviaVPN is installed and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+  printf '\n  %s%s Salvia VPN is installed and running.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
   printf '  %s%s%s\n' "$DIM" "$(rule 58)" "$OFF"
   section "Proxy ${DIM}(SOCKS5 and HTTP)${OFF}"
   [ -z "$lan" ] || field "Local" "$lan:$proxy_port" "$CYAN"
@@ -397,7 +416,7 @@ install_server() {
 # command_menu: what the salvia-vpn command does on this server.
 command_menu() {
   local width=58
-  section "SalviaVPN commands"
+  section "Salvia VPN commands"
   printf '  %s%s%s\n' "$DIM" "$(rule $width)" "$OFF"
   # In the groups of the salvia-vpn menu, a rule between them.
   menu_line "salvia-vpn" "The menu: pick a command by its number"
@@ -484,10 +503,10 @@ linux_system_parts() {
 install_linux_app() {
   local file
   [ "$(arch)" != armv7 ] || die "the app has no 32-bit ARM build; install the service: curl -fsSL $RAW | bash -s -- server"
-  file="SalviaVPN-Linux-$(arch).tar.gz"
+  file="Salvia-VPN-Linux-$(arch).tar.gz"
   download "$file"
   tar -xzf "$tmp/$file" -C "$tmp"
-  [ -f "$tmp/salvia-vpn/salvia-vpn" ] || die "not an SalviaVPN archive"
+  [ -f "$tmp/salvia-vpn/salvia-vpn" ] || die "not an Salvia VPN archive"
   chmod 0755 "$tmp/salvia-vpn/salvia-vpn" "$tmp/salvia-vpn/core/salvia-vpn-core"
   if [ -f "$tmp/salvia-vpn/core/salvia-vpn-tun" ]; then chmod 0755 "$tmp/salvia-vpn/core/salvia-vpn-tun"; fi
 
@@ -502,7 +521,7 @@ install_linux_app() {
   rm -rf "$LEGACY_APP_DIR" "$LEGACY_APP_DIR.old"
   if [ -f "$LEGACY_AUTOSTART" ]; then
     sed -e "s|$LEGACY_APP_EXE|$APP_DIR/salvia-vpn|g" -e "s|$LEGACY_APP_DIR/|$APP_DIR/|g" \
-      -e "s|^Name=$LEGACY_NAME\$|Name=SalviaVPN|" "$LEGACY_AUTOSTART" >"$AUTOSTART_FILE"
+      -e "s|^Name=$LEGACY_NAME\$|Name=Salvia VPN|" "$LEGACY_AUTOSTART" >"$AUTOSTART_FILE"
     rm -f "$LEGACY_AUTOSTART"
   fi
 
@@ -510,13 +529,13 @@ install_linux_app() {
   cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
-Name=SalviaVPN
+Name=Salvia VPN
 Comment=Free VPN through Mozilla's servers
 Exec="$APP_DIR/salvia-vpn"
 Icon=$APP_DIR/data/app_icon.png
 Terminal=false
 Categories=Network;
-StartupWMClass=com.salvia.vpn
+StartupWMClass=com.salvia.firefoxvpn
 EOF
   if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database -q "$(dirname "$DESKTOP_FILE")" || true
@@ -524,23 +543,64 @@ EOF
 
   ok "installed in $APP_DIR"
   linux_system_parts
-  printf '\n  %s%s SalviaVPN is installed.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+  printf '\n  %s%s Salvia VPN is installed.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
   section "Open it"
-  field "Menu" "SalviaVPN in the applications menu"
+  field "Menu" "Salvia VPN in the applications menu"
   field "Command" "$APP_DIR/salvia-vpn" "$CYAN"
+  field "Update" "run the same install command again (it also removes)"
+  printf '\n'
+}
+
+# macOS: the app into /Applications (or ~/Applications when that is not
+# writable). Downloaded this way it carries no quarantine flag, so macOS
+# opens it without asking.
+install_mac_app() {
+  local file="Salvia-VPN-macOS.dmg" dest=/Applications
+  [ -w "$dest" ] || dest="$HOME/Applications"
+  mkdir -p "$dest"
+  download "$file"
+  mkdir "$tmp/mnt"
+  hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/$file" || die "could not open $file"
+  mounted="$tmp/mnt"
+  [ -d "$tmp/mnt/$MAC_APP" ] || die "not an Salvia VPN disk image"
+  # A running copy quits first, so the new one replaces it; so does the
+  # app under its name before 1.0.9, which an update may have kept.
+  osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
+  osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
+  rm -rf "$dest/$MAC_APP" "$dest/$LEGACY_MAC_APP"
+  ditto "$tmp/mnt/$MAC_APP" "$dest/$MAC_APP"
+  # The app's LaunchAgent (starting it at sign-in) starts the new one until
+  # the app writes it again.
+  if [ -f "$MAC_AGENT" ]; then
+    sed -i '' -e "s|$dest/$LEGACY_MAC_APP/Contents/MacOS/$LEGACY_NAME|$dest/$MAC_APP/Contents/MacOS/Salvia VPN|g" \
+      -e "s|$dest/$LEGACY_MAC_APP/|$dest/$MAC_APP/|g" "$MAC_AGENT" || true
+  fi
+  hdiutil detach -quiet "$tmp/mnt" || true
+  mounted=""
+  ok "installed in $dest/$MAC_APP"
+  printf '\n  %s%s Salvia VPN is installed.%s\n' "$GREEN$BOLD" "$TICK" "$OFF"
+  section "Open it"
+  field "Launchpad" "Salvia VPN in Launchpad or Applications"
+  field "Command" "open \"$dest/$MAC_APP\"" "$CYAN"
   field "Update" "run the same install command again (it also removes)"
   printf '\n'
 }
 
 install_desktop() {
   [ "$(id -u)" -ne 0 ] || die "install the app as yourself, without sudo: curl -fsSL $RAW | bash -s -- desktop"
-  install_linux_app
+  case "$OS" in
+    Darwin) install_mac_app ;;
+    *) install_linux_app ;;
+  esac
 }
 
 remove_desktop() {
   local data legacy_data tun="$TUN_LINUX"
+  if [ "$OS" = "Darwin" ]; then tun="$TUN_MAC"; fi
   # Only the service of a version before 1.0.9: it removes itself as well.
-  if [ ! -x "$tun" ]; then tun="$LEGACY_TUN_LINUX"; fi
+  if [ ! -x "$tun" ]; then
+    if [ "$OS" = "Darwin" ]; then tun="$LEGACY_TUN_MAC"; else tun="$LEGACY_TUN_LINUX"; fi
+  fi
   # The TUN service goes with the app: the running service removes itself
   # without a prompt; else it asks for the administrator's permission.
   if [ -x "$tun" ]; then
@@ -550,9 +610,18 @@ remove_desktop() {
       warn "the TUN service is still installed; remove it with: \"$tun\" uninstall"
     fi
   fi
-  rm -rf "$APP_DIR" "$APP_DIR.old" "$LEGACY_APP_DIR" "$LEGACY_APP_DIR.old"
-  rm -f "$DESKTOP_FILE" "$AUTOSTART_FILE" "$LEGACY_AUTOSTART"
-  data="$APP_DATA" legacy_data="$LEGACY_APP_DATA"
+  if [ "$OS" = "Darwin" ]; then
+    osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
+    osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
+    rm -rf "/Applications/$MAC_APP" "$HOME/Applications/$MAC_APP" \
+      "/Applications/$LEGACY_MAC_APP" "$HOME/Applications/$LEGACY_MAC_APP"
+    rm -f "$MAC_AGENT"
+    data="$MAC_DATA" legacy_data="$LEGACY_MAC_DATA"
+  else
+    rm -rf "$APP_DIR" "$APP_DIR.old" "$LEGACY_APP_DIR" "$LEGACY_APP_DIR.old"
+    rm -f "$DESKTOP_FILE" "$AUTOSTART_FILE" "$LEGACY_AUTOSTART"
+    data="$APP_DATA" legacy_data="$LEGACY_APP_DATA"
+  fi
   # Data an app before 1.0.9 kept, which a newer one did not take over yet.
   [ -d "$data" ] || [ ! -d "$legacy_data" ] || data="$legacy_data"
   if [ "$PURGE" = "1" ]; then
@@ -567,7 +636,9 @@ remove_desktop() {
 # and CERTAIN (0 when a remote session leaves it open).
 detect() {
   CERTAIN=1
-  if [ "$(id -u)" -eq 0 ]; then
+  if [ "$OS" = "Darwin" ]; then
+    KIND=desktop
+  elif [ "$(id -u)" -eq 0 ]; then
     # The app installs for a user, never for root.
     KIND=server
   elif [ -n "${SSH_CONNECTION:-}${SSH_TTY:-}" ]; then
@@ -582,7 +653,7 @@ detect() {
 }
 
 # auto: with no argument, find what to do: install what the machine needs,
-# or, when SalviaVPN is already there, update it or remove it.
+# or, when Salvia VPN is already there, update it or remove it.
 auto() {
   local n installed=1
   # A Linux machine without a graphical session gets the service, which
@@ -591,7 +662,7 @@ auto() {
     need_root
   fi
   if has_app && has_service; then
-    n="$(choose 1 "SalviaVPN is installed both as the app and as the service. Which one?"       "the app" "the service with the web panel")"
+    n="$(choose 1 "Salvia VPN is installed both as the app and as the service. Which one?"       "the app" "the service with the web panel")"
     if [ "$n" = 1 ]; then KIND=desktop; else KIND=server; fi
   elif has_app; then
     KIND=desktop
@@ -614,7 +685,7 @@ auto() {
   if [ "$installed" = 1 ]; then
     local what="the app"
     [ "$KIND" = desktop ] || what="the service"
-    n="$(choose 1 "SalviaVPN ($what) is already installed." "update to the newest version" "remove it")"
+    n="$(choose 1 "Salvia VPN ($what) is already installed." "update to the newest version" "remove it")"
     if [ "$n" = 2 ]; then
       n="$(choose 1 "Delete its accounts and settings too?" "no, keep them" "yes, delete them")"
       [ "$n" = 1 ] || PURGE=1
@@ -625,10 +696,17 @@ auto() {
   if [ "$KIND" = desktop ]; then install_desktop; else install_server; fi
 }
 
-[ "$OS" = "Linux" ] || die "this installer is for Linux"
+case "$OS" in
+  Darwin | Linux) ;;
+  *) die "this installer is for Linux and macOS" ;;
+esac
 command -v tar >/dev/null 2>&1 || die "tar is required"
 tmp="$(mktemp -d)"
-cleanup() { rm -rf "$tmp"; }
+mounted=""
+cleanup() {
+  if [ -n "$mounted" ]; then hdiutil detach -quiet "$mounted" || true; fi
+  rm -rf "$tmp"
+}
 trap cleanup EXIT
 
 banner

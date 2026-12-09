@@ -23,7 +23,7 @@ inputs:
   ref:
     description: The profile's version, a tag in its repository.
     required: false
-    default: v0.4.3
+    default: v0.5.3
 
 outputs:
   enabled:
@@ -74,5 +74,5 @@ runs:
         cp profile/wiring/build-local.sh scripts/build-local.sh
         printf 'go %s\n\nuse .\nuse ../profile\n' \
           "$(sed -n 's/^go \([0-9.]*\)$/\1/p' core/go.mod)" > core/go.work
-        echo "SALVIA_PROFILE_DIR=$GITHUB_WORKSPACE/profile" >> "$GITHUB_ENV"
+        echo "ARMAN_PROFILE_DIR=$GITHUB_WORKSPACE/profile" >> "$GITHUB_ENV"
         echo 'Build profile in place.'
