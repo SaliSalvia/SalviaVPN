@@ -76,8 +76,7 @@ func newHarness(t *testing.T, cfg Config) *harness {
 	// The test's own sockets stay as they are.
 	oldSet, oldClear := setEgress, clearEgress
 	setEgress, clearEgress = func(uint32, uint64) {}, func() {}
-	t.Cleanup(func() { setEgress, clearEgress = oldSet, oldCl
-ear })
+	t.Cleanup(func() { setEgress, clearEgress = oldSet, oldClear })
 	if cfg.Version == "" {
 		cfg.Version = "1.2.3"
 	}
@@ -148,8 +147,7 @@ func roundTrip(t *testing.T, c *tunapi.Conn, m tunapi.Message) tunapi.Message {
 	t.Helper()
 	if err := c.Send(m); err != nil {
 		t.Fatal(err)
-	
-}
+	}
 	reply, err := c.Receive()
 	if err != nil {
 		t.Fatalf("no reply to %s: %v", m.Type, err)
@@ -208,8 +206,7 @@ func TestATUNSessionOpensRoutesAndCloses(t *testing.T) {
 // On a computer with IPv6 turned off the adapter opens without it, and
 // the filters block IPv6, which then has no route into the adapter.
 func TestWithoutIPv6TheAdapterOpensAndIPv6IsBlocked(t *testing.T) {
-	h := newHarness(t, Config{}
-)
+	h := newHarness(t, Config{})
 	h.noIPv6.Store(true)
 	c := h.dial(t)
 	hello(t, c)
@@ -270,8 +267,7 @@ func TestWithoutTheDriverTheClientIsTold(t *testing.T) {
 }
 
 func TestASecondCoreIsTurnedAwayWhileATUNRuns(t *testing.T) {
-	h := ne
-wHarness(t, Config{})
+	h := newHarness(t, Config{})
 	c := h.dial(t)
 	hello(t, c)
 	roundTrip(t, c, openMessage)
@@ -316,8 +312,7 @@ func TestAnIncompatibleCoreCanStillUpdateTheService(t *testing.T) {
 	if reply := roundTrip(t, c, openMessage); reply.Type != tunapi.TypeError || reply.Code != tunapi.CodeProtocol {
 		t.Fatalf("open: %+v", reply)
 	}
-	if reply := roundTrip(t, c, tunapi.Message{Type: tunapi.TypeUpdate, Path: `C:\new\salvia-vpn-tun.exe`}); reply.Type != tunapi.Typ
-eUpdating {
+	if reply := roundTrip(t, c, tunapi.Message{Type: tunapi.TypeUpdate, Path: `C:\new\salvia-vpn-tun.exe`}); reply.Type != tunapi.TypeUpdating {
 		t.Fatalf("update: %+v", reply)
 	}
 	if path := <-updated; path != `C:\new\salvia-vpn-tun.exe` {
@@ -371,8 +366,7 @@ func TestAStrangerGetsNothing(t *testing.T) {
 	removed := atomic.Bool{}
 	h := newHarness(t, Config{Uninstall: func() error { removed.Store(true); return nil }})
 	h.stranger.Store(true)
-	for _, clai
-m := range []tunapi.Message{tunapi.Hello("9.9.9"), {Type: tunapi.TypeHello, Protocol: 99, MinProtocol: 99}} {
+	for _, claim := range []tunapi.Message{tunapi.Hello("9.9.9"), {Type: tunapi.TypeHello, Protocol: 99, MinProtocol: 99}} {
 		c := h.dial(t)
 		reply := roundTrip(t, c, claim)
 		if e, ok := tunapi.AsError(reply).(*tunapi.Error); !ok || e.Code != tunapi.CodeNotAllowed {
@@ -440,8 +434,7 @@ func socksServer(t *testing.T, user, password string) string {
 				}
 				methods := make([]byte, head[1])
 				io.ReadFull(r, methods)
-				c.Write([
-]byte{5, 2})
+				c.Write([]byte{5, 2})
 				ver := make([]byte, 2)
 				io.ReadFull(r, ver)
 				u := make([]byte, ver[1])
@@ -516,8 +509,7 @@ func newFlow() *flowEnds {
 	return f
 }
 
-func TestAConnectionToAFakeAddres
-sGoesToItsNameThroughTheCore(t *testing.T) {
+func TestAConnectionToAFakeAddressGoesToItsNameThroughTheCore(t *testing.T) {
 	s := testSession(t, socksServer(t, "u", "p"))
 	q := dnsQuery(t, "example.com.")
 	reply, err := s.dns.Answer(q)
@@ -578,8 +570,7 @@ func TestDNSOverTCPIsAnsweredWithoutTheCore(t *testing.T) {
 	f := newFlow()
 	go s.forward(appSource, netip.MustParseAddrPort("8.8.8.8:53"), f.accept, f.refuse)
 	q := dnsQuery(t, "example.org.")
-	frame := append([]byte{byte(len(q) >>
- 8), byte(len(q))}, q...)
+	frame := append([]byte{byte(len(q) >> 8), byte(len(q))}, q...)
 	_ = f.app.SetDeadline(time.Now().Add(5 * time.Second))
 	if _, err := f.app.Write(frame); err != nil {
 		t.Fatal(err)
