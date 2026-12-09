@@ -42,7 +42,7 @@ Future<bool> installTunService(
   CoreController core,
 ) async {
   final l = AppLocalizations.of(context);
-  final result = await core.installTunService();
+  final result = await core.installTunService(prompt: l.tunInstallPrompt);
   if (!context.mounted) return result is TunServiceDone;
   switch (result) {
     case TunServiceDone():
@@ -66,6 +66,7 @@ String connectionModeHint(
   if (installing) return l.tunInstallWaiting;
   if (status.tunMode) {
     return l.modeTunHint(switch (defaultTargetPlatform) {
+      TargetPlatform.macOS => l.osMacos,
       TargetPlatform.linux => l.osLinux,
       _ => l.osWindows,
     });
