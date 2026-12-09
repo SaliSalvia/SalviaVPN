@@ -89,8 +89,7 @@ type fakeService struct {
 }
 
 func newFakeService(runErr error) *fakeService {
-	return &fakeServic
-e{runErr: runErr, events: &[]string{}, mu: &sync.Mutex{}, stop: make(chan struct{})}
+	return &fakeService{runErr: runErr, events: &[]string{}, mu: &sync.Mutex{}, stop: make(chan struct{})}
 }
 
 func (f *fakeService) record(event string) {
@@ -157,8 +156,7 @@ func TestRunHostedReportsServiceFailure(t *testing.T) {
 	svc := newFakeService(failure)
 	err := runHosted(svc, newStopRequest().ch, func(ctx context.Context) { <-ctx.Done() }, func() { svc.record("system proxy restored") })
 	if !errors.Is(err, failure) {
-		t.Fatalf("got %v, want the se
-rvice's error", err)
+		t.Fatalf("got %v, want the service's error", err)
 	}
 	if got, want := svc.recorded(), []string{"system proxy restored", "shutdown"}; !slices.Equal(got, want) {
 		t.Fatalf("order %v, want %v", got, want)
@@ -207,8 +205,7 @@ func TestReportAppError(t *testing.T) {
 		}
 	}
 	if !errors.Is(&alreadyRunningError{dir: dir}, ErrAlreadyRunning) {
-		t.Er
-ror("alreadyRunningError must match ErrAlreadyRunning")
+		t.Error("alreadyRunningError must match ErrAlreadyRunning")
 	}
 }
 

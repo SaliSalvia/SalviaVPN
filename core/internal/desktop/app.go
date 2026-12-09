@@ -58,8 +58,7 @@ const (
 // Codes of the "app-error: <code> <detail>" line that an -app run that
 // failed writes to the standard error, for the app to act on.
 const (
-	// AppErrorAlreadyRunning: t
-he detail is the data folder.
+	// AppErrorAlreadyRunning: the detail is the data folder.
 	AppErrorAlreadyRunning = "already_running"
 	// AppErrorDashboardPortInUse: the detail is the dashboard.listen
 	// address another program holds.
@@ -112,8 +111,7 @@ func ReportAppError(w io.Writer, err error) int {
 var lineBreaks = strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ")
 
 // oneLine puts s on one line.
-func oneLine(s string) string { re
-turn lineBreaks.Replace(s) }
+func oneLine(s string) string { return lineBreaks.Replace(s) }
 
 // appPollInterval spaces the status reads that apply the system proxy
 // mode.
@@ -163,8 +161,7 @@ func RunApp(paths service.DataPaths, verbose bool) error {
 	// an update, an older TUN service updates itself.
 	refreshTun := false
 	if exe, err := os.Executable(); err == nil {
-		appDir :
-= update.AppDir(exe)
+		appDir := update.AppDir(exe)
 		if update.HasApp(appDir) {
 			if err := update.Migrate(appDir); err != nil {
 				logx.Warn("app: moving the app from its old name failed err=%s", logx.Err(err))
@@ -222,8 +219,7 @@ func RunApp(paths service.DataPaths, verbose bool) error {
 		logx.Warn("app: watching for the end of the Windows session failed err=%s", logx.Err(err))
 	}
 	defer stopEnd()
-	r
-eturn runHosted(d, stop.ch,
+	return runHosted(d, stop.ch,
 		func(ctx context.Context) {
 			// The TUN closes before the service stops (runHosted waits for
 			// this function), so the core's connections never fall into it.
@@ -288,8 +284,7 @@ func runHosted(svc hostedService, stop <-chan string, loop func(context.Context)
 	return err
 }
 
-// stopRequest carries 
-the first reason to stop; later requests are
+// stopRequest carries the first reason to stop; later requests are
 // dropped.
 type stopRequest struct {
 	once sync.Once

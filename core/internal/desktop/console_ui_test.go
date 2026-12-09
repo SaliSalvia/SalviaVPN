@@ -69,8 +69,7 @@ func TestConsoleNumberPrompt(t *testing.T) {
 
 	typeLine("42")
 	if !strings.Contains(ui.message, "Enter a number from 0 to") {
-		t.Fatalf("
-an out-of-range number should explain the range, got %q", ui.message)
+		t.Fatalf("an out-of-range number should explain the range, got %q", ui.message)
 	}
 	ui.handleKey('7')
 	ui.handleKey(27) // Esc clears the input
@@ -132,8 +131,7 @@ func TestScreenChangeClearsTheMessage(t *testing.T) {
 	if ui.mode != screenLogs || ui.message != "" {
 		t.Fatalf("mode %d, message %q", ui.mode, ui.message)
 	}
-	// A ru
-nning task keeps its message.
+	// A running task keeps its message.
 	ui.busy, ui.message = true, "Testing…"
 	ui.handleKey(27)
 	if ui.mode != screenHome || ui.message != "Testing…" {
@@ -190,8 +188,7 @@ func TestResetLoginScreen(t *testing.T) {
 		if it.action == actReset {
 			index = i + 1
 			if it.label != "Set panel login" {
-				t.Fatalf("label %q"
-, it.label)
+				t.Fatalf("label %q", it.label)
 			}
 		}
 	}
@@ -256,8 +253,7 @@ func TestProxyAccessSaysWhoCanConnect(t *testing.T) {
 		login  bool
 		want   string
 	}{
-		{"127.0.0.1:10810", false, "SOCKS5 and HTTP · no passwor
-d · this computer only"},
+		{"127.0.0.1:10810", false, "SOCKS5 and HTTP · no password · this computer only"},
 		{"0.0.0.0:10810", true, "SOCKS5 and HTTP · username and password · open to the network"},
 		{"[::1]:10810", false, "SOCKS5 and HTTP · no password · this computer only"},
 	} {
