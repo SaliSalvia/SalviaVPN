@@ -72,8 +72,7 @@ void main() {
     final fa = lookupAppLocalizations(const Locale('fa'));
     expect(
       failureCodeText(fa, Failure.locationRefused),
-      'این کشور برای حساب شما باز نیست. کشور دیگری انتخاب
- کنید.',
+      'این کشور برای حساب شما باز نیست. کشور دیگری انتخاب کنید.',
     );
     expect(fa.useRecommendedLocation, 'استفاده از لوکیشن پیشنهادی');
   });
@@ -130,8 +129,7 @@ void main() {
         rtl.systemProxyTakenBy('127.0.0.1:7890'),
         rtl.systemProxyTakenOff,
         rtl.setSystemProxyAgain,
-        rtl.proxyPo
-rtInUse('10810'),
+        rtl.proxyPortInUse('10810'),
       ];
       for (final text in texts) {
         expect(text, matches(rtlStart), reason: '$language: $text');
@@ -202,7 +200,6 @@ rtInUse('10810'),
     final unnamed = state('error', 'listen failed', StateCode.startFailed);
     expect(stateText(l, unnamed), 'listen failed');
     expect(unnamed.proxyPortBlocked, isFalse);
-
     // The core's English for a code this app does not know, and without
     // one.
     expect(
@@ -271,8 +268,7 @@ rtInUse('10810'),
     expect(wakeLater.text, l.failSignIn);
     final testLater = failureText(
       l,
-      proxy(error: 'w', code: 
-Failure.signIn, at: early),
+      proxy(error: 'w', code: Failure.signIn, at: early),
       failedTest(error: 't', code: Failure.unreachable, at: late),
     );
     expect(testLater.text, l.failUnreachable);
