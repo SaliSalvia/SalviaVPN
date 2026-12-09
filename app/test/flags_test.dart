@@ -63,8 +63,7 @@ void main() {
       ),
     );
     await tester.pumpWidget(flags());
-    await 
-tester.pumpAndSettle();
+    await tester.pumpAndSettle();
 
     // Carried: not asked; Hong Kong from the core; none for ZZ: its code.
     expect(core.asked, ['hk', 'zz']);

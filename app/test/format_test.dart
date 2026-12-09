@@ -41,8 +41,7 @@ void main() {
     expect(ago(en, const Duration(seconds: 20)), 'just now');
     expect(ago(en, const Duration(minutes: 2)), contains('2'));
     expect(ago(en, const Duration(hours: 3)), '3 h ago');
-    expect(ago(en, const Duration(days: 1, hours: 5)), '1 day
- ago');
+    expect(ago(en, const Duration(days: 1, hours: 5)), '1 day ago');
     expect(ago(en, const Duration(days: 5)), '5 days ago');
     expect(
       ago(const Locale('fa'), const Duration(days: 5)),

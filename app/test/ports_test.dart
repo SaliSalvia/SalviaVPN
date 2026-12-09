@@ -52,8 +52,7 @@ void main() {
       expect(await CoreLocator.dashboardListen(dir.path), '127.0.0.1:10821');
     });
 
-    test('creates a config when there is none', 
-() async {
+    test('creates a config when there is none', () async {
       await CoreLocator.setDashboardListen(dir.path, '127.0.0.1:10830');
       expect(await CoreLocator.dashboardListen(dir.path), '127.0.0.1:10830');
     });
