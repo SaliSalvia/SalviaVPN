@@ -15,7 +15,7 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '0.0.0');
 
 /// The GitHub repository, "owner/name", for the source link and the update
 /// check.
-const githubRepo = 'salvialife/salvia-vpn-client';
+const githubRepo = 'SaliSalvia/salvia-vpn-client';
 
 /// The update manifest and its mirror. A build may name others
 /// (--dart-define=UPDATE_MANIFEST_URL=..., UPDATE_MANIFEST_MIRROR=...) to
@@ -36,7 +36,7 @@ const updateManifestMirror = String.fromEnvironment(
 /// files, which the core downloads from it too (core/internal/update,
 /// ServerEnv).
 String get updateServer =>
-    (Platform.environment['ARMAN_VPN_UPDATE_SERVER'] ?? '').replaceFirst(
+    (Platform.environment['SALVIA_VPN_UPDATE_SERVER'] ?? '').replaceFirst(
       RegExp(r'/+$'),
       '',
     );
