@@ -61,8 +61,7 @@ func newAutomaticRelays(n config.Network) *automaticRelays {
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},
 		shuffle:  rand.Shuffle,
-		
-random:   defaultRandom,
+		random:   defaultRandom,
 		badUntil: make(map[string]time.Time),
 	}
 	// The app and desktop updater already use this local release server in
@@ -112,8 +111,7 @@ func boundedRelayTLS(d *echDialer, wait time.Duration) func(context.Context, str
 func (a *automaticRelays) load(ctx context.Context) {
 	if time.Now().Before(a.refreshAt) {
 		return
-	
-}
+	}
 	a.refreshAt = time.Now().Add(time.Minute)
 	for _, source := range a.manifestURLs {
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, source, nil)
@@ -173,8 +171,7 @@ func (a *automaticRelays) healthy(ctx context.Context, node relayNode, base http
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("Cache-Control", "no-cache")
-	client := &http.Client{Transport: base, Timeout: 2 * relayProbeTimeou
-t}
+	client := &http.Client{Transport: base, Timeout: 2 * relayProbeTimeout}
 	if !node.envelope() {
 		// A Worker answers directly; only a front has to be followed.
 		client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
@@ -236,8 +233,7 @@ func (a *automaticRelays) recover(req *http.Request) (*http.Response, error) {
 	if a.active != "" && time.Now().Before(a.activeUntil) {
 		for i, node := range order {
 			if node.id == a.active {
-				order = append([]relayNode{
-node}, append(order[:i:i], order[i+1:]...)...)
+				order = append([]relayNode{node}, append(order[:i:i], order[i+1:]...)...)
 				break
 			}
 		}
@@ -300,8 +296,7 @@ func usableGuardianRelayResponse(req *http.Request, resp *http.Response) bool {
 	if resp == nil || resp.Header.Get("X-Salvia-Relay") != "1" {
 		return false
 	}
-	if req.Method == http.MethodHead
- && resp.StatusCode == http.StatusOK {
+	if req.Method == http.MethodHead && resp.StatusCode == http.StatusOK {
 		_, err := guardian.ParseProxyUsage(resp.Header)
 		return err == nil
 	}

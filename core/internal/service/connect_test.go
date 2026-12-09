@@ -67,8 +67,7 @@ func TestConnectRetriesBeforePublishingFailure(t *testing.T) {
 	t.Cleanup(func() { netcheck.Check = oldCheck })
 
 	d, f := runLazyDaemon(t)
-	d.SetOn(fals
-e)
+	d.SetOn(false)
 	waitMessage(t, d, PhaseOff, "Proxy off")
 	f.guardianFails.Store(true)
 	d.Connect()
@@ -118,8 +117,7 @@ func TestConnectKeepsGoingWhileWarpSearches(t *testing.T) {
 	d := newTestDaemon(t)
 	d.Connect()
 	d.mu.Lock()
-	attempt, engine := d
-.connectAttempt, d.engine
+	attempt, engine := d.connectAttempt, d.engine
 	d.mu.Unlock()
 	for range 3 {
 		d.noteConnectFailure(engine, attempt, proxy.FailureWarp, false)

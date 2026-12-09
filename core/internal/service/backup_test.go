@@ -67,8 +67,7 @@ func TestBackupLeavesOutLargeAndRunFiles(t *testing.T) {
 	writeBackupTestFile(t, filepath.Join(dir, "app-settings.json"), "{}")
 	writeBackupTestFile(t, filepath.Join(dir, "logs", "salvia-vpn-2026-11-06.log"), "log")
 	writeBackupTestFile(t, filepath.Join(dir, "routing", "geosite.dat"), "lists")
-	writeBackupTestFile(t, filep
-ath.Join(dir, "update", "Salvia-VPN.zip"), "update")
+	writeBackupTestFile(t, filepath.Join(dir, "update", "Salvia-VPN.zip"), "update")
 	writeBackupTestFile(t, filepath.Join(dir, localTokenName), "token")
 	writeBackupTestFile(t, filepath.Join(dir, statusFileName), "{}")
 
@@ -122,8 +121,7 @@ func TestBackupImportAddsAndUpdates(t *testing.T) {
 	}
 	for _, a := range contents.Accounts {
 		switch a.Email {
-		case 
-"one@example.com":
+		case "one@example.com":
 			if !a.HasPassword || a.Exists {
 				t.Errorf("one: %+v", a)
 			}
@@ -191,8 +189,7 @@ func TestBackupImportZippedByHandAndRefusals(t *testing.T) {
 	if err := from.writeBackup(&buf); err != nil {
 		t.Fatal(err)
 	}
-	zr, er
-r := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
+	zr, err := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -252,8 +249,7 @@ func TestBackupAPI(t *testing.T) {
 		t.Fatalf("inspect: %d %s", rec.Code, rec.Body)
 	}
 	rec = c.do(http.MethodPost, "/api/backup/import", map[string][]byte{"data": data})
-	if rec.Code !
-= http.StatusOK {
+	if rec.Code != http.StatusOK {
 		t.Fatalf("import: %d %s", rec.Code, rec.Body)
 	}
 	var result map[string]int

@@ -61,8 +61,7 @@ func (s *dashboardServer) handleFlag(w http.ResponseWriter, r *http.Request) {
 
 // flag returns the SVG of a country's flag by its two-letter code.
 func (d *Daemon) flag(code string) ([]byte, error) {
-	if data, err := fs.ReadFile(webFiles, "web/flags/"+code+".svg"); err
- == nil {
+	if data, err := fs.ReadFile(webFiles, "web/flags/"+code+".svg"); err == nil {
 		return data, nil
 	}
 	saved := filepath.Join(d.paths.Dir, flagsDirName, code+".svg")
@@ -125,8 +124,7 @@ func fetchFlag(client *http.Client, url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	d
-efer resp.Body.Close()
+	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("HTTP %d from %s", resp.StatusCode, url)
 	}

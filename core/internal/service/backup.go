@@ -64,8 +64,7 @@ type backupInfo struct {
 }
 
 // backupAccount is an account found in a backup.
-type backupAccount s
-truct {
+type backupAccount struct {
 	Email       string `json:"email"`
 	HasPassword bool   `json:"has_password"`
 	// Exists says this device has the account already: taking the backup
@@ -93,7 +92,7 @@ func (d *Daemon) writeBackup(w io.Writer) error {
 	}
 	zw := zip.NewWriter(w)
 	info, _ := json.MarshalIndent(backupInfo{
-		App:      "SalviaVPN",
+		App:      "Salvia VPN",
 		Format:   backupFormat,
 		Version:  version.Current,
 		Created:  time.Now().UTC().Truncate(time.Second),
@@ -136,8 +135,7 @@ func (d *Daemon) writeBackup(w io.Writer) error {
 		}
 		f, err := os.Open(path)
 		if err != nil {
-			if errors.Is(err, fs.Er
-rNotExist) {
+			if errors.Is(err, fs.ErrNotExist) {
 				return nil
 			}
 			return err
@@ -209,8 +207,7 @@ func openBackup(dataDir string, data []byte) (store *accounts.Store, info *backu
 		close()
 		return nil, nil, nil, err
 	}
-	return st
-ore, info, close, nil
+	return store, info, close, nil
 }
 
 func readZipJSON(f *zip.File, v any) error {
@@ -278,7 +275,6 @@ func (d *Daemon) inspectBackup(data []byte) (backupContents, error) {
 // the end, and one this device has already (the same email) takes the
 // backup's sign-in. Each keeps its password and its device record, so it
 // shows once in the account's connected services. The settings in the
-
 // backup are left as they are here.
 func (d *Daemon) importBackup(data []byte) (added, updated int, err error) {
 	src, _, close, err := openBackup(d.paths.Dir, data)
@@ -338,8 +334,7 @@ func (s *dashboardServer) handleBackupExport(w http.ResponseWriter, r *http.Requ
 	w.Write(buf.Bytes())
 }
 
-// readBackupRequest re
-ads {"data": base64 of a backup's zip file}.
+// readBackupRequest reads {"data": base64 of a backup's zip file}.
 func readBackupRequest(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBackupSize/3*4+4096)
 	var in struct {

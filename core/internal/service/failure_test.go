@@ -48,8 +48,7 @@ func TestCheckedFailure(t *testing.T) {
 // every retry, and again on another network.
 func TestCheckedFailureInsideVPN(t *testing.T) {
 	old, oldInside, oldNetwork := netcheck.Check, netcheck.InsideVPN, networkNow
-	t.Clean
-up(func() { netcheck.Check, netcheck.InsideVPN, networkNow = old, oldInside, oldNetwork })
+	t.Cleanup(func() { netcheck.Check, netcheck.InsideVPN, networkNow = old, oldInside, oldNetwork })
 	insideVPNSeen.at = time.Time{}
 	netcheck.Check = func(context.Context) netcheck.Result { return netcheck.Online }
 	asked := 0
@@ -102,8 +101,7 @@ func TestFailureThroughTheUpstreamProxy(t *testing.T) {
 }
 
 // QUIC does not go through a SOCKS5 proxy.
-func TestEngineTransportThroughTheUpstre
-amProxy(t *testing.T) {
+func TestEngineTransportThroughTheUpstreamProxy(t *testing.T) {
 	cfg := config.Default()
 	cfg.Proxy.Transport = "h3"
 	if got := engineTransport(cfg); got != "h3" {
@@ -171,7 +169,6 @@ func TestConfigureAPIRelayUsesTheUpstreamProxyOnlyWhileOn(t *testing.T) {
 			want = address
 		}
 		if got := resolver.UpstreamProxy(); got != want {
-
 			t.Fatalf("on = %v: %q", on, got)
 		}
 	}

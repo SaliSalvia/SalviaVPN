@@ -49,8 +49,7 @@ type proxyEngine struct {
 	// tunSOCKS serves the TUN listener's connections (tun.go).
 	tunSOCKS  *proxy.SOCKSServer
 	transport string
-	// lastController is the last cont
-roller the engine ran, kept after it
+	// lastController is the last controller the engine ran, kept after it
 	// sleeps: its transport, which may differ from proxy.transport when
 	// that did not connect (proxy.TransportOrder), is where the next wake
 	// starts. Nil before the first connection and after a network change.
@@ -106,8 +105,7 @@ func (d *Daemon) startEngine() (*proxyEngine, error) {
 		startedAt:  time.Now(),
 	}
 	engine.selected, engine.selectionSource = d.expectedSelection(cfg)
-	engine.idle.lastUsed, engine.idle.
-sleeping = engine.startedAt, engine.startedAt
+	engine.idle.lastUsed, engine.idle.sleeping = engine.startedAt, engine.startedAt
 	routed := proxy.NewRoutedOpener(&engineUpstream{d: d, engine: engine})
 	routed.SetRouter(d.currentRouter())
 	engine.routed = routed
@@ -142,8 +140,7 @@ func chosenCountry(p config.Proxy) bool {
 }
 
 // expectedSelection is the location the status shows before the first
-// wake: the configured server, or the persisted choice when it suits 
-the
+// wake: the configured server, or the persisted choice when it suits the
 // configured country. It reads only local files.
 func (d *Daemon) expectedSelection(cfg config.Config) (proxy.Candidate, string) {
 	if server := strings.TrimSpace(cfg.Proxy.Server); server != "" {
@@ -200,8 +197,7 @@ func (d *Daemon) connectEngine(ctx context.Context, e *proxyEngine) (*proxy.Cont
 
 	fastest := server == "" && strings.EqualFold(country, proxy.FastestCountry)
 	if fastest {
-		country = d.resolveFa
-stestCountry(ctx, pass.RawToken)
+		country = d.resolveFastestCountry(ctx, pass.RawToken)
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -248,8 +244,7 @@ stestCountry(ctx, pass.RawToken)
 	case server != "":
 		selectionSource = "configured_proxy"
 	case fromState:
-		selectionSource = "persiste
-d"
+		selectionSource = "persisted"
 	case fastest:
 		selectionSource = "fastest_location"
 	case country != "":
@@ -297,8 +292,7 @@ d"
 		}
 	}
 	if err != nil {
-		// A server that keeps f
-ailing to connect gives way to another of
+		// A server that keeps failing to connect gives way to another of
 		// the location, saved as the persisted choice that the next wake
 		// selects.
 		if next, ok := upstream.Failover.Failed(upstream.Location, fallbackList(upstream.Fallback), selected, err); ok {
@@ -341,8 +335,7 @@ func (d *Daemon) reconnectEngine(ctx context.Context, e *proxyEngine) (*proxy.Co
 		return nil, err
 	}
 	if e.upstream.Failover != nil {
-		if selected, _ := e.selection(); selected.Addr != "
-" && selected.Addr != e.upstream.Server.Addr {
+		if selected, _ := e.selection(); selected.Addr != "" && selected.Addr != e.upstream.Server.Addr {
 			if proxyURL, err := proxy.NormalizeURL(selected.Addr); err == nil {
 				e.upstream.Server, e.upstream.ProxyURL = selected, proxyURL
 			}
@@ -400,8 +393,7 @@ func (d *Daemon) recommendedFallback() []proxy.Candidate {
 	codes = append(codes, recommendedFallbackCountries...)
 
 	var out []proxy.Candidate
-	seen := make(map[string]bool
-)
+	seen := make(map[string]bool)
 	locations := 0
 	for _, code := range codes {
 		code = strings.ToUpper(strings.TrimSpace(code))
@@ -460,8 +452,7 @@ func (d *Daemon) runController(engine *proxyEngine, controller *proxy.Controller
 
 // stop closes the listener and the upstream sessions; open tunnels end.
 // A wake that finishes afterwards closes its controller (runController).
-func (e *p
-roxyEngine) stop() {
+func (e *proxyEngine) stop() {
 	_ = e.listener.Close()
 	e.idle.mu.Lock()
 	e.idle.stopped = true
@@ -515,8 +506,7 @@ func (d *Daemon) refreshLocations(cfg config.Config) []serverlist.Country {
 }
 
 func (d *Daemon) filterLocations(countries []serverlist.Country, version string) []serverlist.Country {
-	countries, dropped := serverlist.Filter(countries, serverlist.Environmen
-t{FirefoxVersion: version})
+	countries, dropped := serverlist.Filter(countries, serverlist.Environment{FirefoxVersion: version})
 	for _, record := range dropped {
 		logx.Debug("server-list record skipped country_code=%s filter=%q reason=%s", record.Code, record.Expression, record.Reason)
 	}
@@ -577,8 +567,7 @@ func (d *Daemon) firefoxVersion() string {
 	return version
 }
 
-// engineTransport is proxy.t
-ransport, or "h2" for HTTP/3 through an
+// engineTransport is proxy.transport, or "h2" for HTTP/3 through an
 // upstream proxy: a SOCKS5 connection is TCP, and QUIC is not.
 func engineTransport(cfg config.Config) string {
 	if (cfg.Network.UpstreamProxyInUse() != "" || warpActive.Load()) && cfg.Proxy.Transport == "h3" {

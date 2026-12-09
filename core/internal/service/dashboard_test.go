@@ -65,8 +65,7 @@ func TestManualQuotaRefreshReadsPassHeadersWhenHeadIsForbidden(t *testing.T) {
 			if _, err := d.mgr.ObserveUsage(id, accounts.Usage{LimitBytes: 50 * testGiB, RemainingBytes: 49 * testGiB}); err != nil {
 				t.Fatal(err)
 			}
-			var methods []st
-ring
+			var methods []string
 			setCoreControlPlane(t, func(r *http.Request) (*http.Response, error) {
 				if r.URL.Path != "/api/v1/fpn/token" || r.Header.Get("Authorization") != "Bearer access-quota" {
 					return nil, fmt.Errorf("unexpected quota request %s %s", r.Method, r.URL.Path)
@@ -124,8 +123,7 @@ type dashboardClient struct {
 }
 
 func newDashboardClient(t *testing.T, d *Daemon) *dashboardClient {
-	
-return &dashboardClient{t: t, handler: newDashboardServer(d).handler(), host: "127.0.0.1:10820"}
+	return &dashboardClient{t: t, handler: newDashboardServer(d).handler(), host: "127.0.0.1:10820"}
 }
 
 func (c *dashboardClient) do(method, path string, body any) *httptest.ResponseRecorder {
@@ -184,8 +182,7 @@ func TestDashboardRejectsDNSRebindingAndCrossSiteRequests(t *testing.T) {
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Origin", "http://attacker.example")
 	rec = httptest.NewRecorder()
-	c.handler.Serve
-HTTP(rec, req)
+	c.handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusForbidden {
 		t.Fatalf("expected a cross-origin request to be refused, got %d", rec.Code)
 	}
@@ -205,7 +202,7 @@ func TestDashboardLoginProtectsAPI(t *testing.T) {
 	if rec := c.do(http.MethodGet, "/api/status", nil); rec.Code != http.StatusUnauthorized {
 		t.Fatalf("expected a login to be required, got %d", rec.Code)
 	}
-	if rec := c.do(http.MethodGet, "/app/", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "SalviaVPN") {
+	if rec := c.do(http.MethodGet, "/app/", nil); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "Salvia VPN") {
 		t.Fatalf("expected the page itself to load without a login, got %d", rec.Code)
 	}
 	if rec := c.do(http.MethodGet, "/app", nil); rec.Code/100 != 3 || rec.Header().Get("Location") != "/app/" {
@@ -226,7 +223,6 @@ func TestDashboardLoginProtectsAPI(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected the login to succeed, got %d %s", rec.Code, rec.Body)
 	}
-
 	for _, cookie := range rec.Result().Cookies() {
 		if cookie.Name == sessionCookieName {
 			c.cookie = cookie
@@ -273,7 +269,6 @@ func TestDashboardSettingsValidateAndApply(t *testing.T) {
 	}
 	saved, _, err := config.Load(d.paths.Config)
 	if err != nil || saved.Accounts.SwitchThresholdPercent != 80 {
-
 		t.Fatalf("expected the threshold to be saved, got %v %v", saved.Accounts, err)
 	}
 }
@@ -323,8 +318,7 @@ func TestDashboardRelaySwitchesSaveIndependently(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		for _, n := range []config.Network{view.Config.Network, saved.Network}
- {
+		for _, n := range []config.Network{view.Config.Network, saved.Network} {
 			if n.APIRelayEnabled || n.SharedRelayEnabled != shared || n.SharedRelayInUse() != shared || n.APIRelay != cfg.Network.APIRelay {
 				t.Fatal("shared relay did not remain independent from the disabled personal relay")
 			}
@@ -378,8 +372,7 @@ func TestDashboardManagesAccounts(t *testing.T) {
 	if rec := c.do(http.MethodPost, "/api/accounts/order", map[string][]string{"ids": {b, a}}); rec.Code != http.StatusOK {
 		t.Fatalf("reorder failed: %d %s", rec.Code, rec.Body)
 	}
-	if rec := c.do(http.MethodPost, "/api/accounts/order", m
-ap[string][]string{"ids": {b}}); rec.Code != http.StatusBadRequest {
+	if rec := c.do(http.MethodPost, "/api/accounts/order", map[string][]string{"ids": {b}}); rec.Code != http.StatusBadRequest {
 		t.Fatalf("an incomplete order must be rejected, got %d", rec.Code)
 	}
 	if rec := c.do(http.MethodPost, "/api/accounts/"+a+"/enabled", map[string]bool{"enabled": false}); rec.Code != http.StatusOK {
@@ -421,8 +414,7 @@ func TestDashboardSignInWithoutAnAccount(t *testing.T) {
 	}
 	id := decodeBody[signInView](t, rec).ID
 	var view signInView
-	waitForCondition(t, 5
-*time.Second, func() bool {
+	waitForCondition(t, 5*time.Second, func() bool {
 		view = decodeBody[signInView](t, c.do(http.MethodGet, "/api/signin/"+id, nil))
 		return view.Step == stepFailed
 	})
@@ -467,8 +459,7 @@ func TestDashboardSignInWithEmailCode(t *testing.T) {
 			return coreResponse(r, http.StatusOK, `{"sessionToken":"`+session+`","uid":"u","verified":false,"verificationMethod":"email-2fa"}`, nil), nil
 		case r.URL.Path == "/v1/session/verify_code":
 			body, _ := io.ReadAll(r.Body)
-			if 
-!strings.Contains(string(body), `"123456"`) {
+			if !strings.Contains(string(body), `"123456"`) {
 				return coreResponse(r, http.StatusBadRequest, `{"errno":183,"message":"Invalid code"}`, nil), nil
 			}
 			verified = true
@@ -508,8 +499,7 @@ func TestDashboardSignInWithEmailCode(t *testing.T) {
 	}
 
 	if asked := waitStep(stepEmailCode, "verification code"); !asked.PasswordAccepted {
-		t.Fatalf("Mozilla acce
-pted the password before asking for the code: %+v", asked)
+		t.Fatalf("Mozilla accepted the password before asking for the code: %+v", asked)
 	}
 	c.do(http.MethodPost, "/api/signin/"+id, map[string]string{"value": "000000"})
 	if wrong := waitStep(stepEmailCode, "Wrong or expired code"); !strings.Contains(wrong.Message, "verification code") || wrong.ErrorCode != signInWrongCode {
@@ -552,8 +542,7 @@ func TestDashboardConnectionsEndpoint(t *testing.T) {
 	for _, method := range []string{http.MethodGet, http.MethodDelete} {
 		res := c.do(method, "/api/connections", nil)
 		if res.Code != http.StatusOK || !strings.Contains(res.Body.String(), `"connections":[]`) {
-			t.Fatalf("%s: %d 
-%s", method, res.Code, res.Body.String())
+			t.Fatalf("%s: %d %s", method, res.Code, res.Body.String())
 		}
 	}
 }
@@ -598,8 +587,7 @@ func TestConnectionTestMeasuresTunnelRequest(t *testing.T) {
 
 // A new delay replaces the times of the last test, and only those.
 func TestWithDelayKeepsTheRestOfTheTest(t *testing.T) {
-	last := proxy.ConnectionTestResult{At: time.Unix(1, 0), OK: true, R
-esponseMS: 4000, TotalMS: 5000, ExitIPv4: "192.0.2.1", ExitCountry: "NL"}
+	last := proxy.ConnectionTestResult{At: time.Unix(1, 0), OK: true, ResponseMS: 4000, TotalMS: 5000, ExitIPv4: "192.0.2.1", ExitCountry: "NL"}
 	got := withDelay(last, proxy.ConnectionTestResult{At: time.Unix(2, 0), OK: true, ResponseMS: 150, TotalMS: 400})
 	if got.ResponseMS != 150 || got.TotalMS != 400 || !got.At.Equal(time.Unix(2, 0)) {
 		t.Fatalf("times not replaced: %+v", got)
@@ -652,8 +640,7 @@ func TestDashboardSessionsLastAndEnd(t *testing.T) {
 	if rec := c.do(http.MethodDelete, "/api/session", nil); rec.Code != http.StatusOK {
 		t.Fatal(rec.Code)
 	}
-	if status(c) != http.StatusUnauthoriz
-ed {
+	if status(c) != http.StatusUnauthorized {
 		t.Fatal("a signed-out session must be refused")
 	}
 
@@ -700,8 +687,7 @@ func TestExitMismatchOnlyForAChosenCountry(t *testing.T) {
 		}
 	}
 	data, _ := json.Marshal(exitMismatch(config.Proxy{Country: "GB"}, gb, inDE))
-	if string(data) != `{"ch
-osen_country_code":"GB","chosen_country_name":"United Kingdom","exit_country_code":"DE","exit_country_name":"Germany"}` {
+	if string(data) != `{"chosen_country_code":"GB","chosen_country_name":"United Kingdom","exit_country_code":"DE","exit_country_name":"Germany"}` {
 		t.Fatalf("JSON %s", data)
 	}
 }
@@ -754,8 +740,7 @@ func TestSignInProxyOnlyForTheApp(t *testing.T) {
 	if rec := call(http.MethodPost, ""); rec.Code != http.StatusForbidden {
 		t.Fatalf("without the local token: %d %s, want 403", rec.Code, rec.Body)
 	}
-	if rec := call(http.MethodPos
-t, "wrong"); rec.Code != http.StatusForbidden {
+	if rec := call(http.MethodPost, "wrong"); rec.Code != http.StatusForbidden {
 		t.Fatalf("with a wrong token: %d %s, want 403", rec.Code, rec.Body)
 	}
 

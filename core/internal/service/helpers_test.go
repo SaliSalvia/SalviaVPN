@@ -56,8 +56,7 @@ func coreResponse(r *http.Request, status int, body string, header http.Header) 
 	return &http.Response{StatusCode: status, Header: header, Body: io.NopCloser(strings.NewReader(body)), Request: r}
 }
 
-func setCoreControlPlane(t *testing.T, handler func(*http.Request) (*ht
-tp.Response, error)) {
+func setCoreControlPlane(t *testing.T, handler func(*http.Request) (*http.Response, error)) {
 	t.Helper()
 	t.Setenv("USERPROFILE", t.TempDir())
 	t.Setenv("HOME", t.TempDir())

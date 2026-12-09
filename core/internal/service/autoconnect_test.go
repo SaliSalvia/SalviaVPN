@@ -56,8 +56,7 @@ func TestAutoConnectHoldsTheSystemProxyUntilATestPasses(t *testing.T) {
 	}
 	waitMessage(t, d, PhaseRunning, "Proxy running")
 	waitForCondition(t, 5*time.Second, func() bool { return !autoConnecting(t, d) })
-	if n := calls.Loa
-d(); n != 3 {
+	if n := calls.Load(); n != 3 {
 		t.Fatalf("tests %d; want 3, until the first passed", n)
 	}
 	if d.isOff() {
@@ -115,8 +114,7 @@ func TestAutoConnectEndsWhenTheUserActs(t *testing.T) {
 	}
 }
 
-// Proxy only: auto-
-connect only turns the proxy on, with no test.
+// Proxy only: auto-connect only turns the proxy on, with no test.
 func TestAutoConnectProxyOnly(t *testing.T) {
 	calls := fakeAutoConnect(t, time.Minute, func(int32) bool { return false })
 	d := runOffDaemon(t, config.SystemProxyClear)

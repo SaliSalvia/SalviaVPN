@@ -47,8 +47,7 @@ var autoConnectProbe = func(d *Daemon) bool {
 // connection test (see above).
 func (d *Daemon) AutoConnect() {
 	cfg := d.config()
-	// The TUN, which takes every app's traffic, wai
-ts like the system
+	// The TUN, which takes every app's traffic, waits like the system
 	// proxy.
 	holds := (cfg.SystemProxy.Mode == config.SystemProxySet && d.systemProxyApplies()) ||
 		(cfg.SystemProxy.Mode == config.SystemProxyTun && d.TunSupported)
@@ -128,8 +127,7 @@ func (d *Daemon) runAutoConnect(attempt chan struct{}) {
 		failures++
 		left := time.Until(deadline)
 		if left <= 0 {
-			
-break
+			break
 		}
 		select {
 		case <-d.stop:

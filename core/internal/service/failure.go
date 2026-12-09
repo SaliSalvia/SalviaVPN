@@ -58,8 +58,7 @@ func checkedFailure(code string) string {
 
 // insideVPNTTL is how long a network's answer stands: it is asked once
 // for a failing network, not at every retry.
-const insideV
-PNTTL = 10 * time.Minute
+const insideVPNTTL = 10 * time.Minute
 
 var insideVPNSeen struct {
 	sync.Mutex

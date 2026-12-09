@@ -71,8 +71,7 @@ type dashboardServer struct {
 }
 
 func newDashboardServer(d *Daemon) *dashboardServer {
-	return &dashboardServer{d: d, signedOut: make(map[string]time.T
-ime), links: make(map[string]time.Time)}
+	return &dashboardServer{d: d, signedOut: make(map[string]time.Time), links: make(map[string]time.Time)}
 }
 
 // sessionToken signs a session for cfg's login that ends at expiry.
@@ -125,8 +124,7 @@ var interfaceAddrs = net.InterfaceAddrs
 // maxNetworkURLs bounds the addresses networkURLs lists.
 const maxNetworkURLs = 4
 
-// networkURLs are the dashboa
-rd's addresses for other devices when it
+// networkURLs are the dashboard's addresses for other devices when it
 // listens on every address (0.0.0.0 or ::): one for each IPv4 address of
 // this computer but loopback and link-local. Its URL in the log shows
 // 127.0.0.1, which only this computer can open.
@@ -196,8 +194,7 @@ func (s *dashboardServer) handler() http.Handler {
 	static, _ := fs.Sub(webFiles, "web")
 	mux.Handle("GET "+appPath, http.StripPrefix(appPath, http.FileServerFS(static)))
 	mux.HandleFunc("GET "+appPath+"flags/{file}", s.handleFlag)
-	mux.HandleFunc("GET "+appPath+"login/{code}", s.handleLinkLo
-gin)
+	mux.HandleFunc("GET "+appPath+"login/{code}", s.handleLinkLogin)
 	mux.HandleFunc("GET /{$}", s.handleRoot)
 	// The desktop app loads flags from here.
 	mux.HandleFunc("GET /flags/{file}", s.handleFlag)
@@ -235,8 +232,7 @@ gin)
 	mux.HandleFunc("POST /api/signin/browser", s.handleSignInBrowser)
 	mux.HandleFunc("POST /api/signin/browser/proxy", s.handleSignInProxyOpen)
 	mux.HandleFunc("DELETE /api/signin/browser/proxy", s.handleSignInProxyClose)
-	mux.HandleFunc("GET /a
-pi/signin/{id}", s.handleSignInGet)
+	mux.HandleFunc("GET /api/signin/{id}", s.handleSignInGet)
 	mux.HandleFunc("POST /api/signin/{id}", s.handleSignInAnswer)
 	mux.HandleFunc("DELETE /api/signin/{id}", s.handleSignInCancel)
 
@@ -274,8 +270,7 @@ pi/signin/{id}", s.handleSignInGet)
 //   - state-changing requests must be JSON and same-origin, so ordinary
 //     web pages cannot submit them (CSRF);
 //   - with a login, API calls need a valid session cookie;
-//   - a valid local t
-oken (X-Local-Token, read from the data folder by the
+//   - a valid local token (X-Local-Token, read from the data folder by the
 //     tray) replaces both the Host check and the login. Browsers cannot
 //     attach that header cross-origin without a CORS preflight, which the
 //     dashboard never grants.
@@ -320,8 +315,7 @@ func (s *dashboardServer) guard(next http.Handler) http.Handler {
 
 func (s *dashboardServer) handleSessionInfo(w http.ResponseWriter, r *http.Request) {
 	cfg := s.d.config()
-	required := cf
-g.Dashboard.Username != "" || s.d.tokenOnly.Load()
+	required := cfg.Dashboard.Username != "" || s.d.tokenOnly.Load()
 	writeJSON(w, http.StatusOK, map[string]bool{
 		"login_required": required,
 		"authenticated":  !required || s.validSession(r),
@@ -372,8 +366,7 @@ func (s *dashboardServer) setSession(w http.ResponseWriter, login config.Dashboa
 // handleLoginLink makes a sign-in link for the app (local token only): the
 // app opens it in the browser, which is then signed in without the
 // password. It works once, within loginLinkLifetime, whatever the login is
-/
-/ meanwhile.
+// meanwhile.
 func (s *dashboardServer) handleLoginLink(w http.ResponseWriter, r *http.Request) {
 	if !s.d.hasLocalToken(r) {
 		writeError(w, http.StatusForbidden, "only the app on this device can make a sign-in link")
@@ -435,8 +428,7 @@ func (s *dashboardServer) handleRoot(w http.ResponseWriter, r *http.Request) {
 // scripts, nothing loaded from elsewhere.
 func writePage(w http.ResponseWriter, status int, name string) {
 	data, err := pageFiles.ReadFile(name)
-	if err !=
- nil {
+	if err != nil {
 		http.Error(w, "page missing", http.StatusInternalServerError)
 		return
 	}
@@ -492,8 +484,7 @@ func (s *dashboardServer) handleSetLogin(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	var body struct {
-		Username str
-ing `json:"username"`
+		Username string `json:"username"`
 		Password string `json:"password"`
 	}
 	if !readJSON(w, r, &body) {
@@ -551,8 +542,7 @@ func PanelLogin(username, password string) (string, string, error) {
 	return username, password, nil
 }
 
-// Server
-Login is what SetupServer chose for a new headless install.
+// ServerLogin is what SetupServer chose for a new headless install.
 type ServerLogin struct {
 	DashboardUsername, DashboardPassword string
 	ProxyUsername, ProxyPassword         string
@@ -599,8 +589,7 @@ func ProxyUsername() string { return "proxy" + randomText(4, "23456789") }
 func PanelUsername() string { return "panel" + randomText(4, "23456789") }
 
 // listenPort is the port of a listen address, or fallback.
-func listenPort(liste
-n, fallback string) string {
+func listenPort(listen, fallback string) string {
 	if _, port, err := net.SplitHostPort(listen); err == nil && port != "" {
 		return port
 	}
@@ -664,8 +653,7 @@ func displayAddr(addr string) string {
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Co
-ntent-Type", "application/json; charset=utf-8")
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
 }

@@ -52,8 +52,7 @@ func TestFlagsBuiltInDownloadedAndKept(t *testing.T) {
 	online = false
 	before := requests.Load()
 	if rec := client.do(http.MethodGet, "/flags/hk.svg", nil); rec.Code != http.StatusOK || requests.Load() != before {
-		t.Fatalf("a kept flag is 
-served without the network: %d", rec.Code)
+		t.Fatalf("a kept flag is served without the network: %d", rec.Code)
 	}
 
 	// Not an SVG image (a block page): refused, and not asked again soon.

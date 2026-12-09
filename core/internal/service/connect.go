@@ -64,8 +64,7 @@ func (d *Daemon) Connect() {
 	go d.watchConnect(attempt)
 }
 
-// markConnected completes an explicit
- connect only for the current engine.
+// markConnected completes an explicit connect only for the current engine.
 func (d *Daemon) markConnected(engine *proxyEngine, attempt *connectAttempt) {
 	d.mu.Lock()
 	if d.connectAttempt == attempt && d.engine == engine && !d.off {
@@ -145,8 +144,7 @@ func (d *Daemon) watchConnect(attempt *connectAttempt) {
 	d.failConnect(attempt, reason)
 }
 
-// noteConnectFailure counts actual w
-akes, not requests rejected during
+// noteConnectFailure counts actual wakes, not requests rejected during
 // backoff. A quota or account error that cannot improve soon ends the wait.
 func (d *Daemon) noteConnectFailure(engine *proxyEngine, attempt *connectAttempt, code string, lasting bool) {
 	if attempt == nil {
