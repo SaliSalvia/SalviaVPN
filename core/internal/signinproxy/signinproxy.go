@@ -50,8 +50,7 @@ var allowedDomains = []string{"firefox.com", "mozilla.com", "mozilla.org", "mozi
 
 // allowedHosts are the pages of the Google and Apple sign-ins that
 // accounts.firefox.com offers ("Continue with Google", "Continue with
-// Apple"); accounts made with them have no 
-password.
+// Apple"); accounts made with them have no password.
 var allowedHosts = map[string]bool{
 	"accounts.google.com":       true,
 	"accounts.youtube.com":      true,
@@ -116,8 +115,7 @@ func Listen(preferredPort int, dial DialFunc) (*Server, error) {
 	if ln == nil {
 		var err error
 		if ln, err = net.Listen("tcp", "127.0.0.1:0"); err != nil {
-			retur
-n nil, err
+			return nil, err
 		}
 	}
 	s := &Server{ln: ln, dial: dial, now: time.Now, tunnels: make(map[net.Conn]struct{})}
@@ -219,8 +217,7 @@ func (s *Server) handle(c net.Conn) {
 	if err != nil {
 		return
 	}
-	if req.Method != http.MethodCon
-nect {
+	if req.Method != http.MethodConnect {
 		reply(c, http.StatusMethodNotAllowed)
 		return
 	}
