@@ -63,8 +63,7 @@ func showIntro() {
 		return
 	}
 	defer out.Close()
-	colo
-r := false
+	color := false
 	var mode uint32
 	h := windows.Handle(out.Fd())
 	if windows.GetConsoleMode(h, &mode) == nil {
