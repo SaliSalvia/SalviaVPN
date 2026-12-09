@@ -1,34 +1,36 @@
-successfully downloaded text file (SHA: 01f1ff9aea5ba74f123696b6b0a0c7eeb19c5ede)<div align="center">
+<div align="center">
 
 **🇺🇸 English** &nbsp;/&nbsp; [🇨🇳 简体中文](docs/readme/README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](docs/readme/README_ru.md) &nbsp;/&nbsp; [🇮🇷 فارسی](docs/readme/README_fa.md)
 
 </div>
 <br>
 
-<p align="center"><img src="docs/images/logo.png" width="360" alt="SalviaVPN"></p>
+<p align="center"><img src="docs/images/logo.png" width="128" alt="Salvia VPN"></p>
 
-<h1 align="center">SalviaVPN</h1>
+<h1 align="center">Salvia VPN</h1>
 
-<p align="center"><b>Unofficial project.</b> SalviaVPN is an independent project. It is not made, owned, sponsored, or endorsed by Mozilla, and is not affiliated with Mozilla in any way. See the <a href="#disclaimer">disclaimer</a>.</p>
+<p align="center"><b>Unofficial project.</b> Salvia VPN is an independent project. It is not made, owned, sponsored, or endorsed by Mozilla, and is not affiliated with Mozilla in any way. See the <a href="#disclaimer">disclaimer</a>.</p>
 
 <div align="center">
 
-[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/SalviaVPN/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
-[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/SalviaVPN?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
-[![License](https://img.shields.io/github/license/SaliSalvia/SalviaVPN?style=flat-square&label=License)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/salvia-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
+[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/salvia-vpn-client?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
+[![License](https://img.shields.io/github/license/SaliSalvia/salvia-vpn-client?style=flat-square&label=License)](LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-SalviaVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/SalviaVPNClient)
 
 </div>
 
-## What is SalviaVPN?
+## What is Salvia VPN?
 
-**SalviaVPN** is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on **Fastly**'s infrastructure, over secure **HTTP/1.1, HTTP/2, and HTTP/3** tunnels.
+**Salvia VPN** is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on **Fastly**'s infrastructure, over secure **HTTP/1.1, HTTP/2, and HTTP/3** tunnels.
 
-For **Android, Windows, and Linux**; completely free, with no ads.
+For **Android, Windows, macOS, and Linux**; completely free, with no ads.
+
+<p align="center"><a href="https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="docs/screenshots/main.webp" width="720" alt="Salvia VPN"></a></p>
 
 ## 🚀 Main features
 
-✈️ Cross-platform: Android, Windows, and Linux
+✈️ Cross-platform: Android, Windows, macOS, and Linux
 
 📺 Android TV: works with the remote control
 
@@ -60,6 +62,14 @@ For **Android, Windows, and Linux**; completely free, with no ads.
 
 🔄 Automatic updates
 
+## 📸 Screenshots
+
+<p align="center">
+<img src="docs/screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
+<img src="docs/screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
+<img src="docs/screenshots/phone_03.webp" width="240" alt="Settings">
+</p>
+
 ## 📥 Download
 
 <table>
@@ -67,10 +77,11 @@ For **Android, Windows, and Linux**; completely free, with no ads.
 <tr><th>System</th><th>Download</th></tr>
 </thead>
 <tbody>
-<tr><td>Android</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
-<tr><td>Android TV</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
-<tr><td>Windows</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
-<tr><td rowspan="2">Linux</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Linux-amd64.tar.gz"><img src="https://img.shields.io/badge/App-amd64-e36209?logo=linux&logoColor=white" alt="App amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/SalviaVPN-Linux-arm64.tar.gz"><img src="https://img.shields.io/badge/App-ARM64-e36209?logo=linux&logoColor=white" alt="App ARM64"></a></td></tr>
+<tr><td>Android</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
+<tr><td>Android TV</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
+<tr><td>Windows</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
+<tr><td>macOS</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
+<tr><td rowspan="2">Linux</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-amd64.tar.gz"><img src="https://img.shields.io/badge/App-amd64-e36209?logo=linux&logoColor=white" alt="App amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-arm64.tar.gz"><img src="https://img.shields.io/badge/App-ARM64-e36209?logo=linux&logoColor=white" alt="App ARM64"></a></td></tr>
 <tr><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-amd64.tar.gz"><img src="https://img.shields.io/badge/Core-amd64-f0883e?logo=linux&logoColor=white" alt="Core amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-arm64.tar.gz"><img src="https://img.shields.io/badge/Core-ARM64-f6a35e?logo=linux&logoColor=white" alt="Core ARM64"></a></td></tr>
 </tbody>
 </table>
@@ -82,17 +93,19 @@ For **Android, Windows, and Linux**; completely free, with no ads.
 - **Linux:** **App** for a Linux desktop (with a graphical environment); **Core** for a server (without a graphical environment, with a web panel).
 - **A server, in Docker:** the core image from the same release tag. See [Docker](#docker).
 
-## 💻 Install and update on Linux
+## 💻 Install and update on Linux and macOS
 
 > Windows and Android users don't need this section: take the installer from the "Download" table above.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
 ```
 
 ### 🌐 Web panel
 
-For Linux servers, SalviaVPN has a **web panel** that opens in any browser and has everything the app has: managing accounts and data, choosing a server and testing delay, the connection test, the live log, and every setting.
+For Linux servers, Salvia VPN has a **web panel** that opens in any browser and has everything the app has: managing accounts and data, choosing a server and testing delay, the connection test, the live log, and every setting.
+
+<p align="center"><img src="docs/screenshots/web.webp" width="720" alt="Web panel"></p>
 
 - **Panel address:** `http://SERVER-IP:10820/app/`, with a username and password. The exact address is shown at the end of the install.
 - **Proxy:** SOCKS5 and HTTP on port `10810`, with a username and password of its own.
@@ -104,7 +117,7 @@ On the server, run `sudo salvia-vpn` to open the management menu:
 ```text
 $ sudo salvia-vpn
 
-  SalviaVPN
+  Salvia VPN
   ────────────────────────────────────────────────────────────────────────────
     Service     ● running
     Autostart   on
@@ -144,7 +157,7 @@ The Linux core (the proxy and the web panel) is also a container image. A releas
 docker run -d --name salvia-vpn --restart unless-stopped \
   -p 10820:10820 -p 127.0.0.1:10810:10810 \
   -v salvia-vpn:/var/lib/salvia-vpn \
-  ghcr.io/salisalvia/salviavpn:latest
+  ghcr.io/SaliSalvia/salvia-vpn-client:latest
 ```
 
 The first start prints a panel login and a proxy login. Accounts and settings stay in the `salvia-vpn` volume. See the [Docker guide](docs/DOCKER.md).
@@ -158,6 +171,28 @@ The first start prints a panel login and a proxy login. Accounts and settings st
 - **UDP:** ports 80, 443, 3478, 8080, 8443, and 49152-65534 only. Calls and games on other ports do not go through. Browsers and most apps work normally.
 
 </details>
+
+## Special thanks
+
+Our sincere thanks to **Mozilla** and **Fastly**. Mozilla has always stood for a free, open, and private internet, and Fastly's fast and reliable network reaches people all over the world. This project stands on their work, and we are deeply grateful for it. Neither is involved in this project; see the [disclaimer](#disclaimer).
+
+## Acknowledgements
+
+Salvia VPN is built on the work of these open-source projects:
+
+- [Flutter](https://flutter.dev)
+- [Go](https://go.dev)
+- [quic-go](https://github.com/quic-go/quic-go)
+- [uTLS](https://github.com/refraction-networking/utls)
+- [sing-tun](https://github.com/SagerNet/sing-tun)
+- [gVisor](https://gvisor.dev)
+- [Aether](https://github.com/CluvexStudio/Aether)
+- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
+- [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules)
+- [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
+- [iran-hosted-domains](https://github.com/bootmortis/iran-hosted-domains)
+
+Thanks also to everyone who has contributed to this project, by reporting a problem, testing a build, sharing an idea, or helping other users.
 
 ## Disclaimer
 

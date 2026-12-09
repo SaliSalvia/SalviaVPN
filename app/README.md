@@ -1,4 +1,4 @@
-# SalviaVPN app
+# Salvia VPN app
 
 The Flutter app: the shared UI for Windows, Linux, macOS, and Android. It holds no
 VPN logic; it is a client of the core's dashboard API on loopback
@@ -43,14 +43,14 @@ native side of the same channel.
 - Notifications go to the desktop's notification service over D-Bus; a
   click opens the window.
 - Start at sign-in writes `~/.config/autostart/salvia-vpn.desktop`.
-- One copy per user (GtkApplication `com.salvia.vpn`); copies started
+- One copy per user (GtkApplication `com.salvia.firefoxvpn`); copies started
   with `--data-dir` run beside it.
 - The core sets GNOME's proxy setting (gsettings `org.gnome.system.proxy`),
   which GNOME-based desktops and most browsers read.
 
 ## Desktop model (macOS)
 
-The same again: `SalviaVPN.app` holds `salvia-vpn-core` beside its
+The same again: `Salvia VPN.app` holds `salvia-vpn-core` beside its
 executable in `Contents/MacOS`, and `DesktopBridge` in
 `macos/Runner/MainFlutterWindow.swift` is the native side of the channel.
 
@@ -58,7 +58,7 @@ executable in `Contents/MacOS`, and `DesktopBridge` in
   is hidden the app has no Dock icon. Opening the app again (Finder, Dock,
   Spotlight) brings the window up.
 - Start at sign-in writes the LaunchAgent
-  `~/Library/LaunchAgents/com.salvia.vpn.plist`.
+  `~/Library/LaunchAgents/com.salvia.firefoxvpn.plist`.
 - No App Sandbox: the app starts its core and changes the proxy setting.
   It is signed ad hoc, not with an Apple Developer ID.
 - The core sets the web, secure web, and SOCKS proxies of every enabled
@@ -67,12 +67,12 @@ executable in `Contents/MacOS`, and `DesktopBridge` in
 
 The data folder (accounts, settings, logs) on Windows is `user-data` next
 to the app (not `data`, which holds Flutter's own files). The installer puts
-the app by default in `%LOCALAPPDATA%\Programs\SalviaVPN`, a folder
+the app by default in `%LOCALAPPDATA%\Programs\Salvia VPN`, a folder
 of the user's own; the first install lets the user choose another folder they
 can write to. A new version replaces the app where it is, keeping
-`user-data`; the portable zip holds an `SalviaVPN` folder to unpack over the
+`user-data`; the portable zip holds an `Salvia VPN` folder to unpack over the
 old one. On macOS the
-data is in `~/Library/Application Support/SalviaVPN`, on Linux in
+data is in `~/Library/Application Support/Salvia VPN`, on Linux in
 `~/.local/share/salvia-vpn`; a file named `portable` next to the app keeps
 it in `user-data` beside it there too.
 
