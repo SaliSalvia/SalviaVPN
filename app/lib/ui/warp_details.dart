@@ -74,8 +74,7 @@ class _WarpDetailsState extends State<WarpDetails> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final info = _info;
-    if (info == null) return con
-st SizedBox.shrink();
+    if (info == null) return const SizedBox.shrink();
     if (!info.available) {
       return _StateCard(
         icon: Icons.cloud_off_rounded,
@@ -128,7 +127,6 @@ st SizedBox.shrink();
                 } catch (_) {}
                 await _read();
               },
-
             ),
           ],
         ],
@@ -200,8 +198,7 @@ class _StateCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     detail,
-                    textDirection: TextDirect
-ion.ltr,
+                    textDirection: TextDirection.ltr,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -269,7 +266,6 @@ class _Path extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-
           Text(
             l.warpPath,
             style: theme.textTheme.titleSmall?.copyWith(
@@ -341,8 +337,7 @@ class _StepRow extends StatelessWidget {
             width: 34,
             height: 34,
             decoration: BoxDecoration(
-              color: color.withValues(alpha:
- 0.14),
+              color: color.withValues(alpha: 0.14),
               shape: BoxShape.circle,
             ),
             child: Icon(step.icon, size: 19, color: color),
@@ -398,8 +393,7 @@ class _StepRow extends StatelessWidget {
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
-          
-          ),
+                    ),
                 ],
               ),
             ),
@@ -462,8 +456,7 @@ class _WarpExitCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
-                  runSpacing: 6
-,
+                  runSpacing: 6,
                   children: [
                     _Fact(
                       icon: Icons.speed_rounded,
@@ -533,8 +526,7 @@ class _Log extends StatelessWidget {
     final scheme = theme.colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: sche
-me.surfaceContainerHigh,
+        color: scheme.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -588,8 +580,7 @@ me.surfaceContainerHigh,
               reverse: true,
               child: SelectableText(
                 lines.join('\n'),
-                textDirection: TextDirecti
-on.ltr,
+                textDirection: TextDirection.ltr,
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontFamily: 'monospace',
                   height: 1.4,
