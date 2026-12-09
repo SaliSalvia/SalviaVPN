@@ -59,8 +59,7 @@ func do(req *http.Request) (*http.Response, error) {
 	// arrived is the other. Iranian networks have been timing Guardian out
 	// rather than answering 451, and recovering only from 451 left those
 	// users with nothing (users' logs, 2026-11-15).
-	refused := err == nil && resp.StatusCode == http.StatusUnavailableForLegalReaso
-ns
+	refused := err == nil && resp.StatusCode == http.StatusUnavailableForLegalReasons
 	unreachable := err != nil && !errors.Is(err, context.Canceled)
 	if !refused && !unreachable {
 		return resp, err
@@ -114,8 +113,7 @@ func recoverable(req *http.Request) *http.Request {
 // doubledPathRequest clones req with one more leading slash on its path. It
 // returns false when the path is already doubled or the body cannot be
 // replayed.
-func doubledPathRequest(req *http.Request) (*http
-.Request, bool) {
+func doubledPathRequest(req *http.Request) (*http.Request, bool) {
 	if req.URL == nil || !strings.HasPrefix(req.URL.Path, "/") || strings.HasPrefix(req.URL.Path, "//") {
 		return nil, false
 	}

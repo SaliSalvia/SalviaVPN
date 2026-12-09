@@ -71,8 +71,7 @@ func TestStoreAddDeduplicatesByEmailAndKeepsCredentialsPrivate(t *testing.T) {
 	if err != nil || !created {
 		t.Fatal(err)
 	}
-	if err := store.Save(Account{ID: first.
-ID, Email: first.Email, AddedAt: first.AddedAt, Status: StatusReauthRequired, Reason: "revoked"}); err != nil {
+	if err := store.Save(Account{ID: first.ID, Email: first.Email, AddedAt: first.AddedAt, Status: StatusReauthRequired, Reason: "revoked"}); err != nil {
 		t.Fatal(err)
 	}
 	again, created, err := store.Add("user@example.com", creds("two"), time.Now())
@@ -122,8 +121,7 @@ func TestManagerStaysOnActiveAccountAfterHigherPriorityReset(t *testing.T) {
 	clock := time.Now()
 	mgr.now = func() time.Time { return clock }
 
-	if _, err := mgr.ObserveUsage(accs[0].ID, usage(46,
- clock.Add(time.Hour))); err != nil {
+	if _, err := mgr.ObserveUsage(accs[0].ID, usage(46, clock.Add(time.Hour))); err != nil {
 		t.Fatal(err)
 	}
 	if err := mgr.Activate(accs[1].ID); err != nil {
@@ -173,8 +171,7 @@ func TestAnAccountIsBackOnceItsQuotaResetPassed(t *testing.T) {
 
 	// Held longer than the reset (Mozilla's reading was past its own reset
 	// already): as the rotation sees it, not back yet.
-	held := Account{Status: StatusReserved, RetryAt: reset
-.Add(time.Hour), Usage: &Usage{LimitBytes: 50 * gib, ResetAt: reset}}
+	held := Account{Status: StatusReserved, RetryAt: reset.Add(time.Hour), Usage: &Usage{LimitBytes: 50 * gib, ResetAt: reset}}
 	if got := held.AfterReset(reset); got.Status != StatusReserved || got.Usage.UsedBytes() != 50*gib {
 		t.Fatalf("held %+v %+v", got, got.Usage)
 	}
@@ -225,8 +222,7 @@ func TestManagerReportsEarliestRetryWhenAllReserved(t *testing.T) {
 	now := time.Now()
 	early, late := now.Add(5*time.Hour), now.Add(48*time.Hour)
 	// Spent, so no share is left to use as a last resort.
-	if _, err := mgr.ObserveUsage(accs[0].ID, usage
-(50, late)); err != nil {
+	if _, err := mgr.ObserveUsage(accs[0].ID, usage(50, late)); err != nil {
 		t.Fatal(err)
 	}
 	if err := mgr.Reserve(accs[1].ID, Why{Code: ReasonQuotaExhausted, Text: "quota exhausted"}, early); err != nil {
@@ -276,8 +272,7 @@ func TestManagerUsesTheLastShareWithoutAnotherAccount(t *testing.T) {
 	if a := mgr.Accounts()[0]; a.ReasonCode != ReasonQuotaThreshold || !a.RetryAt.Equal(reset) {
 		t.Fatalf("expected a set aside at the threshold until the reset, got %+v", a)
 	}
-	i
-f err := mgr.Activate(accs[1].ID); err != nil {
+	if err := mgr.Activate(accs[1].ID); err != nil {
 		t.Fatal(err)
 	}
 	if reached, _ := mgr.ObserveUsage(accs[1].ID, usage(50, reset)); !reached {
@@ -325,8 +320,7 @@ func TestManagerResumesOnlyAnAccountSetAsideAtTheThreshold(t *testing.T) {
 	if stored, err := mgr.store.Get(accs[0].ID); err != nil || stored.Status != StatusReady {
 		t.Fatalf("expected the ready status to be saved, got %+v %v", stored, err)
 	}
-	if b
-, c := mgr.Accounts()[1], mgr.Accounts()[2]; b.ReasonCode != ReasonQuotaExhausted || c.Status != StatusReauthRequired {
+	if b, c := mgr.Accounts()[1], mgr.Accounts()[2]; b.ReasonCode != ReasonQuotaExhausted || c.Status != StatusReauthRequired {
 		t.Fatalf("the other accounts must stay as they were, got %+v and %+v", b, c)
 	}
 }

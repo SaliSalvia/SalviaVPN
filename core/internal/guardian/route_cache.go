@@ -80,8 +80,7 @@ func (c *tokenRouteCache) remember(network, route string, now time.Time) {
 	if tokenRoutesCache.Load() != c {
 		return
 	}
-	if c.last.Network == netwo
-rk && c.last.Route == route && now.Before(c.last.Until) {
+	if c.last.Network == network && c.last.Route == route && now.Before(c.last.Until) {
 		return
 	}
 	c.last = savedTokenRoute{Network: network, Route: route, Until: now.Add(tokenRouteTTL)}
@@ -135,8 +134,7 @@ func recordTokenRoute(req *http.Request, cache *tokenRouteCache, network, route 
 			if valid && tokenRouteNetwork() == network {
 				cache.remember(network, route, time.Now())
 			} else if !valid && previous.Route == route && req.Context().Err() == nil {
-				cache.forget(pre
-vious)
+				cache.forget(previous)
 			}
 		}
 	}
