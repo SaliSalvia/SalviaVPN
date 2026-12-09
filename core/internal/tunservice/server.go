@@ -56,8 +56,7 @@ type Config struct {
 }
 
 // device is the part of tunstack.Device the server uses; tests fake it.
-typ
-e device interface {
+type device interface {
 	Interface() (name string, index uint32, luid uint64, err error)
 	Start() error
 	ResetFlows()
@@ -135,8 +134,7 @@ func (s *Server) Serve(ln net.Listener) error {
 		if err != nil {
 			s.mu.Lock()
 			closing := s.closing
-			s.mu
-.Unlock()
+			s.mu.Unlock()
 			if closing || errors.Is(err, net.ErrClosed) {
 				return nil
 			}
@@ -224,8 +222,7 @@ func (s *Server) serveConn(raw net.Conn) {
 	reply := tunapi.Hello(s.cfg.Version)
 	if !compatible {
 		reply = tunapi.Errorf(tunapi.CodeProtocol, "no common protocol: the service speaks %d to %d, the client %d to %d", tunapi.MinProtocol, tunapi.Protocol, hello.MinProtocol, hello.Protocol)
-		
-reply.Protocol, reply.MinProtocol, reply.Version = tunapi.Protocol, tunapi.MinProtocol, s.cfg.Version
+		reply.Protocol, reply.MinProtocol, reply.Version = tunapi.Protocol, tunapi.MinProtocol, s.cfg.Version
 		logx.Warn("a client of version %s speaks no common protocol", hello.Version)
 	}
 	if err := c.Send(reply); err != nil {
@@ -293,8 +290,7 @@ func (s *Server) open(c *tunapi.Conn, m tunapi.Message, protocol int) tunapi.Mes
 		return tunapi.Errorf(tunapi.CodeOpenFailed, "finding the client's program: %s", err)
 	}
 	s.mu.Lock()
-	if s.session != n
-il {
+	if s.session != nil {
 		owner := s.session.owner
 		s.mu.Unlock()
 		if owner != c {
@@ -356,8 +352,7 @@ func (s *Server) route(c *tunapi.Conn) tunapi.Message {
 func (s *Server) programs(c *tunapi.Conn, programs []tunapi.Program) tunapi.Message {
 	sess := s.sessionOf(c)
 	if sess == nil || sess.dev == nil {
-		return tunapi.Errorf
-(tunapi.CodeBadRequest, "open the TUN session first")
+		return tunapi.Errorf(tunapi.CodeBadRequest, "open the TUN session first")
 	}
 	sess.setPrograms(programs)
 	return tunapi.Message{Type: tunapi.TypeProgramsSet}
@@ -425,8 +420,7 @@ func (s *Server) update(path string) tunapi.Message {
 
 func (s *Server) uninstall() tunapi.Message {
 	if s.cfg.Uninstall == nil {
-		re
-turn tunapi.Errorf(tunapi.CodeUninstallFailed, "this service cannot remove itself")
+		return tunapi.Errorf(tunapi.CodeUninstallFailed, "this service cannot remove itself")
 	}
 	s.mu.Lock()
 	sess := s.session
