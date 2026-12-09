@@ -32,8 +32,7 @@ Settings live in `config.Config` ([internal/config](../internal/config/config.go
 | Documentation | Field table in [MULTI-ACCOUNT.md](MULTI-ACCOUNT.md), [CONFIGURATION.md](CONFIGURATION.md) when it changes a contract |
 | Tests | `config_test.go` for defaults/validation, `TestDashboardSettingsValidateAndApply` for apply behavior |
 
-Do not add command-line flags for settings; flags
- are reserved for the data folder and one-shot commands.
+Do not add command-line flags for settings; flags are reserved for the data folder and one-shot commands.
 
 ## Change server selection or persisted choice
 
@@ -47,8 +46,7 @@ Policy (statuses, threshold, priority, stickiness) belongs in [internal/accounts
 
 ## Change OAuth, sign-in, or Guardian recovery
 
-Inspect `internal/fxa`, `internal/guardian`, `recoverGuardianRejection`, `AccountPool.passFor`, and the dashboard sign-i
-n steps in `internal/service/signin_flow.go`.
+Inspect `internal/fxa`, `internal/guardian`, `recoverGuardianRejection`, `AccountPool.passFor`, and the dashboard sign-in steps in `internal/service/signin_flow.go`.
 
 - Preserve typed errors (`errors.Is` on `fxa.ErrReauthRequired`, `guardian.ErrQuotaExceeded`, and the others) and recovery bounds.
 - Preserve the acquisition time of loaded credentials and the old refresh token when a response omits a new one; refreshed credentials go back to the account's own file through `runtimeAuth.persist`.
@@ -70,8 +68,7 @@ Inspect `proxySessionPool`, `pooledProxySession`, `sessionFailureTracker.observe
 
 ## Add or change a transport
 
-Start with `proxySession` and its optional token-update, affinity, and liveness interfaces. Trace constructor selection in `proxy.NewController` and lifecycle cleanup in `proxyEn
-gine.stop`. Preserve CONNECT semantics, validated TLS, bounded opening attempts, bearer redaction, and the distinction between stream and session closure. Run the protocol subtests of `TestAuditSOCKSConnectAndRenewal`. Update [ARCHITECTURE.md](ARCHITECTURE.md), [SESSIONS.md](SESSIONS.md), and the `proxy.transport` setting.
+Start with `proxySession` and its optional token-update, affinity, and liveness interfaces. Trace constructor selection in `proxy.NewController` and lifecycle cleanup in `proxyEngine.stop`. Preserve CONNECT semantics, validated TLS, bounded opening attempts, bearer redaction, and the distinction between stream and session closure. Run the protocol subtests of `TestAuditSOCKSConnectAndRenewal`. Update [ARCHITECTURE.md](ARCHITECTURE.md), [SESSIONS.md](SESSIONS.md), and the `proxy.transport` setting.
 
 ## Change SOCKS or forwarding
 
@@ -93,8 +90,7 @@ Server code in `internal/service`: `dashboard.go` (routes and `guard`), `dashboa
 Sources: `internal/desktop`: `tray.go` (menu, polling, notifications), `console_ui.go` (status screen), `platform_windows.go` / `platform_other.go` (console, notifications, single instance), `trayicon.go`; `internal/service/client.go` (API calls with the local token).
 
 - The tray talks to the daemon only through the dashboard API with `X-Local-Token`; add an API endpoint rather than reaching into the daemon.
-- The plain log mode (the systemd service on Linux) runs without a desktop, a 
-console, or a user profile; code it runs must not depend on them.
+- The plain log mode (the systemd service on Linux) runs without a desktop, a console, or a user profile; code it runs must not depend on them.
 - On Windows, do not start a script host or system tool (PowerShell, `icacls`, `sc`), ask for elevation, or install a service: antivirus heuristics flag the program for them. `notify` does nothing on Windows for that reason; the tray icon and its tooltip show the state.
 - Pass notification text as separate arguments, never through a shell or script (`notify-send` takes it after `--`), and never include tokens or account secrets.
 - Keep Linux and macOS builds CGO-free: check `GOOS=linux CGO_ENABLED=0 go vet ./...` and `GOOS=darwin CGO_ENABLED=0 go vet ./cmd/...`.
@@ -113,8 +109,7 @@ The version is `version` in `app/pubspec.yaml`, `major.minor.patch`: the patch n
 Sources: `console_ui.go` (screen, keys, backends), `ping.go` (measurement, fastest location), `engine.go` (`fastest` at start).
 
 - The screen reads and acts through `consoleBackend`; give the daemon and the API backends the same behavior, and add an API endpoint for anything the client mode needs.
-- Never print to stderr while the screen is shown; logs go to the file and the screen's lo
-g view.
+- Never print to stderr while the screen is shown; logs go to the file and the screen's log view.
 - Keep every key reachable on the Persian layout (`keyAliases`).
 - Latency must be measured through the tunnel: the servers share an anycast range, and local tunnels accept TCP at once. Keep refused locations unretried and the whole measurement bounded (`pingTotalLimit`).
 - Update [OPERATOR.md](OPERATOR.md) (keys, latency) and [DASHBOARD.md](DASHBOARD.md) (API).
@@ -131,8 +126,7 @@ Sources: `internal/resolver` (servers, racing, cache), `internal/service/network
 
 Sources: core side `internal/desktop/tun.go` (`tunSync`: dial, hello, update an older service, open, bind, route, close), `internal/service/tun.go` (the mode, its SOCKS listener, the status), `internal/egress` (the core's own sockets), `internal/netstate` (ignores the TUN adapter); service side `cmd/salvia-vpn-tun`, `internal/tunservice` (sessions, update; installing in `service_windows.go`, `service_linux.go` (systemd), `service_darwin.go` (launchd); elevating in `client_*.go`; DNS kept in the TUN by `filters_*.go`, on macOS through `macdns.go`), `internal/tunstack` (the only sing-tun importer; Linux's table and rules in `options_linux.go`), `internal/wfp`, `internal/tun` (FakeDNS); protocol `internal/tunapi` (the named pipe, the Unix socket).
 
-- The core stays unprivileged: anything that needs the system's rights belongs in the service, and the core never elevates. Keep every outgoing socket of the core bound outside the TUN while it runs (`egress.Dialer`, `egress.Control`, `egress.ListenUDP`), or its connections loop back in
-to its own proxy.
+- The core stays unprivileged: anything that needs the system's rights belongs in the service, and the core never elevates. Keep every outgoing socket of the core bound outside the TUN while it runs (`egress.Dialer`, `egress.Control`, `egress.ListenUDP`), or its connections loop back into its own proxy.
 - A protocol change raises `tunapi.Protocol` (and `MinProtocol` when old peers can no longer be served); `update` and `uninstall` must stay understood in every version, so any app can replace or remove any service.
 - Keep cleanup tied to the core's connection to the service, the WFP session dynamic, and the open-then-route order (the core binds and reconnects before routes exist). What a crash of the service leaves (Linux's rules, macOS' DNS settings) is undone when it starts again: note anything new it changes before changing it.
 - On Linux and macOS the socket is open to every user: the service answers a client only after `tunapi.Allowed` (root, or a user who installed it), and the client trusts only a socket served by root.
@@ -144,8 +138,7 @@ to its own proxy.
 Sources: `internal/update` (download, check, `Apply`, swap, the update folder; `process_windows.go`, `process_unix.go`, `process_linux.go`, and `process_darwin.go` for the lock, the wait, and the starts; `untar.go` for the Linux and macOS archives), `internal/service/update.go` (API, download transports), `internal/desktop/app.go` (the updater, the reconnect, the TUN service refresh), `internal/signing`, `tools/sign`; the app's `app/lib/core/updates.dart`; CI's release job signs `SHA256SUMS.txt`.
 
 - Install only what the signed list names, and only a newer version; re-check the package before installing. Never run the release's Setup for an update (its rollback keeps replaced files).
-- Never touch `user-data`, the portable marker, or Setup's uninstaller, nor anything in the app's folder that the new version
- does not replace; every failure must leave the old version whole and runnable.
+- Never touch `user-data`, the portable marker, or Setup's uninstaller, nor anything in the app's folder that the new version does not replace; every failure must leave the old version whole and runnable.
 - The package layouts, versioned release aliases, `SHA256SUMS.txt.sig`, and `.github/updates.json` remain a contract with already installed clients during the manifest transition. Preserve them until their retirement is explicitly chosen. New clients read `salvia-vpn-client/updates.json` in `salvia-org/update-manifests` (`app/lib/app_info.dart`, `app/lib/update_manifest.dart`), cache complete download metadata, and pass a source to the core. Fixed filenames require a signed version comment in the checksum list, or a matching signed versioned alias for older releases.
 - `mandatory` controls a non-dismissible update notice only; it must not block connections or force an immediate installation. Manifest announcements use `app/lib/core/announcements.dart` and `app/lib/ui/announcement_panel.dart`; preserve date/platform/version filters, revision-based delivery history, and in-app action routing. Messages must remain independent of whether an update is available.
 - Compact manifests select shared metadata from `releases[version]`. The Flutter reader resolves `base_url`, `checksums_file`, `signature_file`, and download filenames into complete URLs before caching or sending a `Source` to the core. Keep per-file HTTPS overrides and Android's separate stable/latest versions intact; the core's API continues to receive the expanded source.
@@ -157,8 +150,7 @@ Find the writer and every reader before changing a field: `status.json` is read 
 
 ## Maintain the documentation
 
-| Ch
-ange | Owning document |
+| Change | Owning document |
 | --- | --- |
 | Packages, interfaces, lifecycle | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Credential flow, sign-in, timing, API recovery | [AUTHENTICATION.md](AUTHENTICATION.md) |

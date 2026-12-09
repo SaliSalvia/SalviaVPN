@@ -19,8 +19,7 @@ There is no generated-code step and no frontend build: the dashboard's plain HTM
 
 ## Toolchain and dependencies
 
-`go.mod` declares Go `1.27.2` (with `GOTOOLCHAIN=auto` an older Go downloads it). It pins `quic-go v0.59.0`, `x/crypto`, `x/net`, `x/sys` (Windows API, registry), `x/term`, `fyne.io/systray v1.12.2` (tray icon; pulls `godbus/dbus` on Linux), `gvisor.dev/gvisor` (the userspace TCP/IP stack of the Android VPN mode, [internal/tun](../internal/tun)), `github.com/sagernet/sing-tun` with `sagernet/sing` and sagernet's gVisor fork (the desktop TUN, imported only by [internal/tunstack](../internal/tunstack); its stack needs
- the build tag `with_gvisor`), `github.com/sagernet/netlink` (on Linux, removing the rules a crashed TUN left), `github.com/Microsoft/go-winio` (the TUN service's named pipe), and `golang.org/x/mobile` at commit `8b95e45f8d3e` (2026-09-08, kept by a `tool` directive) for the Android build of [mobile/](../mobile). None of them needs CGO on Windows or Linux; the Android build uses CGO through gomobile and the NDK.
+`go.mod` declares Go `1.27.2` (with `GOTOOLCHAIN=auto` an older Go downloads it). It pins `quic-go v0.59.0`, `x/crypto`, `x/net`, `x/sys` (Windows API, registry), `x/term`, `fyne.io/systray v1.12.2` (tray icon; pulls `godbus/dbus` on Linux), `gvisor.dev/gvisor` (the userspace TCP/IP stack of the Android VPN mode, [internal/tun](../internal/tun)), `github.com/sagernet/sing-tun` with `sagernet/sing` and sagernet's gVisor fork (the desktop TUN, imported only by [internal/tunstack](../internal/tunstack); its stack needs the build tag `with_gvisor`), `github.com/sagernet/netlink` (on Linux, removing the rules a crashed TUN left), `github.com/Microsoft/go-winio` (the TUN service's named pipe), and `golang.org/x/mobile` at commit `8b95e45f8d3e` (2026-09-08, kept by a `tool` directive) for the Android build of [mobile/](../mobile). None of them needs CGO on Windows or Linux; the Android build uses CGO through gomobile and the NDK.
 
 Android: `gomobile` and `gobind` are installed at the same x/mobile commit (`go install golang.org/x/mobile/cmd/gomobile@8b95e45f8d3e`, likewise `cmd/gobind`). With `ANDROID_HOME`, `ANDROID_NDK_HOME`, and a JDK (Android Studio's) set, `gomobile bind -target=android -androidapi 24 -trimpath -ldflags "-s -w" -o ../app/android/app/libs/core.aar ./mobile` builds the library the Flutter app links; Gradle builds the VPN's tunnel, [`app/android/hev-socks5-tunnel`](#hev-socks5-tunnel), with the NDK named in `app/android/app/build.gradle.kts` when it builds the app. Read current [go.mod](../go.mod) and [go.sum](../go.sum) before changing dependencies.
 
@@ -34,10 +33,9 @@ go mod verify
 
 Do not run `go mod tidy` or upgrade dependencies for an unrelated edit. Dependency changes need an explicit compatibility review of H2/H3 behavior and the supported Go version.
 
-For an automatic Guardian relay test, `ARMAN_VPN_UPDATE_SERVER` also selects the core's `/updates.json` relay manifest. This lets an isolated Windows test use an unpublished candidate list after a real Guardian HTTP 451. Worker health remains local to the worker; only the subsequent authenticated retry contacts Guardian.
+For an automatic Guardian relay test, `SALVIA_VPN_UPDATE_SERVER` also selects the core's `/updates.json` relay manifest. This lets an isolated Windows test use an unpublished candidate list after a real Guardian HTTP 451. Worker health remains local to the worker; only the subsequent authenticated retry contacts Guardian.
 
-Mock control-plane transports remain authoritative even when installed after daemon configuration. Automatic rela
-y recovery checks the active transport on each request, so a fixture's HTTP 451 cannot trigger real metadata discovery or worker traffic. Guardian's own direct retry runs before that recovery and uses the same transport, so a fixture that refuses every request sees two requests (the original and the retry) before a relay is tried. Cover both fixture/configuration orders when changing this boundary.
+Mock control-plane transports remain authoritative even when installed after daemon configuration. Automatic relay recovery checks the active transport on each request, so a fixture's HTTP 451 cannot trigger real metadata discovery or worker traffic. Guardian's own direct retry runs before that recovery and uses the same transport, so a fixture that refuses every request sees two requests (the original and the retry) before a relay is tried. Cover both fixture/configuration orders when changing this boundary.
 
 ### hev-socks5-tunnel
 
@@ -51,8 +49,7 @@ To update it: clone the new tag with `git -c core.autocrlf=false clone --recursi
 
 1. Define the requested behavior and inspect its source, callers, and tests.
 2. Use [CHANGE-GUIDE.md](CHANGE-GUIDE.md) to identify configuration, lifecycle, and documentation surfaces.
-3. Make the small
-est coherent change; preserve unrelated working configuration.
+3. Make the smallest coherent change; preserve unrelated working configuration.
 4. Format touched Go files with `gofmt -w`.
 5. Run focused behavior tests. For Go changes, finish with the normal suite and vet when appropriate.
 6. Build the executable when the change affects compilation or distribution.
@@ -83,15 +80,13 @@ Get-FileHash -LiteralPath dist\salvia-vpn-core-dev.exe -Algorithm SHA256
 
 These environment values persist in the current PowerShell process. Use a fresh shell or restore them before a different target or a race check. The application itself needs neither Go nor curl at runtime.
 
-A development build next to the distribution executable shares its `user-data` folder (the folder next to the executable). Run test builds from a separate folder or with `-data-dir` and a temporary home so they never touch real accounts. Replacing `dist\salvia-vpn-core.exe` or restarting a running instance is a separate concrete action within the user's requested scope. Confirm listene
-r ownership, and stop test instances by PID or path rather than image name.
+A development build next to the distribution executable shares its `user-data` folder (the folder next to the executable). Run test builds from a separate folder or with `-data-dir` and a temporary home so they never touch real accounts. Replacing `dist\salvia-vpn-core.exe` or restarting a running instance is a separate concrete action within the user's requested scope. Confirm listener ownership, and stop test instances by PID or path rather than image name.
 
 The Windows app carries `d3dcompiler_47.dll`, DirectX's shader compiler, beside `salvia-vpn.exe`: Flutter's renderer (ANGLE on Direct3D 11) needs it to draw anything, and some stripped copies of Windows 10 (the "lite" ones) lack the system's copy, where the window stays empty (black in dark mode). `app\windows\CMakeLists.txt` installs it from the Windows SDK (`Windows Kits\10\Redist\D3D\x64`, which Visual Studio's C++ workload installs), and `scripts\build-windows.ps1` refuses a build without it.
 
 The TUN service is built with the gVisor tag and without a console: `go build -tags with_gvisor -ldflags "-H windowsgui ..." ./cmd/salvia-vpn-tun` (`scripts/build-windows-tun.ps1`; `APP_VERSION=<version> go generate ./cmd/salvia-vpn-tun` makes its resources, `tools/winres -program tun`). The app's build puts it beside the core in `core\`, from where the app or Setup installs it. On Linux and macOS it is `CGO_ENABLED=0 go build -tags with_gvisor ./cmd/salvia-vpn-tun`; `scripts/build-linux.sh` puts it in the app's `core/`, `scripts/build-macos.sh` in `Contents/MacOS` (both processors in one file, signed ad hoc like the core).
 
-The TUN mode's code for Linux and macOS (`*_linux.go`, `*_darwin.go`, `*_unix.go` in `internal/tunservice`, `internal/tunapi`, `internal/tunstack`, `internal/egress`) builds on Windows with `GOOS=linux` or `GOOS=darwin` (`go vet` too). Linux's tests run in WSL: `go test -exec <program>` runs each test binary through a program that hands it to `wsl.exe` (with the path under `/mnt/`), and a real TUN needs root there (`wsl -u root`, which changes only the WSL machine's network). The end-to-end test runs a real TUN with a stand-in for the core, as root: `go test -c -tags 'e2e with_gvisor' -o e2e.test ./internal/tunservice`, then `sudo ./e2e.test -test.run TestEndToEnd -test.v`; CI runs it on its Linux and macOS computers. WSL sends DNS to Windows (its server is on loopback), so there 
-apps' names do not go through the TUN, and the test checks DNS through systemd-resolved instead.
+The TUN mode's code for Linux and macOS (`*_linux.go`, `*_darwin.go`, `*_unix.go` in `internal/tunservice`, `internal/tunapi`, `internal/tunstack`, `internal/egress`) builds on Windows with `GOOS=linux` or `GOOS=darwin` (`go vet` too). Linux's tests run in WSL: `go test -exec <program>` runs each test binary through a program that hands it to `wsl.exe` (with the path under `/mnt/`), and a real TUN needs root there (`wsl -u root`, which changes only the WSL machine's network). The end-to-end test runs a real TUN with a stand-in for the core, as root: `go test -c -tags 'e2e with_gvisor' -o e2e.test ./internal/tunservice`, then `sudo ./e2e.test -test.run TestEndToEnd -test.v`; CI runs it on its Linux and macOS computers. WSL sends DNS to Windows (its server is on loopback), so there apps' names do not go through the TUN, and the test checks DNS through systemd-resolved instead.
 
 ### Signing key
 
@@ -99,15 +94,13 @@ One Ed25519 key signs updates: a release's `SHA256SUMS.txt` (`SHA256SUMS.txt.sig
 
 ### Releasing
 
-A release is the version in `app/pubspec.yaml` and its tag `v<version>`, which CI builds and publishes. After all packages are published, update `a
-rman-vpn-client/updates.json` in `salvia-org/update-manifests`: each `platforms` record names its offered version, full download URLs, signed-checksum and signature URLs, and an optional mandatory notice. Android uses two such records, `stable` for daily checks and `latest` for manual checks; publish the stable release before advancing `latest`, and advance `stable` when ready for automatic offers. Platforms may advance independently. Keep the old `.github/updates.json` and versioned release aliases during the transition for installed clients that still require them. Its existing CI checks remain in force.
+A release is the version in `app/pubspec.yaml` and its tag `v<version>`, which CI builds and publishes. After all packages are published, update `salvia-vpn-client/updates.json` in `salvia-org/update-manifests`: each `platforms` record names its offered version, full download URLs, signed-checksum and signature URLs, and an optional mandatory notice. Android uses two such records, `stable` for daily checks and `latest` for manual checks; publish the stable release before advancing `latest`, and advance `stable` when ready for automatic offers. Platforms may advance independently. Keep the old `.github/updates.json` and versioned release aliases during the transition for installed clients that still require them. Its existing CI checks remain in force.
 
-The release job appends `# SalviaVPN version: <version>` to the checksum list before signing it. This binds fixed-name packages to their version. Do not remove that comment or modify the list after signing. A fixed filename from an older release still works when the list also signs its matching versioned alias. The manifest changes download locations, not the embedded signing key or the required signature/hash checks. See [App updates](OPERATOR.md#app-updates) for the metadata and installation contract.
+The release job appends `# Salvia VPN version: <version>` to the checksum list before signing it. This binds fixed-name packages to their version. Do not remove that comment or modify the list after signing. A fixed filename from an older release still works when the list also signs its matching versioned alias. The manifest changes download locations, not the embedded signing key or the required signature/hash checks. See [App updates](OPERATOR.md#app-updates) for the metadata and installation contract.
 
 ### Trying the app's updates locally
 
-`scripts/build-windows.ps1 -AppVersion <older version>` builds an older-looking copy; a build of the current version is the update. A local release folder holds `v<version>/` with the zip (and Setup), a `SHA256SUMS.txt` in `sha256sum` format (append `# SalviaVPN version: <version>` when testing fixed-only filenames), and its signature by the developer key (`go run ./tools/sign SHA256SUMS.txt`). Any small HTTP server on loopback that answers `/releases/latest` with GitHub's `{"tag_name": "v<version>", "html_url": ...}`, serves the folder under `/releases/download/`, and, to try the choice by system, serves an `updates.json` at `/updates.json`, stands in for GitHub: start the app with `ARMAN_VPN_UPDATE_SERVER=http://127.0.0.1:<port>` (the app checks there; its core inherits the variable and downloads there, directly). Only one c
-opy of the app runs at a time (the window's single-instance mutex), so close an installed copy before trying a portable one, and note that a test copy rewrites the autostart entry (`HKCU\...\Run`, value `SalviaVPN`) for itself. On Linux the release folder holds the versioned tar.gz of `scripts/build-linux.sh` instead (two builds with the developer key, the older one installed where `install.sh desktop` puts it). On macOS, `scripts/test-update-macos.sh` makes the whole round on CI's Mac, with a key made for the test; it replaces the app in `/Applications` and uses the app's own data folder, so it runs there only.
+`scripts/build-windows.ps1 -AppVersion <older version>` builds an older-looking copy; a build of the current version is the update. A local release folder holds `v<version>/` with the zip (and Setup), a `SHA256SUMS.txt` in `sha256sum` format (append `# Salvia VPN version: <version>` when testing fixed-only filenames), and its signature by the developer key (`go run ./tools/sign SHA256SUMS.txt`). Any small HTTP server on loopback that answers `/releases/latest` with GitHub's `{"tag_name": "v<version>", "html_url": ...}`, serves the folder under `/releases/download/`, and, to try the choice by system, serves an `updates.json` at `/updates.json`, stands in for GitHub: start the app with `SALVIA_VPN_UPDATE_SERVER=http://127.0.0.1:<port>` (the app checks there; its core inherits the variable and downloads there, directly). Only one copy of the app runs at a time (the window's single-instance mutex), so close an installed copy before trying a portable one, and note that a test copy rewrites the autostart entry (`HKCU\...\Run`, value `Salvia VPN`) for itself. On Linux the release folder holds the versioned tar.gz of `scripts/build-linux.sh` instead (two builds with the developer key, the older one installed where `install.sh desktop` puts it). On macOS, `scripts/test-update-macos.sh` makes the whole round on CI's Mac, with a key made for the test; it replaces the app in `/Applications` and uses the app's own data folder, so it runs there only.
 
 ## Run modes
 
@@ -115,8 +108,7 @@ opy of the app runs at a time (the window's single-instance mutex), so close an 
 
 ## Operational testing
 
-Use [OPERATOR.md](OPERATOR.md) for 
-login and startup commands. Local fixtures do not require Mozilla credentials. Real-account testing can send traffic, activate account access, or persist refreshed credentials.
+Use [OPERATOR.md](OPERATOR.md) for login and startup commands. Local fixtures do not require Mozilla credentials. Real-account testing can send traffic, activate account access, or persist refreshed credentials.
 
 Observe the actual listener, upstream socket, and response together when attributing live traffic. A changed IP or another proxy's success alone is insufficient.
 

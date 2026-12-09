@@ -28,10 +28,10 @@ import (
 type program struct{ description, name string }
 
 var programs = map[string]program{
-	"core": {"SalviaVPN Core", "salvia-vpn-core"},
+	"core": {"Salvia VPN Core", "salvia-vpn-core"},
 	// The administrator prompt shows this description when the app
 	// installs the service.
-	"tun": {"SalviaVPN TUN", "salvia-vpn-tun"},
+	"tun": {"Salvia VPN TUN", "salvia-vpn-tun"},
 }
 
 func main() {
@@ -67,7 +67,7 @@ func run(p program) error {
 	vi.SetFileVersion(release)
 	vi.SetProductVersion(release)
 	for key, value := range map[string]string{
-		winversion.ProductName:      "SalviaVPN",
+		winversion.ProductName:      "Salvia VPN",
 		winversion.FileDescription:  p.description,
 		winversion.OriginalFilename: p.name + ".exe",
 		winversion.InternalName:     p.name,
