@@ -70,8 +70,7 @@ func told(t *testing.T, core *tunapi.Conn) string {
 	return m.Program
 }
 
-// systemPath is 
-a program of the system itself on this OS.
+// systemPath is a program of the system itself on this OS.
 func systemPath() string {
 	if runtime.GOOS == "windows" {
 		return `C:\Windows\System32\svchost.exe`
@@ -132,8 +131,7 @@ func TestCallsAndGamesAreToldFromQUICAndLocalUDP(t *testing.T) {
 		"239.255.255.250:1900":       false, // discovery
 		"255.255.255.255:67":         false,
 		"[fe80::1]:5353":             false,
-		"[ff02::fb]:5353":            f
-alse,
+		"[ff02::fb]:5353":            false,
 		"[::ffff:192.168.1.9]:50000": false,
 	} {
 		if got := callLike(netip.MustParseAddrPort(dst)); got != want {
@@ -192,8 +190,7 @@ func TestUDPOfTheProgramsThatSkipTheVPNIsTaken(t *testing.T) {
 		s.takeUDP(port(1003), call)
 	}
 	if n := lookups.Load() - before; n != 0 {
-		t.Fatalf("
-%d lookups for a port already known", n)
+		t.Fatalf("%d lookups for a port already known", n)
 	}
 
 	// Without programs, QUIC is refused without a lookup at all.
@@ -250,8 +247,7 @@ func TestTCPOfAProgramThatSkipsTheVPNConnectsDirectly(t *testing.T) {
 	dst := netip.AddrPortFrom(lastA(t, reply), 443)
 	for _, c := range []struct {
 		port uint16
-		want str
-ing
+		want string
 	}{
 		{2000, "direct\n"},
 		{2001, "example.com:443\n"}, // the core's answer: the target
@@ -326,8 +322,7 @@ func echoUDP(t *testing.T) netip.AddrPort {
 	return conn.LocalAddr().(*net.UDPAddr).AddrPort()
 }
 
-// UDP goes to its destinat
-ion directly, a fake address to its name's real
+// UDP goes to its destination directly, a fake address to its name's real
 // one, and the replies come from the address the app sent to; a forgotten
 // fake address leads nowhere.
 func TestDirectUDPGoesOutAndComesBack(t *testing.T) {
@@ -388,8 +383,7 @@ func TestTheProgramsChangeWhileTheTUNRuns(t *testing.T) {
 	h := newHarness(t, Config{})
 	c := h.dial(t)
 	hello(t, c)
-	if reply := roundTrip(t, c, tunapi.Message{Type: 
-tunapi.TypePrograms, Programs: []tunapi.Program{{Name: "a.exe"}}}); reply.Type != tunapi.TypeError || reply.Code != tunapi.CodeBadRequest {
+	if reply := roundTrip(t, c, tunapi.Message{Type: tunapi.TypePrograms, Programs: []tunapi.Program{{Name: "a.exe"}}}); reply.Type != tunapi.TypeError || reply.Code != tunapi.CodeBadRequest {
 		t.Fatalf("programs before open: %+v", reply)
 	}
 	open := openMessage
