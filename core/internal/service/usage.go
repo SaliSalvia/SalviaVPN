@@ -79,8 +79,7 @@ type usageRecorder struct {
 	last   proxy.Traffic
 }
 
-func newUsag
-eRecorder(path string) *usageRecorder {
+func newUsageRecorder(path string) *usageRecorder {
 	u := &usageRecorder{path: path, savedAt: time.Now()}
 	raw, err := os.ReadFile(path)
 	switch {
@@ -147,8 +146,7 @@ func (u *usageRecorder) reset() {
 // save writes the usage when it changed, at most every usageSaveEvery
 // unless now.
 func (u *usageRecorder) save(now bool) {
-	if
- u == nil {
+	if u == nil {
 		return
 	}
 	u.mu.Lock()
@@ -227,8 +225,7 @@ func (d *Daemon) recordUsage() {
 // vpn: {up, down}, direct: {up, down}}]}, newest first.
 func (s *dashboardServer) handleUsage(w http.ResponseWriter, r *http.Request) {
 	s.d.noteUsage()
-	writeJSON(w, http.Statu
-sOK, s.d.usage.snapshot())
+	writeJSON(w, http.StatusOK, s.d.usage.snapshot())
 }
 
 // handleUsageReset forgets the data usage; counting starts from zero.
