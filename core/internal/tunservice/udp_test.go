@@ -49,8 +49,7 @@ func TestUDPRoutes(t *testing.T) {
 		{"the system's, carried", 1002, "1.2.3.4:3478", udpThroughVPN},
 		{"QUIC, not on the list", 1003, "1.2.3.4:443", udpRefused},
 		{"the local network", 1003, "192.168.1.5:3478", udpRefused},
-		{"a
- filtering DNS's address", 1003, "10.10.34.35:3478", udpRefused},
+		{"a filtering DNS's address", 1003, "10.10.34.35:3478", udpRefused},
 		{"discovery", 1003, "239.255.255.250:1900", udpRefused},
 		{"the system's, other port", 1002, "1.2.3.4:19302", udpRefused},
 	} {
@@ -115,8 +114,7 @@ func (c *coreUDP) OpenUDP(authority, _ string) (proxy.UDPTunnel, error) {
 	c.mu.Lock()
 	c.targets = append(c.targets, authority)
 	c.mu.Unlock()
-	r
-eturn &echoTunnel{target: authority, in: make(chan []byte, 16), done: make(chan struct{})}, nil
+	return &echoTunnel{target: authority, in: make(chan []byte, 16), done: make(chan struct{})}, nil
 }
 
 type echoTunnel struct {
@@ -184,8 +182,7 @@ func TestUDPThroughTheVPNGoesOutAndComesBack(t *testing.T) {
 	}{
 		{packet{"by name", fake}, packet{"echo:by name", fake}},
 		{packet{"by address", real}, packet{"echo:by address", real}},
-		{packet{"again", fake}, packet{"echo:again", fake}}
-,
+		{packet{"again", fake}, packet{"echo:again", fake}},
 	} {
 		f.in <- c.send
 		select {
@@ -251,8 +248,7 @@ func TestUDPSurvivesTheCoreGoing(t *testing.T) {
 	s, _ := vpnSession(t)
 	var mu sync.Mutex
 	var last *tun.UDPAssociation
-	var aske
-d int
+	var asked int
 	associate := s.associate
 	s.associate = func(ctx context.Context) (*tun.UDPAssociation, error) {
 		a, err := associate(ctx)

@@ -73,7 +73,7 @@ func TestABuildWithoutAKeyTakesNoUpdates(t *testing.T) {
 }
 
 func TestTheSignatureOfAMacAppsExecutableIsInItsResources(t *testing.T) {
-	app := filepath.Join("Applications", "SalviaVPN.app", "Contents")
+	app := filepath.Join("Applications", "Salvia VPN.app", "Contents")
 	for exe, want := range map[string]string{
 		filepath.Join(app, "MacOS", "salvia-vpn-tun"): filepath.Join(app, "Resources", "salvia-vpn-tun.sig"),
 		filepath.Join("opt", "salvia-vpn-tun", "x"):   filepath.Join("opt", "salvia-vpn-tun", "x.sig"),

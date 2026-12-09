@@ -63,8 +63,7 @@ func RunService() error {
 	server := NewServer(Config{
 		Version:   version.Current,
 		Self:      self,
-		Update:    func(pa
-th string) error { return applyUpdate(self, path) },
+		Update:    func(path string) error { return applyUpdate(self, path) },
 		Uninstall: func() error { return removeSelf(dir) },
 	})
 	served := make(chan struct{})
@@ -135,8 +134,7 @@ func Install(uid string) error {
 	if err := initSystemPresent(); err != nil {
 		return err
 	}
-	self, err := os.Executabl
-e()
+	self, err := os.Executable()
 	if err != nil {
 		return err
 	}
@@ -209,8 +207,7 @@ func removeFolder(dir string) error {
 
 // applyUpdate makes the signed executable at path the service's: written
 // beside the running one from the bytes that were checked, not older, it
-// takes the running file's name 
-(the running process keeps the old file
+// takes the running file's name (the running process keeps the old file
 // open). The init system starts it once this process has ended.
 func applyUpdate(self, path string) error {
 	data, err := readSigned(path)
