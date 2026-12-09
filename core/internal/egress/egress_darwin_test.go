@@ -68,7 +68,6 @@ func TestAMacSocketIsBoundToTheNetwork(t *testing.T) {
 	c, err := DialContext(context.Background(), "udp4", "192.0.2.1:9")
 	if err != nil {
 		t.Fatal(err)
-
 	}
 	defer c.Close()
 	if got := bound(c); got != int(index) {
