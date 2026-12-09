@@ -49,8 +49,7 @@ func catchCrashes(dir string) map[string]string {
 	}
 	if crashOutput == nil {
 		f, err := os.OpenFile(filepath.Join(dir, crashGo), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
-		if err == nil && debug.SetCrashOutput(f, debug.Cras
-hOptions{}) == nil {
+		if err == nil && debug.SetCrashOutput(f, debug.CrashOptions{}) == nil {
 			crashOutput = f
 		} else if f != nil {
 			_ = f.Close()
