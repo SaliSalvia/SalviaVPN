@@ -46,8 +46,7 @@ AppVerName={#AppName} {#AppVersion}
 AppPublisher=Salvia
 AppPublisherURL=https://github.com/salvia-vpn/salvia-vpn-client
 AppSupportURL=https://github.com/salvia-vpn/salvia-vpn-client/issues
-AppUpdatesURL=https://github.com/salvialife/salvia-
-vpn-client/releases
+AppUpdatesURL=https://github.com/salvia-vpn/salvia-vpn-client/releases
 VersionInfoVersion={#AppVersion}
 DefaultDirName={code:DefaultDir}
 ; The folder is asked on the first install only; an update goes where the
@@ -95,8 +94,7 @@ Name: "bn"; MessagesFile: "languages\Bengali.islu"
 ; Uninstalling asks about the data, keeping it unless the user chooses
 ; otherwise.
 DataQuestion=Keep your accounts and settings?
-DataText=They stay in the user-data folder, so installing the app again brings them back. Delete them o
-nly if you will not use SalviaVPN again.
+DataText=They stay in the user-data folder, so installing the app again brings them back. Delete them only if you will not use SalviaVPN again.
 DataKeep=Keep them (recommended)
 DataDelete=Delete them
 fa.DataQuestion=حساب‌ها و تنظیمات شما نگه داشته شوند؟
@@ -128,8 +126,7 @@ es.DataText=Se quedan en la carpeta user-data, así que vuelven al instalar de n
 es.DataKeep=Conservarlos (recomendado)
 es.DataDelete=Borrarlos
 fr.DataQuestion=Conserver vos comptes et paramètres ?
-fr.DataText=Ils restent dans le dossier user-data et reviennent si vous réinst
-allez l'application. Ne les supprimez que si vous n'utiliserez plus SalviaVPN.
+fr.DataText=Ils restent dans le dossier user-data et reviennent si vous réinstallez l'application. Ne les supprimez que si vous n'utiliserez plus SalviaVPN.
 fr.DataKeep=Les conserver (recommandé)
 fr.DataDelete=Les supprimer
 hu.DataQuestion=Megtartja a fiókjait és a beállításait?
@@ -152,8 +149,7 @@ bn.DataDelete=মুছে ফেলুন
 DirNotWritable=SalviaVPN can't write to this folder. It keeps your accounts and settings beside itself, so it needs a folder you can change without administrator rights (not Program Files). Choose another folder.
 fa.DirNotWritable=SalviaVPN نمی‌تواند در این پوشه بنویسد. حساب‌ها و تنظیمات کنار خود برنامه نگه داشته می‌شوند، پس پوشه‌ای لازم است که بدون دسترسی Administrator قابل تغییر باشد (نه Program Files). پوشه دیگری انتخاب کنید.
 ar.DirNotWritable=لا يستطيع SalviaVPN الكتابة في هذا المجلد. فهو يحتفظ بحساباتك وإعداداتك بجانبه، لذا يحتاج إلى مجلد يمكنك تعديله دون صلاحيات المسؤول (وليس Program Files). اختر مجلدًا آخر.
-ru.DirNotWritable=SalviaVPN не может записывать в эту папку. Аккаунты и настройки хранятся рядом с программой, поэтому нужна папка, которую можно менять без прав админ
-истратора (не Program Files). Выберите другую папку.
+ru.DirNotWritable=SalviaVPN не может записывать в эту папку. Аккаунты и настройки хранятся рядом с программой, поэтому нужна папка, которую можно менять без прав администратора (не Program Files). Выберите другую папку.
 tr.DirNotWritable=SalviaVPN bu klasöre yazamıyor. Hesaplarınız ve ayarlarınız uygulamanın yanında tutulur; bu yüzden yönetici hakları olmadan değiştirebileceğiniz bir klasör gerekir (Program Files değil). Başka bir klasör seçin.
 az.DirNotWritable=SalviaVPN bu qovluğa yaza bilmir. Hesablarınız və ayarlarınız tətbiqin yanında saxlanılır, ona görə də administrator hüquqları olmadan dəyişə biləcəyiniz qovluq lazımdır (Program Files yox). Başqa qovluq seçin.
 id.DirNotWritable=SalviaVPN tidak dapat menulis ke folder ini. Akun dan pengaturan Anda disimpan di samping aplikasi, jadi diperlukan folder yang dapat Anda ubah tanpa hak administrator (bukan Program Files). Pilih folder lain.
@@ -162,8 +158,7 @@ fr.DirNotWritable=SalviaVPN ne peut pas écrire dans ce dossier. Il garde vos co
 hu.DirNotWritable=Az SalviaVPN nem tud írni ebbe a mappába. A fiókjait és a beállításait maga mellett tárolja, ezért olyan mappa kell, amelyet rendszergazdai jogok nélkül módosíthat (nem a Program Files). Válasszon másik mappát.
 pt.DirNotWritable=O SalviaVPN não consegue gravar nesta pasta. Ele guarda suas contas e configurações ao lado de si, então precisa de uma pasta que você possa alterar sem direitos de administrador (não a Program Files). Escolha outra pasta.
 vi.DirNotWritable=SalviaVPN không thể ghi vào thư mục này. Tài khoản và cài đặt của bạn được lưu ngay cạnh ứng dụng, nên cần một thư mục bạn có thể thay đổi mà không cần quyền quản trị (không phải Program Files). Hãy chọn thư mục khác.
-bn.DirNotWritable=SalviaVPN এই ফোল্ডারে লিখতে পারছে না। আপনার অ্যাকাউন্ট ও সেটিংস অ্যাপের পা
-শেই রাখা হয়, তাই এমন একটি ফোল্ডার দরকার যা অ্যাডমিনিস্ট্রেটর অনুমতি ছাড়াই বদলানো যায় (Program Files নয়)। অন্য একটি ফোল্ডার বেছে নিন।
+bn.DirNotWritable=SalviaVPN এই ফোল্ডারে লিখতে পারছে না। আপনার অ্যাকাউন্ট ও সেটিংস অ্যাপের পাশেই রাখা হয়, তাই এমন একটি ফোল্ডার দরকার যা অ্যাডমিনিস্ট্রেটর অনুমতি ছাড়াই বদলানো যায় (Program Files নয়)। অন্য একটি ফোল্ডার বেছে নিন।
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -200,8 +195,7 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 ; The TUN service goes with the app: through its pipe, with no prompt while
 ; it runs; it does nothing when the service is not installed.
 [UninstallRun]
-Filename: "{app}\core\salvia-vpn-tun.exe"; Parameters: "uninstall"; Flags: waituntilterminated; RunOn
-ceId: "RemoveTunService"
+Filename: "{app}\core\salvia-vpn-tun.exe"; Parameters: "uninstall"; Flags: waituntilterminated; RunOnceId: "RemoveTunService"
 
 ; The app updates itself (core\internal\update) by replacing its files, so
 ; this uninstaller does not know every file a later version brought: the
@@ -251,8 +245,7 @@ begin
 end;
 
 // CanWrite tells whether the user can create files in Dir, which the app's
-//
- user-data needs; a folder it had to make for the test is removed again.
+// user-data needs; a folder it had to make for the test is removed again.
 // Setup started as administrator can write to the system's folders, which
 // the app, started normally, cannot: those are refused outright.
 function CanWrite(Dir: String): Boolean;
@@ -316,7 +309,6 @@ var
 begin
   if CurUninstallStep = usUninstall then
   begin
-
     RegDeleteValue(HKCU, RunKey, '{#AppName}');
     RegDeleteValue(HKCU, RunKey, 'Firefox VPN');
     if RegQueryDWordValue(HKCU, InternetKey, 'ProxyEnable', Enabled) and (Enabled = 1) and
