@@ -46,8 +46,7 @@ String get updateServer =>
 String linuxName(String platformVersion) =>
     'Linux-${platformVersion.contains('arm64') ? 'arm64' : 'amd64'}.tar.gz';
 
-/// The name part of the release file that [os]'s app installs or download
-s
+/// The name part of the release file that [os]'s app installs or downloads
 /// (`Salvia-VPN-<version>-<part>`); a release that has it was built for
 /// [os]. null for another system.
 String? releaseFilePart(String os) => switch (os) {
@@ -93,8 +92,7 @@ Future<Release?> checkForUpdate({
   final offline = <Exception>[];
   try {
     final system = os ?? Platform.operatingSystem;
-    var 
-metadata = await _updateMetadata(
+    var metadata = await _updateMetadata(
       client,
       manifestUrl ?? (srv.isEmpty ? updateManifestUrl : '$srv/$updatesFile'),
       system,
@@ -156,8 +154,7 @@ metadata = await _updateMetadata(
 
 /// [os]'s version in [updates], the decoded [updatesFile]:
 /// "major.minor.patch", else null.
-String? versionFor(Object? updates, String os) 
-{
+String? versionFor(Object? updates, String os) {
   final v = updates is Map<String, Object?> ? updates[os] : null;
   return v is String && RegExp(r'^\d+\.\d+\.\d+$').hasMatch(v) ? v : null;
 }
@@ -219,7 +216,6 @@ Future<({Release release, List<Announcement> announcements})?> _updateMetadata(
 bool isNetworkError(Object e) =>
     e is SocketException || e is TimeoutException || e is TlsException;
 
-
 /// The latest release on GitHub (GitHub's API), when newer than [current].
 Future<Release?> _latestRelease(
   HttpClient client,
@@ -275,8 +271,7 @@ Future<Release?> _latestRelease(
     final downloads = <String, Object?>{};
     for (final entry in parts.entries) {
       final fixed = 'Salvia-VPN-${entry.value}';
-      final
- versioned = 'Salvia-VPN-$version-${entry.value}';
+      final versioned = 'Salvia-VPN-$version-${entry.value}';
       final file = assets.containsKey(fixed) ? fixed : versioned;
       if (assets.containsKey(file)) {
         downloads[entry.key] = {'file': file, 'url': assets[file]};
@@ -333,8 +328,7 @@ Future<(int, String)> _get(
     ..set(HttpHeaders.acceptHeader, accept)
     ..set(HttpHeaders.userAgentHeader, 'salvia-vpn/$appVersion');
   final res = await req.close().timeout(const Duration(seconds: 20));
-  final bytes = B
-ytesBuilder(copy: false);
+  final bytes = BytesBuilder(copy: false);
   await for (final chunk in res.timeout(const Duration(seconds: 20))) {
     if (bytes.length + chunk.length > 512 * 1024) {
       throw const FormatException('Update metadata is too large');
