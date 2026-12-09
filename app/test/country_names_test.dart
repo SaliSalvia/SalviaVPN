@@ -41,8 +41,7 @@ void main() {
     expect(countryName(fa, 'de', 'Germany'), 'آلمان');
     expect(countryName(fa, 'GB'), 'انگلیس');
     // A country without a translation: the server list's name, else the
-    /
-/ English name of its code, else the code.
+    // English name of its code, else the code.
     expect(countryName(fa, 'IS', 'Iceland (server)'), 'Iceland (server)');
     expect(countryName(fa, 'IS'), 'Iceland');
     expect(countryName(fa, 'QQ'), 'QQ');
@@ -105,8 +104,7 @@ void main() {
     );
   });
 
-  test('with every account turned 
-off, the hint says to turn one on', () {
+  test('with every account turned off, the hint says to turn one on', () {
     final fa = lookupAppLocalizations(const Locale('fa'));
     PhaseLook look(int total) => PhaseLook.of(
       fa,
@@ -162,8 +160,7 @@ void _warpOnlyPlace() {
     'proxy': {'country_code': '', 'country_name': 'WARP'},
     'exit': exit,
   });
- 
- // Connected: where WARP leaves, under WARP; never the recommended one.
+  // Connected: where WARP leaves, under WARP; never the recommended one.
   final there = homeLocation(
     l,
     status({'ipv4': '104.28.214.161', 'country_code': 'IR'}),
