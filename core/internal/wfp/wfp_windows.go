@@ -64,8 +64,7 @@ func Start(r Rules) (s *Session, err error) {
 	if err := call(procFwpmTransactionCommit0, uintptr(engine)); err != nil {
 		return nil, fmt.Errorf("committing the filters: %w", err)
 	}
-	return &Session{engine: e
-ngine}, nil
+	return &Session{engine: engine}, nil
 }
 
 // Close removes the filters.
@@ -123,8 +122,7 @@ func addFilters(engine windows.Handle, r Rules) error {
 	}
 
 	for _, program := range r.Programs {
-		blob, err := appID(pr
-ogram)
+		blob, err := appID(program)
 		if err != nil {
 			return fmt.Errorf("the application ID of %s: %w", program, err)
 		}
@@ -179,7 +177,6 @@ func appID(path string) (*fwpByteBlob, error) {
 		return nil, err
 	}
 	return blob, nil
-
 }
 
 func freeMemory(p unsafe.Pointer) {
@@ -250,8 +247,7 @@ type fwpValue0 struct {
 	value uintptr
 }
 
-type fwpmFilterCondition0 struc
-t {
+type fwpmFilterCondition0 struct {
 	fieldKey       windows.GUID
 	matchType      uint32
 	conditionValue fwpValue0
@@ -303,7 +299,6 @@ var (
 	fwpmLayerALEAuthConnectV6        = windows.GUID{Data1: 0x4a72393b, Data2: 0x319f, Data3: 0x44bc, Data4: [8]byte{0x84, 0xc3, 0xba, 0x54, 0xdc, 0xb3, 0xb6, 0xb4}}
 	fwpmConditionALEAppID            = windows.GUID{Data1: 0xd78e1e87, Data2: 0x8644, Data3: 0x4ea5, Data4: [8]byte{0x94, 0x37, 0xd8, 0x09, 0xec, 0xef, 0xc9, 0x71}}
 	fwpmConditionIPRemotePort        = windows.GUID{Data1: 0xc35a604d, Data2: 0xd22b, Data3: 0x4e1a, Data4: [8]byte{0x91, 0xb4, 0x68, 0xf6, 0x74, 0xee, 0x67, 0x4b}}
-	fwpmConditionLocalInterfaceIndex = wi
-ndows.GUID{Data1: 0x667fd755, Data2: 0xd695, Data3: 0x434a, Data4: [8]byte{0x8a, 0xf5, 0xd3, 0x83, 0x5a, 0x12, 0x59, 0xbc}}
+	fwpmConditionLocalInterfaceIndex = windows.GUID{Data1: 0x667fd755, Data2: 0xd695, Data3: 0x434a, Data4: [8]byte{0x8a, 0xf5, 0xd3, 0x83, 0x5a, 0x12, 0x59, 0xbc}}
 	fwpmConditionFlags               = windows.GUID{Data1: 0x632ce23b, Data2: 0x5167, Data3: 0x435c, Data4: [8]byte{0x86, 0xd7, 0xe9, 0x03, 0x68, 0x4a, 0xa8, 0x0c}}
 )
