@@ -10,8 +10,8 @@
 # app/pubspec.yaml.
 #
 # Updates must be signed (Ed25519): with a signing key
-# (ARMAN_VPN_SIGNING_KEY, CI's secret, or the file named by
-# ARMAN_VPN_SIGNING_KEY_FILE), the core installs only releases whose
+# (SALVIA_VPN_SIGNING_KEY, CI's secret, or the file named by
+# SALVIA_VPN_SIGNING_KEY_FILE), the core installs only releases whose
 # SHA256SUMS.txt is signed with it, an installed TUN service accepts updates
 # signed with it, and Contents/Resources/salvia-vpn-tun.sig holds the
 # bundled one's. Without one the app's updates are downloaded by hand, and
@@ -29,10 +29,10 @@ version="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' "$r
 module=github.com/salvia-vpn/salvia-vpn-client/core
 
 public=""
-if [ -n "${ARMAN_VPN_SIGNING_KEY:-}${ARMAN_VPN_SIGNING_KEY_FILE:-}" ]; then
+if [ -n "${SALVIA_VPN_SIGNING_KEY:-}${SALVIA_VPN_SIGNING_KEY_FILE:-}" ]; then
   public="$(cd "$root/core" && go run ./tools/sign -public)"
 else
-  echo "warning: no signing key (ARMAN_VPN_SIGNING_KEY or ARMAN_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
+  echo "warning: no signing key (SALVIA_VPN_SIGNING_KEY or SALVIA_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
 fi
 goflags="-s -w -X $module/internal/version.Current=$version"
 [ -z "$public" ] || goflags="$goflags -X $module/internal/signing.Key=$public"
