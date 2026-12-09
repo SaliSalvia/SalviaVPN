@@ -98,7 +98,7 @@ jobs:
       - name: Core with the build profile
         if: steps.profile.outputs.enabled == 'true'
         env:
-          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: |
           set -euo pipefail
           root="$PWD"

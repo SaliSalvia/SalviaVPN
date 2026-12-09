@@ -168,7 +168,7 @@ EOF
 # it, quits, and the next start at sign-in installs it.
 hop() {
   echo "== $1 finds $2 and downloads it"
-  FIREFOX_VPN_UPDATE_SERVER="$server" ARMAN_VPN_UPDATE_SERVER="$server" "$3" >>"$out/app.log" 2>&1 &
+  FIREFOX_VPN_UPDATE_SERVER="$server" SALVIA_VPN_UPDATE_SERVER="$server" "$3" >>"$out/app.log" 2>&1 &
   local first=$!
   wait_for "the download of $2" 240 logged "update: version=$2 downloaded"
   grep -q "GET /updates.json" "$out/server.log" || { echo "the app did not read updates.json" >&2; exit 1; }

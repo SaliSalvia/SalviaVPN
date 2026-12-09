@@ -10,7 +10,7 @@
 #   was connected;
 # - an installed TUN service is asked to replace itself with the new one,
 #   which it does when the build is signed with its key (the developer key
-#   in ARMAN_VPN_SIGNING_KEY_FILE; scripts\signing-key.ps1). The core gets
+#   in SALVIA_VPN_SIGNING_KEY_FILE; scripts\signing-key.ps1). The core gets
 #   the same key: the app then installs only updates signed with it.
 # The version is "major.minor.patch" from app\pubspec.yaml, or -AppVersion: an
 # older one makes the app find the latest release as an update, to try the
