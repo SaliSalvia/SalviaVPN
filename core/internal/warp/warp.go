@@ -66,8 +66,7 @@ func Available() bool {
 	return ok
 }
 
-// The spacing of restarts after the engine exits: it
- may have lost its
+// The spacing of restarts after the engine exits: it may have lost its
 // gateway, or the network may be gone for a while.
 var restartSteps = []time.Duration{2 * time.Second, 5 * time.Second, 15 * time.Second, 30 * time.Second, time.Minute}
 
@@ -125,8 +124,7 @@ type Info struct {
 	// Gateway is the Cloudflare address the tunnel goes to.
 	Gateway string `json:"gateway,omitempty"`
 	// Exit is WARP's own exit as the engine reports it ("IR via FRA,
-	// 384ms to cloudflare"); the traffi
-c then goes on to Mozilla. Colo is
+	// 384ms to cloudflare"); the traffic then goes on to Mozilla. Colo is
 	// its Cloudflare data center ("FRA") and Latency the time to it
 	// ("384ms"), read from it.
 	Exit string `json:"exit,omitempty"`
@@ -189,8 +187,7 @@ func (e *Engine) noteLine(at time.Time, msg string) {
 // Default is the process's engine.
 var Default = &Engine{}
 
-// onReady runs, in its own goroutine, each time the en
-gine has a tunnel
+// onReady runs, in its own goroutine, each time the engine has a tunnel
 // (SetOnReady).
 var onReady atomic.Pointer[func()]
 
@@ -251,8 +248,7 @@ func (e *Engine) StartWith(dir, first string) (string, error) {
 	e.readyCh = make(chan struct{})
 	e.ready.Store(false)
 	ways := evasion.Tunnels()
-	start := wayIndex(ways, fir
-st)
+	start := wayIndex(ways, first)
 	e.ways.Store(&ways)
 	e.way.Store(int32(start))
 	go e.supervise(ctx, bin, dir, addr, ways, start, e.done, e.readyCh)
@@ -326,8 +322,7 @@ func (e *Engine) supervise(ctx context.Context, bin, dir, addr string, ways []ev
 			return
 		}
 		if end.ready {
-			tried =
- 0
+			tried = 0
 		}
 		if end.noGateway && (networkLost.Load() != lost || netstate.ReportedDown()) {
 			// The network went away during the search: no gateway could
@@ -387,8 +382,7 @@ var engineTuning = []string{
 	"AETHER_SCAN=turbo",
 }
 
-// run
-End is how one run of the engine ended.
+// runEnd is how one run of the engine ended.
 type runEnd struct {
 	// ready: it had a tunnel at some point.
 	ready bool
@@ -446,8 +440,7 @@ func engineEnv(bin string, extra ...string) []string {
 }
 
 // follow reads the engine's log until it ends: the lines that say what
-// happened go to the core's log, the rest to the verbose on
-e.
+// happened go to the core's log, the rest to the verbose one.
 func (e *Engine) follow(r io.Reader, markReady, noGateway func()) {
 	scanner := bufio.NewScanner(r)
 	scanner.Buffer(make([]byte, 64*1024), 1024*1024)
@@ -509,8 +502,7 @@ func stripANSI(s string) string {
 	}
 	var b strings.Builder
 	for i := 0; i < len(s); i++ {
-		if s[i] == 0x1b &&
- i+1 < len(s) && s[i+1] == '[' {
+		if s[i] == 0x1b && i+1 < len(s) && s[i+1] == '[' {
 			j := i + 2
 			for j < len(s) && (s[j] < '@' || s[j] > '~') {
 				j++
