@@ -61,8 +61,7 @@ void main() {
       channel.handle(jsonEncode(login));
       expect(sessions, hasLength(1));
       channel.handle(
-        message('fxaccounts:login
-', {
+        message('fxaccounts:login', {
           'email': 'new@example.com',
           'sessionToken': second,
           'verified': true,
