@@ -70,7 +70,8 @@ func newH1ProxySession(proxyURL *url.URL, token string, timeout time.Duration) (
 	}
 	s.spare, s.spareAt = conn, time.Now()
 	s.alive.Store(true)
-	logx.Info("upstream HTTP/1.1 connection established proxy=%s", proxyHost)
+
+	logx.Debug("upstream HTTP/1.1 connection established proxy=%s", proxyHost)
 	return s, nil
 }
 
@@ -143,7 +144,8 @@ func (s *h1ProxySession) OpenTunnel(authority string) (net.Conn, error) {
 // better.
 func (s *h1ProxySession) connect(raw net.Conn, authority string) (conn net.Conn, answered bool, err error) {
 	if s.timeout > 0 {
-		_ = raw.SetDeadline(time.Now().Add(s.timeout))
+		_ = raw.Set
+Deadline(time.Now().Add(s.timeout))
 	}
 	request := "CONNECT " + authority + " HTTP/1.1\r\n" +
 		"Host: " + authority + "\r\n" +
@@ -215,7 +217,8 @@ func (s *h1ProxySession) isClosed() bool {
 func (s *h1ProxySession) IsAlive() bool { return s.alive.Load() }
 
 func (s *h1ProxySession) bearerToken() string {
-	s.tokenMu.RLock()
+	s.tokenMu
+.RLock()
 	defer s.tokenMu.RUnlock()
 	return s.token
 }

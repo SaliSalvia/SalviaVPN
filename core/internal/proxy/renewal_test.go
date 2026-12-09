@@ -69,7 +69,8 @@ func TestProxyControllerRenewWithTimeoutTimesOut(t *testing.T) {
 			t.Fatal("expected renewWithTimeout to time out")
 		}
 	case <-time.After(time.Second):
-		t.Fatal("renewWithTimeout did not return")
+		t.Fatal("renewWithTimeout did not return
+")
 	}
 }
 
@@ -124,7 +125,8 @@ func TestProxyControllerRebuildCooldownAvoidsGuardianStorm(t *testing.T) {
 	}
 }
 
-func TestProxyControllerNextRenewalDelayHasFloorAfterRenewal(t *testing.T) {
+func TestProxyControllerNextRenewal
+DelayHasFloorAfterRenewal(t *testing.T) {
 	t.Parallel()
 
 	controller := &Controller{

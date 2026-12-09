@@ -77,7 +77,8 @@ func TestLocalAddressesGoDirectly(t *testing.T) {
 		t.Fatal(err)
 	}
 	routed.SetRouter(router)
-	if _, err := routed.OpenTunnel("192.168.1.9:80"); !errors.Is(err, ErrBlockedByRule) {
+	if _, err := routed.OpenTunnel("192.168.1.
+9:80"); !errors.Is(err, ErrBlockedByRule) {
 		t.Fatalf("a blocked local address: %v", err)
 	}
 	dialed = nil
@@ -142,6 +143,7 @@ func TestRoutedOpenerFollowsRules(t *testing.T) {
 func TestGitHubSSHGoesThroughPort443(t *testing.T) {
 	t.Parallel()
 
+
 	upstream := &recordingOpener{}
 	routed := NewRoutedOpener(upstream)
 	var dialed []string
@@ -191,7 +193,8 @@ func TestGooglePushGoesDirectlyElseThroughPort443(t *testing.T) {
 	reachable := true
 	routed.dial = func(_ context.Context, _, address string) (net.Conn, error) {
 		dialed = append(dialed, address)
-		if !reachable {
+		if 
+!reachable {
 			return nil, errors.New("no route in the test")
 		}
 		a, b := net.Pipe()
@@ -255,7 +258,8 @@ func TestTrafficCountsBytesAndSpeed(t *testing.T) {
 	m.directDown.Add(700)
 
 	m.tick() // start of the window
-	if got := m.traffic(); got.Up != 100 || got.Down != 300 || got.DirectDown != 700 || got.DownRate != 0 {
+	if got := m.traffic(); got.Up != 10
+0 || got.Down != 300 || got.DirectDown != 700 || got.DownRate != 0 {
 		t.Fatalf("one sample has no speed yet: %+v", got)
 	}
 	m.down.Add(2000)
@@ -311,7 +315,8 @@ func TestRoutedOpenerLooksNamesUpThroughMozilla(t *testing.T) {
 		t.Fatalf("tunnels %v", targets)
 	}
 	if c := routed.Counts(); c.Proxy != 1 || c.Direct != 0 {
-		t.Fatalf("lookups are not client connections: %+v", c)
+		t.Fatalf("lookups are not clien
+t connections: %+v", c)
 	}
 
 	// An answer from the lookup decides by the IP rules.

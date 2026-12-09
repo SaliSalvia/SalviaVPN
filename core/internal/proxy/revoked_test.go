@@ -48,7 +48,8 @@ func revokedFixture(t *testing.T, verified bool, acceptOld bool) (logins, device
 			case r.URL.Path == "/v1/session/destroy":
 				return coreResponse(r, http.StatusOK, `{}`, nil), nil
 			case r.URL.Path == "/v1/oauth/token" && body["grant_type"] == "refresh_token":
-				return coreResponse(r, http.StatusUnauthorized, invalidTokenBody, nil), nil
+				return coreResponse(r, http.StatusUnautho
+rized, invalidTokenBody, nil), nil
 			case r.URL.Path == "/v1/oauth/token":
 				return coreResponse(r, http.StatusOK, `{"access_token":"new-access","refresh_token":"new-refresh","expires_in":3600,"token_type":"bearer"}`, nil), nil
 			}
@@ -99,7 +100,8 @@ func TestRevokedRefreshTokenKeepsOnlyActiveAccount(t *testing.T) {
 		}
 		revokedFixture(t, false, true)
 		pool.EnsureDevice(context.Background(), id)
-		if a := accountStatus(t, pool, id); a.Status != accounts.StatusReauthRequired {
+		if a := accountStatus(t, pool, id); a.Status != accounts.StatusRea
+uthRequired {
 			t.Fatalf("status %s %q", a.Status, a.Reason)
 		}
 	})

@@ -57,7 +57,8 @@ const (
 	// client; more are dropped.
 	udpH2ReadQueue = 256
 
-	// udpH2DefaultStreams is the streams per connection when the server names
+	// udpH2DefaultStreams is the streams per co
+nnection when the server names
 	// no limit.
 	udpH2DefaultStreams = 100
 )
@@ -117,7 +118,8 @@ type udpH2Conn struct {
 	err            error
 	streams        map[uint32]*udpH2Stream
 	pendingOpens   int
-	draining       bool
+	drai
+ning       bool
 	idleSince      time.Time
 	sendWindow     int64
 	streamWindow   int64
@@ -188,6 +190,7 @@ func newUDPH2Conn(ctx context.Context, conn net.Conn, authority string) (*udpH2C
 	deadline, ok := ctx.Deadline()
 	if ok {
 		_ = conn.SetDeadline(deadline)
+
 	} else {
 		_ = conn.SetDeadline(time.Now().Add(udpH2OpenTimeout))
 	}
@@ -255,7 +258,8 @@ func (c *udpH2Conn) applySettings(f *http2.SettingsFrame) error {
 			}
 		case http2.SettingHeaderTableSize:
 			size := s.Val
-			// The encoder is writeLoop's, which runs once this returns.
+			// The encoder is writeLoop's, which runs once this 
+returns.
 			go c.control(func() error {
 				c.henc.SetMaxDynamicTableSize(size)
 				return nil
@@ -334,6 +338,7 @@ func (c *udpH2Conn) keepAlive() {
 		c.mu.Unlock()
 		if idle && (draining || quiet > udpH2IdleClose) {
 			logx.Debug("upstream UDP connection unused; closing it proxy=%s", c.authority)
+
 			c.fail(errUDPConnClosed)
 			return
 		}
@@ -417,6 +422,7 @@ func (c *udpH2Conn) writeHeaders(s *udpH2Stream, token, host, port string) error
 	enc(":method", http.MethodConnect, false)
 	enc(":protocol", "connect-udp", false)
 	enc(":scheme", "https", false)
+
 	enc(":authority", c.authority, false)
 	enc(":path", connectUDPPath(host, port), false)
 	enc("capsule-protocol", "?1", false)
@@ -493,7 +499,8 @@ func (c *udpH2Conn) stream(id uint32) *udpH2Stream {
 // endStream ends s with err and removes it, resetting it toward the server
 // unless the server reset it. A stream whose request was not written yet has no
 // ID: writeHeaders then sees it ended and writes nothing.
-func (c *udpH2Conn) endStream(s *udpH2Stream, err error) {
+func (c *udpH2Conn) endStream(s *udpH2Strea
+m, err error) {
 	s.finish(err)
 	c.mu.Lock()
 	id := s.id.Load()
@@ -580,7 +587,8 @@ func (c *udpH2Conn) gotGoAway(f *http2.GoAwayFrame) {
 }
 
 // open asks the proxy for a stream to host:port and waits for the answer.
-func (c *udpH2Conn) open(ctx context.Context, token, host, port string) (*udpH2Stream, error) {
+func (c *udpH2Conn) open(ctx context.Context, token, host, port string) (
+*udpH2Stream, error) {
 	c.mu.Lock()
 	if c.err != nil {
 		err := c.err
@@ -669,7 +677,8 @@ func (s *udpH2Stream) gotHeaders(f *http2.MetaHeadersFrame) {
 		s.c.endStream(s, fmt.Errorf("the proxy's answer has no status: %w", err))
 		return
 	}
-	switch {
+	switch 
+{
 	case status >= 200 && status < 300:
 		select {
 		case s.opened <- nil:
@@ -755,7 +764,8 @@ func (s *udpH2Stream) ReadPacket(p []byte) (int, error) {
 	}
 }
 
-func (s *udpH2Stream) deliver(p, packet []byte) int {
+func (s *udpH2Stream) deliver(p, pac
+ket []byte) int {
 	n := copy(p, packet)
 	if s.traffic != nil {
 		s.traffic(n)
@@ -833,7 +843,8 @@ func appendQUICVarint(b []byte, v uint64) []byte {
 	return append(b, byte(v>>56)|0xc0, byte(v>>48), byte(v>>40), byte(v>>32), byte(v>>24), byte(v>>16), byte(v>>8), byte(v))
 }
 
-// connectUDPPath is the path of a CONNECT-UDP request to host:port (RFC 9298
+// connectUDPPath is the 
+path of a CONNECT-UDP request to host:port (RFC 9298
 // 2.1, the default template): an IPv6 address has its colons encoded.
 func connectUDPPath(host, port string) string {
 	return "/.well-known/masque/udp/" + pathSegment(host) + "/" + pathSegment(port) + "/"

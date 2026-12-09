@@ -50,7 +50,8 @@ const (
 	// new one comes behind all of it: the default 4 MiB makes a new connection
 	// wait seconds beside a download (SESSIONS.md). One tunnel's speed is at most
 	// this per round trip. Several tunnels add up: the connection's window stays
-	// large, since a client that stopped reading holds on to its share of it.
+	// large, since a client 
+that stopped reading holds on to its share of it.
 	upstreamStreamWindow = 1 << 20
 )
 
@@ -81,7 +82,7 @@ func newH2ProxySession(proxyURL *url.URL, token string, timeout time.Duration) (
 	if err != nil {
 		return nil, err
 	}
-	logx.Info("upstream HTTP/2 session established proxy=%s", session.proxyHost)
+	logx.Debug("upstream HTTP/2 session established proxy=%s", session.proxyHost)
 	return session, nil
 }
 
@@ -116,7 +117,8 @@ func dialH2ProxySession(proxyURL *url.URL, token string, timeout time.Duration) 
 		return nil, err
 	}
 
-	ctx, cancel := context.WithCancel(context.Background())
+	ctx, cancel := context.WithCancel(context.B
+ackground())
 	session := &h2ProxySession{
 		raw:           proxyTLS,
 		cc:            cc,
@@ -181,7 +183,8 @@ func (s *h2ProxySession) runKeepAlive(ctx context.Context) {
 				return
 			}
 			closed := s.cc.State().Closed
-			if !closed && (s.watched.readSince(sent) || s.watched.uploading()) {
+			if !closed && (s.watched.readS
+ince(sent) || s.watched.uploading()) {
 				// Busy, not dead: data came while the PING waited, or it
 				// waits behind an upload.
 				misses = 0
@@ -231,7 +234,8 @@ const saturatedOpenWait = 10 * time.Second
 // errSessionSaturated is a tunnel that found no free stream in time. The
 // session is busy, not broken: it is neither counted against its health nor
 // rebuilt (which would fetch a new pass for nothing).
-var errSessionSaturated = errors.New("upstream session has no free stream")
+var errSessionSaturated = errors.New("upstream
+ session has no free stream")
 
 func (s *h2ProxySession) OpenTunnel(authority string) (net.Conn, error) {
 	reqBody := newTunnelWriteBuffer(defaultTunnelWriteBufSize)
@@ -299,7 +303,8 @@ func (s *h2ProxySession) UpdateToken(token string) error {
 }
 
 func (s *h2ProxySession) Close() error {
-	s.closeOnce.Do(func() {
+	s.clos
+eOnce.Do(func() {
 		s.alive.Store(false)
 		if s.stopKeepAlive != nil {
 			s.stopKeepAlive()

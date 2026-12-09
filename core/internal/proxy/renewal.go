@@ -50,7 +50,8 @@ const (
 // Rebuilds that tunnel failures trigger arrive per client request, so they
 // are spaced: the n-th rebuild of a kind in a row (no tunnel opened in
 // between) waits the n-th step after the one before (the last step from
-// then on). A redial only opens a connection to the proxy server; a new
+// then on). A redial only opens a connection to the proxy server; a n
+ew
 // pass is a Guardian request, which Firefox makes only when a pass expires,
 // so those wait longer and never come closer than 10 s; no wait is longer
 // than 2 minutes, which a user still waits out.
@@ -104,7 +105,8 @@ func (b *rebuildBackoff) coolingDown(wait time.Duration) error {
 	return fmt.Errorf("%w for %s: %w", errRebuildCoolingDown, wait.Round(time.Second), why)
 }
 
-// reset forgets the rebuilds so far (renewMu is held).
+// re
+set forgets the rebuilds so far (renewMu is held).
 func (b *rebuildBackoff) reset() {
 	b.streak.Store(0)
 	b.lastAt, b.lastErr, b.lastCause = time.Time{}, nil, nil
@@ -171,7 +173,8 @@ func renewalFailureCode(err error) string {
 
 // RenewalRetryDelay decides when a failed renewal is attempted again.
 // Failures that retrying cannot fix soon back off for a long time instead
-// of polling Guardian every proxyPassRetryDelay; a spent quota waits for its
+// of polling Guardian every 
+proxyPassRetryDelay; a spent quota waits for its
 // announced reset.
 func RenewalRetryDelay(err error, now time.Time) time.Duration {
 	var noAccount *accounts.NoUsableAccountError
@@ -221,21 +224,25 @@ func WakeRetryDelay(err error, failures int, now time.Time) time.Duration {
 // LastingWakeFailure reports a failure whose WakeRetryDelay holds for
 // connection tests too: retrying it before then cannot succeed.
 func LastingWakeFailure(err error, now time.Time) bool {
-	return RenewalRetryDelay(err, now) > proxyPassRetryDelay
+	return RenewalRetryDelay
+(err, now) > proxyPassRetryDelay
 }
 
 func (c *Controller) RunRenewalLoop() {
+	if c.warpOnly {
+		return // no pass to renew
+	}
 	for {
 		if c.isClosed() {
 			return
 		}
 		expiry := c.currentExpiry()
 		sleep := c.nextRenewalDelay()
-		logx.Info("proxy pass renewal scheduled next_expiry=%s delay=%s", expiry.Format(time.RFC3339), sleep)
+		logx.Debug("proxy pass renewal scheduled next_expiry=%s delay=%s", expiry.Format(time.RFC3339), sleep)
 		if !c.sleepUntil(time.Now().Round(0).Add(sleep)) {
 			return
 		}
-		logx.Info("proxy pass renewal starting")
+		logx.Debug("proxy pass renewal starting")
 		err, timedOut, late := c.renewWithDeadline(PassRenewTimeout)
 		if timedOut {
 			err = fmt.Errorf("proxy pass renewal timed out after %s: %w", PassRenewTimeout, context.DeadlineExceeded)
@@ -277,7 +284,8 @@ func (c *Controller) RunRenewalLoop() {
 			logx.Warn("%s", hint)
 		}
 		c.disableExpiredSession(now)
-		c.writeStatus("renewal_failed")
+		c.writeStatus("renewal_fa
+iled")
 		if !c.sleepOrDone(retry) {
 			return
 		}
@@ -341,7 +349,8 @@ const wallCheckInterval = 15 * time.Second
 // does not advance Go's timers, but a pass expires by the wall clock: one
 // long timer would fire after the pass expired, so the wait looks at the
 // clock at least every wallCheckInterval and notices a wake-up quickly.
-func (c *Controller) sleepUntil(at time.Time) bool {
+func (c *Controller) sleepUntil(at 
+time.Time) bool {
 	for {
 		d := time.Until(at)
 		if d <= 0 {
@@ -422,7 +431,8 @@ func (c *Controller) rebuildSession(failedSession *managedSession, cause error) 
 	// Another path may have replaced the session already (Reconnect, a
 	// renewal): no need to wait for renewMu, which a renewal holds for a
 	// while, to find that out.
-	if c.hasUsableSessionOtherThan(failedSession, time.Now()) {
+	if c.hasUsableSessionO
+therThan(failedSession, time.Now()) {
 		return nil
 	}
 	// The phone has no network: nothing to rebuild over. Asking Guardian
@@ -466,6 +476,13 @@ func (c *Controller) rebuildSession(failedSession *managedSession, cause error) 
 // with the current pass while it has more than the renewal lead left,
 // unless cause needs a new pass. It reports whether it fetched a new pass.
 func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (bool, error) {
+	if c.warpOnly {
+		// No pass to renew, nor a wait: a new session at once.
+		if token, expiresAt, ok := c.redialablePass(failed, time.Now()); ok {
+			return false, c.redialLocked(token, expiresAt)
+		}
+		return false, nil
+	}
 	if c.refreshSession != nil {
 		return rebuildNeedsPass(cause), c.refreshSession()
 	}
@@ -477,7 +494,8 @@ func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (
 			}
 			// On a stand-in, a rebuild goes back to the location's own
 			// server when its avoidance is over; the failure that brought
-			// the rebuild was the stand-in's and is not counted against it.
+			// the rebuild
+ was the stand-in's and is not counted against it.
 			returned := c.returnToLocation()
 			from := c.currentServer()
 			err := c.redialLocked(token, expiresAt)
@@ -486,13 +504,14 @@ func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (
 				logx.Info("upstream proxy session redialed with the current proxy pass")
 				// A rebuild counts once against the server: a failed redial
 				// counts (dialSession), else the session it replaced, when
-				// that broke on the server. Past serverFailoverStrikes the
-				// next server of the location replaces the new session too.
+				// that broke on the server. Past transportStrikes the next
+				// transport, past serverFailoverStrikes the next server of
+				// the location, replaces the new session too.
 				if !returned && failed != nil && c.currentServer().Addr == from.Addr && c.failOver(from, cause) {
 					nextErr := c.redialLocked(token, expiresAt)
 					c.redialBackoff.record(now, cause, nextErr)
 					if nextErr != nil {
-						logx.Warn("opening a session on the next server of the location failed; the redialed session serves meanwhile err=%s", logx.Err(nextErr))
+						logx.Warn("opening a session with the next transport or server failed; the redialed session serves meanwhile err=%s", logx.Err(nextErr))
 					}
 				}
 			}
@@ -522,7 +541,8 @@ func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (
 
 // redialablePass returns the newest pass (the current session's, else the
 // failed one's) when it is valid for more than the renewal lead.
-func (c *Controller) redialablePass(failed *managedSession, now time.Time) (string, time.Time, bool) {
+func (c *Controller) redialablePass(fa
+iled *managedSession, now time.Time) (string, time.Time, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	ms := c.current
@@ -573,7 +593,11 @@ func (c *Controller) dialSession(token string) (proxySession, error) {
 		c.failOver(next, err)
 		return nil, err
 	}
-	logx.Info("upstream proxy session opened on the next server of the location proxy=%s", next.Addr)
+	if next.Addr != from.Addr {
+		logx.Info("upstream proxy session opened on the next server of the location proxy=%s", next.Addr)
+	} else {
+		logx.Info("upstream proxy session opened with %s proxy=%s", TransportName(c.Transport()), next.Addr)
+	}
 	return session, nil
 }
 
@@ -585,7 +609,8 @@ func (c *Controller) renewLocked(ctx context.Context) error {
 	return c.adoptPass(pass)
 }
 
-// acquireUsablePass returns an auth and a proxy pass whose monthly quota is
+// acquireUsablePass retur
+ns an auth and a proxy pass whose monthly quota is
 // not yet exhausted. With an account pool, the pool picks the account and
 // fails over between accounts. Without one (single fixed auth, as in tests),
 // a Guardian rejection is recovered from by refreshing the OAuth token
@@ -638,7 +663,10 @@ func (c *Controller) adoptPass(pass *guardian.ProxyPassInfo) error {
 	if err := c.updateCurrentSessionToken(pass.RawToken, pass.ExpiresAt()); err == nil {
 		c.recordRenewalOutcome(nil, time.Time{})
 		c.writeStatus("token_updated")
-		logx.Info("proxy pass renewed successfully next_expiry=%s session=retained", pass.ExpiresAt().Format(time.RFC3339))
+		// Every few minutes while connected: only a failure (Warn) says
+		// something a log reader needs.
+		logx.Debug("proxy pass renewed successfully nex
+t_expiry=%s session=retained", pass.ExpiresAt().Format(time.RFC3339))
 		return nil
 	} else {
 		logx.Debug("existing upstream session cannot accept renewed proxy pass; rebuilding err=%s", logx.Err(err))
@@ -661,6 +689,9 @@ func (c *Controller) adoptPass(pass *guardian.ProxyPassInfo) error {
 // account near its switch point (noteTraffic), so the next account takes
 // over without waiting for the pass renewal, which reads it otherwise.
 func (c *Controller) RunQuotaMonitorLoop() {
+	if c.warpOnly {
+		return // no quota
+	}
 	for {
 		select {
 		case <-c.done:
@@ -695,7 +726,8 @@ func (c *Controller) checkQuota() {
 	usageCtx, usageCancel := context.WithTimeout(ctx, APIRequestTimeout)
 	usage, err := guardian.FetchProxyUsage(usageCtx, c.guardian, auth.Token.AccessToken)
 	usageCancel()
-	if errors.Is(err, guardian.ErrTokenInvalid) && !errors.Is(err, guardian.ErrNotEntitled) {
+	if errors.Is(err, guardian.ErrTokenInvalid) && !errors.Is(err, gu
+ardian.ErrNotEntitled) {
 		// Guardian refused the access token: renew now, which refreshes
 		// it and signs in again when Mozilla refuses the refresh token,
 		// rather than at the next scheduled renewal.
@@ -759,7 +791,8 @@ func (c *Controller) ensureOAuthToken(ctx context.Context) (*runtimeAuth, error)
 	c.mu.Unlock()
 
 	now := time.Now()
-	if auth != nil && auth.accessTokenValid(now) {
+	if auth != nil && auth.accessTokenVal
+id(now) {
 		return auth, nil
 	}
 	if auth == nil || auth.Token == nil || auth.Token.RefreshToken == "" {

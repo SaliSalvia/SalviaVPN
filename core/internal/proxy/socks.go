@@ -60,7 +60,8 @@ type SOCKSServer struct {
 	failures repeatedFailures
 	// rejections does the same for clients refused at the connection limit:
 	// a browser whose connections pile up on a stalled session retries in a
-	// burst, hundreds within a second.
+	// burst, hundreds within a seco
+nd.
 	rejections repeatedFailures
 }
 
@@ -96,6 +97,10 @@ func (s *SOCKSServer) releaseConnSlot() {
 	<-s.connSlots
 }
 
+// rejectionQuiet is how long without a refusal at the connection limit
+// ends the burst of refusals.
+const rejectionQuiet = 10 * time.Second
+
 func (s *SOCKSServer) handleConn(conn net.Conn) {
 	start := time.Now()
 	clientAddr := logx.Addr(conn.RemoteAddr())
@@ -111,8 +116,10 @@ func (s *SOCKSServer) handleConn(conn net.Conn) {
 		_ = conn.Close()
 		return
 	}
-	// A client getting in again closes the account for the burst.
-	if _, held := s.rejections.settled(); held > 0 {
+	// A client getting in once refusals have stopped closes the account for
+	// the burst; at the limit, clients get in between refusals all the time,
+	// and each would start a new warning.
+	if _, held := s.rejections.settledQuiet(rejectionQuiet); held > 0 {
 		logx.Info("clients are accepted again; %d more were refused at the connection limit", held)
 	}
 	defer s.releaseConnSlot()
@@ -123,7 +130,8 @@ func (s *SOCKSServer) handleConn(conn net.Conn) {
 		_ = conn.SetDeadline(time.Now().Add(s.handshakeTimeout))
 	}
 	// SOCKS5 starts with its version byte; anything else is an HTTP proxy
-	// request on the same port.
+	// request 
+on the same port.
 	reader := bufio.NewReader(conn)
 	first, err := reader.Peek(1)
 	if err != nil {
@@ -179,7 +187,8 @@ func (s *SOCKSServer) handleConn(conn net.Conn) {
 		if portRefused(target, err) {
 			reply = socksReplyNotAllow
 		}
-		if writeErr := writeSOCKSReply(conn, reply, nil); writeErr != nil {
+		if writeErr := writeSOCKSReply(conn, reply, nil); 
+writeErr != nil {
 			logx.Debug("SOCKS5 upstream failure reply failed client=%s target=%s reply=%d err=%v", clientAddr, logx.Target(target), reply, writeErr)
 		}
 		return
@@ -239,7 +248,8 @@ func handshakeSOCKS5(conn net.Conn) (string, byte, error) {
 func handshakeSOCKS5Auth(conn net.Conn, auth *socksCredentials) (string, byte, error) {
 	command, target, reply, err := handshakeSOCKS5Request(conn, auth)
 	if err == nil && command != socksCmdConnect {
-		return "", socksReplyCmdUnsup, &unsupportedCommandError{cmd: command}
+		return "", socksReplyCmdUns
+up, &unsupportedCommandError{cmd: command}
 	}
 	return target, reply, err
 }
@@ -304,7 +314,8 @@ func handshakeSOCKS5Request(conn net.Conn, auth *socksCredentials) (byte, string
 		if errors.Is(err, errUnsupportedAddrType) {
 			return 0, "", socksReplyAtypUnsup, err
 		}
-		return 0, "", socksReplyFailure, err
+		return 0, 
+"", socksReplyFailure, err
 	}
 
 	portBytes := make([]byte, 2)
@@ -369,7 +380,8 @@ func readSOCKSAddr(r io.Reader, atyp byte) (string, error) {
 	switch atyp {
 	case socksAtypIPv4:
 		buf := make([]byte, net.IPv4len)
-		if _, err := io.ReadFull(r, buf); err != nil {
+		if _, err := io.ReadFull(r, buf); err
+ != nil {
 			return "", err
 		}
 		return net.IP(buf).String(), nil
@@ -447,7 +459,8 @@ func (s *SOCKSServer) ServeConn(conn net.Conn) { s.handleConn(conn) }
 func ServeSOCKS(ln net.Listener, server *SOCKSServer) {
 	var acceptRetryDelay time.Duration
 	for {
-		conn, err := ln.Accept()
+		conn, err := ln.Accept(
+)
 		if err != nil {
 			if errors.Is(err, net.ErrClosed) {
 				return

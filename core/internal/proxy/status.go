@@ -55,7 +55,8 @@ func (c *Controller) CurrentStatus(reason string) RuntimeStatus {
 		if usage.Unlimited {
 			status.QuotaUnlimited = true
 		} else {
-			limit, remaining := usage.Limit, usage.Remaining
+			limit, remaining := usage.Limit, usage.R
+emaining
 			status.QuotaLimitBytes = &limit
 			status.QuotaRemainingBytes = &remaining
 			if !usage.Reset.IsZero() {
@@ -131,7 +132,8 @@ func writeRuntimeStatus(path string, status RuntimeStatus) error {
 		return err
 	}
 	if err := os.Rename(tmpName, path); err != nil {
-		if removeErr := os.Remove(path); removeErr != nil && !errors.Is(removeErr, os.ErrNotExist) {
+		if rem
+oveErr := os.Remove(path); removeErr != nil && !errors.Is(removeErr, os.ErrNotExist) {
 			_ = os.Remove(tmpName)
 			return err
 		}

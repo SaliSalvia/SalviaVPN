@@ -98,7 +98,8 @@ func closeIdleConns(clientConn, upstreamConn net.Conn, idleTimeout time.Duration
 			}
 			timer.Reset(idleTimeout)
 		case <-timer.C:
-			_ = clientConn.Close()
+			_ = clie
+ntConn.Close()
 			_ = upstreamConn.Close()
 			return
 		case <-done:

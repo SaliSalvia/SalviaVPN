@@ -72,7 +72,8 @@ func newH3ProxySession(proxyURL *url.URL, token string, timeout time.Duration) (
 		KeepAlivePeriod: 30 * time.Second,
 		// Default InitialPacketSize (1280) is the QUIC payload size;
 		// once IP/UDP headers are added it exceeds low-MTU links so every initial packet gets dropped and the handshake times out with no QUIC traffic visible on the wire.
-		// Start below the RFC 8899 floor so the handshake succeeds on any path; PMTU discovery grows it back up.
+		// Start below the RFC 88
+99 floor so the handshake succeeds on any path; PMTU discovery grows it back up.
 		InitialPacketSize: 1200,
 	}
 
@@ -141,7 +142,8 @@ func newH3ProxySession(proxyURL *url.URL, token string, timeout time.Duration) (
 		}
 		failed.note(step, err)
 		if ctx.Err() != nil {
-			break
+			brea
+k
 		}
 	}
 	lastErr := failed.err()
@@ -154,7 +156,7 @@ func newH3ProxySession(proxyURL *url.URL, token string, timeout time.Duration) (
 		_ = udpConn.Close()
 		return nil, errProxyHTTP3Unavailable
 	}
-	logx.Info("upstream HTTP/3 session established proxy=%s remote=%s", proxyHost, conn.RemoteAddr())
+	logx.Debug("upstream HTTP/3 session established proxy=%s remote=%s", proxyHost, conn.RemoteAddr())
 
 	rt := &http3.Transport{
 		Dial: func(_ context.Context, addr string, tlsCfg *tls.Config, cfg *quic.Config) (*quic.Conn, error) {
@@ -212,7 +214,8 @@ func (s *h3ProxySession) OpenTunnel(authority string) (net.Conn, error) {
 	}, nil
 }
 
-func (s *h3ProxySession) bearerToken() string {
+func (s *h3ProxySession) bearerToke
+n() string {
 	s.tokenMu.RLock()
 	defer s.tokenMu.RUnlock()
 	return s.token
