@@ -51,8 +51,7 @@ class MainActivity : FlutterActivity() {
         removeOtherCards()
     }
 
-    /** A tile long-press returns an already open UI
- to its home page. */
+    /** A tile long-press returns an already open UI to its home page. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -100,8 +99,7 @@ class MainActivity : FlutterActivity() {
 
     /** Whether this is a TV (Android TV, Google TV), worked with a remote. */
     private fun isTv(config: Configuration) =
-        config.uiMode and Configuratio
-n.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION
+        config.uiMode and Configuration.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -137,8 +135,7 @@ n.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION
                     CoreService.setShowSpeed(this, call.argument<Boolean>("on") == true)
                     result.success(null)
                 }
-                "routingEnabled" ->
- result.success(CoreService.routingEnabled(this))
+                "routingEnabled" -> result.success(CoreService.routingEnabled(this))
                 "setRoutingEnabled" -> {
                     CoreService.setRoutingEnabled(this, call.argument<Boolean>("on") == true)
                     result.success(null)
@@ -172,8 +169,7 @@ n.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION
                         "bypass" to CoreService.appSet(this, CoreService.BYPASS).toList(),
                         "only" to CoreService.appSet(this, CoreService.ONLY).toList(),
                         "declined" to CoreService.appSet(this, CoreService.DECLINED).toList(),
-                        "region" to CoreServ
-ice.regionAppList(),
+                        "region" to CoreService.regionAppList(),
                     )
                 }
                 "setAppRouting" -> {
@@ -213,8 +209,7 @@ ice.regionAppList(),
                         )
                     }
                 }
-                //
- Saves a file (a backup) where the user picks, with the
+                // Saves a file (a backup) where the user picks, with the
                 // system's own dialog: no storage permission. Answers the
                 // file's name, or null when the user backs out.
                 "saveFile" -> {
@@ -248,8 +243,7 @@ ice.regionAppList(),
                         .setType("*/*")
                         .putExtra(Intent.EXTRA_MIME_TYPES, call.argument<List<String>>("mimes")?.toTypedArray())
                     try {
-                        startAc
-tivityForResult(open, OPEN_REQUEST)
+                        startActivityForResult(open, OPEN_REQUEST)
                     } catch (e: ActivityNotFoundException) {
                         pendingOpen = null
                         result.error("no_picker", "this device has no file picker", null)
@@ -289,8 +283,7 @@ tivityForResult(open, OPEN_REQUEST)
     private fun routingCountries(): Map<String, String> {
         if (!packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)) {
             return emptyMap()
-    
-    }
+        }
         val service = getSystemService(TelephonyManager::class.java) ?: return emptyMap()
         // On dual-SIM devices use the subscription selected for mobile data.
         val phone = runCatching {
@@ -337,8 +330,7 @@ tivityForResult(open, OPEN_REQUEST)
             .map {
                 mapOf(
                     "package" to it.packageName,
-                    "label" to it.loadLabel(
-pm).toString(),
+                    "label" to it.loadLabel(pm).toString(),
                     "launcher" to (it.packageName in withIcon),
                 )
             }
@@ -391,8 +383,7 @@ pm).toString(),
         worker.execute {
             val name = try {
                 contentResolver.openOutputStream(uri, "wt")?.use { it.write(bytes) }
-                    ?: throw IllegalStateEx
-ception("the file could not be opened")
+                    ?: throw IllegalStateException("the file could not be opened")
                 displayName(uri)
             } catch (e: Exception) {
                 main.post { result.error("write_failed", e.message, null) }
@@ -443,8 +434,7 @@ ception("the file could not be opened")
     }
 
     override fun onDestroy() {
-        // Off, nothing needs the core once 
-the UI is gone.
+        // Off, nothing needs the core once the UI is gone.
         if (isFinishing && !CoreService.on) CoreService.stopCore()
         super.onDestroy()
     }
