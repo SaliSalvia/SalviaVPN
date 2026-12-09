@@ -69,8 +69,7 @@ func TestALineThatIsNotAMessageIsAnError(t *testing.T) {
 	}
 }
 
-func TestTheCom
-monProtocolIsTheNewestBothSpeak(t *testing.T) {
+func TestTheCommonProtocolIsTheNewestBothSpeak(t *testing.T) {
 	for _, c := range []struct{ protocol, min, want int }{
 		{Protocol, MinProtocol, Protocol},
 		{Protocol + 5, Protocol, Protocol},
