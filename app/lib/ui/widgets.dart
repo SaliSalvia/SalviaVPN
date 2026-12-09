@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -15,7 +13,6 @@ import '../platform.dart';
 import 'country_names.dart';
 import 'format.dart';
 import 'local_country_names.dart';
-import 'salvia_tokens.dart';
 
 /// Where a Firefox Account is made: Mozilla's site.
 const firefoxAccountSignUpUrl = 'https://accounts.firefox.com/';
@@ -24,7 +21,8 @@ const firefoxAccountSignUpUrl = 'https://accounts.firefox.com/';
 const firefoxAccountSetPasswordUrl =
     'https://accounts.firefox.com/reset_password/';
 
-/// The app's square logo mark, [size] logical pixels square.
+/// The program's logo, its tile (assets/logo.png, made by
+/// tool/app_icons.py), [size] logical pixels square.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, required this.size});
 
@@ -32,7 +30,7 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-    'assets/brand/salvia_mark.png',
+    'assets/logo.png',
     width: size,
     height: size,
     filterQuality: FilterQuality.medium,
@@ -40,118 +38,15 @@ class AppLogo extends StatelessWidget {
   );
 }
 
-/// The in-app brand mark and handwritten SalviaVPN wordmark.
-class AppBrand extends StatelessWidget {
-  const AppBrand({
-    super.key,
-    this.logoSize = 32,
-    this.wordmarkWidth = 136,
-  });
-
-  final double logoSize;
-  final double wordmarkWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Semantics(
-      label: l.appTitle,
-      container: true,
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppLogo(size: logoSize),
-            const SizedBox(width: 9),
-            Image.asset(
-              'assets/brand/salvia_signature.png',
-              width: wordmarkWidth,
-              height: logoSize * 1.35,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.high,
-              errorBuilder: (context, error, stackTrace) => Text(
-                l.appTitle,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-
-/// The reusable night backdrop for mobile destinations other than Home.
-/// The image, token overlay, and deterministic star specks are decoration
-/// only; they do not participate in hit testing or page state.
-class SalviaNightBackdrop extends StatelessWidget {
-  const SalviaNightBackdrop({super.key});
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      Image.asset(
-        'assets/brand/starfield.jpg',
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.high,
-      ),
-      const DecoratedBox(
-        decoration: BoxDecoration(gradient: SalviaTokens.bgOverlay),
-      ),
-      const IgnorePointer(child: CustomPaint(painter: _SalviaNightStars())),
-    ],
-  );
-}
-
-class _SalviaNightStars extends CustomPainter {
-  const _SalviaNightStars();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final random = math.Random(41);
-    final count = (size.width * size.height / 7600).clamp(28, 140).round();
-    for (var i = 0; i < count; i++) {
-      final x = random.nextDouble() * size.width;
-      final y = random.nextDouble() * size.height;
-      final radius = 0.45 + random.nextDouble() * 1.15;
-      final tint = switch (i % 4) {
-        0 => SalviaTokens.textPrimary,
-        1 => SalviaTokens.cyan,
-        2 => SalviaTokens.pink,
-        _ => SalviaTokens.lilac,
-      };
-      final opacity = 0.18 + random.nextDouble() * 0.34;
-      canvas.drawCircle(
-        Offset(x, y),
-        radius,
-        Paint()..color = tint.withValues(alpha: opacity),
-      );
-      if (i % 13 == 0) {
-        final reach = radius * 2.8;
-        final paint = Paint()
-          ..color = tint.withValues(alpha: opacity * 0.45)
-          ..strokeWidth = 0.7;
-        canvas.drawLine(Offset(x - reach, y), Offset(x + reach, y), paint);
-        canvas.drawLine(Offset(x, y - reach), Offset(x, y + reach), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SalviaNightStars oldDelegate) => false;
-}
-
-/// Traffic and WARP accents: a cool teal for download, a warm olive for
-/// upload, and Cloudflare WARP's orange for what WARP does.
+/// Status colors that read in both themes.
+/// Download and upload wherever traffic is shown: a cool teal and a warm
+/// olive, told apart at a glance and quiet beside the app's violet.
+/// Cloudflare WARP's orange, for what WARP does.
 const warpOrange = Color(0xFFF38020);
+
 const downloadColor = Color(0xFF00A3A8);
 const uploadColor = Color(0xFF9CAF00);
 
-/// Status colors that read in both themes.
 abstract final class StatusColors {
   static const good = Color(0xFF22A06B);
   static const busy = Color(0xFFE2A400);
@@ -271,16 +166,15 @@ String locationName(AppLocalizations l, String code, String name) =>
     ? l.recommendedLocation
     : countryName(l, code, name);
 
-/// The phone home's colors: the deep indigo of SalviaVPN's nebula night
-/// and the state's light.
+/// The phone home's colors: a deep navy night and the state's light.
 abstract final class Midnight {
-  static const top = SalviaTokens.bgTop;
-  static const bottom = SalviaTokens.bgBottom;
-  static const connected = SalviaTokens.connected;
-  static const busy = SalviaTokens.busy;
-  static const error = SalviaTokens.error;
-  static const idle = SalviaTokens.lilac;
-  static const muted = SalviaTokens.textMuted;
+  static const top = Color(0xFF141B3D);
+  static const bottom = Color(0xFF070A18);
+  static const connected = Color(0xFF10D9A0);
+  static const busy = Color(0xFFFFB547);
+  static const error = Color(0xFFFF5C7A);
+  static const idle = Color(0xFF7C83FF);
+  static const muted = Color(0xFF9AA3C7);
 }
 
 /// A dark theme for the phone's home and its navigation bar, with the
@@ -288,104 +182,22 @@ abstract final class Midnight {
 ThemeData midnightTheme(ThemeData base) {
   final scheme =
       ColorScheme.fromSeed(
-        seedColor: SalviaTokens.violet,
+        seedColor: Midnight.idle,
         brightness: Brightness.dark,
       ).copyWith(
-        surface: SalviaTokens.bgBottom,
-        surfaceContainer: SalviaTokens.bgBottom,
-        onSurface: SalviaTokens.textPrimary,
-        onSurfaceVariant: SalviaTokens.textMuted,
-        secondaryContainer: SalviaTokens.glass,
-        onSecondaryContainer: SalviaTokens.textPrimary,
+        surface: Midnight.bottom,
+        surfaceContainer: Midnight.bottom,
+        onSurface: Colors.white,
+        onSurfaceVariant: Midnight.muted,
+        secondaryContainer: Colors.white.withValues(alpha: 0.10),
+        onSecondaryContainer: Colors.white,
       );
-  final text = base.textTheme.apply(
-    bodyColor: SalviaTokens.textPrimary,
-    displayColor: SalviaTokens.textPrimary,
-  ).copyWith(
-    headlineSmall: base.textTheme.headlineSmall?.copyWith(
-      fontSize: 28,
-      fontWeight: FontWeight.w700,
-      color: SalviaTokens.textPrimary,
-    ),
-    titleSmall: base.textTheme.titleSmall?.copyWith(
-      fontSize: 15,
-      fontWeight: FontWeight.w600,
-      color: SalviaTokens.textPrimary,
-    ),
-    bodySmall: base.textTheme.bodySmall?.copyWith(
-      fontSize: 12,
-      color: SalviaTokens.textMuted,
-    ),
-    labelLarge: base.textTheme.labelLarge?.copyWith(
-      fontSize: 13,
-      fontWeight: FontWeight.w500,
-    ),
-  );
-  OutlineInputBorder inputBorder(Color color) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
-    borderSide: BorderSide(color: color),
-  );
   return ThemeData(
     colorScheme: scheme,
-    scaffoldBackgroundColor: SalviaTokens.bgBase,
     fontFamily: base.textTheme.bodyMedium?.fontFamily,
-    textTheme: text,
-    cardTheme: CardThemeData(
-      elevation: 0,
-      color: SalviaTokens.glass,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(SalviaTokens.radiusMd),
-        side: const BorderSide(color: SalviaTokens.glassBorder),
-      ),
-    ),
-    dividerTheme: const DividerThemeData(
-      color: SalviaTokens.glassBorder,
-      thickness: 1,
-      space: 1,
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: SalviaTokens.glass,
-      hintStyle: const TextStyle(color: SalviaTokens.textMuted, fontSize: 13),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      border: inputBorder(SalviaTokens.glassBorder),
-      enabledBorder: inputBorder(SalviaTokens.glassBorder),
-      focusedBorder: inputBorder(SalviaTokens.lilac),
-    ),
-    listTileTheme: const ListTileThemeData(
-      iconColor: SalviaTokens.textMuted,
-      textColor: SalviaTokens.textPrimary,
-      contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-      minLeadingWidth: 36,
-      minVerticalPadding: 8,
-    ),
     navigationBarTheme: base.navigationBarTheme.copyWith(
-      height: 88,
-      backgroundColor: SalviaTokens.bgBottom.withValues(alpha: 0.88),
+      backgroundColor: Midnight.bottom,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: SalviaTokens.navActive,
-      indicatorShape: const StadiumBorder(),
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      labelTextStyle: WidgetStateProperty.resolveWith(
-        (states) => TextStyle(
-          fontSize: 12,
-          fontWeight: states.contains(WidgetState.selected)
-              ? FontWeight.w600
-              : FontWeight.w500,
-          color: states.contains(WidgetState.selected)
-              ? SalviaTokens.lilac
-              : SalviaTokens.textMuted,
-        ),
-      ),
-      iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          size: 22,
-          color: states.contains(WidgetState.selected)
-              ? SalviaTokens.navActiveIcon
-              : SalviaTokens.textMuted,
-        ),
-      ),
     ),
   );
 }
@@ -480,6 +292,7 @@ String failureCodeText(AppLocalizations l, String code) {
     Failure.noNetwork => l.failNoInternet,
     Failure.unreachable => l.failUnreachable,
     Failure.upstreamProxy => l.failUpstreamProxy,
+    Failure.warp => l.failWarp,
     Failure.insideVpn => l.failInsideVpn,
     Failure.refused => l.failRefused,
     Failure.locationRefused => l.failLocationRefused,
@@ -490,7 +303,6 @@ String failureCodeText(AppLocalizations l, String code) {
     Failure.server => l.failServer,
     Failure.noAccount => l.failNoAccount,
     Failure.testSite => l.failTestSite,
-    Failure.warp => l.failWarp,
     // The core's own words only on a long press (detail).
     Failure.other => l.failOther,
     _ => l.connectRetrying,
@@ -597,21 +409,15 @@ List<Notice> homeNotices(List<Notice> notices) => [
 /// A country's flag, 4:3 with rounded corners; a star for the recommended
 /// location, and the code in a small box when there is no flag for it.
 class CountryFlag extends StatelessWidget {
-  const CountryFlag({
-    super.key,
-    required this.code,
-    this.width = 28,
-    this.circular = false,
-  });
+  const CountryFlag({super.key, required this.code, this.width = 28});
 
   final String code;
   final double width;
-  final bool circular;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final height = circular ? width : width * 3 / 4;
+    final height = width * 3 / 4;
     final fallback = Container(
       width: width,
       height: height,
@@ -628,11 +434,10 @@ class CountryFlag extends StatelessWidget {
     );
     return Container(
       decoration: BoxDecoration(
-        shape: circular ? BoxShape.circle : BoxShape.rectangle,
-        borderRadius: circular ? null : BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(
-          color: circular ? SalviaTokens.glassBorder : scheme.outlineVariant.withValues(alpha: 0.6),
-          width: circular ? 1 : 0.5,
+          color: scheme.outlineVariant.withValues(alpha: 0.6),
+          width: 0.5,
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -717,20 +522,6 @@ const languageNames = {
   'bn': 'বাংলা',
 };
 
-/// Bundled UI fonts for English and the Arabic script; other languages
-/// keep the platform typography and its script-specific fallbacks.
-String? languageFont(String code) => switch (code) {
-  'en' => 'Inter',
-  'fa' || 'ar' => 'Vazirmatn',
-  _ => null,
-};
-
-/// A title or label in its own language's font.
-TextStyle? languageStyle(String code) => switch (languageFont(code)) {
-  final font? => TextStyle(fontFamily: font),
-  null => null,
-};
-
 /// The flag shown beside each language in the language menus: the country
 /// most of its speakers live in (Brazil for the app's Brazilian
 /// Portuguese, Taiwan for Traditional Chinese).
@@ -774,6 +565,20 @@ class LanguageLabel extends StatelessWidget {
     ],
   );
 }
+
+/// Bundled UI fonts for English and the Arabic script; other languages
+/// keep the platform typography and its script-specific fallbacks.
+String? languageFont(String code) => switch (code) {
+  'en' => 'Inter',
+  'fa' || 'ar' => 'Vazirmatn',
+  _ => null,
+};
+
+/// A title or label in its own language's font.
+TextStyle? languageStyle(String code) => switch (languageFont(code)) {
+  final font? => TextStyle(fontFamily: font),
+  null => null,
+};
 
 /// The margin around a page: narrower on a phone.
 EdgeInsets pagePadding(BuildContext context) =>
