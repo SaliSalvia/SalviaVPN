@@ -93,7 +93,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String milliseconds(int value) {
-    return '$value ms';
+    return '$
+value ms';
   }
 
   @override
@@ -184,7 +185,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get createAccountHint =>
-      'accounts.firefox.com-এ বিনামূল্যে একটি তৈরি করুন, তারপর এখানে ফিরে “অ্যাকাউন্ট যোগ করুন” চাপুন।';
+      'accounts.firefox.com-এ বিনামূল্যে একটি তৈরি করুন, তারপর এখানে ফিরে 
+“অ্যাকাউন্ট যোগ করুন” চাপুন।';
 
   @override
   String get moveUp => 'উপরে সরান';
@@ -270,7 +272,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get remove => 'সরান';
 
   @override
-  String get removeTitle => 'অ্যাকাউন্ট সরাবেন?';
+  String get rem
+oveTitle => 'অ্যাকাউন্ট সরাবেন?';
 
   @override
   String removeBody(String name) {
@@ -363,6 +366,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get stepCaptcha => 'ছবির অক্ষরগুলো টাইপ করুন।';
 
   @override
+
   String stepEmailLink(String email) {
     return 'Mozilla $email-এ যে নিশ্চিতকরণ লিংক পাঠিয়েছে সেটি খুলুন। বাকিটা নিজে থেকেই হয়ে যাবে।';
   }
@@ -421,7 +425,12 @@ class AppLocalizationsBn extends AppLocalizations {
       'Mozilla-তে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get coreConnecting => 'কোরের সাথে সংযোগ হচ্ছে…';
+  String get signInDns =>
+      'DNS সাড়া দেয়নি। সেটিংসে সিস্টেম DNS চালু করুন, অথবা সেটিংস রিসেট করুন।';
+
+  @override
+  String get coreConnecting => 'কোরের সাথে সংযোগ
+ হচ্ছে…';
 
   @override
   String get coreLost => 'কোরের সাথে সংযোগ বিচ্ছিন্ন। আবার চেষ্টা হচ্ছে…';
@@ -520,7 +529,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get regionCn => 'চীন';
 
   @override
-  String get regionRu => 'রাশিয়া';
+  String ge
+t regionRu => 'রাশিয়া';
 
   @override
   String get regionAf => 'আফগানিস্তান';
@@ -609,7 +619,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get portInvalid => '1024 থেকে 65535-এর মধ্যে একটি পোর্ট লিখুন';
 
-  @override
+ 
+ @override
   String get portBusy => 'এই পোর্টটিও ব্যস্ত';
 
   @override
@@ -701,6 +712,79 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noAnswer => 'সাড়া নেই';
 
   @override
+ 
+ String get noLocationAnswered =>
+      'এই ইন্টারনেটে সার্ভারগুলো ব্লক করা। প্রধান পাতায় সংযোগ বোতাম চাপুন; অ্যাপ নিজেই ব্লক এড়ানোর পথ খুঁজে নেবে। তারপর আবার পরীক্ষা করুন।';
+
+  @override
+  String get dataUsage => 'ডেটা ব্যবহার';
+
+  @override
+  String get usageToday => 'আজ';
+
+  @override
+  String get usageYesterday => 'গতকাল';
+
+  @override
+  String get usageNone => 'এখনও কিছু ব্যবহার হয়নি।';
+
+  @override
+  String get usageDown => 'ডাউনলোড';
+
+  @override
+  String get usageUp => 'আপলোড';
+
+  @override
+  String get usageVpn => 'VPN ট্রাফিক';
+
+  @override
+  String get usageDirect => 'সরাসরি ট্রাফিক';
+
+  @override
+  String get usageReset => 'ডেটা ব্যবহার রিসেট করুন';
+
+  @override
+  String get usageResetTitle => 'ডেটা ব্যবহার রিসেট করুন';
+
+  @override
+  String get usageResetBody =>
+      'সব দিনের ব্যবহারের হিসাব মুছে যাবে এবং তা ফিরিয়ে আনা যাবে না।';
+
+  @override
+  String get usageResetConfirm => 'রিসেট';
+
+  @override
+  String get usageTotal => 'মোট';
+
+  @override
+  String get usageAll => 'সব';
+
+  @override
+  String get usageWeek => 'শেষ ৭ দিন';
+
+  @override
+  String get usageMonth => 'শেষ ৩০ দিন';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'পৃষ্ঠা $page / $pages';
+  }
+
+  @override
+  String get usageNewer => 'নতুন দিনগুলো';
+
+  @override
+  String get usageOlder => 'পুরোনো দিনগুলো';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$totalটির মধ্যে $doneটি পরীক্ষা হয়েছে';
+  }
+
+  @override
+  String get stopDelayTest => 'থামান';
+
+  @override
   String testedAgo(String ago) {
     return '$ago পরীক্ষা করা হয়েছে';
   }
@@ -724,7 +808,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get follow => 'স্বয়ংক্রিয় স্ক্রল';
 
   @override
-  String get clear => 'মুছুন';
+  String get clea
+r => 'মুছুন';
 
   @override
   String get copyAll => 'কপি';
@@ -814,7 +899,8 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রতি লাইনে একটি: https://…/dns-query, tls://…, অথবা একটি IP ঠিকানা।';
 
   @override
-  String get dnsFallback => 'প্রয়োজনে সিস্টেম DNS ব্যবহার করুন';
+  String get dnsFal
+lback => 'প্রয়োজনে সিস্টেম DNS ব্যবহার করুন';
 
   @override
   String get testDns => 'DNS পরীক্ষা করুন';
@@ -896,7 +982,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String listsUpdatedAgo(String ago) {
-    return 'আপডেট হয়েছে $ago';
+  
+  return 'আপডেট হয়েছে $ago';
   }
 
   @override
@@ -986,6 +1073,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get apiRelay => 'রিলে সার্ভার';
 
+
   @override
   String get apiRelayUse => 'রিলে সার্ভার ব্যবহার করুন';
 
@@ -1000,7 +1088,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get upstreamProxyOn => 'আপস্ট্রিম প্রক্সি চালু আছে';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 প্রক্সির ঠিকানা';
+  String get upstreamProxyAddress => 'প্রক্সির ঠিকানা';
 
   @override
   String get upstreamProxyPort => 'পোর্ট';
@@ -1058,6 +1146,7 @@ class AppLocalizationsBn extends AppLocalizations {
     return '$count মিনিট';
   }
 
+
   @override
   String get sleepHour => '1 ঘণ্টা';
 
@@ -1071,7 +1160,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get showAppModeSwitch => 'দ্রুত VPN মোড পরিবর্তন';
 
   @override
-  String get liveTraffic => 'লাইভ ট্রাফিক';
+  String get liveTraffic => 'বর্তমান গতি';
 
   @override
   String get totalTraffic => 'মোট ট্রাফিক';
@@ -1149,7 +1238,8 @@ class AppLocalizationsBn extends AppLocalizations {
       'GitHub-এ পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।';
 
   @override
-  String get updateNow => 'আপডেট করুন';
+  
+String get updateNow => 'আপডেট করুন';
 
   @override
   String updateDownloading(String version) {
@@ -1237,7 +1327,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get recommendedLocation => 'প্রস্তাবিত লোকেশন';
 
-  @override
+ 
+ @override
   String dataLeftOf(String limit) {
     return '$limit-এর মধ্যে';
   }
@@ -1320,7 +1411,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get failUpstreamProxy =>
-      'আপস্ট্রিম প্রক্সির মাধ্যমে Mozilla-য় পৌঁছানো যায়নি। প্রক্সিটি চালু আছে কি না দেখুন।';
+      'আপস্ট্রিম প্র
+ক্সির মাধ্যমে Mozilla-য় পৌঁছানো যায়নি। প্রক্সিটি চালু আছে কি না দেখুন।';
 
   @override
   String get failInsideVpn =>
@@ -1344,426 +1436,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get failSignIn =>
-      'এই অ্যাকাউন্টের সাইন-ইনের মেয়াদ শেষ। অ্যাকাউন্ট পাতা থেকে আবার সাইন ইন করুন।';
+      'এই অ্যাকাউন্টের সাইন-ইনের মেয়াদ শেষ। অ্যাক
 
-  @override
-  String get failQuota => 'এই মাসের ডেটা শেষ। আরেকটি অ্যাকাউন্ট যোগ করুন।';
-
-  @override
-  String get failNotEntitled =>
-      'Mozilla এই অ্যাকাউন্টকে VPN ব্যবহার করতে দেয় না। আরেকটি অ্যাকাউন্ট যোগ করুন।';
-
-  @override
-  String get failRegion => 'আপনার দেশে Mozilla তার পরিষেবা দেয় না।';
-
-  @override
-  String get failServer =>
-      'Mozilla-র পরিষেবায় সাময়িক সমস্যা হয়েছে। অ্যাপ নিজেই আবার চেষ্টা করবে।';
-
-  @override
-  String get failNoAccount =>
-      'কোনো অ্যাকাউন্ট প্রস্তুত নেই। অ্যাকাউন্ট পাতা খুলুন।';
-
-  @override
-  String get failTestSite =>
-      'সার্ভারে সংযুক্ত হয়েছে, কিন্তু সাইট খুলছে না। অন্য দেশ চেষ্টা করুন।';
-
-  @override
-  String get failOther => 'সংযোগ করা যায়নি। আবার চেষ্টা করুন।';
-
-  @override
-  String get failNoInternet =>
-      'ইন্টারনেট নেই। Wi-Fi বা মোবাইল ডেটা পরীক্ষা করুন।';
-
-  @override
-  String get waitingForNetwork => 'ইন্টারনেট সংযোগের অপেক্ষায়…';
-
-  @override
-  String proxyStartFailed(String port) {
-    return 'পোর্ট $port-এ প্রক্সি চালু হয়নি। অন্য একটি পোর্ট বেছে নিন।';
-  }
-
-  @override
-  String get connectionSettings => 'সংযোগ সেটিংস';
-
-  @override
-  String get appModeExclude => 'নির্বাচিত অ্যাপ VPN ছাড়া';
-
-  @override
-  String get appModeInclude => 'শুধু নির্বাচিত অ্যাপ VPN-এ';
-
-  @override
-  String get appModeExcludeHint =>
-      'নির্বাচিত অ্যাপগুলো VPN ছাড়া সরাসরি সংযোগ করে: যেমন বিদেশি ঠিকানা প্রত্যাখ্যান করে এমন ব্যাংকিং অ্যাপ।';
-
-  @override
-  String get appModeIncludeHint =>
-      'শুধু নির্বাচিত অ্যাপগুলো VPN দিয়ে যায়; বাকিগুলো সরাসরি সংযোগ করে।';
-
-  @override
-  String get modeAllApps => 'সব অ্যাপ';
-
-  @override
-  String get modeAllAppsHint => 'সব অ্যাপ VPN দিয়ে যায়';
-
-  @override
-  String get modeSelectedApps => 'নির্বােবিত অ্যাপ';
-
-  @override
-  String get modeSelectedAppsHint => 'শুধু নির্বােবিত অ্যাপ';
-
-  @override
-  String selectedAppsCount(String count) {
-    return 'নির্বােবিত অ্যাপ  $count';
-  }
-
-  @override
-  String get allTrafficThroughVpn => 'ফোনের সব ট্রাফিক VPN দিয়ে যায়।';
-
-  @override
-  String fromRegionList(String region) {
-    return 'প্রস্তাবিত: $region-এর তালিকায় আছে';
-  }
-
-  @override
-  String get modeProxy => 'প্রক্সি';
-
-  @override
-  String get connectionMode => 'সংযোগ মোড';
-
-  @override
-  String get modeProxyHint =>
-      'শুধু যেসব অ্যাপে প্রক্সি সেট করা আছে সেগুলোই এর মধ্য দিয়ে যায়।';
-
-  @override
-  String get modeSystemProxyHint =>
-      'Windows ও বেশিরভাগ অ্যাপ প্রক্সি দিয়ে যায়।';
-
-  @override
-  String get modeSystemProxyHintOther =>
-      'ব্রাউজার ও বেশিরভাগ অ্যাপ প্রক্সি দিয়ে যায়।';
-
-  @override
-  String get suggestedApps => 'প্রস্তাবিত অ্যাপ';
-
-  @override
-  String get showSystemApps => 'সিস্টেম অ্যাপ দেখান';
-
-  @override
-  String suggestedAdded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countটি প্রস্তাবিত অ্যাপ নির্বাচিত',
-      one: '1টি প্রস্তাবিত অ্যাপ নির্বাচিত',
-      zero: 'প্রস্তাবিত অ্যাপগুলো আগেই নির্বাচিত',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get autoSection => 'স্বয়ংক্রিয়';
-
-  @override
-  String get locationsSection => 'লোকেশন';
-
-  @override
-  String get dnsSummaryOk => 'এনক্রিপ্টেড DNS কাজ করছে';
-
-  @override
-  String dnsSummaryFailed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countটি নাম রিজলভ হয়নি',
-      one: '1টি নাম রিজলভ হয়নি',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dnsVia(String server) {
-    return '$server দিয়ে';
-  }
-
-  @override
-  String dnsSummaryDiffers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'আপনার নেটওয়ার্কের DNS $countটি নামের জন্য একটি ফিল্টারিং ঠিকানা দিয়েছে। এই অ্যাপ সেই উত্তরগুলো ব্যবহার করে না।',
-      one: 'আপনার নেটওয়ার্কের DNS 1টি নামের জন্য একটি ফিল্টারিং ঠিকানা দিয়েছে। এই অ্যাপ সেই উত্তর ব্যবহার করে না।',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dnsAnswer => 'উত্তর:';
-
-  @override
-  String get dnsNetworkAnswer => 'নেটওয়ার্ক DNS:';
-
-  @override
-  String get dnsFiltered => 'ফিল্টার করা';
-
-  @override
-  String get rulesSyntaxTitle => 'প্রতি লাইনে একটি নিয়ম';
-
-  @override
-  String get ruleDomain => 'সাইট ও এর সাবডোমেইন';
-
-  @override
-  String get ruleFull => 'ঠিক এই নামটি';
-
-  @override
-  String get ruleKeyword => 'যেসব নামে শব্দটি আছে';
-
-  @override
-  String get ruleGeosite => 'Geo ফাইলের একটি ট্যাগের সাইট';
-
-  @override
-  String get ruleGeoip => 'Geo ফাইলে থাকা একটি দেশের ঠিকানা';
-
-  @override
-  String get ruleIp => 'একটি ঠিকানা বা নেটওয়ার্ক';
-
-  @override
-  String get modeVpn => 'VPN';
-
-  @override
-  String get modeProxyOnly => 'শুধু প্রক্সি';
-
-  @override
-  String get noNetwork =>
-      'ইন্টারনেট সংযোগ নেই। Wi-Fi বা মোবাইল ডেটা চালু করুন।';
-
-  @override
-  String get blockAds => 'বিজ্ঞাপন ব্লক করুন';
-
-  @override
-  String systemProxyTakenBy(String address) {
-    return 'অন্য একটি প্রোগ্রাম সিস্টেম প্রক্সি $address-এ বদলে দিয়েছে, তাই ট্রাফিক VPN দিয়ে যাচ্ছে না।';
-  }
-
-  @override
-  String get systemProxyTakenOff =>
-      'অন্য একটি প্রোগ্রাম সিস্টেম প্রক্সি বন্ধ করে দিয়েছে, তাই ট্রাফিক VPN দিয়ে যাচ্ছে না।';
-
-  @override
-  String get setSystemProxyAgain => 'আবার সেট করুন';
-
-  @override
-  String get modeTun => 'TUN';
-
-  @override
-  String modeTunHint(String os) {
-    return '$os-এর সব ট্রাফিক VPN দিয়ে যায়।';
-  }
-
-  @override
-  String get osWindows => 'Windows';
-
-  @override
-  String get osLinux => 'Linux';
-
-  @override
-  String get tunInstallWaiting => 'TUN সার্ভিস ইনস্টল করার অনুমতির অপেক্ষা…';
-
-  @override
-  String get tunInstallCancelled =>
-      'TUN মোডের জন্য একবার অ্যাডমিনিস্ট্রেটর অনুমতি লাগে। অনুমতি দেওয়া হয়নি, তাই মোড বদলায়নি।';
-
-  @override
-  String tunInstallFailed(String error) {
-    return 'TUN সার্ভিস ইনস্টল করা যায়নি: $error';
-  }
-
-  @override
-  String get tunStarting => 'TUN মোড চালু হচ্ছে…';
-
-  @override
-  String get tunFailed => 'TUN মোড চালু হয়নি। আবার চেষ্টা করা হচ্ছে…';
-
-  @override
-  String get tunLost => 'TUN মোড হঠাৎ বন্ধ হয়ে গেছে। আবার চেষ্টা করা হচ্ছে…';
-
-  @override
-  String get tunNotRunning => 'TUN সার্ভিস চলছে না। আবার চেষ্টা করা হচ্ছে…';
-
-  @override
-  String get tunMissing => 'TUN সার্ভিস ইনস্টল করা নেই।';
-
-  @override
-  String get tunOutdated =>
-      'TUN সার্ভিস এই অ্যাপের চেয়ে পুরোনো। TUN মোড ব্যবহার করতে এটি আবার ইনস্টল করুন।';
-
-  @override
-  String get tunAppOutdated =>
-      'TUN সার্ভিস এই অ্যাপের চেয়ে নতুন। TUN মোড ব্যবহার করতে অ্যাপটি আপডেট করুন।';
-
-  @override
-  String get tunBusy => 'SalviaVPN-এর অন্য একটি কপি TUN মোড ব্যবহার করছে।';
-
-  @override
-  String get tunNoDriver =>
-      'সিস্টেমের TUN ড্রাইভার পাওয়া যাচ্ছে না। কম্পিউটার রিস্টার্ট করে আবার চেষ্টা করুন।';
-
-  @override
-  String get tunInstall => 'ইনস্টল করুন';
-
-  @override
-  String get tunInstallAgain => 'আবার ইনস্টল করুন';
-
-  @override
-  String get trayTunMode => 'TUN মোড (সব অ্যাপ)';
-
-  @override
-  String get removeTunService => 'TUN সার্ভিস সরান';
-
-  @override
-  String get removeTunServiceHint =>
-      'TUN মোড যে সিস্টেম সার্ভিস ব্যবহার করে তা সরিয়ে দেয়। আবার TUN বেছে নিলে এটি আবার ইনস্টল হয়।';
-
-  @override
-  String get tunServiceRemoved => 'TUN সার্ভিস সরানো হয়েছে।';
-
-  @override
-  String tunRemoveFailed(String error) {
-    return 'TUN সার্ভিস সরানো যায়নি: $error';
-  }
-
-  @override
-  String get sectionTun => 'TUN সেটিংস';
-
-  @override
-  String get tunPrograms => 'VPN এড়িয়ে চলা প্রোগ্রাম';
-
-  @override
-  String get tunProgramsHint =>
-      'এগুলো Mozilla দিয়ে নয়, সরাসরি সংযোগ করে। শুধু VPN ছাড়া চলে এমন প্রোগ্রামের জন্য।';
-
-  @override
-  String get tunProgramsEmpty => 'এখনও কোনো প্রোগ্রাম নেই।';
-
-  @override
-  String get addProgram => 'প্রোগ্রাম যোগ করুন';
-
-  @override
-  String get programFiles => 'প্রোগ্রাম';
-
-  @override
-  String get tunProgramAll => 'সব ট্রাফিক';
-
-  @override
-  String get tunProgramAllHint => 'পুরো প্রোগ্রাম সরাসরি সংযোগ করে।';
-
-  @override
-  String get tunProgramUdp => 'শুধু UDP';
-
-  @override
-  String get tunProgramUdpHint => 'শুধু এর UDP সরাসরি যায়; বাকিটা VPN দিয়ে।';
-
-  @override
-  String get udpNoticeSetting => 'আটকে যাওয়া UDP-র নোটিশ';
-
-  @override
-  String udpNoticeBody(String program) {
-    return '$program-এর UDP ট্রাফিক VPN দিয়ে যায় না।';
-  }
-
-  @override
-  String get dontShowAgain => 'আর দেখাবেন না';
-
-  @override
-  String get addRunningProgram => 'চলমান প্রোগ্রাম থেকে';
-
-  @override
-  String get addProgramFile => 'ফাইল বেছে নিন…';
-
-  @override
-  String get addProgramName => 'নাম লিখুন…';
-
-  @override
-  String get programNameHint =>
-      'প্রোগ্রামের ফাইলের নাম, যেমন steam.exe; * মানে যেকোনো লেখা (steam* মানে Steam-এর সব প্রোগ্রাম)।';
-
-  @override
-  String get runningProgramsEmpty => 'আর কোনো প্রোগ্রাম চলছে না।';
-
-  @override
-  String get tabLog => 'লগ';
-
-  @override
-  String get tabConnections => 'সংযোগ';
-
-  @override
-  String get connectionsEmpty => 'এখনও কোনো সংযোগ নেই।';
-
-  @override
-  String connectionsOpen(int count) {
-    return '$countটি খোলা';
-  }
-
-  @override
-  String get connTime => 'সময়';
-
-  @override
-  String get connRoute => 'নিয়ম';
-
-  @override
-  String get connDestination => 'গন্তব্য';
-
-  @override
-  String get connInbound => 'ইনবাউন্ড';
-
-  @override
-  String get connProtocol => 'প্রোটোকল';
-
-  @override
-  String get connColumns => 'কলাম';
-
-  @override
-  String get connTraffic => 'ট্রাফিক';
-
-  @override
-  String get connDuration => 'সময়কাল';
-
-  @override
-  String get connRouteVpn => 'প্রক্সি';
-
-  @override
-  String get connRouteDirect => 'সরাসরি';
-
-  @override
-  String get connRouteBlocked => 'অবরুদ্ধ';
-
-  @override
-  String get connRoutePort => 'পোর্ট প্রত্যাখ্যাত';
-
-  @override
-  String get connRouteFailed => 'ব্যর্থ';
-
-  @override
-  String get testRelay => 'রিলের অবস্থা পরীক্ষা';
-
-  @override
-  String get relayTestTitle => 'রিলের অবস্থা পরীক্ষা';
-
-  @override
-  String get relayTestHint =>
-      'শুধু রিলে পরীক্ষা করা হয়। Mozilla-তে কোনো অনুরোধ বা অ্যাকাউন্টের তথ্য পাঠানো হয় না।';
-
-  @override
-  String get relayTestPassed => 'রিলে প্রস্তুত';
-
-  @override
-  String get relayTestFailed => 'রিলের অবস্থা নিশ্চিত করা যায়নি';
-
-  @override
-  String get relayTestCopy => 'রিপোর্ট কপি করুন';
-
-  @override
-  String get relayTestInterrupted =>
-      'সম্পূর্ণ ফলাফল পাওয়ার আগে পরীক্ষা শেষ হয়েছে।';
-}
+... [Content truncated]

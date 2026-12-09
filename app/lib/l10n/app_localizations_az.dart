@@ -96,7 +96,8 @@ class AppLocalizationsAz extends AppLocalizations {
     return '$value ms';
   }
 
-  @override
+  @overrid
+e
   String get justNow => 'indicə';
 
   @override
@@ -184,7 +185,8 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get createAccountHint =>
-      'accounts.firefox.com saytında pulsuz hesab yaradın, sonra qayıdıb «Hesab əlavə et» düyməsini basın.';
+      'accounts.firefox.com saytında pulsuz hesab yaradın, sonra qayıdıb «Hesab əl
+avə et» düyməsini basın.';
 
   @override
   String get moveUp => 'Yuxarı';
@@ -269,7 +271,8 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get remove => 'Sil';
 
-  @override
+  @overri
+de
   String get removeTitle => 'Hesab silinsin?';
 
   @override
@@ -360,6 +363,7 @@ class AppLocalizationsAz extends AppLocalizations {
     return 'Mozilla bu girişi şübhəli hesab etdi və $email ünvanına blokdan çıxarma kodu göndərdi. Onu buraya daxil edin.';
   }
 
+
   @override
   String get stepCaptcha => 'Şəkildəki simvolları yazın.';
 
@@ -420,6 +424,11 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get signInNetwork =>
       'Mozilla-ya qoşulmaq mümkün olmadı. İnterneti yoxlayın və yenidən cəhd edin.';
+
+  @override
+  String get signInDns =>
+      'DNS cavab vermədi. Ayarl
+arda sistem DNS-ini yandırın və ya ayarları sıfırlayın.';
 
   @override
   String get coreConnecting => 'Nüvəyə qoşulur…';
@@ -512,7 +521,8 @@ class AppLocalizationsAz extends AppLocalizations {
       'Seçilmiş ölkənin saytları və IP-ləri VPN-dən keçmir: daha sürətli açılır və trafikə qənaət olunur.';
 
   @override
-  String get region => 'Ölkə';
+  Str
+ing get region => 'Ölkə';
 
   @override
   String get regionIr => 'İran';
@@ -604,7 +614,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get portChangeBody =>
       'Tətbiqlər bu porta qoşulur. 1024 ilə 65535 arasında bir port seçin.';
 
-  @override
+  @o
+verride
   String get portLabel => 'Port';
 
   @override
@@ -691,7 +702,8 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get testDelay => 'Real gecikməni yoxla';
 
-  @override
+  @o
+verride
   String get testingDelay => 'Yoxlanılır… bu bir dəqiqə çəkə bilər';
 
   @override
@@ -699,6 +711,78 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noAnswer => 'Cavab yoxdur';
+
+  @override
+  String get noLocationAnswered =>
+      'Serverlər bu internetdə bloklanıb. Əsas səhifədə qoşulma düyməsinə basın; tətbiq bloku keçməyin yolunu özü tapacaq. Sonra yenidən yoxlayın.';
+
+  @override
+  String get dataUsage => 'Məlumat istifadəsi';
+
+  @override
+  String get usageToday => 'Bu gün';
+
+  @override
+  String get usageYesterday => 'Dünən';
+
+  @override
+  String get usageNone => 'Hələ heç nə istifadə olunmayıb.';
+
+  @override
+  String get usageDown => 'Endirmə';
+
+  @override
+  String get usageUp => 'Yükləmə';
+
+  @override
+  String get usageVpn => 'VPN trafiki';
+
+  @override
+  String get usageDirect => 'Birbaşa trafik';
+
+  @override
+  String get usageReset => 'Məlumat istifadəsini sıfırla';
+
+  @override
+  String get usageResetTitle => 'Məlumat istifadəsini sıfırla';
+
+  @override
+  String get usageResetBody =>
+      'Bütün günlərin istifadə statistikası silinəcək və bunu geri qaytarmaq mümkün deyil.';
+
+  @override
+  String get usageResetConfirm => 'Sıfırla';
+
+  @override
+  String get usageTotal => 'Cəmi';
+
+  @override
+  String get usageAll => 'Hamısı';
+
+  @override
+  String get usageWeek => 'Son 7 gün';
+
+  @override
+  String get usageMonth => 'Son 30 gün';
+
+  @override
+  String usagePage(int page, int pages) {
+    return 'Səhifə $page / $pages';
+  }
+
+  @override
+  String get usageNewer => 'Daha yeni günlər';
+
+  @override
+  String get usageOlder => 'Daha köhnə günlər';
+
+  @override
+  String delayProgress(int done, int total) {
+    return '$total yerdən $done yoxlanıldı';
+  }
+
+  @override
+  String get stopDelayTest => 'Dayandır';
 
   @override
   String testedAgo(String ago) {
@@ -712,7 +796,8 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get noServers =>
-      'Hələ server yoxdur. Nüvə Mozilla-ya qoşulandan sonra görünəcək.';
+      'Hələ serve
+r yoxdur. Nüvə Mozilla-ya qoşulandan sonra görünəcək.';
 
   @override
   String get levelAll => 'Hamısı';
@@ -805,7 +890,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dnsSystem => 'Sistem';
 
   @override
-  String get dnsAuto => 'Avtomatik (Cloudflare, Google, Quad9)';
+  String
+ get dnsAuto => 'Avtomatik (Cloudflare, Google, Quad9)';
 
   @override
   String get dnsCustom => 'Fərdi';
@@ -881,7 +967,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get rulesTitle => 'Qaydalar';
 
   @override
-  String get ruleSyntaxTitle => 'Qayda necə yazılır';
+  String get ruleSyntaxTitle => 'Qayda necə yazı
+lır';
 
   @override
   String get resolveDomains => 'IP qaydalarını domenlərə də tətbiq et';
@@ -975,7 +1062,8 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get sectionBypass => 'Mozilla bloklanıbsa';
 
-  @override
+  @o
+verride
   String get sharedRelay => 'Paylaşılan rele';
 
   @override
@@ -1002,7 +1090,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get upstreamProxyOn => 'Yuxarı proksi aktivdir';
 
   @override
-  String get upstreamProxyAddress => 'SOCKS5 proksi ünvanı';
+  String get upstreamProxyAddress => 'Proksi ünvanı';
 
   @override
   String get upstreamProxyPort => 'Port';
@@ -1045,7 +1133,8 @@ class AppLocalizationsAz extends AppLocalizations {
       'Tətbiqlər proksiyə bu ad və parolla qoşulmalıdır. Parolsuz istifadə üçün hər ikisini boş qoyun.';
 
   @override
-  String get loginBothOrNone =>
+  
+String get loginBothOrNone =>
       'Hər ikisini doldurun və ya hər ikisini boş qoyun.';
 
   @override
@@ -1075,7 +1164,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get showAppModeSwitch => 'Sürətli VPN rejimi dəyişimi';
 
   @override
-  String get liveTraffic => 'Canlı trafik';
+  String get liveTraffic => 'Cari sürət';
 
   @override
   String get totalTraffic => 'Ümumi trafik';
@@ -1137,7 +1226,8 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String updateRequired(String version) {
-    return 'Zəhmət olmasa $version versiyasına yeniləyin. Bu yeniləmə tələb olunur.';
+    retu
+rn 'Zəhmət olmasa $version versiyasına yeniləyin. Bu yeniləmə tələb olunur.';
   }
 
   @override
@@ -1222,7 +1312,8 @@ class AppLocalizationsAz extends AppLocalizations {
   String get stateOff => 'Qoşulmayıb';
 
   @override
-  String get tapToConnectPhone => 'Qoşulmaq üçün toxunun';
+  String get
+ tapToConnectPhone => 'Qoşulmaq üçün toxunun';
 
   @override
   String get tapToDisconnectPhone => 'Bağlantını kəsmək üçün toxunun';
@@ -1307,6 +1398,7 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+
   String appClipboardExported(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1332,443 +1424,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get failRefused =>
-      'Mozilla serveri bağlantını rədd etdi. Bir neçə dəqiqədən sonra yenidən cəhd edin.';
+      'Mozilla serveri bağlantını rədd etdi.
 
-  @override
-  String get failLocationRefused =>
-      'Bu ölkə hesabınız üçün açıq deyil. Başqa ölkə seçin.';
-
-  @override
-  String get useRecommendedLocation => 'Tövsiyə olunan məkandan istifadə et';
-
-  @override
-  String exitMismatch(String exit, String chosen) {
-    return 'Seçdiyiniz ölkə: $chosen, IP ünvanınızın ölkəsi: $exit.';
-  }
-
-  @override
-  String get failSignIn =>
-      'Bu hesabın girişinin müddəti bitib. Hesablar səhifəsində yenidən daxil olun.';
-
-  @override
-  String get failQuota => 'Bu ayın trafiki bitib. Başqa hesab əlavə edin.';
-
-  @override
-  String get failNotEntitled =>
-      'Mozilla bu hesaba VPN-dən istifadə etməyə icazə vermir. Başqa hesab əlavə edin.';
-
-  @override
-  String get failRegion => 'Mozilla ölkənizdə xidmət göstərmir.';
-
-  @override
-  String get failServer =>
-      'Mozilla xidmətində müvəqqəti problem var. Proqram özü yenidən cəhd edir.';
-
-  @override
-  String get failNoAccount => 'Hazır hesab yoxdur. Hesablar səhifəsini açın.';
-
-  @override
-  String get failTestSite =>
-      'Serverə qoşuldu, amma saytlar açılmır. Başqa ölkəni sınayın.';
-
-  @override
-  String get failOther => 'Qoşulmaq alınmadı. Yenidən cəhd edin.';
-
-  @override
-  String get failNoInternet =>
-      'İnternet yoxdur. Wi-Fi və ya mobil interneti yoxlayın.';
-
-  @override
-  String get waitingForNetwork => 'İnternet bağlantısı gözlənilir…';
-
-  @override
-  String proxyStartFailed(String port) {
-    return 'Proksi $port portunda işə düşmədi. Başqa port seçin.';
-  }
-
-  @override
-  String get connectionSettings => 'Bağlantı ayarları';
-
-  @override
-  String get appModeExclude => 'Seçilmiş tətbiqlər VPN-siz';
-
-  @override
-  String get appModeInclude => 'Yalnız seçilmiş tətbiqlər VPN ilə';
-
-  @override
-  String get appModeExcludeHint =>
-      'Seçilmiş tətbiqlər VPN-siz, birbaşa qoşulur: məsələn, xarici IP-ləri qəbul etməyən bank tətbiqləri.';
-
-  @override
-  String get appModeIncludeHint =>
-      'Yalnız seçilmiş tətbiqlər VPN-dən keçir; digərləri birbaşa qoşulur.';
-
-  @override
-  String get modeAllApps => 'Bütün tətbiqlər';
-
-  @override
-  String get modeAllAppsHint => 'Bütün tətbiqlər VPN-dən keçir';
-
-  @override
-  String get modeSelectedApps => 'Seçilmiş tətbiqlər';
-
-  @override
-  String get modeSelectedAppsHint => 'Yalnız seçilmiş tətbiqlər';
-
-  @override
-  String selectedAppsCount(String count) {
-    return 'Seçilmiş tətbiqlər  $count';
-  }
-
-  @override
-  String get allTrafficThroughVpn => 'Telefonun bütün trafiki VPN-dən keçir.';
-
-  @override
-  String fromRegionList(String region) {
-    return 'Təklif: $region siyahısından';
-  }
-
-  @override
-  String get modeProxy => 'Proksi';
-
-  @override
-  String get connectionMode => 'Bağlantı rejimi';
-
-  @override
-  String get modeProxyHint => 'Yalnız proksi ayarlanmış tətbiqlər ondan keçir.';
-
-  @override
-  String get modeSystemProxyHint =>
-      'Windows və əksər tətbiqlər proksidən keçir.';
-
-  @override
-  String get modeSystemProxyHintOther =>
-      'Brauzerlər və əksər tətbiqlər proksidən keçir.';
-
-  @override
-  String get suggestedApps => 'Təklif olunan tətbiqlər';
-
-  @override
-  String get showSystemApps => 'Sistem tətbiqlərini göstər';
-
-  @override
-  String suggestedAdded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count təklif olunan tətbiq seçildi',
-      one: '1 təklif olunan tətbiq seçildi',
-      zero: 'Təklif olunan tətbiqlər artıq seçilib',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get autoSection => 'Avtomatik';
-
-  @override
-  String get locationsSection => 'Məkanlar';
-
-  @override
-  String get dnsSummaryOk => 'Şifrəli DNS işləyir';
-
-  @override
-  String dnsSummaryFailed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count domen üçün cavab alınmadı',
-      one: '1 domen üçün cavab alınmadı',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String dnsVia(String server) {
-    return '$server vasitəsilə';
-  }
-
-  @override
-  String dnsSummaryDiffers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Şəbəkənizin DNS-i $count domen üçün filtr ünvanı qaytardı. Bu tətbiq həmin domenlər üçün o DNS-dən istifadə etmir.',
-      one: 'Şəbəkənizin DNS-i 1 domen üçün filtr ünvanı qaytardı. Bu tətbiq həmin domen üçün o DNS-dən istifadə etmir.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get dnsAnswer => 'Cavab:';
-
-  @override
-  String get dnsNetworkAnswer => 'Şəbəkə DNS-i:';
-
-  @override
-  String get dnsFiltered => 'filtrlənib';
-
-  @override
-  String get rulesSyntaxTitle => 'Hər sətirdə bir qayda';
-
-  @override
-  String get ruleDomain => 'Sayt və onun subdomenləri';
-
-  @override
-  String get ruleFull => 'Yalnız bu domen';
-
-  @override
-  String get ruleKeyword => 'Bu sözü daxil edən domenlər';
-
-  @override
-  String get ruleGeosite => 'Geo fayllarında teqə aid saytlar';
-
-  @override
-  String get ruleGeoip => 'Geo fayllarında ölkəyə aid IP-lər';
-
-  @override
-  String get ruleIp => 'IP ünvanı və ya şəbəkə';
-
-  @override
-  String get modeVpn => 'VPN';
-
-  @override
-  String get modeProxyOnly => 'Yalnız proksi';
-
-  @override
-  String get noNetwork =>
-      'İnternet bağlantısı yoxdur. Wi-Fi və ya mobil datanı yandırın.';
-
-  @override
-  String get blockAds => 'Reklamları blokla';
-
-  @override
-  String systemProxyTakenBy(String address) {
-    return 'Başqa proqram sistem proksisini $address ünvanına qoydu, ona görə trafik VPN-dən keçmir.';
-  }
-
-  @override
-  String get systemProxyTakenOff =>
-      'Başqa proqram sistem proksisini söndürdü, ona görə trafik VPN-dən keçmir.';
-
-  @override
-  String get setSystemProxyAgain => 'Yenidən qur';
-
-  @override
-  String get modeTun => 'TUN';
-
-  @override
-  String modeTunHint(String os) {
-    return 'Bütün $os trafiki VPN-dən keçir.';
-  }
-
-  @override
-  String get osWindows => 'Windows';
-
-  @override
-  String get osLinux => 'Linux';
-
-  @override
-  String get tunInstallWaiting =>
-      'TUN xidmətini quraşdırmaq üçün icazə gözlənilir…';
-
-  @override
-  String get tunInstallCancelled =>
-      'TUN rejimi bir dəfə administrator icazəsi tələb edir. İcazə verilmədi, ona görə rejim dəyişmədi.';
-
-  @override
-  String tunInstallFailed(String error) {
-    return 'TUN xidmətini quraşdırmaq alınmadı: $error';
-  }
-
-  @override
-  String get tunStarting => 'TUN rejimi işə salınır…';
-
-  @override
-  String get tunFailed => 'TUN rejimi işə düşmədi. Yenidən cəhd edilir…';
-
-  @override
-  String get tunLost =>
-      'TUN rejimi gözlənilmədən dayandı. Yenidən cəhd edilir…';
-
-  @override
-  String get tunNotRunning => 'TUN xidməti işləmir. Yenidən cəhd edilir…';
-
-  @override
-  String get tunMissing => 'TUN xidməti quraşdırılmayıb.';
-
-  @override
-  String get tunOutdated =>
-      'TUN xidməti bu tətbiqdən köhnədir. TUN rejimindən istifadə etmək üçün onu yenidən quraşdırın.';
-
-  @override
-  String get tunAppOutdated =>
-      'TUN xidməti bu tətbiqdən yenidir. TUN rejimindən istifadə etmək üçün tətbiqi yeniləyin.';
-
-  @override
-  String get tunBusy =>
-      'SalviaVPN-in başqa nüsxəsi TUN rejimindən istifadə edir.';
-
-  @override
-  String get tunNoDriver =>
-      'Sistemin TUN sürücüsü əlçatan deyil. Kompüteri yenidən başladın və yenidən cəhd edin.';
-
-  @override
-  String get tunInstall => 'Quraşdır';
-
-  @override
-  String get tunInstallAgain => 'Yenidən quraşdır';
-
-  @override
-  String get trayTunMode => 'TUN rejimi (bütün tətbiqlər)';
-
-  @override
-  String get removeTunService => 'TUN xidmətini sil';
-
-  @override
-  String get removeTunServiceHint =>
-      'TUN rejiminin istifadə etdiyi sistem xidmətini silir. TUN yenidən seçiləndə yenidən quraşdırılır.';
-
-  @override
-  String get tunServiceRemoved => 'TUN xidməti silindi.';
-
-  @override
-  String tunRemoveFailed(String error) {
-    return 'TUN xidmətini silmək alınmadı: $error';
-  }
-
-  @override
-  String get sectionTun => 'TUN ayarları';
-
-  @override
-  String get tunPrograms => 'VPN-siz proqramlar';
-
-  @override
-  String get tunProgramsHint =>
-      'Mozilla üzərindən deyil, birbaşa qoşulurlar. Yalnız VPN-siz işləyən proqramlar üçün.';
-
-  @override
-  String get tunProgramsEmpty => 'Hələ proqram yoxdur.';
-
-  @override
-  String get addProgram => 'Proqram əlavə et';
-
-  @override
-  String get programFiles => 'Proqramlar';
-
-  @override
-  String get tunProgramAll => 'Bütün trafik';
-
-  @override
-  String get tunProgramAllHint => 'Bütün proqram birbaşa qoşulur.';
-
-  @override
-  String get tunProgramUdp => 'Yalnız UDP';
-
-  @override
-  String get tunProgramUdpHint =>
-      'Yalnız onun UDP-si birbaşa qoşulur; qalanı VPN üzərindən gedir.';
-
-  @override
-  String get udpNoticeSetting => 'Bloklanmış UDP bildirişi';
-
-  @override
-  String udpNoticeBody(String program) {
-    return '$program proqramının UDP trafiki VPN-dən keçmir.';
-  }
-
-  @override
-  String get dontShowAgain => 'Bir daha göstərmə';
-
-  @override
-  String get addRunningProgram => 'İşləyən proqramlardan';
-
-  @override
-  String get addProgramFile => 'Fayl seç…';
-
-  @override
-  String get addProgramName => 'Ad yaz…';
-
-  @override
-  String get programNameHint =>
-      'Proqramın fayl adı, məsələn steam.exe; * istənilən mətn deməkdir (steam* bütün Steam proqramlarıdır).';
-
-  @override
-  String get runningProgramsEmpty => 'Başqa işləyən proqram yoxdur.';
-
-  @override
-  String get tabLog => 'Log';
-
-  @override
-  String get tabConnections => 'Bağlantılar';
-
-  @override
-  String get connectionsEmpty => 'Hələ bağlantı yoxdur.';
-
-  @override
-  String connectionsOpen(int count) {
-    return '$count açıq';
-  }
-
-  @override
-  String get connTime => 'Vaxt';
-
-  @override
-  String get connRoute => 'Qayda';
-
-  @override
-  String get connDestination => 'Təyinat';
-
-  @override
-  String get connInbound => 'Giriş';
-
-  @override
-  String get connProtocol => 'Protokol';
-
-  @override
-  String get connColumns => 'Sütunlar';
-
-  @override
-  String get connTraffic => 'Trafik';
-
-  @override
-  String get connDuration => 'Müddət';
-
-  @override
-  String get connRouteVpn => 'Proksi';
-
-  @override
-  String get connRouteDirect => 'Birbaşa';
-
-  @override
-  String get connRouteBlocked => 'Bloklanıb';
-
-  @override
-  String get connRoutePort => 'Port rədd edildi';
-
-  @override
-  String get connRouteFailed => 'Uğursuz';
-
-  @override
-  String get testRelay => 'Relay sağlamlığını yoxla';
-
-  @override
-  String get relayTestTitle => 'Relay sağlamlıq testi';
-
-  @override
-  String get relayTestHint =>
-      'Yalnız relay yoxlanılır. Mozilla-ya sorğu və hesab məlumatı göndərilmir.';
-
-  @override
-  String get relayTestPassed => 'Relay hazırdır';
-
-  @override
-  String get relayTestFailed => 'Relay sağlamlığı təsdiqlənmədi';
-
-  @override
-  String get relayTestCopy => 'Hesabatı köçür';
-
-  @override
-  String get relayTestInterrupted => 'Tam nəticə alınmadan test başa çatdı.';
-}
+... [Content truncated]
