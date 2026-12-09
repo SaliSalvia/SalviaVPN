@@ -57,7 +57,6 @@ class TunService {
         executable,
         [
           command,
-
           if (Platform.isMacOS && prompt != null) ...['-prompt', prompt],
         ],
         stderrEncoding: utf8,
