@@ -55,8 +55,7 @@ class ResetSettingsTile extends StatelessWidget {
         ],
       ),
     );
-    if (yes != true || !
-context.mounted) return;
+    if (yes != true || !context.mounted) return;
     final done = await runShowingErrors(context, () async {
       await core.call((api) => api.resetSettings());
       // The phone's own: the whole phone through the VPN again, not the
