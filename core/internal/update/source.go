@@ -63,8 +63,7 @@ func validPackageName(name string) error {
 // checkedPackageHash binds a fixed filename to the requested version.
 // New releases sign a version comment together with their checksums;
 // earlier releases bind it through the signed versioned filename.
-func checkedPackageHas
-h(sums, sig []byte, name, v string) (string, error) {
+func checkedPackageHash(sums, sig []byte, name, v string) (string, error) {
 	want, err := checkedHash(sums, sig, name)
 	if err != nil {
 		return "", err
