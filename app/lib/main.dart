@@ -50,8 +50,7 @@ Future<void> main(List<String> args) async {
   // Before the desktop's: a version installed at the start goes first.
   Updates.start(core, settings, args: args);
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
-   
- DesktopIntegration(
+    DesktopIntegration(
       core: core,
       settings: settings,
       process: process,
