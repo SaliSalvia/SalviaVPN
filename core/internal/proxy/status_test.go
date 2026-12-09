@@ -64,8 +64,7 @@ func TestProxyControllerStatusReportsQuotaAndFailure(t *testing.T) {
 	}
 
 	controller.recordRenewalOutcome(nil, time.Time{})
-	if status := controller.CurrentStatus("token_updated"); status.LastError != ""
- || status.NextAttemptAt != "" {
+	if status := controller.CurrentStatus("token_updated"); status.LastError != "" || status.NextAttemptAt != "" {
 		t.Fatalf("expected failure fields to clear after success, got %#v", status)
 	}
 }

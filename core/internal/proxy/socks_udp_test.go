@@ -91,8 +91,7 @@ func (o *fakeUDPOpener) tunnel(authority string) *fakeUDPTunnel {
 }
 
 // socksUDPServer serves SOCKS5 with upstream, as the TUN listener does, with
-// a login
-.
+// a login.
 func socksUDPServer(t *testing.T, upstream tunnelOpener) (*SOCKSServer, string) {
 	t.Helper()
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -171,8 +170,7 @@ func TestSOCKSUDPCarriesPacketsToEachDestination(t *testing.T) {
 	if got := opener.count.Load(); got != 3 {
 		t.Fatalf("%d tunnels", got)
 	}
-	// The second packe
-t to a destination uses its tunnel.
+	// The second packet to a destination uses its tunnel.
 	if err := a.Send("stun.example:3478", []byte("again")); err != nil {
 		t.Fatal(err)
 	}
@@ -232,8 +230,7 @@ func TestSOCKSUDPRemembersARefusal(t *testing.T) {
 	}
 }
 
-// The VPN's rule: a destination it rejec
-ts gets no tunnel, and the others go on.
+// The VPN's rule: a destination it rejects gets no tunnel, and the others go on.
 func TestSOCKSUDPKeepsToTheRule(t *testing.T) {
 	opener := &fakeUDPOpener{}
 	server, addr := socksUDPServer(t, opener)
@@ -294,8 +291,7 @@ func TestSOCKSUDPEndsWithItsConnection(t *testing.T) {
 	server, addr := socksUDPServer(t, opener)
 	a := associate(t, addr)
 	replies := recvAll(a)
-	if err := a.Send("peer.example:443", []byte("1")); err != n
-il {
+	if err := a.Send("peer.example:443", []byte("1")); err != nil {
 		t.Fatal(err)
 	}
 	expectReply(t, replies, received{"peer.example:443", "peer.example:443|1"})
@@ -365,8 +361,7 @@ func TestSOCKSUDPServesOnlyItsClient(t *testing.T) {
 	mustRead(t, ctrl, 2)
 	mustWrite(t, ctrl, []byte{5, socksCmdUDP, 0, socksAtypIPv4, 0, 0, 0, 0, 0, 0})
 	reply := mustRead(t, ctrl, 10)
-	if reply[1] != socksRe
-plySuccess {
+	if reply[1] != socksReplySuccess {
 		t.Fatalf("reply %v", reply)
 	}
 	relay := netip.AddrPortFrom(netip.AddrFrom4([4]byte(reply[4:8])), uint16(reply[8])<<8|uint16(reply[9]))
@@ -428,8 +423,7 @@ func mustRead(t *testing.T, c net.Conn, n int) []byte {
 	b := make([]byte, n)
 	_ = c.SetReadDeadline(time.Now().Add(5 * time.Second))
 	for at := 0; at < n; {
-		m, err := c.Read(b[a
-t:])
+		m, err := c.Read(b[at:])
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -482,8 +476,7 @@ type fakeUDPUpstream struct{ fakeUDPOpener }
 // The routing applies to UDP as to TCP: directly, refused, or through Mozilla
 // on its ports; DNS is answered without Mozilla carrying port 53.
 func TestRoutedOpenerRoutesUDP(t *testing.T) {
-	upstream := &fakeUDPUpstream
-{}
+	upstream := &fakeUDPUpstream{}
 	o := NewRoutedOpener(upstream)
 	t.Cleanup(o.Close)
 	router, err := routing.New(routing.Config{Direct: []string{"domain:shop.ir"}, Block: []string{"full:ads.example"}})
@@ -553,8 +546,7 @@ func TestRoutedOpenerRoutesUDP(t *testing.T) {
 		t.Fatal(err)
 	}
 	if n, err := direct.ReadPacket(b); err != nil || string(b[:n]) != "hi" {
-		t.Fatalf("read %q, %v"
-, b[:n], err)
+		t.Fatalf("read %q, %v", b[:n], err)
 	}
 
 	// DNS.
@@ -620,8 +612,7 @@ func TestRoutedOpenerSendsUDPThroughWarp(t *testing.T) {
 
 	// Not through WARP: refused as before.
 	SetWarpUDP(nil, false)
-	if _, err := o.OpenUDP("149.154.167.51:599",
- ""); !errors.Is(err, ErrUDPPort) {
+	if _, err := o.OpenUDP("149.154.167.51:599", ""); !errors.Is(err, ErrUDPPort) {
 		t.Fatalf("err = %v", err)
 	}
 }

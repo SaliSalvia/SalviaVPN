@@ -69,8 +69,7 @@ func TestRepeatedFailuresSettleOnRecovery(t *testing.T) {
 	const outage = "connecting to Mozilla failed"
 	r.note(outage)
 	for i := 0; i < 5; i++ {
-		r.note(outag
-e)
+		r.note(outage)
 	}
 	reason, held := r.settled()
 	if reason != outage || held != 5 {
@@ -137,8 +136,7 @@ func TestConnectionLimitRefusalsAreCollapsed(t *testing.T) {
 	// The slot taken above is given back; each client returns its own.
 	s.releaseConnSlot()
 	accept := func() {
-		client, serve
-r := net.Pipe()
+		client, server := net.Pipe()
 		client.Close()
 		s.handleConn(server)
 	}
@@ -192,8 +190,7 @@ func TestWaitingConnectionsAreNotLogged(t *testing.T) {
 // A session this program closed or found unhealthy was told when it did.
 func TestClosedByUs(t *testing.T) {
 	for _, c := range []struct {
-		er
-r  error
+		err  error
 		want bool
 	}{
 		{errors.New("http2: client connection force closed via ClientConn.Close"), true},

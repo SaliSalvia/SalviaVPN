@@ -83,8 +83,7 @@ func TestConnectProxyCandidatesIncludeExitMetadata(t *testing.T) {
 	if candidate.Addr != "de.example:443" {
 		t.Fatalf("expected proxy de.example:443, got %q", candidate.Addr)
 	}
-	if candidate.CountryName != "Germany
-" || candidate.CountryCode != "DE" {
+	if candidate.CountryName != "Germany" || candidate.CountryCode != "DE" {
 		t.Fatalf("unexpected country metadata: %#v", candidate)
 	}
 	if candidate.CityName != "Frankfurt" || candidate.CityCode != "fra" {
@@ -165,8 +164,7 @@ func TestSelectProxyCandidateFiltersCountry(t *testing.T) {
 				Code: "US",
 				Servers: []serverlist.Server{
 					{Hostname: "us-primary.example", Port: 443},
-					{Hostname: "us-s
-econdary.example", Port: 443},
+					{Hostname: "us-secondary.example", Port: 443},
 				},
 			}},
 		},
@@ -241,7 +239,6 @@ func TestResolveProxyReplacesSelectionMissingFromFreshServerList(t *testing.T) {
 	}}
 
 	got, fromState, err := resolveProxyWithState("", countries, path)
-
 	if err != nil {
 		t.Fatalf("resolveProxyWithState returned error: %v", err)
 	}
@@ -305,8 +302,7 @@ func TestSelectProxyCandidateChoosesLockedCountry(t *testing.T) {
 }
 
 func TestSelectProxyCandidateUnknownCountryListsLockedCodes(t *testing.T) {
-	_, err := s
-electProxyCandidate(liveShapedCountries(), "ZZ", nil)
+	_, err := selectProxyCandidate(liveShapedCountries(), "ZZ", nil)
 	if err == nil || !strings.Contains(err.Error(), "US,GB,") {
 		t.Fatalf("expected an error listing every country code, got %v", err)
 	}
