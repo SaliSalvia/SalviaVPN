@@ -54,8 +54,7 @@ Future<String> downloadUrl(
   if (!release.url.contains('/releases/tag/')) return release.url;
   final String name;
   if (Platform.isAndroid) {
-    final abi = await Android
-Core.abi().catchError((Object _) => '');
+    final abi = await AndroidCore.abi().catchError((Object _) => '');
     name = apkName(abi);
   } else if (Platform.isWindows) {
     final dir = File(Platform.resolvedExecutable).parent.path;
@@ -103,8 +102,7 @@ String? updateProxy(CoreStatus? status) {
 }
 
 /// Looks for a newer release on GitHub daily: the app looks a minute
-/// after it starts, and then every hour, whethe
-r a day has passed since
+/// after it starts, and then every hour, whether a day has passed since
 /// the last look that worked. What it finds is kept in the settings, so the
 /// home page shows it after a restart too; the computer also shows a
 /// notification while the window is in the tray. The About page looks at
@@ -148,8 +146,7 @@ abstract final class Updates {
   static CoreController? _core;
   static AppSettings? _settings;
 
-  /// The app's argum
-ents that its next start keeps (core/internal/update
+  /// The app's arguments that its next start keeps (core/internal/update
   /// AppArgs, and a copy's own --data-dir).
   static List<String> _startArgs = const [];
 
@@ -204,8 +201,7 @@ ents that its next start keeps (core/internal/update
     _started = false;
     _startArgs = const [];
     _downloadsAsked.clear();
-    available.value = 
-null;
+    available.value = null;
     announcements.value?.dispose();
     announcements.value = null;
     installingAtStart.value = false;
@@ -259,8 +255,7 @@ null;
 
   /// With automatic updates, downloads the version found (once per run).
   static void _downloadInBackground() {
-    fi
-nal core = _core, settings = _settings;
+    final core = _core, settings = _settings;
     final release = available.value;
     final update = core?.status?.update;
     if (core == null || settings == null || release == null || update == null) {
@@ -323,8 +318,7 @@ nal core = _core, settings = _settings;
   static List<String> _restartArgs() => [
     if (windowHidden()) '--hidden',
     for (final a in _startArgs)
-      if (a.startsWith(
-'--data-dir=')) a,
+      if (a.startsWith('--data-dir=')) a,
   ];
 
   /// Asks the core to install [version], then quits the app; false when the
@@ -382,8 +376,7 @@ nal core = _core, settings = _settings;
       updateCheckedAt: android && check == UpdateCheck.manual
           ? null
           : DateTime.now(),
-      updateVersion: release
-?.version ?? '',
+      updateVersion: release?.version ?? '',
       updateUrl: release?.url ?? '',
       updateDetails: release?.toJson() ?? const {},
     );
