@@ -51,8 +51,7 @@ type idleState struct {
 	inUse    int       // connections and tests using the controller
 	lastUsed time.Time // when inUse last changed
 	sleeping time.Time // when the engine fell asleep, zero while awake
-	stopped  bool      
-// the engine stopped; a late wake closes its controller
+	stopped  bool      // the engine stopped; a late wake closes its controller
 	// wakeErr is why the last wake failed, at wakeFailedAt, and its
 	// failure code after the internet check (failureCode); cleared by a
 	// successful wake.
@@ -114,8 +113,7 @@ func (e *proxyEngine) wakeWait(why wakeReason, now time.Time) (error, time.Durat
 	return e.idle.wakeErr, e.idle.wakeRetryAt.Sub(now)
 }
 
-// wakeAgainN
-ow lets the next connection wake the engine at once: the
+// wakeAgainNow lets the next connection wake the engine at once: the
 // network came back or the accounts changed, so the last failure says
 // little about the next attempt.
 func (e *proxyEngine) wakeAgainNow() {
@@ -178,8 +176,7 @@ func (e *proxyEngine) reserve() *proxy.Controller {
 	return e.controller
 }
 
-func (e *proxyEngine) releaseFunc() 
-func() {
+func (e *proxyEngine) releaseFunc() func() {
 	var once sync.Once
 	return func() {
 		once.Do(func() {
@@ -246,8 +243,7 @@ func (d *Daemon) wake(e *proxyEngine, why wakeReason) error {
 		e.idle.mu.Unlock()
 		logx.Warn("connecting to Mozilla failed; the proxy stays idle and connections wait before trying again retry_in=%s err=%s", wait, logx.Err(err))
 		d.noteConnectFailure(e, attempt, code, lasting)
-		if errors.Is(err, accounts.ErrNoUsableA
-ccount) {
+		if errors.Is(err, accounts.ErrNoUsableAccount) {
 			// The restarted engine reports the wait for an account.
 			d.RequestRestart()
 		}
@@ -316,8 +312,7 @@ func (d *Daemon) sleepIfIdle(e *proxyEngine) bool {
 	}
 	e.idle.mu.Lock()
 	var c *proxy.Controller
-	if e
-.controller != nil && e.idle.inUse == 0 && time.Since(e.idle.lastUsed) >= limit {
+	if e.controller != nil && e.idle.inUse == 0 && time.Since(e.idle.lastUsed) >= limit {
 		c, e.controller, e.idle.sleeping = e.controller, nil, time.Now()
 	}
 	e.idle.mu.Unlock()
@@ -381,8 +376,7 @@ func (u *engineUpstream) OpenUDP(authority, clientKey string) (proxy.UDPTunnel, 
 }
 
 // releaseUDPTunnel calls release when the tunnel closes.
-type releaseUDPTunnel s
-truct {
+type releaseUDPTunnel struct {
 	proxy.UDPTunnel
 	release func()
 	once    sync.Once

@@ -60,7 +60,6 @@ func TestTheRunningProgramsComeFromTheDesktopCore(t *testing.T) {
 func TestTheRefusedProgramShowsWhileTheTUNRuns(t *testing.T) {
 	d := newTestDaemon(t)
 	d.TunSupported = true
-
 	d.SetTunStatus(TunStatus{State: TunOn})
 	if s := status(t, d); s.RefusedUDP != "" || s.ProgramsSupported != tunProgramsSupported {
 		t.Fatalf("status %+v", s)

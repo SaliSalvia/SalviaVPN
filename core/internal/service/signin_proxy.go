@@ -68,8 +68,7 @@ func (s *dashboardServer) handleSignInProxyOpen(w http.ResponseWriter, r *http.R
 		Port int `json:"port"`
 	}
 	if !readJSON(w, r, &in) {
-		re
-turn
+		return
 	}
 	address, err := s.d.signInProxy.open(in.Port)
 	if err != nil {
