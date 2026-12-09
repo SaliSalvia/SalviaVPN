@@ -59,7 +59,8 @@ func (f *fakeNetworkSetup) run(args ...string) (string, error) {
 			url = "(null)"
 		}
 		return fmt.Sprintf("URL: %s\nEnabled: %s", url, yesNo(p.AutoEnabled)), nil
-	case cmd == "-setautoproxyurl":
+	case cmd == "-setautoproxyu
+rl":
 		p.AutoURL, p.AutoEnabled = args[2], true
 	case cmd == "-setautoproxystate":
 		p.AutoEnabled = args[2] == "on"
@@ -119,7 +120,8 @@ func TestNetworkSetupSetAndRestore(t *testing.T) {
 	if got := wifi.Proxies["webproxy"]; got != (macProxy{Enabled: true, Server: "proxy.example", Port: 3128}) {
 		t.Fatalf("Wi-Fi web proxy = %+v", got)
 	}
-	if wifi.Proxies["socksfirewallproxy"].Enabled || !wifi.AutoEnabled || strings.Join(wifi.Bypass, ",") != "*.corp" {
+	if wifi.Proxies["socksfirewallproxy"].Enabled || !wifi.AutoEnabled ||
+ strings.Join(wifi.Bypass, ",") != "*.corp" {
 		t.Fatalf("Wi-Fi did not come back: %+v", wifi)
 	}
 	if eth := f.state["Ethernet"]; eth.Proxies["webproxy"].Enabled || eth.Proxies["socksfirewallproxy"].Enabled {
