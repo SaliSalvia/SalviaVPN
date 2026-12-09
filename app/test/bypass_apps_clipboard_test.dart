@@ -60,8 +60,7 @@ void main() {
 
   Future<void> openPage(WidgetTester tester) async {
     await tester.pumpWidget(
-      
-MaterialApp(
+      MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -117,8 +116,7 @@ MaterialApp(
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(saves.where((save) => save['apply'] == true), hasLength(1));
-    expect(s
-aves.last['bypass'], ['org.telegram']);
+    expect(saves.last['bypass'], ['org.telegram']);
   });
 
   testWidgets('ignores unrelated clipboard text without changing selection', (
