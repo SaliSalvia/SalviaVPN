@@ -72,8 +72,7 @@ func unregister() error {
 }
 
 // stopInstalled stops the installed service and waits for it.
-func stopInsta
-lled() error {
+func stopInstalled() error {
 	if installed, _ := tunapi.Installed(); !installed {
 		return nil
 	}
