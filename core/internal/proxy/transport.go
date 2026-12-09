@@ -56,8 +56,7 @@ func TransportOrder(preferred string) []string {
 // TransportName is the transport's name for people.
 func TransportName(t string) string {
 	switch t {
-	case Tra
-nsportH3:
+	case TransportH3:
 		return "HTTP/3"
 	case TransportH1:
 		return "HTTP/1.1"
@@ -135,8 +134,7 @@ func (t *transportState) strike(err error) bool {
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	if t.at+1 
->= len(t.order) {
+	if t.at+1 >= len(t.order) {
 		return false
 	}
 	t.strikes++
