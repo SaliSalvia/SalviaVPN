@@ -44,8 +44,7 @@ class ConnectWidget : AppWidgetProvider() {
                 } catch (e: Exception) {
                     // Android refused to start the service from here: the app
                     // opens, and its button turns it on.
-                    Log.w(TAG, "starting the service 
-failed; opening the app", e)
+                    Log.w(TAG, "starting the service failed; opening the app", e)
                     openApp(context)
                 }
             }
@@ -101,7 +100,6 @@ failed; opening the app", e)
                 CoreService.connected -> CONNECTED
                 else -> CONNECTING
             }
-
             // Asked only while off: a tap then turns it on.
             val needsApp = state == OFF && CoreService.usesVpn(context) && VpnService.prepare(context) != null
             return Shown(state, needsApp)
