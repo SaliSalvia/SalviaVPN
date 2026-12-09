@@ -64,8 +64,7 @@ type udpAssociation struct {
 // (conn, read through client) ends.
 func (s *SOCKSServer) serveUDPAssociate(client io.Reader, conn net.Conn, clientAddr string) {
 	opener, ok := s.upstream.(udpTunnelOpener)
-	remote, remoteOK := addrOf(con
-n.RemoteAddr())
+	remote, remoteOK := addrOf(conn.RemoteAddr())
 	local, localOK := addrOf(conn.LocalAddr())
 	if !ok || !remoteOK || !localOK {
 		s.Notices.record(NoticeCommand, "UDP", "")
@@ -135,8 +134,7 @@ func (a *udpAssociation) readClient() {
 		if from.Addr() != a.client {
 			continue
 		}
-		target, payload, ok := parseUDPRequest(buf
-[:n])
+		target, payload, ok := parseUDPRequest(buf[:n])
 		if !ok {
 			continue
 		}
@@ -232,8 +230,7 @@ type udpFlow struct {
 	tracked   *trackedConn
 }
 
-// send passes the clien
-t's packet on, or keeps it for a tunnel being opened.
+// send passes the client's packet on, or keeps it for a tunnel being opened.
 func (f *udpFlow) send(p []byte) {
 	f.lastUsed.Store(time.Now().UnixNano())
 	f.mu.Lock()
@@ -300,7 +297,6 @@ func (f *udpFlow) open() {
 		f.waitUntil = time.Now().Add(wait)
 		f.mu.Unlock()
 		a.s.Conns.failed(tracked, f.target, err)
-
 		logx.Debug("UDP tunnel open failed client=%s target=%s err=%s", a.clientAddr, logx.Target(f.target), logx.Err(err))
 		return
 	}
@@ -379,8 +375,7 @@ func (f *udpFlow) close() {
 	f.mu.Unlock()
 	if tunnel != nil {
 		_ = tunnel.Close()
-		f.a.s.Conns.end(tra
-cked)
+		f.a.s.Conns.end(tracked)
 	}
 }
 

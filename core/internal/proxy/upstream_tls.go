@@ -55,7 +55,6 @@ func negotiated(proto, got string) error {
 	switch {
 	case got == proto, proto == alpnH1 && got == "":
 		return nil
-
 	case proto == alpnH1:
 		return errProxyHTTP1Unavailable
 	}
@@ -112,8 +111,7 @@ func goHandshakeFor(proto string) func(context.Context, net.Conn, string) (net.C
 }
 
 // firefoxContext limits ctx to the share of its time the Firefox hello may use.
-func firefoxContext(ctx cont
-ext.Context) (context.Context, context.CancelFunc) {
+func firefoxContext(ctx context.Context) (context.Context, context.CancelFunc) {
 	deadline, ok := ctx.Deadline()
 	if !ok {
 		return context.WithCancel(ctx)
@@ -168,8 +166,7 @@ func handshakeAt(ctx context.Context, proxyHost, at, name string, shake func(con
 	return conn, raw, nil
 }
 
-// dia
-lUpstreamTLS connects to proxyHost and completes TLS with proxyURL's name,
+// dialUpstreamTLS connects to proxyHost and completes TLS with proxyURL's name,
 // for HTTP/2. It looks like the Firefox its User-Agent says it is; a handshake
 // that fails that way is tried again with Go's hello.
 func dialUpstreamTLS(ctx context.Context, proxyURL *url.URL, proxyHost string) (net.Conn, *watchedConn, error) {

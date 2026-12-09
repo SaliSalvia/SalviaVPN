@@ -55,8 +55,7 @@ var udpPorts = []PortRange{
 
 // warpUDP opens UDP to an authority through WARP while WARP carries the
 // connections (SetWarpUDP); nil otherwise. warpUDPAll sends all UDP there,
-// when WARP a
-lone is used; otherwise only what Mozilla does not carry.
+// when WARP alone is used; otherwise only what Mozilla does not carry.
 var (
 	warpUDP    atomic.Pointer[func(ctx context.Context, authority string) (UDPTunnel, error)]
 	warpUDPAll atomic.Bool
@@ -115,8 +114,7 @@ var (
 
 // udpUpstream keeps the controller's UDP connections, to one server.
 type udpUpstream struct {
-	// dialMu makes one dial at a time: th
-ose waiting then use its connection.
+	// dialMu makes one dial at a time: those waiting then use its connection.
 	dialMu sync.Mutex
 	mu     sync.Mutex
 	conns  []*udpH2Conn
@@ -201,8 +199,7 @@ func (u *udpUpstream) conn(target *url.URL, timeout time.Duration) (*udpH2Conn, 
 
 // reset closes the connections, whose flows reopen on their next packets: the
 // network changed, or the TUN started and they are not bound outside it.
-func (u *udpUpstream) reset() 
-{
+func (u *udpUpstream) reset() {
 	u.mu.Lock()
 	defer u.mu.Unlock()
 	u.dropLocked()
@@ -274,8 +271,7 @@ func (c *Controller) OpenUDP(authority, _ string) (UDPTunnel, error) {
 
 // openUDPStream opens a stream with ms's pass, on a connection to the current
 // server.
-func (c *Controller) openUDPStream(ms *ma
-nagedSession, host, port string) (*udpH2Stream, error) {
+func (c *Controller) openUDPStream(ms *managedSession, host, port string) (*udpH2Stream, error) {
 	c.mu.Lock()
 	token, target := ms.rawToken, c.proxyURL
 	c.mu.Unlock()
@@ -341,8 +337,7 @@ func (o *RoutedOpener) OpenUDP(authority, clientKey string) (UDPTunnel, error) {
 	if o.closed.Load() {
 		return nil, errUDPEngineStopped
 	}
-	host, port, err := net.SplitHos
-tPort(authority)
+	host, port, err := net.SplitHostPort(authority)
 	if err != nil {
 		return nil, err
 	}
@@ -398,8 +393,7 @@ tPort(authority)
 	if err != nil {
 		return nil, err
 	}
-	return countedUDPTunnel{UDPTunnel: tunnel, up: &o.meter.up, down: &o.meter.down, route: Rou
-teVPN}, nil
+	return countedUDPTunnel{UDPTunnel: tunnel, up: &o.meter.up, down: &o.meter.down, route: RouteVPN}, nil
 }
 
 const (
