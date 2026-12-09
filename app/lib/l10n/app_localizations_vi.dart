@@ -93,8 +93,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String milliseconds(int value) {
-    return
- '$value ms';
+    return '$value ms';
   }
 
   @override
@@ -185,8 +184,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get createAccountHint =>
-      'Hãy tạo miễn phí tại accoun
-ts.firefox.com, rồi quay lại và nhấn Thêm tài khoản.';
+      'Hãy tạo miễn phí tại accounts.firefox.com, rồi quay lại và nhấn Thêm tài khoản.';
 
   @override
   String get moveUp => 'Lên trên';
@@ -271,8 +269,7 @@ ts.firefox.com, rồi quay lại và nhấn Thêm tài khoản.';
   String get remove => 'Xóa';
 
   @override
-  Strin
-g get removeTitle => 'Xóa tài khoản?';
+  String get removeTitle => 'Xóa tài khoản?';
 
   @override
   String removeBody(String name) {
@@ -365,7 +362,6 @@ g get removeTitle => 'Xóa tài khoản?';
   @override
   String get stepCaptcha => 'Nhập các ký tự trong ảnh.';
 
-
   @override
   String stepEmailLink(String email) {
     return 'Mở liên kết xác nhận Mozilla đã gửi đến $email. Quá trình sẽ tự tiếp tục.';
@@ -430,8 +426,7 @@ g get removeTitle => 'Xóa tài khoản?';
       'DNS không phản hồi. Bật DNS hệ thống trong Cài đặt, hoặc đặt lại cài đặt.';
 
   @override
-  String get coreConnecting => 'Đang kết nối với 
-lõi…';
+  String get coreConnecting => 'Đang kết nối với lõi…';
 
   @override
   String get coreLost => 'Mất kết nối với lõi. Đang thử lại…';
@@ -527,8 +522,7 @@ lõi…';
   String get regionIr => 'Iran';
 
   @override
-  String get regionCn => 'T
-rung Quốc';
+  String get regionCn => 'Trung Quốc';
 
   @override
   String get regionRu => 'Nga';
@@ -621,8 +615,7 @@ rung Quốc';
   String get portInvalid => 'Nhập cổng từ 1024 đến 65535';
 
   @override
-  Stri
-ng get portBusy => 'Cổng này cũng đang được dùng';
+  String get portBusy => 'Cổng này cũng đang được dùng';
 
   @override
   String get portInUse => 'Một chương trình khác đang dùng cổng này';
@@ -710,8 +703,7 @@ ng get portBusy => 'Cổng này cũng đang được dùng';
   String get search => 'Tìm kiếm';
 
   @override
-  String get noAnsw
-er => 'Không phản hồi';
+  String get noAnswer => 'Không phản hồi';
 
   @override
   String get noLocationAnswered =>
@@ -808,8 +800,7 @@ er => 'Không phản hồi';
   @override
   String get follow => 'Tự động cuộn';
 
-  @overrid
-e
+  @override
   String get clear => 'Xóa';
 
   @override
@@ -898,8 +889,7 @@ e
 
   @override
   String get dnsCustomHint =>
-      'Mỗi dòng một máy chủ: https://…/dn
-s-query, tls://…, hoặc một địa chỉ IP.';
+      'Mỗi dòng một máy chủ: https://…/dns-query, tls://…, hoặc một địa chỉ IP.';
 
   @override
   String get dnsFallback => 'Dùng DNS hệ thống làm dự phòng';
@@ -977,8 +967,7 @@ s-query, tls://…, hoặc một địa chỉ IP.';
   String get routingLists => 'Tệp geo';
 
   @override
-  String get listSource => 'Nguồn
- danh sách';
+  String get listSource => 'Nguồn danh sách';
 
   @override
   String get listSourceCustom => 'Nhập thủ công';
@@ -1067,8 +1056,7 @@ s-query, tls://…, hoặc một địa chỉ IP.';
 
   @override
   String get sharedRelayHint =>
-      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu Mozilla chặn khu vực của bạn. Máy chủ c
-huyển tiếp cá nhân đang bật được ưu tiên.';
+      'Dùng máy chủ chuyển tiếp dùng chung của ứng dụng nếu Mozilla chặn khu vực của bạn. Máy chủ chuyển tiếp cá nhân đang bật được ưu tiên.';
 
   @override
   String get personalRelay => 'Chuyển tiếp cá nhân';
@@ -1140,8 +1128,7 @@ huyển tiếp cá nhân đang bật được ưu tiên.';
   @override
   String get idleSleep => 'Tạm dừng khi không dùng sau';
 
-  @ove
-rride
+  @override
   String get sleepNever => 'Không bao giờ';
 
   @override
@@ -1233,8 +1220,7 @@ rride
   @override
   String updateCheckFailed(String error) {
     return 'Không thể kiểm tra cập nhật: $error';
-  
-}
+  }
 
   @override
   String get updateCheckNoNetwork =>
@@ -1322,8 +1308,7 @@ rride
   String get tapToDisconnectTv => 'Nhấn OK để ngắt kết nối';
 
   @override
-  String lanAddress(Stri
-ng address) {
+  String lanAddress(String address) {
     return 'LAN $address';
   }
 
@@ -1409,8 +1394,7 @@ ng address) {
 
   @override
   String get failUnreachable =>
-      'Không thể kết nối đến máy chủ của Mozilla. Hãy thử kết nối internet khác.'
-;
+      'Không thể kết nối đến máy chủ của Mozilla. Hãy thử kết nối internet khác.';
 
   @override
   String get failUpstreamProxy =>
@@ -1437,6 +1421,556 @@ ng address) {
 
   @override
   String get failSignIn =>
-      'Phiên đăng nhập 
+      'Phiên đăng nhập của tài khoản này đã hết hạn. Hãy đăng nhập lại ở trang Tài khoản.';
 
-... [Content truncated]
+  @override
+  String get failQuota =>
+      'Dung lượng tháng này đã hết. Hãy thêm tài khoản khác.';
+
+  @override
+  String get failNotEntitled =>
+      'Mozilla không cho tài khoản này dùng VPN. Hãy thêm tài khoản khác.';
+
+  @override
+  String get failRegion =>
+      'Mozilla không cung cấp dịch vụ tại quốc gia của bạn.';
+
+  @override
+  String get failServer =>
+      'Dịch vụ Mozilla đang gặp sự cố tạm thời. Ứng dụng sẽ tự thử lại.';
+
+  @override
+  String get failNoAccount =>
+      'Không có tài khoản nào sẵn sàng. Hãy mở trang Tài khoản.';
+
+  @override
+  String get failTestSite =>
+      'Đã kết nối máy chủ nhưng không mở được trang web. Hãy thử quốc gia khác.';
+
+  @override
+  String get failOther => 'Không thể kết nối. Hãy thử lại.';
+
+  @override
+  String get failNoInternet =>
+      'Không có internet. Hãy kiểm tra Wi-Fi hoặc dữ liệu di động.';
+
+  @override
+  String get waitingForNetwork => 'Đang chờ kết nối internet…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return 'Không thể khởi động proxy trên cổng $port. Hãy chọn cổng khác.';
+  }
+
+  @override
+  String get connectionSettings => 'Cài đặt kết nối';
+
+  @override
+  String get appModeExclude => 'Ứng dụng đã chọn không qua VPN';
+
+  @override
+  String get appModeInclude => 'Chỉ ứng dụng đã chọn qua VPN';
+
+  @override
+  String get appModeExcludeHint =>
+      'Ứng dụng đã chọn kết nối trực tiếp, không qua VPN: ví dụ ứng dụng ngân hàng chặn IP nước ngoài.';
+
+  @override
+  String get appModeIncludeHint =>
+      'Chỉ các ứng dụng đã chọn đi qua VPN; các ứng dụng khác kết nối trực tiếp.';
+
+  @override
+  String get modeAllApps => 'Tất cả ứng dụng';
+
+  @override
+  String get modeAllAppsHint => 'Tất cả ứng dụng đi qua VPN';
+
+  @override
+  String get modeSelectedApps => 'Ứng dụng đã chọn';
+
+  @override
+  String get modeSelectedAppsHint => 'Chỉ ứng dụng đã chọn';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Ứng dụng đã chọn  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'Toàn bộ lưu lượng của điện thoại đi qua VPN.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'Gợi ý: có trong danh sách $region';
+  }
+
+  @override
+  String get modeProxy => 'Proxy';
+
+  @override
+  String get connectionMode => 'Chế độ kết nối';
+
+  @override
+  String get modeProxyHint =>
+      'Chỉ những ứng dụng được cài đặt dùng proxy mới đi qua proxy.';
+
+  @override
+  String get modeSystemProxyHint => 'Windows và hầu hết ứng dụng đi qua proxy.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'Trình duyệt và hầu hết ứng dụng đi qua proxy.';
+
+  @override
+  String get suggestedApps => 'Ứng dụng gợi ý';
+
+  @override
+  String get showSystemApps => 'Hiện ứng dụng hệ thống';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã chọn $count ứng dụng gợi ý',
+      one: 'Đã chọn 1 ứng dụng gợi ý',
+      zero: 'Các ứng dụng gợi ý đã được chọn sẵn',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'Tự động';
+
+  @override
+  String get locationsSection => 'Vị trí';
+
+  @override
+  String get dnsSummaryOk => 'DNS mã hóa hoạt động tốt';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Không phân giải được $count tên miền',
+      one: 'Không phân giải được 1 tên miền',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return 'qua $server';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'DNS của mạng bạn trả về địa chỉ bị lọc cho $count tên miền. Ứng dụng không dùng DNS đó cho các tên miền này.',
+      one: 'DNS của mạng bạn trả về địa chỉ bị lọc cho 1 tên miền. Ứng dụng không dùng DNS đó cho tên miền này.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'Kết quả:';
+
+  @override
+  String get dnsNetworkAnswer => 'DNS của mạng:';
+
+  @override
+  String get dnsFiltered => 'bị lọc';
+
+  @override
+  String get rulesSyntaxTitle => 'Mỗi dòng một quy tắc';
+
+  @override
+  String get ruleDomain => 'Trang web và các tên miền con';
+
+  @override
+  String get ruleFull => 'Đúng chính xác tên miền này';
+
+  @override
+  String get ruleKeyword => 'Tên miền chứa từ khóa này';
+
+  @override
+  String get ruleGeosite => 'Các trang của một thẻ trong tệp geo';
+
+  @override
+  String get ruleGeoip => 'Các địa chỉ của một quốc gia trong tệp geo';
+
+  @override
+  String get ruleIp => 'Một địa chỉ hoặc một mạng';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'Chỉ proxy';
+
+  @override
+  String get noNetwork =>
+      'Không có kết nối internet. Hãy bật Wi-Fi hoặc dữ liệu di động.';
+
+  @override
+  String get blockAds => 'Chặn quảng cáo';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'Một chương trình khác đã đặt proxy hệ thống thành $address, nên lưu lượng không đi qua VPN.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'Một chương trình khác đã tắt proxy hệ thống, nên lưu lượng không đi qua VPN.';
+
+  @override
+  String get setSystemProxyAgain => 'Đặt lại';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'Toàn bộ lưu lượng của $os đi qua VPN.';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting => 'Đang chờ cho phép cài đặt dịch vụ TUN…';
+
+  @override
+  String get tunInstallCancelled =>
+      'Chế độ TUN cần quyền quản trị một lần. Quyền không được cấp nên chế độ không thay đổi.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'Không thể cài đặt dịch vụ TUN: $error';
+  }
+
+  @override
+  String get tunStarting => 'Đang bật chế độ TUN…';
+
+  @override
+  String get tunFailed => 'Không bật được chế độ TUN. Đang thử lại…';
+
+  @override
+  String get tunLost => 'Chế độ TUN đã dừng bất ngờ. Đang thử lại…';
+
+  @override
+  String get tunNotRunning => 'Dịch vụ TUN không chạy. Đang thử lại…';
+
+  @override
+  String get tunMissing => 'Dịch vụ TUN chưa được cài đặt.';
+
+  @override
+  String get tunOutdated =>
+      'Dịch vụ TUN cũ hơn ứng dụng này. Hãy cài đặt lại để dùng chế độ TUN.';
+
+  @override
+  String get tunAppOutdated =>
+      'Dịch vụ TUN mới hơn ứng dụng này. Hãy cập nhật ứng dụng để dùng chế độ TUN.';
+
+  @override
+  String get tunBusy => 'Một bản SalviaVPN khác đang dùng chế độ TUN.';
+
+  @override
+  String get tunNoDriver =>
+      'Trình điều khiển TUN của hệ thống không khả dụng. Hãy khởi động lại máy tính rồi thử lại.';
+
+  @override
+  String get tunInstall => 'Cài đặt';
+
+  @override
+  String get tunInstallAgain => 'Cài đặt lại';
+
+  @override
+  String get trayTunMode => 'Chế độ TUN (mọi ứng dụng)';
+
+  @override
+  String get removeTunService => 'Gỡ dịch vụ TUN';
+
+  @override
+  String get removeTunServiceHint =>
+      'Gỡ dịch vụ hệ thống mà chế độ TUN dùng. Chọn lại TUN sẽ cài đặt lại dịch vụ.';
+
+  @override
+  String get tunServiceRemoved => 'Đã gỡ dịch vụ TUN.';
+
+  @override
+  String get tunInstallPrompt =>
+      'SalviaVPN muốn cài đặt dịch vụ cho chế độ TUN.';
+
+  @override
+  String get tunRemovePrompt => 'SalviaVPN muốn gỡ dịch vụ của chế độ TUN.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'Không thể gỡ dịch vụ TUN: $error';
+  }
+
+  @override
+  String get sectionTun => 'Cài đặt TUN';
+
+  @override
+  String get tunPrograms => 'Chương trình không qua VPN';
+
+  @override
+  String get tunProgramsHint =>
+      'Kết nối trực tiếp, không qua Mozilla. Chỉ dành cho chương trình chạy được mà không cần VPN.';
+
+  @override
+  String get tunProgramsEmpty => 'Chưa có chương trình nào.';
+
+  @override
+  String get addProgram => 'Thêm chương trình';
+
+  @override
+  String get programFiles => 'Chương trình';
+
+  @override
+  String get tunProgramAll => 'Mọi lưu lượng';
+
+  @override
+  String get tunProgramAllHint => 'Toàn bộ chương trình kết nối trực tiếp.';
+
+  @override
+  String get tunProgramUdp => 'Chỉ UDP';
+
+  @override
+  String get tunProgramUdpHint =>
+      'Chỉ UDP của nó kết nối trực tiếp; phần còn lại qua VPN.';
+
+  @override
+  String get udpNoticeSetting => 'Thông báo UDP bị chặn';
+
+  @override
+  String udpNoticeBody(String program) {
+    return 'Lưu lượng UDP của $program không đi qua VPN.';
+  }
+
+  @override
+  String get dontShowAgain => 'Không hiện lại';
+
+  @override
+  String get addRunningProgram => 'Từ các chương trình đang chạy';
+
+  @override
+  String get addProgramFile => 'Chọn tệp…';
+
+  @override
+  String get addProgramName => 'Nhập tên…';
+
+  @override
+  String get programNameHint =>
+      'Tên tệp của chương trình, ví dụ steam.exe; * nghĩa là văn bản bất kỳ (steam* là mọi chương trình của Steam).';
+
+  @override
+  String get runningProgramsEmpty =>
+      'Không có chương trình nào khác đang chạy.';
+
+  @override
+  String get tabLog => 'Nhật ký';
+
+  @override
+  String get tabConnections => 'Kết nối';
+
+  @override
+  String get connectionsEmpty => 'Chưa có kết nối nào.';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count đang mở';
+  }
+
+  @override
+  String get connTime => 'Thời gian';
+
+  @override
+  String get connRoute => 'Quy tắc';
+
+  @override
+  String get connDestination => 'Đích';
+
+  @override
+  String get connInbound => 'Đầu vào';
+
+  @override
+  String get connProtocol => 'Giao thức';
+
+  @override
+  String get connColumns => 'Cột';
+
+  @override
+  String get connTraffic => 'Lưu lượng';
+
+  @override
+  String get connDuration => 'Thời lượng';
+
+  @override
+  String get connRouteVpn => 'Proxy';
+
+  @override
+  String get connRouteDirect => 'Trực tiếp';
+
+  @override
+  String get connRouteBlocked => 'Bị chặn';
+
+  @override
+  String get connRoutePort => 'Cổng bị từ chối';
+
+  @override
+  String get connRouteFailed => 'Thất bại';
+
+  @override
+  String get testRelay => 'Kiểm tra relay';
+
+  @override
+  String get relayTestTitle => 'Kiểm tra tình trạng relay';
+
+  @override
+  String get relayTestHint =>
+      'Chỉ kiểm tra relay. Không gửi yêu cầu tới Mozilla hoặc thông tin tài khoản.';
+
+  @override
+  String get relayTestPassed => 'Relay đã sẵn sàng';
+
+  @override
+  String get relayTestFailed => 'Không thể xác nhận tình trạng relay';
+
+  @override
+  String get relayTestCopy => 'Sao chép báo cáo';
+
+  @override
+  String get relayTestInterrupted =>
+      'Kiểm tra kết thúc trước khi nhận được kết quả đầy đủ.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Khi mạng của bạn chặn Mozilla, kết nối đi qua WARP của Cloudflare.';
+
+  @override
+  String get warpUnavailable => 'Phiên bản này không có WARP.';
+
+  @override
+  String get warpServer => 'Máy chủ WARP';
+
+  @override
+  String get warpSitesSee => 'Trang web thấy';
+
+  @override
+  String get warpLog => 'Nhật ký WARP';
+
+  @override
+  String get warpHelped => 'Đã kết nối qua WARP';
+
+  @override
+  String get warpNetwork => 'Mạng của bạn';
+
+  @override
+  String get warpTest => 'Kiểm tra WARP';
+
+  @override
+  String get warpTesting => 'Đang kiểm tra…';
+
+  @override
+  String get warpTestFailed => 'Không hoạt động';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'Lối ra riêng của WARP';
+
+  @override
+  String get warpLogCopy => 'Sao chép nhật ký';
+
+  @override
+  String get warpLogClear => 'Xóa nhật ký';
+
+  @override
+  String get warpPath => 'Đường kết nối';
+
+  @override
+  String get warpOnlyWarnTitle => 'Chỉ dùng WARP?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla sẽ không được dùng và mọi kết nối sẽ đi qua WARP. Bạn chắc chứ?';
+
+  @override
+  String get warpOnlyConfirm => 'Bật';
+
+  @override
+  String get failWarp => 'WARP đang tìm đường kết nối. Vui lòng chờ.';
+
+  @override
+  String get upstreamProxyTest => 'Kiểm tra';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy hoạt động';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Không nhận được phản hồi qua proxy này. Hãy kiểm tra địa chỉ, cổng và thông tin đăng nhập.';
+
+  @override
+  String get warpMode => 'Chế độ WARP';
+
+  @override
+  String get warpModeAuto => 'Tự động';
+
+  @override
+  String get warpModeAutoHint =>
+      'Kết nối trực tiếp tới Mozilla trước, nếu không được thì qua WARP.';
+
+  @override
+  String get warpModeAlways => 'Luôn qua WARP';
+
+  @override
+  String get warpModeAlwaysHint => 'Kết nối tới Mozilla luôn đi qua WARP.';
+
+  @override
+  String get warpModeOnly => 'Chỉ WARP';
+
+  @override
+  String get warpModeOnlyHint => 'Bỏ qua Mozilla và mọi thứ đi qua WARP.';
+
+  @override
+  String get warpModeOff => 'Tắt';
+
+  @override
+  String get warpModeOffHint => 'Không dùng WARP.';
+
+  @override
+  String get failWarpGaveUp => 'WARP không kết nối được. Hãy thử lại.';
+
+  @override
+  String get resetSettings => 'Đặt lại cài đặt';
+
+  @override
+  String get resetSettingsText =>
+      'Bạn có chắc muốn quay lại cài đặt mặc định không?';
+
+  @override
+  String get reset => 'Đặt lại';
+
+  @override
+  String get resetSettingsDone => 'Đã đặt lại cài đặt';
+}
