@@ -70,8 +70,7 @@ func lockApp(dataDir string) (func(), error) {
 }
 
 // waitForExit waits until the processes have exited, for at most timeout
-// in all. A process that is gone
- already counts as exited. The processes
+// in all. A process that is gone already counts as exited. The processes
 // are opened before any wait, so a finished one's id cannot be taken by
 // another program in between.
 func waitForExit(pids []int, timeout time.Duration) error {
@@ -133,8 +132,7 @@ func setInstalledVersion(appDir, v string) error {
 	parts := strings.Split(v, ".")
 	part := func(i int) uint32 {
 		if i >= len(parts) {
-			
-return 0
+			return 0
 		}
 		n, _ := strconv.ParseUint(parts[i], 10, 32)
 		return uint32(n)
