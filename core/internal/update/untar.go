@@ -72,8 +72,7 @@ func untar(file, dir string) error {
 		if err != nil {
 			return err
 		}
-		name := strings.TrimPrefix(hdr.Nam
-e, "./")
+		name := strings.TrimPrefix(hdr.Name, "./")
 		if name == "" || name == "." {
 			continue
 		}
@@ -145,8 +144,7 @@ e, "./")
 			}
 			continue
 		case tar.TypeSymlink:
-			links = append(links, link{name, dest, e.hdr
-.Linkname})
+			links = append(links, link{name, dest, e.hdr.Linkname})
 			linked[strings.ToLower(name)] = e.hdr.Linkname
 			continue
 		}
@@ -214,8 +212,7 @@ func within(p string, linked map[string]string) bool {
 // writeFile copies r into a new file at dest: executable (0755) when mode
 // says so, else 0644; on the disk before the swap renames it into place.
 func writeFile(r io.Reader, dest string, mode os.FileMode) error {
-	perm := os.FileMode(0o6
-44)
+	perm := os.FileMode(0o644)
 	if mode&0o111 != 0 {
 		perm = 0o755
 	}
