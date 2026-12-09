@@ -96,7 +96,6 @@ class AppLocalizationsTr extends AppLocalizations {
     return '$value ms';
   }
 
-
   @override
   String get justNow => 'az önce';
 
@@ -185,8 +184,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get createAccountHint =>
-      'accounts.firefox.com adresinden ücretsiz bir hesap oluşturun, ardından buraya dönüp
- Hesap ekle\'ye basın.';
+      'accounts.firefox.com adresinden ücretsiz bir hesap oluşturun, ardından buraya dönüp Hesap ekle\'ye basın.';
 
   @override
   String get moveUp => 'Yukarı taşı';
@@ -269,8 +267,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get refreshQuota => 'Kotayı yenile';
 
   @override
-  String get remove 
-=> 'Kaldır';
+  String get remove => 'Kaldır';
 
   @override
   String get removeTitle => 'Hesap kaldırılsın mı?';
@@ -360,8 +357,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stepUnblockCode(String email) {
-    return 'Mozilla bu oturum açma girişimini olağan dışı buldu ve $email adresine bir engel kaldırma kodu gönderdi. Kodu buraya g
-irin.';
+    return 'Mozilla bu oturum açma girişimini olağan dışı buldu ve $email adresine bir engel kaldırma kodu gönderdi. Kodu buraya girin.';
   }
 
   @override
@@ -426,8 +422,7 @@ irin.';
       'Mozilla\'ya ulaşılamadı. İnternetinizi kontrol edip yeniden deneyin.';
 
   @override
-  String get 
-signInDns =>
+  String get signInDns =>
       'DNS yanıt vermedi. Ayarlarda sistem DNS\'ini açın veya ayarları sıfırlayın.';
 
   @override
@@ -518,8 +513,7 @@ signInDns =>
 
   @override
   String get routingDirectHint =>
-      'Seçilen ülkenin siteleri ve IP\'leri VPN kullanmadan açılır: daha hı
-zlı yüklenir ve kotanızı harcamaz.';
+      'Seçilen ülkenin siteleri ve IP\'leri VPN kullanmadan açılır: daha hızlı yüklenir ve kotanızı harcamaz.';
 
   @override
   String get region => 'Ülke';
@@ -612,8 +606,7 @@ zlı yüklenir ve kotanızı harcamaz.';
 
   @override
   String get portChangeBody =>
-      'Uygulamalar bu port
-a bağlanır. 1024 ile 65535 arasında bir port seçin.';
+      'Uygulamalar bu porta bağlanır. 1024 ile 65535 arasında bir port seçin.';
 
   @override
   String get portLabel => 'Port';
@@ -697,8 +690,7 @@ a bağlanır. 1024 ile 65535 arasında bir port seçin.';
   String get modeRecommendedHint => 'Konumu Mozilla sizin için seçer.';
 
   @override
-  String get modeFastestHint => 'Her bağlantıda en düşük gecikmeli konu
-m.';
+  String get modeFastestHint => 'Her bağlantıda en düşük gecikmeli konum.';
 
   @override
   String get testDelay => 'Gerçek gecikmeyi test et';
@@ -794,8 +786,7 @@ m.';
     return '$total konumdan $answered tanesi yanıt verdi';
   }
 
-  @overri
-de
+  @override
   String get noServers =>
       'Henüz sunucu yok. Çekirdek Mozilla\'ya ulaşınca burada görünür.';
 
@@ -889,8 +880,7 @@ de
   String get dnsSystem => 'Sistem';
 
   @override
-  String
- get dnsAuto => 'Otomatik (Cloudflare, Google, Quad9)';
+  String get dnsAuto => 'Otomatik (Cloudflare, Google, Quad9)';
 
   @override
   String get dnsCustom => 'Özel';
@@ -966,8 +956,7 @@ de
   String get rulesTitle => 'Kurallar';
 
   @override
-  String get ruleSyntaxTitle => 'Kural nasıl ya
-zılır';
+  String get ruleSyntaxTitle => 'Kural nasıl yazılır';
 
   @override
   String get resolveDomains => 'IP kurallarını alan adlarına da uygula';
@@ -1059,8 +1048,7 @@ zılır';
   String get tlsFragmentOffHint => 'Normal TLS bağlantısı';
 
   @override
-  String get sectionBypass => 'Mozi
-lla engelliyse';
+  String get sectionBypass => 'Mozilla engelliyse';
 
   @override
   String get sharedRelay => 'Paylaşılan aktarıcı';
@@ -1131,8 +1119,7 @@ lla engelliyse';
       'Uygulamalar bu bilgilerle bağlanmalıdır. Parolasız kullanım için ikisini de boş bırakın.';
 
   @override
-  String g
-et loginBothOrNone =>
+  String get loginBothOrNone =>
       'İkisini de doldurun ya da ikisini de boş bırakın.';
 
   @override
@@ -1224,8 +1211,7 @@ et loginBothOrNone =>
 
   @override
   String updateRequired(String version) {
-    re
-turn 'Lütfen $version sürümüne güncelleyin. Bu güncelleme gereklidir.';
+    return 'Lütfen $version sürümüne güncelleyin. Bu güncelleme gereklidir.';
   }
 
   @override
@@ -1313,8 +1299,7 @@ turn 'Lütfen $version sürümüne güncelleyin. Bu güncelleme gereklidir.';
   String get tapToConnectPhone => 'Bağlanmak için dokunun';
 
   @override
-  String get tapToDisconnec
-tPhone => 'Bağlantıyı kesmek için dokunun';
+  String get tapToDisconnectPhone => 'Bağlantıyı kesmek için dokunun';
 
   @override
   String get tapToConnectTv => 'Bağlanmak için OK tuşuna basın';
@@ -1401,8 +1386,7 @@ tPhone => 'Bağlantıyı kesmek için dokunun';
       locale: localeName,
       other: '$count paket adı kopyalandı.',
     );
-    return '
-$_temp0';
+    return '$_temp0';
   }
 
   @override
@@ -1429,6 +1413,567 @@ $_temp0';
       'Bu ülke hesabınıza açık değil. Başka bir ülke seçin.';
 
   @override
-  String get useRecommen
+  String get useRecommendedLocation => 'Önerilen konumu kullan';
 
-... [Content truncated]
+  @override
+  String exitMismatch(String exit, String chosen) {
+    return 'Seçtiğiniz ülke: $chosen; IP adresinizin ülkesi: $exit.';
+  }
+
+  @override
+  String get failSignIn =>
+      'Bu hesabın oturumu sona erdi. Hesaplar sayfasından yeniden giriş yapın.';
+
+  @override
+  String get failQuota => 'Bu ayın verisi bitti. Başka bir hesap ekleyin.';
+
+  @override
+  String get failNotEntitled =>
+      'Mozilla bu hesabın VPN kullanmasına izin vermiyor. Başka bir hesap ekleyin.';
+
+  @override
+  String get failRegion => 'Mozilla ülkenizde hizmet vermiyor.';
+
+  @override
+  String get failServer =>
+      'Mozilla hizmetinde geçici bir sorun var. Uygulama kendisi tekrar deneyecek.';
+
+  @override
+  String get failNoAccount => 'Hazır hesap yok. Hesaplar sayfasını açın.';
+
+  @override
+  String get failTestSite =>
+      'Sunucuya bağlandı ama siteler açılmıyor. Başka bir ülke deneyin.';
+
+  @override
+  String get failOther => 'Bağlanılamadı. Tekrar deneyin.';
+
+  @override
+  String get failNoInternet =>
+      'İnternet yok. Wi-Fi\'yi veya mobil veriyi kontrol edin.';
+
+  @override
+  String get waitingForNetwork => 'İnternet bağlantısı bekleniyor…';
+
+  @override
+  String proxyStartFailed(String port) {
+    return 'Proxy $port portunda başlatılamadı. Başka bir port seçin.';
+  }
+
+  @override
+  String get connectionSettings => 'Bağlantı ayarları';
+
+  @override
+  String get appModeExclude => 'Seçili uygulamaları hariç tut';
+
+  @override
+  String get appModeInclude => 'Yalnızca seçili uygulamalar';
+
+  @override
+  String get appModeExcludeHint =>
+      'Seçili uygulamalar VPN yerine doğrudan bağlanır: örneğin yabancı adresleri reddeden bankacılık uygulamaları.';
+
+  @override
+  String get appModeIncludeHint =>
+      'Yalnızca seçili uygulamalar VPN üzerinden gider; diğerleri doğrudan bağlanır.';
+
+  @override
+  String get modeAllApps => 'Tüm uygulamalar';
+
+  @override
+  String get modeAllAppsHint => 'Tüm uygulamalar VPN üzerinden geçer';
+
+  @override
+  String get modeSelectedApps => 'Seçili uygulamalar';
+
+  @override
+  String get modeSelectedAppsHint => 'Yalnızca seçili uygulamalar';
+
+  @override
+  String selectedAppsCount(String count) {
+    return 'Seçili uygulamalar  $count';
+  }
+
+  @override
+  String get allTrafficThroughVpn =>
+      'Telefonun tüm trafiği VPN üzerinden geçer.';
+
+  @override
+  String fromRegionList(String region) {
+    return 'Önerilen: $region listesinde';
+  }
+
+  @override
+  String get modeProxy => 'Proxy';
+
+  @override
+  String get connectionMode => 'Bağlantı modu';
+
+  @override
+  String get modeProxyHint =>
+      'Yalnızca proxy ayarı yapılmış uygulamalar proxy\'den geçer.';
+
+  @override
+  String get modeSystemProxyHint =>
+      'Windows ve çoğu uygulama proxy üzerinden geçer.';
+
+  @override
+  String get modeSystemProxyHintOther =>
+      'Tarayıcılar ve çoğu uygulama proxy üzerinden geçer.';
+
+  @override
+  String get suggestedApps => 'Önerilen uygulamalar';
+
+  @override
+  String get showSystemApps => 'Sistem uygulamalarını göster';
+
+  @override
+  String suggestedAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count önerilen uygulama seçildi',
+      one: '1 önerilen uygulama seçildi',
+      zero: 'Önerilen uygulamalar zaten seçili',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get autoSection => 'Otomatik';
+
+  @override
+  String get locationsSection => 'Konumlar';
+
+  @override
+  String get dnsSummaryOk => 'Şifreli DNS çalışıyor';
+
+  @override
+  String dnsSummaryFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alan adı çözümlenemedi',
+      one: '1 alan adı çözümlenemedi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dnsVia(String server) {
+    return '$server üzerinden';
+  }
+
+  @override
+  String dnsSummaryDiffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ağınızın DNS\'i $count alan adı için filtreleme adresi döndürdü. Bu uygulama bu yanıtları kullanmaz.',
+      one: 'Ağınızın DNS\'i 1 alan adı için filtreleme adresi döndürdü. Bu uygulama o yanıtı kullanmaz.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dnsAnswer => 'Yanıt:';
+
+  @override
+  String get dnsNetworkAnswer => 'Ağ DNS\'i:';
+
+  @override
+  String get dnsFiltered => 'filtrelendi';
+
+  @override
+  String get rulesSyntaxTitle => 'Her satıra bir kural';
+
+  @override
+  String get ruleDomain => 'Site ve alt alan adları';
+
+  @override
+  String get ruleFull => 'Yalnızca bu alan adı';
+
+  @override
+  String get ruleKeyword => 'Bu kelimeyi içeren alan adları';
+
+  @override
+  String get ruleGeosite => 'Geo dosyalarında bir etiketteki siteler';
+
+  @override
+  String get ruleGeoip => 'Geo dosyalarında bir ülkenin IP adresleri';
+
+  @override
+  String get ruleIp => 'Bir IP adresi veya ağ';
+
+  @override
+  String get modeVpn => 'VPN';
+
+  @override
+  String get modeProxyOnly => 'Yalnızca proxy';
+
+  @override
+  String get noNetwork =>
+      'İnternet bağlantısı yok. Wi-Fi\'yi veya mobil veriyi açın.';
+
+  @override
+  String get blockAds => 'Reklamları engelle';
+
+  @override
+  String systemProxyTakenBy(String address) {
+    return 'Başka bir program sistem proxy\'sini $address olarak değiştirdi, bu yüzden trafik VPN\'den geçmiyor.';
+  }
+
+  @override
+  String get systemProxyTakenOff =>
+      'Başka bir program sistem proxy\'sini kapattı, bu yüzden trafik VPN\'den geçmiyor.';
+
+  @override
+  String get setSystemProxyAgain => 'Yeniden ayarla';
+
+  @override
+  String get modeTun => 'TUN';
+
+  @override
+  String modeTunHint(String os) {
+    return 'Tüm $os trafiği VPN üzerinden geçer.';
+  }
+
+  @override
+  String get osWindows => 'Windows';
+
+  @override
+  String get osLinux => 'Linux';
+
+  @override
+  String get osMacos => 'macOS';
+
+  @override
+  String get tunInstallWaiting =>
+      'TUN hizmetini yüklemek için izin bekleniyor…';
+
+  @override
+  String get tunInstallCancelled =>
+      'TUN modu bir kez yönetici izni gerektirir. İzin verilmedi, bu yüzden mod değişmedi.';
+
+  @override
+  String tunInstallFailed(String error) {
+    return 'TUN hizmeti yüklenemedi: $error';
+  }
+
+  @override
+  String get tunStarting => 'TUN modu açılıyor…';
+
+  @override
+  String get tunFailed => 'TUN modu açılamadı. Yeniden deneniyor…';
+
+  @override
+  String get tunLost =>
+      'TUN modu beklenmedik şekilde kapandı. Yeniden deneniyor…';
+
+  @override
+  String get tunNotRunning => 'TUN hizmeti çalışmıyor. Yeniden deneniyor…';
+
+  @override
+  String get tunMissing => 'TUN hizmeti yüklü değil.';
+
+  @override
+  String get tunOutdated =>
+      'TUN hizmeti bu uygulamadan eski. TUN modunu kullanmak için yeniden yükleyin.';
+
+  @override
+  String get tunAppOutdated =>
+      'TUN hizmeti bu uygulamadan yeni. TUN modunu kullanmak için uygulamayı güncelleyin.';
+
+  @override
+  String get tunBusy =>
+      'SalviaVPN\'in başka bir kopyası TUN modunu kullanıyor.';
+
+  @override
+  String get tunNoDriver =>
+      'Sistemin TUN sürücüsü kullanılamıyor. Bilgisayarı yeniden başlatıp tekrar deneyin.';
+
+  @override
+  String get tunInstall => 'Yükle';
+
+  @override
+  String get tunInstallAgain => 'Yeniden yükle';
+
+  @override
+  String get trayTunMode => 'TUN modu (tüm uygulamalar)';
+
+  @override
+  String get removeTunService => 'TUN hizmetini kaldır';
+
+  @override
+  String get removeTunServiceHint =>
+      'TUN modunun kullandığı sistem hizmetini kaldırır. TUN yeniden seçildiğinde yeniden yüklenir.';
+
+  @override
+  String get tunServiceRemoved => 'TUN hizmeti kaldırıldı.';
+
+  @override
+  String get tunInstallPrompt =>
+      'SalviaVPN, TUN modu için hizmeti yüklemek istiyor.';
+
+  @override
+  String get tunRemovePrompt =>
+      'SalviaVPN, TUN modunun hizmetini kaldırmak istiyor.';
+
+  @override
+  String tunRemoveFailed(String error) {
+    return 'TUN hizmeti kaldırılamadı: $error';
+  }
+
+  @override
+  String get sectionTun => 'TUN ayarları';
+
+  @override
+  String get tunPrograms => 'VPN\'i atlayan programlar';
+
+  @override
+  String get tunProgramsHint =>
+      'Mozilla üzerinden değil, doğrudan bağlanırlar. Yalnızca VPN olmadan çalışan programlar için.';
+
+  @override
+  String get tunProgramsEmpty => 'Henüz program yok.';
+
+  @override
+  String get addProgram => 'Program ekle';
+
+  @override
+  String get programFiles => 'Programlar';
+
+  @override
+  String get tunProgramAll => 'Tüm trafik';
+
+  @override
+  String get tunProgramAllHint => 'Programın tamamı doğrudan bağlanır.';
+
+  @override
+  String get tunProgramUdp => 'Yalnızca UDP';
+
+  @override
+  String get tunProgramUdpHint =>
+      'Yalnızca UDP\'si doğrudan bağlanır; geri kalanı VPN\'den geçer.';
+
+  @override
+  String get udpNoticeSetting => 'Engellenen UDP bildirimi';
+
+  @override
+  String udpNoticeBody(String program) {
+    return '$program programının UDP trafiği VPN\'den geçmez.';
+  }
+
+  @override
+  String get dontShowAgain => 'Bir daha gösterme';
+
+  @override
+  String get addRunningProgram => 'Çalışan programlardan';
+
+  @override
+  String get addProgramFile => 'Dosya seç…';
+
+  @override
+  String get addProgramName => 'Ad yaz…';
+
+  @override
+  String get programNameHint =>
+      'Programın dosya adı, ör. steam.exe; * herhangi bir metin demektir (steam*, Steam\'in tüm programlarıdır).';
+
+  @override
+  String get runningProgramsEmpty => 'Çalışan başka program yok.';
+
+  @override
+  String get tabLog => 'Günlük';
+
+  @override
+  String get tabConnections => 'Bağlantılar';
+
+  @override
+  String get connectionsEmpty => 'Henüz bağlantı yok.';
+
+  @override
+  String connectionsOpen(int count) {
+    return '$count açık';
+  }
+
+  @override
+  String get connTime => 'Zaman';
+
+  @override
+  String get connRoute => 'Kural';
+
+  @override
+  String get connDestination => 'Hedef';
+
+  @override
+  String get connInbound => 'Giriş';
+
+  @override
+  String get connProtocol => 'Protokol';
+
+  @override
+  String get connColumns => 'Sütunlar';
+
+  @override
+  String get connTraffic => 'Trafik';
+
+  @override
+  String get connDuration => 'Süre';
+
+  @override
+  String get connRouteVpn => 'Proxy';
+
+  @override
+  String get connRouteDirect => 'Doğrudan';
+
+  @override
+  String get connRouteBlocked => 'Engellendi';
+
+  @override
+  String get connRoutePort => 'Port reddedildi';
+
+  @override
+  String get connRouteFailed => 'Başarısız';
+
+  @override
+  String get testRelay => 'Röle sağlığını test et';
+
+  @override
+  String get relayTestTitle => 'Röle sağlık testi';
+
+  @override
+  String get relayTestHint =>
+      'Yalnızca röle kontrol edilir. Mozilla isteği veya hesap bilgisi gönderilmez.';
+
+  @override
+  String get relayTestPassed => 'Röle hazır';
+
+  @override
+  String get relayTestFailed => 'Rölenin sağlığı doğrulanamadı';
+
+  @override
+  String get relayTestCopy => 'Raporu kopyala';
+
+  @override
+  String get relayTestInterrupted => 'Test, tam sonuç alınmadan sona erdi.';
+
+  @override
+  String get warp => 'WARP';
+
+  @override
+  String get warpHint =>
+      'Ağınız Mozilla\'yı engellediğinde bağlantı Cloudflare\'in WARP\'ı üzerinden geçer.';
+
+  @override
+  String get warpUnavailable => 'WARP bu sürümde yok.';
+
+  @override
+  String get warpServer => 'WARP sunucusu';
+
+  @override
+  String get warpSitesSee => 'Sitelerin gördüğü';
+
+  @override
+  String get warpLog => 'WARP günlüğü';
+
+  @override
+  String get warpHelped => 'WARP ile bağlandı';
+
+  @override
+  String get warpNetwork => 'Ağınız';
+
+  @override
+  String get warpTest => 'WARP\'ı test et';
+
+  @override
+  String get warpTesting => 'Test ediliyor…';
+
+  @override
+  String get warpTestFailed => 'Çalışmadı';
+
+  @override
+  String get connRouteWarp => 'WARP';
+
+  @override
+  String get warpExit => 'WARP\'ın kendi çıkışı';
+
+  @override
+  String get warpLogCopy => 'Günlüğü kopyala';
+
+  @override
+  String get warpLogClear => 'Günlüğü temizle';
+
+  @override
+  String get warpPath => 'Bağlantı yolu';
+
+  @override
+  String get warpOnlyWarnTitle => 'Yalnızca WARP kullanılsın mı?';
+
+  @override
+  String get warpOnlyWarn =>
+      'Mozilla kullanılmayacak ve tüm bağlantılar WARP üzerinden gidecek. Emin misiniz?';
+
+  @override
+  String get warpOnlyConfirm => 'Aç';
+
+  @override
+  String get failWarp => 'WARP bağlanmak için bir yol arıyor. Lütfen bekleyin.';
+
+  @override
+  String get upstreamProxyTest => 'Test et';
+
+  @override
+  String get upstreamProxyWorks => 'Proxy çalışıyor';
+
+  @override
+  String get upstreamProxyNoAnswer =>
+      'Bu proxy üzerinden yanıt gelmedi. Adresi, portu ve giriş bilgilerini kontrol edin.';
+
+  @override
+  String get warpMode => 'WARP modu';
+
+  @override
+  String get warpModeAuto => 'Otomatik';
+
+  @override
+  String get warpModeAutoHint =>
+      'Önce Mozilla\'ya doğrudan bağlanır, olmazsa WARP üzerinden.';
+
+  @override
+  String get warpModeAlways => 'Her zaman WARP üzerinden';
+
+  @override
+  String get warpModeAlwaysHint =>
+      'Mozilla\'ya bağlantı her zaman WARP üzerinden geçer.';
+
+  @override
+  String get warpModeOnly => 'Yalnızca WARP';
+
+  @override
+  String get warpModeOnlyHint =>
+      'Mozilla atlanır ve her şey WARP üzerinden gider.';
+
+  @override
+  String get warpModeOff => 'Kapalı';
+
+  @override
+  String get warpModeOffHint => 'WARP kullanılmaz.';
+
+  @override
+  String get failWarpGaveUp => 'WARP bağlanamadı. Tekrar deneyin.';
+
+  @override
+  String get resetSettings => 'Ayarları sıfırla';
+
+  @override
+  String get resetSettingsText =>
+      'Varsayılan ayarlara dönmek istediğinizden emin misiniz?';
+
+  @override
+  String get reset => 'Sıfırla';
+
+  @override
+  String get resetSettingsDone => 'Ayarlar sıfırlandı';
+}
