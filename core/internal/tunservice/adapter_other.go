@@ -1,1 +1,7 @@
-Too many requests to this site right now. Wait before retrying, or open a different source.
+//go:build !windows
+
+package tunservice
+
+// AdapterName is the TUN device's name (Linux allows no spaces; macOS names
+// it utunN itself, tunstack).
+const AdapterName = "salvia-vpn"

@@ -1,1 +1,4 @@
-Too many requests to this site right now. Wait before retrying, or open a different source.
+package tunservice
+
+// AdapterName is the TUN adapter's name, as the network settings show it.
+const AdapterName = "SalviaVPN"
