@@ -66,8 +66,7 @@ class DesktopIntegration {
 
   (bool, bool)? _autostartApplied;
 
-  /// 
-Auto-connect was asked for, or is not wanted, in this run.
+  /// Auto-connect was asked for, or is not wanted, in this run.
   bool _autoConnectDone = false;
 
   // What the last status showed, for notifications on changes.
@@ -115,8 +114,7 @@ Auto-connect was asked for, or is not wanted, in this run.
     // --autostart stays whichever way the window starts: it is what tells
     // the app the computer started it, which the connect at start needs.
     // --show is what opens the window; without it the app waits in the
-  
-  // tray, as an entry written by an older version does.
+    // tray, as an entry written by an older version does.
     final show = settings.autostartShowsWindow ? ' --show' : '';
     _bridge.setAutostart(
       enabled: settings.autostart,
@@ -178,7 +176,6 @@ Auto-connect was asked for, or is not wanted, in this run.
     final release = Updates.available.value;
     if (release == null || !_hidden) return;
     final notice =
-
         '${release.version}:${release.mandatory}:${settings.dismissedUpdateAt}';
     if (notice == _notifiedUpdate ||
         settings.updateNoticeHidden(release.version, release.mandatory)) {
@@ -235,8 +232,7 @@ Auto-connect was asked for, or is not wanted, in this run.
       if (phase != _lastPhase) {
         if (phase == Phase.running) {
           // As the home page names it: the exit's country for the
-         
- // recommended location.
+          // recommended location.
           final place = homeLocation(l, status, connected: true).name;
           _bridge.notify(l.stateConnected, place);
         } else if (phase == Phase.error) {
@@ -299,8 +295,7 @@ Auto-connect was asked for, or is not wanted, in this run.
       _spin?.cancel();
       _spin = null;
     }
-    final place = st
-atus == null
+    final place = status == null
         ? ''
         : homeLocation(l, status, connected: true).name;
     final tooltip = [
@@ -377,8 +372,7 @@ atus == null
   }
 
   /// TUN mode from the tray: with the window open, as on the home page (it
-  /// says 
-why an install did not happen); hidden, installing the service
+  /// says why an install did not happen); hidden, installing the service
   /// first when needed, without a word but the system's prompt.
   Future<void> _chooseTun() async {
     final context = navigatorKey.currentContext;
