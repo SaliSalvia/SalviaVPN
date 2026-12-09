@@ -74,8 +74,7 @@ func runElevated(args ...string) error {
 	code, err := shellRunAs(self, strings.Join(quoted, " "))
 	if err != nil {
 		if errors.Is(err, windows.ERROR_CANCELLED) {
-			r
-eturn ErrCancelled
+			return ErrCancelled
 		}
 		return err
 	}
@@ -145,7 +144,6 @@ type shellExecuteInfo struct {
 	size          uint32
 	mask          uint32
 	hwnd          windows.HWND
-
 	verb          *uint16
 	file          *uint16
 	parameters    *uint16
