@@ -59,8 +59,7 @@ func logDiagnostics(lines []string) {
 	if diagnostic != "1" {
 		return
 	}
-	logx.Info("diagnostic build: the log is kept in files, and a run that ends wi
-thout stopping is shown at the next start")
+	logx.Info("diagnostic build: the log is kept in files, and a run that ends without stopping is shown at the next start")
 	if len(lines) == 0 {
 		return
 	}
