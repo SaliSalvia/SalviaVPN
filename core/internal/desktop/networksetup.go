@@ -54,7 +54,6 @@ func (n networkSetup) services() ([]string, error) {
 	out, err := n.run("-listallnetworkservices")
 	if err != nil {
 		return nil, err
-
 	}
 	var names []string
 	for i, line := range strings.Split(out, "\n") {
@@ -129,8 +128,7 @@ func (n networkSetup) write(service string, p macServiceProxy) error {
 		if x.Enabled {
 			state = "on"
 		}
-		if _, err := n.run("-set"+
-kind+"state", service, state); err != nil {
+		if _, err := n.run("-set"+kind+"state", service, state); err != nil {
 			return err
 		}
 	}
@@ -214,8 +212,7 @@ func (n networkSetup) set(server string) error {
 			return err
 		}
 	}
-	for _, s := 
-range services {
+	for _, s := range services {
 		if err := n.write(s, next); err != nil {
 			return err
 		}
@@ -311,8 +308,7 @@ func (n networkSetup) saveBackup(backup map[string]macServiceProxy) error {
 }
 
 func (n networkSetup) deleteBackup() {
-	if path, err := n.ba
-ckup(); err == nil {
+	if path, err := n.backup(); err == nil {
 		_ = os.Remove(path)
 	}
 }
