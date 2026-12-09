@@ -1,4 +1,4 @@
-//go:build linux
+//go:build linux || darwin
 
 package tunservice
 
@@ -26,7 +26,7 @@ import (
 // (InstallDir): it runs as root, so nobody else may replace its file. The
 // app carries the same executable beside its core, and installs it from
 // there. The init system (systemd, launchd; service_linux.go,
-// starts it at boot and again whenever it ends but by
+// service_darwin.go) starts it at boot and again whenever it ends but by
 // an uninstall, which is how an update's new file starts.
 const (
 	newExeName = tunapi.ExeName + ".new"
@@ -35,7 +35,7 @@ const (
 )
 
 // stateDir is the service's folder, where the filters note what they
-// changed.
+// changed (filters_darwin.go).
 var stateDir = InstallDir
 
 // RunService runs this executable as the service until the init system
@@ -53,6 +53,7 @@ func RunService() error {
 	logx.EnableFile(filepath.Join(dir, "logs"), false)
 	_ = os.Remove(filepath.Join(dir, newExeName))
 	// What a TUN that ended with a crash left: its rules on Linux, the DNS
+	// settings on macOS.
 	if err := tunstack.CleanupStale(); err != nil {
 		logx.Warn("removing the rules an earlier TUN left failed err=%s", logx.Err(err))
 	}
@@ -62,7 +63,8 @@ func RunService() error {
 	server := NewServer(Config{
 		Version:   version.Current,
 		Self:      self,
-		Update:    func(path string) error { return applyUpdate(self, path) },
+		Update:    func(pa
+th string) error { return applyUpdate(self, path) },
 		Uninstall: func() error { return removeSelf(dir) },
 	})
 	served := make(chan struct{})
@@ -133,7 +135,8 @@ func Install(uid string) error {
 	if err := initSystemPresent(); err != nil {
 		return err
 	}
-	self, err := os.Executable()
+	self, err := os.Executabl
+e()
 	if err != nil {
 		return err
 	}
@@ -206,7 +209,8 @@ func removeFolder(dir string) error {
 
 // applyUpdate makes the signed executable at path the service's: written
 // beside the running one from the bytes that were checked, not older, it
-// takes the running file's name (the running process keeps the old file
+// takes the running file's name 
+(the running process keeps the old file
 // open). The init system starts it once this process has ended.
 func applyUpdate(self, path string) error {
 	data, err := readSigned(path)

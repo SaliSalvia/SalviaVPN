@@ -64,7 +64,8 @@ func RunService() error {
 
 type serviceHandler struct{ self string }
 
-func (h *serviceHandler) Execute(_ []string, requests <-chan svc.ChangeRequest, status chan<- svc.Status) (bool, uint32) {
+func (h *serviceHandler) Execute(_ []string, requests <-chan svc.ChangeRe
+quest, status chan<- svc.Status) (bool, uint32) {
 	status <- svc.Status{State: svc.StartPending}
 	server := NewServer(Config{
 		Version:   version.Current,
@@ -138,7 +139,8 @@ func addUser(sid string) error {
 }
 
 // Install installs this executable as the service, or replaces the one
-// installed, lets the user with SID user use it, and starts it. It needs
+// installed, lets
+ the user with SID user use it, and starts it. It needs
 // administrator rights.
 func Install(user string) error {
 	self, err := os.Executable()
@@ -207,7 +209,8 @@ func Install(user string) error {
 		return err
 	}
 	if err := s.Start(); err != nil {
-		return fmt.Errorf("starting the service: %w", err)
+		return fmt.Errorf("s
+tarting the service: %w", err)
 	}
 	return waitForService(15 * time.Second)
 }
@@ -287,7 +290,8 @@ func removeSelf(self string) error {
 	if err != nil && !errors.Is(err, windows.ERROR_SERVICE_MARKED_FOR_DELETE) {
 		return err
 	}
-	return startDetached(self, "cleanup", true, strconv.Itoa(os.Getpid()), filepath.Dir(self))
+	return startDetached(se
+lf, "cleanup", true, strconv.Itoa(os.Getpid()), filepath.Dir(self))
 }
 
 // Cleanup waits for process pid to end, then removes the service's folder
@@ -349,7 +353,8 @@ func applyUpdate(self, path string) error {
 	}
 	if v := strings.TrimSpace(string(out)); version.Newer(version.Current, v) {
 		os.Remove(next)
-		return fmt.Errorf("the update is version %s, older than %s", v, version.Current)
+		return fmt.Errorf("the update is
+ version %s, older than %s", v, version.Current)
 	}
 	old := filepath.Join(dir, oldExeName)
 	_ = os.Remove(old)
@@ -423,7 +428,8 @@ func startDetached(exe, command string, copyFirst bool, args ...string) error {
 		exe = tmp.Name()
 	}
 	cmd := exec.Command(exe, append([]string{command}, args...)...)
-	cmd.SysProcAttr = &syscall.SysProcAttr{
+	cmd.SysProcAttr = &syscall.Sys
+ProcAttr{
 		HideWindow:    true,
 		CreationFlags: windows.DETACHED_PROCESS | windows.CREATE_NEW_PROCESS_GROUP,
 	}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"net"
 	"net/netip"
+	"slices"
 	"sync"
 	"time"
 
@@ -53,7 +54,8 @@ type udpRelay struct {
 	// names are the real addresses of the fake ones the app sent to.
 	names map[netip.Addr]netip.Addr
 	mu    sync.Mutex
-	// back maps a real address the app's packets went to back to the one
+	// back maps a real address the app's packets went to ba
+ck to the one
 	// it sent them to; vpnBack does for a target at the core.
 	back         map[netip.AddrPort]netip.AddrPort
 	v4, v6       *net.UDPConn
@@ -132,7 +134,8 @@ func (r *udpRelay) sendVPN(dst netip.AddrPort, p []byte) {
 // needed and again after the core closed it.
 func (r *udpRelay) association() *tun.UDPAssociation {
 	r.mu.Lock()
-	if r.assoc != nil || r.closed || time.Now().Before(r.assocRetryAt) {
+	if r.assoc != nil || r.closed || time.No
+w().Before(r.assocRetryAt) {
 		a := r.assoc
 		r.mu.Unlock()
 		return a
@@ -211,7 +214,8 @@ func (r *udpRelay) resolve(dst netip.AddrPort) (netip.AddrPort, bool) {
 	// IPv4 first: the app sent from IPv4, to a fake IPv4 address.
 	peer := addrs[0].Unmap()
 	for _, a := range addrs {
-		if a.Unmap().Is4() {
+		if a.Unmap().Is4()
+ {
 			peer = a.Unmap()
 			break
 		}
@@ -291,12 +295,25 @@ func (s *session) carriesUDP(dst netip.AddrPort) bool {
 	if isFilterAddress(addr) || !(tun.IsFake(addr) || (addr.IsGlobalUnicast() && !addr.IsPrivate())) {
 		return false
 	}
-	for _, r := range s.udpPorts {
+	ports := s.udpPorts.Load()
+	if ports == nil {
+		return false
+	}
+	for _, r := range *ports {
 		if dst.Port() >= r.From && dst.Port() <= r.To {
 			return true
 		}
 	}
 	return false
+}
+
+// setUDPPorts replaces the ports whose UDP goes to the core: at open, and
+// while the TUN runs (udp_ports), when WARP starts or
+ stops carrying UDP to
+// any port. A flow decides per packet, so the next packet follows them.
+func (s *session) setUDPPorts(ports []tunapi.PortRange) {
+	ports = slices.Clone(ports)
+	s.udpPorts.Store(&ports)
 }
 
 // udpRoute decides on a packet from an app's port to dst. A program whose

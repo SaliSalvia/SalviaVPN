@@ -1,4 +1,4 @@
-//go:build e2e && linux
+//go:build e2e && (linux || darwin)
 
 package tunservice
 
@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -69,7 +70,8 @@ func TestEndToEnd(t *testing.T) {
 			t.Fatal(err)
 		}
 		reply, err := receive(time.Minute)
-		if err != nil {
+		if 
+err != nil {
 			t.Fatal(err)
 		}
 		if reply.Type != want {
@@ -84,8 +86,11 @@ func TestEndToEnd(t *testing.T) {
 	egress.SetTun(iface.Index, iface.LUID)
 	defer egress.ClearTun()
 	ask(tunapi.Message{Type: tunapi.TypeRoute}, tunapi.TypeRouted)
-	// systemd-resolved is told in the background.
+	// systemd-resolved is told in the background; macOS' resolver caches.
 	time.Sleep(3 * time.Second)
+	if runtime.GOOS == "darwin" {
+		sh(t, "dscacheutil -flushcache; killall -HUP mDNSResponder")
+	}
 	t.Logf("routes:\n%s", sh(t, routesCommand(iface.Name)))
 	t.Logf("DNS:\n%s", sh(t, dnsCommand(iface.Name)))
 
@@ -98,8 +103,9 @@ func TestEndToEnd(t *testing.T) {
 	if fake := systemLookup(t, name); !strings.HasPrefix(fake, "198.18.") {
 		t.Errorf("the system's DNS gave %q for %s, not a fake address of the TUN's", fake, name)
 	}
-	// Apps by name, where they ask that DNS: on Linux through
-	// systemd-resolved's stub (WSL, for one, sends DNS to Windows instead).
+	// Apps by name, where they ask that DNS: always on macOS; on Linux
+	// through systemd-resolved's stub (WSL, for one, sends DNS to Windows
+	// instead).
 	if appsAskTheTun(t) {
 		sh(t, "curl -s -m 15 -o /dev/null http://"+name+"/")
 		if !seen.has(name + ":80") {
@@ -112,7 +118,8 @@ func TestEndToEnd(t *testing.T) {
 	// connection leaves outside the TUN.
 	code := sh(t, "curl -sS -m 20 -o /dev/null -w '%{http_code}' https://1.1.1.1/")
 	if !seen.has("1.1.1.1:443") || (code != "200" && code != "301") {
-		t.Errorf("https://1.1.1.1/ gave %q; the stand-in saw %v", code, seen.list())
+		t.Errorf("https
+://1.1.1.1/ gave %q; the stand-in saw %v", code, seen.list())
 	}
 	fake := systemLookup(t, "example.com")
 	code = sh(t, "curl -sS -m 20 -o /dev/null -w '%{http_code}' --resolve example.com:443:"+fake+" https://example.com/")
@@ -152,7 +159,8 @@ func TestEndToEnd(t *testing.T) {
 			t.Logf("a call sent directly: %s", out)
 		}
 	} else {
-		t.Log("no python3: UDP is not checked")
+	
+	t.Log("no python3: UDP is not checked")
 	}
 
 	ask(tunapi.Message{Type: tunapi.TypeClose}, tunapi.TypeClosed)
@@ -183,28 +191,45 @@ except socket.timeout:
 `
 
 // systemLookup is the IPv4 address the system's resolver gives for name:
-// systemd-resolved's on Linux.
+// mDNSResponder's on macOS, systemd-resolved's on Linux.
 func systemLookup(t *testing.T, name string) string {
+	if runtime.GOOS == "darwin" {
+		return sh(t, "dscacheutil -q host -a name "+name+" | awk '/^ip_address:/ {print $2; exit}'")
+	}
 	return sh(t, "resolvectl query --legend=no -4 "+name+" 2>&1 | awk '{print $2; exit}'")
 }
 
 // appsAskTheTun reports whether apps' DNS goes to the system's resolver,
 // which the TUN's DNS server answers.
 func appsAskTheTun(t *testing.T) bool {
+	if runtime.GOOS == "darwin" {
+		return true
+	}
 	return strings.Contains(sh(t, "grep '^nameserver' /etc/resolv.conf"), "127.0.0.53")
 }
 
 func routesCommand(tun string) string {
+	if runtime.GOOS == "darwin" {
+		return "netstat -rn | grep -w " + tun + " || true"
+	}
 	return "ip rule; ip -6 rule; ip route show table 2026; ip -6 route show table 2026"
 }
 
 func dnsCommand(tun string) string {
-	return "resolvectl status " + tun + " | head -8"
+	if runtime.GOOS == "darwin" {
+		return "scutil --dns | grep -m 5 nameserver"
+	}
+	return "resolvectl status " + tun 
++ " | head -8"
 }
 
 // networkState is what the TUN changes and must put back: the default
 // routes, the rules (Linux), and the DNS settings.
 func networkState(t *testing.T) string {
+	if runtime.GOOS == "darwin" {
+		return sh(t, `netstat -rn -f inet | awk '$1=="default"'; netstat -rn -f inet6 | awk '$1=="default"'; `+
+			`networksetup -listallnetworkservices | tail -n +2 | tr -d '*' | while read -r s; do echo "$s: $(networksetup -getdnsservers "$s" | tr '\n' ' ')"; done`)
+	}
 	return sh(t, "ip route show default; ip -6 route show default; ip rule; ip -6 rule; cat /etc/resolv.conf")
 }
 
@@ -276,7 +301,8 @@ func serveSOCKS(c net.Conn, seen *targets) {
 		return
 	}
 	c.Write([]byte{5, 2})
-	if h := read(2); h == nil || read(int(h[1])) == nil {
+	if h 
+:= read(2); h == nil || read(int(h[1])) == nil {
 		return
 	}
 	if l := read(1); l == nil || read(int(l[0])) == nil {

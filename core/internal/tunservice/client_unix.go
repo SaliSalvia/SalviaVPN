@@ -1,4 +1,4 @@
-//go:build linux
+//go:build linux || darwin
 
 package tunservice
 
@@ -12,8 +12,8 @@ import (
 
 // InstallForUser installs the service for the user running this process
 // (as root through sudo, for the user who ran sudo), asking for the
-// administrator's permission.
-func InstallForUser() error {
+// administrator's permission; prompt is the reason macOS' prompt shows.
+func InstallForUser(prompt string) error {
 	uid := strconv.Itoa(os.Getuid())
 	if os.Geteuid() == 0 {
 		if sudo := os.Getenv("SUDO_UID"); sudo != "" && uid == "0" {
@@ -21,12 +21,12 @@ func InstallForUser() error {
 		}
 		return Install(uid)
 	}
-	return runElevated("install-as-admin", "-user", uid)
+	return runElevated(prompt, "install-as-admin", "-user", uid)
 }
 
 // UninstallForUser removes the service: through its socket while it runs,
 // with no prompt; else as the administrator.
-func UninstallForUser() error {
+func UninstallForUser(prompt string) error {
 	if installed, err := tunapi.Installed(); err == nil && !installed {
 		return nil
 	}
@@ -36,7 +36,7 @@ func UninstallForUser() error {
 	if os.Geteuid() == 0 {
 		return Uninstall()
 	}
-	return runElevated("uninstall-as-admin")
+	return runElevated(prompt, "uninstall-as-admin")
 }
 
 // reportFile makes the file an elevated copy writes why it failed to, and

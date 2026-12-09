@@ -29,7 +29,7 @@ func TestUDPRoutes(t *testing.T) {
 		1003: `C:\Apps\Discord.exe`,
 	})
 	s, core := coreSession(t, tunapi.Program{Name: "game.exe"}, tunapi.Program{Name: "telegram.exe", UDPOnly: true})
-	s.udpPorts = testUDPPorts
+	s.setUDPPorts(testUDPPorts)
 	for _, c := range []struct {
 		name string
 		port uint16
@@ -49,7 +49,8 @@ func TestUDPRoutes(t *testing.T) {
 		{"the system's, carried", 1002, "1.2.3.4:3478", udpThroughVPN},
 		{"QUIC, not on the list", 1003, "1.2.3.4:443", udpRefused},
 		{"the local network", 1003, "192.168.1.5:3478", udpRefused},
-		{"a filtering DNS's address", 1003, "10.10.34.35:3478", udpRefused},
+		{"a
+ filtering DNS's address", 1003, "10.10.34.35:3478", udpRefused},
 		{"discovery", 1003, "239.255.255.250:1900", udpRefused},
 		{"the system's, other port", 1002, "1.2.3.4:19302", udpRefused},
 	} {
@@ -74,7 +75,7 @@ func TestUDPRoutes(t *testing.T) {
 func TestCarriedUDPNeedsNoLookup(t *testing.T) {
 	lookups := fakeOwners(t, nil)
 	s, _ := coreSession(t)
-	s.udpPorts = testUDPPorts
+	s.setUDPPorts(testUDPPorts)
 	if !s.takeUDP(port(1000), netip.MustParseAddrPort("1.2.3.4:3478")) {
 		t.Fatal("not taken")
 	}
@@ -114,7 +115,8 @@ func (c *coreUDP) OpenUDP(authority, _ string) (proxy.UDPTunnel, error) {
 	c.mu.Lock()
 	c.targets = append(c.targets, authority)
 	c.mu.Unlock()
-	return &echoTunnel{target: authority, in: make(chan []byte, 16), done: make(chan struct{})}, nil
+	r
+eturn &echoTunnel{target: authority, in: make(chan []byte, 16), done: make(chan struct{})}, nil
 }
 
 type echoTunnel struct {
@@ -156,7 +158,7 @@ func vpnSession(t *testing.T) (*session, *coreUDP) {
 	go proxy.ServeSOCKS(ln, server)
 	t.Cleanup(func() { _ = ln.Close() })
 	s, _ := coreSession(t)
-	s.udpPorts = testUDPPorts
+	s.setUDPPorts(testUDPPorts)
 	addr := ln.Addr().String()
 	s.associate = func(ctx context.Context) (*tun.UDPAssociation, error) {
 		return tun.SOCKS5Associate(ctx, addr, "u", "p")
@@ -182,7 +184,8 @@ func TestUDPThroughTheVPNGoesOutAndComesBack(t *testing.T) {
 	}{
 		{packet{"by name", fake}, packet{"echo:by name", fake}},
 		{packet{"by address", real}, packet{"echo:by address", real}},
-		{packet{"again", fake}, packet{"echo:again", fake}},
+		{packet{"again", fake}, packet{"echo:again", fake}}
+,
 	} {
 		f.in <- c.send
 		select {
@@ -248,7 +251,8 @@ func TestUDPSurvivesTheCoreGoing(t *testing.T) {
 	s, _ := vpnSession(t)
 	var mu sync.Mutex
 	var last *tun.UDPAssociation
-	var asked int
+	var aske
+d int
 	associate := s.associate
 	s.associate = func(ctx context.Context) (*tun.UDPAssociation, error) {
 		a, err := associate(ctx)
@@ -301,7 +305,7 @@ func TestUDPSurvivesTheCoreGoing(t *testing.T) {
 func TestAFailedAssociationWaits(t *testing.T) {
 	fakeOwners(t, nil)
 	s, _ := coreSession(t)
-	s.udpPorts = testUDPPorts
+	s.setUDPPorts(testUDPPorts)
 	var asked atomic.Int32
 	s.associate = func(context.Context) (*tun.UDPAssociation, error) {
 		asked.Add(1)

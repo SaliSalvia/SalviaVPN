@@ -17,8 +17,8 @@ const (
 
 // runElevated runs this executable with args as root through pkexec,
 // whose polkit prompt asks for the permission, and waits for it. polkit's
-// prompt names the program.
-func runElevated(args ...string) error {
+// prompt names the program, so prompt (macOS') is not used.
+func runElevated(_ string, args ...string) error {
 	self, err := os.Executable()
 	if err != nil {
 		return err
@@ -59,7 +59,8 @@ func runElevated(args ...string) error {
 // the program does not belong to a desktop session that runs one (it was
 // started from a terminal or over SSH), so pkexec tried the terminal's
 // prompt, and there is no terminal either.
-func noPromptAgent(output string) bool {
+func noPromp
+tAgent(output string) bool {
 	return strings.Contains(output, "textual authentication agent") ||
 		strings.Contains(output, "No authentication agent found")
 }
