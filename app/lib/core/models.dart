@@ -63,8 +63,7 @@ class EngineState {
   bool get proxyPortInUse => code == StateCode.proxyPortInUse;
 
   /// The proxy cannot listen on its port: another program holds it, or
-  /// it cannot be used (Windows reserves it); another po
-rt helps.
+  /// it cannot be used (Windows reserves it); another port helps.
   bool get proxyPortBlocked =>
       proxyPortInUse || (code == StateCode.startFailed && address.isNotEmpty);
 }
@@ -121,8 +120,7 @@ class WarpInfo {
     : available = _bool(j['available']),
       only = _bool(j['only']),
       on = _bool(j['on']),
-      active = _bool(j['active']
-),
+      active = _bool(j['active']),
       ready = _bool(j['ready']),
       gateway = _str(j['gateway']),
       exit = _str(j['exit']),
@@ -182,8 +180,7 @@ class WarpTest {
 /// The upstream proxy's test (`POST /api/upstream-proxy/test`): what it
 /// speaks ([kinds]: socks5, http), where its traffic leaves, and how fast;
 /// or where it failed ([stage]: address, proxy) and why, in a few words.
-class U
-pstreamTest {
+class UpstreamTest {
   UpstreamTest.fromJson(Map<String, Object?> j)
     : ok = _bool(j['ok']),
       stage = _str(j['stage']),
@@ -252,8 +249,7 @@ class Usage {
 }
 
 /// Account statuses (core/internal/accounts/store.go).
-abs
-tract final class AccountStatus {
+abstract final class AccountStatus {
   static const ready = 'ready';
   static const reserved = 'reserved';
   static const reauthRequired = 'reauth_required';
@@ -320,8 +316,7 @@ class Traffic {
       directUp = _int(j['direct_up']),
       directDown = _int(j['direct_down']),
       upRate = _int(j['up_rate']),
-      downRate = _i
-nt(j['down_rate']);
+      downRate = _int(j['down_rate']);
 
   final int up;
   final int down;
@@ -378,8 +373,7 @@ class TunState {
   final String state;
 
   /// Why it is not on ([TunCode]); [message] is the core's English.
-  final String co
-de;
+  final String code;
   final String message;
   final String serviceVersion;
 
@@ -444,8 +438,7 @@ class UpdateState {
   final String version;
 
   /// The package's bytes while it downloads ([total] 0 when unknown).
- 
- final int done;
+  final int done;
   final int total;
 
   /// Why the last download or install failed (the core's English).
@@ -511,8 +504,7 @@ class ConnectionTest {
   final String errorCode;
   final String target;
   final int httpStatus;
-  fina
-l int tunnelMs;
+  final int tunnelMs;
   final int tlsMs;
   final int responseMs;
   final int totalMs;
@@ -574,8 +566,7 @@ class CoreStatus {
       },
       tunSupported = _bool(j['tun_supported']),
       tun = switch (_mapOrNull(j['tun'])) {
- 
-       final m? => TunState.fromJson(m),
+        final m? => TunState.fromJson(m),
         null => null,
       },
       update = switch (_mapOrNull(j['update'])) {
@@ -627,8 +618,7 @@ class CoreStatus {
   /// WARP: whether this build has the engine, whether it may be used
   /// (network.warp_enabled), whether its tunnel works now, and whether the
   /// connections to Mozilla go through it ([warpActive]).
-  final bool warpAvailable, warpOn,
- warpReady, warpActive;
+  final bool warpAvailable, warpOn, warpReady, warpActive;
 
   /// Everything goes through WARP alone, never Mozilla (network.warp_only).
   final bool warpOnly;
@@ -680,8 +670,7 @@ class CoreStatus {
   bool get proxyOn =>
       connectPending || (connectFailure.isEmpty && state.phase != Phase.off);
 
-  /// The phone reported th
-at no network is connected (Android's own
+  /// The phone reported that no network is connected (Android's own
   /// state: no Wi-Fi and no mobile data).
   final bool noNetwork;
 
@@ -738,7 +727,6 @@ abstract final class SignInStep {
   static const needCaptcha = 'need_captcha';
   static const needEmailLink = 'need_email_link';
   static const done = 'done';
-
   static const failed = 'failed';
   static const cancelled = 'cancelled';
 }
@@ -801,8 +789,7 @@ class SignInState {
       step == SignInStep.needEmailCode ||
       step == SignInStep.needTotp ||
       step == SignInStep.needUnblockCode ||
-      step
- == SignInStep.needCaptcha;
+      step == SignInStep.needCaptcha;
 }
 
 /// An account in a backup file (POST /api/backup/inspect).
