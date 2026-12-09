@@ -18,7 +18,7 @@ const unitName = tunapi.ServiceName + ".service"
 // a crash and after an update (which ends it); an uninstall stops it for
 // good (stopForGood).
 const unit = `[Unit]
-Description=SalviaVPN TUN
+Description=Salvia VPN TUN
 Documentation=https://github.com/salvia-vpn/salvia-vpn-client
 After=network.target
 
