@@ -19,7 +19,7 @@ import (
 func TestBackupNamesIncludeLocalTimeAndDifferWithinADay(t *testing.T) {
 	now := time.Date(2026, 11, 9, 20, 45, 8, 0, time.FixedZone("local", 3*3600+30*60))
 	first := backupFileName(now)
-	if first != "SalviaVPN-backup-2026-11-09_20-45-08.zip" {
+	if first != "Salvia-VPN-backup-2026-11-09_20-45-08.zip" {
 		t.Fatalf("unexpected backup name: %s", first)
 	}
 	if first == backupFileName(now.Add(time.Second)) {
@@ -67,7 +67,8 @@ func TestBackupLeavesOutLargeAndRunFiles(t *testing.T) {
 	writeBackupTestFile(t, filepath.Join(dir, "app-settings.json"), "{}")
 	writeBackupTestFile(t, filepath.Join(dir, "logs", "salvia-vpn-2026-11-06.log"), "log")
 	writeBackupTestFile(t, filepath.Join(dir, "routing", "geosite.dat"), "lists")
-	writeBackupTestFile(t, filepath.Join(dir, "update", "SalviaVPN.zip"), "update")
+	writeBackupTestFile(t, filep
+ath.Join(dir, "update", "Salvia-VPN.zip"), "update")
 	writeBackupTestFile(t, filepath.Join(dir, localTokenName), "token")
 	writeBackupTestFile(t, filepath.Join(dir, statusFileName), "{}")
 
@@ -121,7 +122,8 @@ func TestBackupImportAddsAndUpdates(t *testing.T) {
 	}
 	for _, a := range contents.Accounts {
 		switch a.Email {
-		case "one@example.com":
+		case 
+"one@example.com":
 			if !a.HasPassword || a.Exists {
 				t.Errorf("one: %+v", a)
 			}
@@ -189,7 +191,8 @@ func TestBackupImportZippedByHandAndRefusals(t *testing.T) {
 	if err := from.writeBackup(&buf); err != nil {
 		t.Fatal(err)
 	}
-	zr, err := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
+	zr, er
+r := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -237,7 +240,7 @@ func TestBackupAPI(t *testing.T) {
 	c := newDashboardClient(t, from)
 	rec := c.do(http.MethodGet, "/api/backup", nil)
 	if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "application/zip" ||
-		!strings.Contains(rec.Header().Get("Content-Disposition"), "SalviaVPN-backup-") {
+		!strings.Contains(rec.Header().Get("Content-Disposition"), "Salvia-VPN-backup-") {
 		t.Fatalf("export: %d %v", rec.Code, rec.Header())
 	}
 	data := rec.Body.Bytes()
@@ -249,7 +252,8 @@ func TestBackupAPI(t *testing.T) {
 		t.Fatalf("inspect: %d %s", rec.Code, rec.Body)
 	}
 	rec = c.do(http.MethodPost, "/api/backup/import", map[string][]byte{"data": data})
-	if rec.Code != http.StatusOK {
+	if rec.Code !
+= http.StatusOK {
 		t.Fatalf("import: %d %s", rec.Code, rec.Body)
 	}
 	var result map[string]int

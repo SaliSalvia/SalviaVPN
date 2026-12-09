@@ -69,7 +69,8 @@ func (s *dohServer) lookup(ctx context.Context, host string) ([]netip.Addr, time
 	return s.query(ctx, host, dnsmessage.TypeAAAA)
 }
 
-func (s *dohServer) query(ctx context.Context, host string, qtype dnsmessage.Type) ([]netip.Addr, time.Duration, error) {
+func (s *dohServer) query(ctx context.Context, host string, qtype dnsmessage.Type) ([]netip.Addr, tim
+e.Duration, error) {
 	name, err := dnsmessage.NewName(host + ".")
 	if err != nil {
 		return nil, 0, err
@@ -142,7 +143,8 @@ func parseAnswer(body []byte, qtype dnsmessage.Type) ([]netip.Addr, time.Duratio
 		var addr netip.Addr
 		switch qtype {
 		case dnsmessage.TypeA:
-			r, err := p.AResource()
+			r, err := p.AResource
+()
 			if err != nil {
 				return nil, 0, err
 			}

@@ -57,6 +57,7 @@ func RegionSource(region string) Source {
 		}
 	}
 	return Sources[0]
+
 }
 
 // SourceOf finds the offered list set with these URLs.
@@ -117,7 +118,8 @@ func Due(dir string, maxAge time.Duration, extras []ExtraFile) bool {
 	}
 	for _, name := range names {
 		info, err := os.Stat(filepath.Join(dir, name))
-		if err != nil || time.Since(info.ModTime()) >= maxAge {
+		if err != nil || time.Since(info.ModTime
+()) >= maxAge {
 			return true
 		}
 	}
@@ -176,7 +178,8 @@ func downloadOne(ctx context.Context, client *http.Client, path, url string) err
 	}
 	var tags int
 	if err := entries(data, func(string) bool { return true }, func(string, []byte) error { tags++; return nil }); err != nil || tags == 0 {
-		return fmt.Errorf("not a v2ray geo list (%d tags, %v)", tags, err)
+		return fmt.Errorf("not a v2ray geo list (%d tags, %v)", tags, 
+err)
 	}
 	return securefile.WritePrivate(path, data)
 }

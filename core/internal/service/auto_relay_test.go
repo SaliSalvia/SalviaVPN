@@ -42,7 +42,7 @@ func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {
 				io.WriteString(w, `{"relays":{"enabled":false,"urls":[]}}`)
 			}))
 			defer metadata.Close()
-			t.Setenv("SALVIA_VPN_UPDATE_SERVER", metadata.URL)
+			t.Setenv("ARMAN_VPN_UPDATE_SERVER", metadata.URL)
 			fixture := auditRoundTripper(func(r *http.Request) (*http.Response, error) {
 				return coreResponse(r, http.StatusUnavailableForLegalReasons, `{"error":"fixture refusal"}`, nil), nil
 			})
@@ -58,7 +58,8 @@ func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), time.Second)
 			defer cancel()
 			_, err := guardian.FetchProxyPass(ctx, guardian.DefaultEndpoint, "fixture")
-			if !errors.Is(err, guardian.ErrRegionUnavailable) || !strings.Contains(err.Error(), "fixture refusal") {
+			if !errors.Is(err, guardian.ErrRegionUnavailable) || !strings.Contains
+(err.Error(), "fixture refusal") {
 				t.Fatalf("fixture response changed: %v", err)
 			}
 			if metadataRequests.Load() != 0 {
@@ -117,7 +118,8 @@ type relayPoolFixture struct {
 	urls           []string
 	enabled        bool
 	mu             sync.Mutex
-	requests       []string
+	requests       []
+string
 	health         map[string]int
 	status         map[string]int
 	bareResponse   map[string]bool
@@ -169,7 +171,8 @@ func newRelayPoolFixture(t *testing.T) *relayPoolFixture {
 			t.Error("wrong target")
 		}
 		if r.Header.Get("Authorization") != "Bearer fixture" {
-			t.Error("missing authenticated request")
+			t.Error(
+"missing authenticated request")
 		}
 		if want := stubToken(r.Method, "https://vpn.mozilla.org/api/v1/fpn/token"); r.URL.Query().Get("t") != want {
 			t.Errorf("the request was not authorized for its target: %q", r.URL.Query().Get("t"))
@@ -225,7 +228,8 @@ func (f *relayPoolFixture) nodeID(raw string) string {
 }
 
 // nodes is the manifest's relay section for the fixture's URLs.
-func (f *relayPoolFixture) nodes() []map[string]any {
+func (f *relayPoolFixture) nodes() []map[string]a
+ny {
 	if !f.enabled {
 		return nil
 	}
@@ -284,7 +288,8 @@ func TestAutomaticRelayPrefersWeightAndRotatesPastGuardian451(t *testing.T) {
 	// The heavier node is tried first even though it is second in the list,
 	// and a node that still answers 451 is passed over for one that works.
 	f.weights = map[string]int{f.relay("/blocked"): 100}
-	// Equal draws keep the manifest's order; a draw below one lets the
+	// Equal draws keep the manifest's o
+rder; a draw below one lets the
 	// weights separate the keys, which is what this test is about.
 	f.pool.random = func() float64 { return 0.5 }
 	resp := f.recover()
@@ -337,7 +342,8 @@ func TestAutomaticRelayDisabledMetadataIsAuthoritative(t *testing.T) {
 	f.enabled = false
 	f.urls = []string{f.relay("/good")}
 	f.pool.manifestURLs = append(f.pool.manifestURLs, f.server.URL+"/mirror")
-	req, _ := http.NewRequest(http.MethodGet, "https://vpn.mozilla.org/api/v1/fpn/token", nil)
+	req, _ := http.NewRequest(http.MethodGet, "https://vpn.mozilla.org/api/v1/
+fpn/token", nil)
 	resp, err := f.pool.recover(req)
 	if resp != nil || err == nil || len(f.requests) != 1 {
 		t.Fatalf("disabled pool used: %v %v %v", resp, err, f.requests)
@@ -391,6 +397,7 @@ func TestAutomaticRelayRejectsHTMLHealthWithoutSendingCredential(t *testing.T) {
 		if r.Header.Get("Authorization") != "" {
 			authenticated.Add(1)
 		}
+
 		io.WriteString(w, "<html>Working</html>")
 	}))
 	defer server.Close()
@@ -447,12 +454,13 @@ func TestAutomaticRelayQuotaFailureAfterSuccessfulHealthTriesNextWorker(t *testi
 	resp := f.recover()
 	resp.Body.Close()
 	if f.pool.active != f.nodeID(f.relay("/good")) {
-		t.Fatal("worker quota failure was mistaken for account quota")
+		t.Fatal("worker quota failure was mistaken for 
+account quota")
 	}
 }
 
 func TestAutomaticRelayUsesTheLocalUpdateServerManifest(t *testing.T) {
-	t.Setenv("SALVIA_VPN_UPDATE_SERVER", "http://127.0.0.1:18199/")
+	t.Setenv("ARMAN_VPN_UPDATE_SERVER", "http://127.0.0.1:18199/")
 	pool := newAutomaticRelays(config.Network{})
 	if len(pool.manifestURLs) != 1 || pool.manifestURLs[0] != "http://127.0.0.1:18199/updates.json" {
 		t.Fatal("local release server did not supply the relay manifest")

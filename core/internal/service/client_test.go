@@ -60,7 +60,8 @@ func TestLocalClientReadsStatusThroughToken(t *testing.T) {
 	if got := st.Summary(); got != "Sleeping (wakes on the next connection) · Amsterdam, Netherlands" {
 		t.Fatalf("sleeping: %q", got)
 	}
-	if err := client.RestartProxy(ctx); err != nil {
+	if err := client
+.RestartProxy(ctx); err != nil {
 		t.Fatalf("restart: %v", err)
 	}
 	if _, err := client.ConnectionTest(ctx); err == nil || !strings.Contains(err.Error(), "not running") {
@@ -101,7 +102,8 @@ func TestSummaryNamesTheStateAndReason(t *testing.T) {
 	} {
 		var st TrayStatus
 		st.State.Phase, st.State.Code, st.State.Message = tc.phase, tc.code, tc.message
-		if got := st.Summary(); got != tc.want {
+		if got := st.Summary(); got !=
+ tc.want {
 			t.Errorf("%s/%s: summary = %q, want %q", tc.phase, tc.code, got, tc.want)
 		}
 	}

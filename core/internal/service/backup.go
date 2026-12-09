@@ -64,7 +64,8 @@ type backupInfo struct {
 }
 
 // backupAccount is an account found in a backup.
-type backupAccount struct {
+type backupAccount s
+truct {
 	Email       string `json:"email"`
 	HasPassword bool   `json:"has_password"`
 	// Exists says this device has the account already: taking the backup
@@ -81,7 +82,7 @@ type backupContents struct {
 
 // backupFileName is the name a backup is saved under.
 func backupFileName(now time.Time) string {
-	return "SalviaVPN-backup-" + now.Format("2006-01-02_15-04-05") + ".zip"
+	return "Salvia-VPN-backup-" + now.Format("2006-01-02_15-04-05") + ".zip"
 }
 
 // writeBackup writes the data folder to w as a zip file.
@@ -135,7 +136,8 @@ func (d *Daemon) writeBackup(w io.Writer) error {
 		}
 		f, err := os.Open(path)
 		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
+			if errors.Is(err, fs.Er
+rNotExist) {
 				return nil
 			}
 			return err
@@ -207,7 +209,8 @@ func openBackup(dataDir string, data []byte) (store *accounts.Store, info *backu
 		close()
 		return nil, nil, nil, err
 	}
-	return store, info, close, nil
+	return st
+ore, info, close, nil
 }
 
 func readZipJSON(f *zip.File, v any) error {
@@ -275,6 +278,7 @@ func (d *Daemon) inspectBackup(data []byte) (backupContents, error) {
 // the end, and one this device has already (the same email) takes the
 // backup's sign-in. Each keeps its password and its device record, so it
 // shows once in the account's connected services. The settings in the
+
 // backup are left as they are here.
 func (d *Daemon) importBackup(data []byte) (added, updated int, err error) {
 	src, _, close, err := openBackup(d.paths.Dir, data)
@@ -334,7 +338,8 @@ func (s *dashboardServer) handleBackupExport(w http.ResponseWriter, r *http.Requ
 	w.Write(buf.Bytes())
 }
 
-// readBackupRequest reads {"data": base64 of a backup's zip file}.
+// readBackupRequest re
+ads {"data": base64 of a backup's zip file}.
 func readBackupRequest(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBackupSize/3*4+4096)
 	var in struct {

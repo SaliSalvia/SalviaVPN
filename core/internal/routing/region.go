@@ -6,7 +6,7 @@ import (
 )
 
 // Region codes for routing.region: the country whose sites and networks go
-// directly, like the "region" of v2ray clients such as Hiddify. NoRegion
+// directly, like the "region" of v2ray clients. NoRegion
 // keeps only private networks direct.
 const (
 	RegionIran        = "ir"
@@ -53,7 +53,8 @@ var knownFiles = []ExtraFile{{IranFile, IranFileURL}}
 
 // FilesFor lists the other geosite files that rules name and this program
 // can download, to download with the two lists.
-func FilesFor(rules []string) []ExtraFile {
+func Fil
+esFor(rules []string) []ExtraFile {
 	var out []ExtraFile
 	for _, f := range knownFiles {
 		prefix := "ext:" + strings.ToLower(f.Name) + ":"
@@ -117,5 +118,6 @@ func SwapRegionRules(from, to string, direct []string) []string {
 			rest = append(rest, r)
 		}
 	}
-	return WithRegionRules(to, rest)
+	
+return WithRegionRules(to, rest)
 }

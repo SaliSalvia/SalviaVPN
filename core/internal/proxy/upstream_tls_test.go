@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -78,7 +79,8 @@ func TestFirefoxHelloMatchesFirefox(t *testing.T) {
 	client, server := net.Pipe()
 	defer client.Close()
 	defer server.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel
+ := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	failed := make(chan error, 1)
 	go func() {
@@ -133,7 +135,8 @@ func upstreamTLSServer(t *testing.T, reject func(n int32) bool) (*url.URL, strin
 	}
 	t.Cleanup(func() { _ = listener.Close() })
 	var count atomic.Int32
-	go func() {
+	go
+ func() {
 		for {
 			conn, err := listener.Accept()
 			if err != nil {
@@ -201,7 +204,8 @@ func TestDialUpstreamTLSFallsBackToGo(t *testing.T) {
 	if !upstreamGoTLS.Load() {
 		t.Fatal("Go's hello passed where Firefox's failed: it must be remembered")
 	}
-	next, _, err := dialUpstreamTLS(dialContext(t), proxyURL, host)
+	next, _, err := dialUpstre
+amTLS(dialContext(t), proxyURL, host)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -257,7 +261,27 @@ func TestFirefoxHelloLive(t *testing.T) {
 		t.Logf("round %d: %s, %s, %s, resumed=%v, %s", round, state.NegotiatedProtocol, utls.VersionName(state.Version), utls.CipherSuiteName(state.CipherSuite), state.DidResume, time.Since(start).Round(time.Millisecond))
 		// The server's session ticket comes after the handshake.
 		_ = conn.SetReadDeadline(time.Now().Add(time.Second))
-		_, _ = conn.Read(make([]byte, 1024))
+		_, _ = conn.Read(make([]b
+yte, 1024))
 		_ = conn.Close()
+	}
+}
+
+// A failed handshake is counted for the one line that says how many failed;
+// one the caller gave up on, or another error, is not.
+func TestUpstreamHandshakeFailuresAreCounted(t *testing.T) {
+	TakeUpstreamHandshakeFailures()
+	failed := &upstreamHandshakeError{context.DeadlineExceeded}
+	noteHandshakeFailure(context.Background(), failed)
+	noteHandshakeFailure(context.Background(), failed)
+	noteHandshakeFailure(context.Background(), errors.New("no route"))
+	cancelled, cancel := context.WithCancel(context.Background())
+	cancel()
+	noteHandshakeFailure(cancelled, failed)
+	if n := TakeUpstreamHandshakeFailures(); n != 2 {
+		t.Fatalf("counted %d, want 2", n)
+	}
+	if n := TakeUpstreamHandshakeFailures(); n != 0 {
+		t.Fatalf("after taking: %d, want 0", n)
 	}
 }

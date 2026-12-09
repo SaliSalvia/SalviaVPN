@@ -60,7 +60,8 @@ type TrayStatus struct {
 	SystemProxyRetake uint64 `json:"system_proxy_retake"`
 	// AutoConnecting: the system proxy waits for auto-connect's test.
 	AutoConnecting bool `json:"auto_connecting"`
-	// OpenFolderRequest rises when the dashboard asks to open the data
+	// OpenFolderRequest rises whe
+n the dashboard asks to open the data
 	// folder.
 	OpenFolderRequest uint64 `json:"open_folder_request"`
 }
@@ -125,7 +126,8 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 		payload := []byte("{}")
 		if body != nil {
 			if payload, err = json.Marshal(body); err != nil {
-				return err
+				retu
+rn err
 			}
 		}
 		reader = bytes.NewReader(payload)
@@ -195,7 +197,8 @@ type TrayProxy struct {
 
 // Summary is the tray icon's hover text: the connection state with, when
 // connected, the country, and while waiting or failing, a short reason.
-func (st TrayStatus) Summary() string {
+fun
+c (st TrayStatus) Summary() string {
 	switch st.State.Phase {
 	case PhaseRunning:
 		status := "Connected"
@@ -269,7 +272,8 @@ func (st TrayStatus) place() string {
 			return country
 		}
 	}
-	if st.Proxy != nil && !strings.EqualFold(st.Proxy.CountryCode, serverlist.RecommendedCountryCode) {
+	if st.Pr
+oxy != nil && !strings.EqualFold(st.Proxy.CountryCode, serverlist.RecommendedCountryCode) {
 		return st.Proxy.CountryName
 	}
 	return ""
