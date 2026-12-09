@@ -64,7 +64,8 @@ func RegisterDevice(ctx context.Context, refreshToken, id, name string) (*Device
 		return nil, fmt.Errorf("parsing device response: %w", err)
 	}
 	if device.ID == "" {
-		return nil, fmt.Errorf("device response without an id")
+		ret
+urn nil, fmt.Errorf("device response without an id")
 	}
 	return &device, nil
 }

@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/controlplane"
@@ -47,7 +48,8 @@ func newFragmentClients() map[string]*http.Client {
 // another address. Anything less would hand Guardian a connection no
 // Firefox ever makes, which is the one thing this route cannot afford.
 func alternateTransport() *http.Transport {
-	t := controlplane.QuickTransportTo(3*time.Second, hellosplit.Off, evasion.GuardianAlternateAddress())
+	t := controlplane.QuickTransportTo(
+3*time.Second, hellosplit.Off, evasion.GuardianAlternateAddress())
 	t.ResponseHeaderTimeout = 8 * time.Second
 	t.IdleConnTimeout = 30 * time.Second
 	return t
@@ -102,7 +104,8 @@ func doTokenRoutes(req *http.Request, relay tokenAttempt) (*http.Response, error
 	return tryTokenRoutes(req, routes, tokenRoutesCache.Load(), network)
 }
 
-func tryTokenRoutes(req *http.Request, routes []tokenAttempt, cache *tokenRouteCache, network string) (*http.Response, error) {
+func tryTokenRoutes(req *http.Requ
+est, routes []tokenAttempt, cache *tokenRouteCache, network string) (*http.Response, error) {
 	personalRelay := routes[len(routes)-1].name == "personal-relay"
 	var preferred savedTokenRoute
 	if cache != nil && network != "" {
@@ -152,11 +155,12 @@ func tryTokenRoutes(req *http.Request, routes []tokenAttempt, cache *tokenRouteC
 			if resp.StatusCode == http.StatusOK {
 				recordTokenRoute(req, cache, network, route.name)
 			}
-			// Which way the request got through, always: when the direct
-			// route answers after others failed, a log that says nothing
-			// leaves the reader to guess what carried it.
-			logx.Info("Guardian reached route=%s profile=%s (%s)",
-				route.name, evasion.Name(), strings.Join(outcomes, " "))
+			// Which way the request got through: when the direct route
+			// answers after others failed, a log that says nothing leaves
+			// the 
+reader to guess what carried it. The same way as the last
+			// time, again and again (every pass renewal), says nothing new.
+			logRouteReached(route.name, evasion.Name(), strings.Join(outcomes, " "))
 			if directResp != nil {
 				directResp.Body.Close()
 			}
@@ -221,7 +225,8 @@ func (b *preferredRelayBody) Close() error {
 	return b.ReadCloser.Close()
 }
 
-// dialTimedOut reports a connection that was never established: the address
+// dialTimedOut reports a connection that was n
+ever established: the address
 // took the packets and answered nothing. Anything the hello carries is
 // irrelevant to it.
 func dialTimedOut(err error) bool {
@@ -234,4 +239,19 @@ func dialTimedOut(err error) bool {
 
 func isFragmentRoute(name string) bool {
 	return slices.Contains(fragmentModes, name)
+}
+
+// lastRouteReached is the last Guardian route logged at Info, with how the
+// other routes fared.
+var lastRouteReached atomic.Value
+
+// logRouteReached logs the route a Guardian request got through: at Info
+// when it differs from the last one logged, at Debug when it is the same.
+func logRouteReached(route, profile, outcomes string) {
+	key := route + "|" + profile + "|" + outcomes
+	if last, _ := lastRouteReached.Swap(key).(string); last == key {
+		logx.Debug("Guardian reached route=%s profile=%s (%s)", route, profile, outcomes)
+		return
+	}
+	logx.Info("Guardian reached route=%s profile=%s (%s)", route, profile, outcomes)
 }

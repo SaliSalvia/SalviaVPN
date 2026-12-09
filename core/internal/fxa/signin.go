@@ -74,7 +74,8 @@ func LoginWithUnblockCode(ctx context.Context, email, password, unblockCode stri
 	return fxaLogin(ctx, email, password, strings.ToUpper(NormalizeCode(unblockCode)))
 }
 
-// SendUnblockCode asks FxA to email an unblock code for a blocked sign-in.
+// Send
+UnblockCode asks FxA to email an unblock code for a blocked sign-in.
 func SendUnblockCode(ctx context.Context, email string) error {
 	body, _ := json.Marshal(map[string]string{"email": email})
 	target := fxaAuthServer + "/account/login/send_unblock_code"
@@ -125,7 +126,8 @@ func VerifyTOTP(ctx context.Context, sessionToken, code string) error {
 		return req, nil
 	})
 	if err != nil {
-		return fmt.Errorf("TOTP verification request: %w", err)
+		return fmt.Errorf("TOT
+P verification request: %w", err)
 	}
 	defer resp.Body.Close()
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 64*1024))

@@ -52,7 +52,8 @@ func TestLiveOAuthRefresh(t *testing.T) {
 	}
 	data, _ := json.MarshalIndent(fields, "", "  ")
 	if err := securefile.WritePrivate(path, append(data, '\n')); err != nil {
-		t.Fatalf("saving refreshed credentials failed: %T", err)
+		t.Fatalf("saving 
+refreshed credentials failed: %T", err)
 	}
 	pass, err := guardian.FetchProxyPass(ctx, guardian.DefaultEndpoint, token.AccessToken)
 	if err != nil {

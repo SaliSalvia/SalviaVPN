@@ -60,7 +60,8 @@ func (e *HTTPError) kind() error {
 	case e.StatusCode == http.StatusUnauthorized:
 		return ErrTokenInvalid
 	case e.StatusCode == http.StatusForbidden:
-		return ErrNotEntitled
+		r
+eturn ErrNotEntitled
 	case e.StatusCode == http.StatusTooManyRequests:
 		return ErrQuotaExceeded
 	case e.StatusCode == http.StatusUnavailableForLegalReasons:
@@ -130,7 +131,8 @@ func newHTTPError(operation string, resp *http.Response) *HTTPError {
 		Body:       controlplane.ReadErrorBody(resp.Body),
 	}
 	if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500 {
-		err.RetryAfter = parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())
+		err.RetryAfte
+r = parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())
 	}
 	if usage, usageErr := parseProxyUsage(resp.Header); usageErr == nil {
 		err.Usage = usage

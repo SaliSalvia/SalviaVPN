@@ -61,7 +61,8 @@ func TestRegionRecoveryOnlyAfter451AndKeepsOriginalFailure(t *testing.T) {
 
 func TestDoubledPathRecoversBeforeTheRelay(t *testing.T) {
 	previous := controlplane.Transport()
-	t.Cleanup(func() { controlplane.SetTransport(previous); SetRegionRecovery(nil) })
+	t.Cleanup(func() { controlplane.SetTranspo
+rt(previous); SetRegionRecovery(nil) })
 	var paths []string
 	controlplane.SetTransport(regionRoundTrip(func(r *http.Request) (*http.Response, error) {
 		paths = append(paths, r.URL.Path)
@@ -113,7 +114,8 @@ func TestDoubledPathFailureFallsBackToTheRelay(t *testing.T) {
 	}
 }
 
-func TestDoubledPathRetryKeepsMethodHeadersAndQuery(t *testing.T) {
+func TestDoubledPathRetryKeeps
+MethodHeadersAndQuery(t *testing.T) {
 	previous := controlplane.Transport()
 	t.Cleanup(func() { controlplane.SetTransport(previous); SetRegionRecovery(nil) })
 	var retried *http.Request
