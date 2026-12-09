@@ -68,8 +68,7 @@ func resetEdges(t *testing.T) {
 		ForgetEdgeFailures()
 		recommendedMu.Lock()
 		recommendedHosts = map[string]bool{}
-		reco
-mmendedMu.Unlock()
+		recommendedMu.Unlock()
 	}
 	reset()
 	t.Cleanup(reset)
@@ -134,8 +133,7 @@ func TestSpareEdges(t *testing.T) {
 
 	down := map[string]bool{"": true, "192.0.2.141:2499": true}
 	var mu sync.Mutex
-	var 
-tried []string
+	var tried []string
 	attempt := func(_ context.Context, at string) (string, error) {
 		mu.Lock()
 		defer mu.Unlock()
@@ -195,8 +193,7 @@ tried []string
 	}
 }
 
-// 
-An address that hangs does not hold the others up: the next one starts
+// An address that hangs does not hold the others up: the next one starts
 // after spareStagger beside it, the first to answer wins, and what the
 // others bring later is discarded.
 func TestSpareEdgesRace(t *testing.T) {
@@ -258,8 +255,7 @@ func TestProfileSpareEdges(t *testing.T) {
 	resetEdges(t)
 	noteServers()
 	SetSpareEdges(nil)
-	got :
-= spareEdgesFor("p.m1.fastly-masque.net")
+	got := spareEdgesFor("p.m1.fastly-masque.net")
 	if len(got) != 5 || got[0].String() != "192.0.2.141" || got[4].String() != "192.0.2.7" {
 		t.Fatalf("the profile's: %v", got)
 	}
@@ -313,8 +309,7 @@ func TestCitySpareEdges(t *testing.T) {
 	if _, ok := workingSpare("city1.m1.fastly-masque.net"); !ok {
 		t.Fatal("not remembered")
 	}
-	if got := spar
-eEdgesFor("p.m1.fastly-masque.net"); got[0].String() == "192.0.2.4" {
+	if got := spareEdgesFor("p.m1.fastly-masque.net"); got[0].String() == "192.0.2.4" {
 		t.Fatal("a city's address offered to the recommended location")
 	}
 	select {
@@ -375,8 +370,7 @@ func TestScanEdges(t *testing.T) {
 	go func() {
 		for {
 			conn, err := stalled.Accept()
-	
-		if err != nil {
+			if err != nil {
 				return
 			}
 			go func() {
@@ -435,8 +429,7 @@ func TestStalledEdges(t *testing.T) {
 	host := "p.m1.fastly-masque.net"
 	first := netip.MustParseAddr("192.0.2.141")
 	workingSpares.Store(host, first)
-	if got := sessionEdge(recommendedServer); got !
-= first {
+	if got := sessionEdge(recommendedServer); got != first {
 		t.Fatalf("the session's edge: %v", got)
 	}
 
@@ -499,7 +492,6 @@ func TestAnycastThroughProxy(t *testing.T) {
 	if anycastThroughProxy(recommendedServer) {
 		t.Fatal("without a proxy")
 	}
-
 	if err := resolver.SetUpstreamProxy("socks5", "127.0.0.1:1", "", ""); err != nil {
 		t.Fatal(err)
 	}
