@@ -59,8 +59,7 @@ func TestSystemProxySetAndRestore(t *testing.T) {
 		t.Fatal(err)
 	}
 	if p := setting(t); !p.enabled || p.server != "127.0.0.1:10810" || !strings.Contains(p.override, "<local>") || p.script != "" {
-		t
-.Fatalf("after set: %+v", p)
+		t.Fatalf("after set: %+v", p)
 	}
 	if err := setSystemProxy("127.0.0.1:10810"); err != nil { // again: keeps the first backup
 		t.Fatal(err)
@@ -120,8 +119,7 @@ func TestSystemProxyModes(t *testing.T) {
 	for i := 0; i < 3; i++ {
 		sync.update(trayStatus("running", config.SystemProxySet))
 		if p := setting(t); p.server != "127.0.0.1:10810" || !p.enabled || !sync.active() {
-			t.Fatalf("set whil
-e running, refresh %d: %+v", i+1, p)
+			t.Fatalf("set while running, refresh %d: %+v", i+1, p)
 		}
 	}
 	sync.update(trayStatus("error", config.SystemProxySet))
@@ -174,8 +172,7 @@ e running, refresh %d: %+v", i+1, p)
 	// It still undoes a setting this program left behind.
 	_ = setSystemProxy("127.0.0.1:10810")
 	var leftover systemProxySync
-	lefto
-ver.update(trayStatus("starting", config.SystemProxyClear))
+	leftover.update(trayStatus("starting", config.SystemProxyClear))
 	if p := setting(t); p != user {
 		t.Fatalf("a leftover of this program is restored in clear too: %+v", p)
 	}
@@ -227,8 +224,7 @@ func TestSystemProxyTakenByAnotherProgram(t *testing.T) {
 		t.Fatalf("taken back, yet reported as taken: %v", last)
 	}
 	sync.clear()
-	if p := settin
-g(t); p != other {
+	if p := setting(t); p != other {
 		t.Fatalf("the other program's setting comes back when this one stops: %+v", p)
 	}
 }
@@ -285,8 +281,7 @@ func TestSystemProxyHandOver(t *testing.T) {
 	if err := setSystemProxy("127.0.0.1:20810"); err != nil {
 		t.Fatal(err)
 	}
-	var old systemProxy
-Sync
+	var old systemProxySync
 	old.applied = "127.0.0.1:20810"
 	old.handOver(running)
 	if p := setting(t); p != user {
