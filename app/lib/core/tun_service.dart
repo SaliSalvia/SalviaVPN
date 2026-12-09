@@ -24,7 +24,7 @@ class TunServiceFailed extends TunServiceResult {
 
 /// The TUN mode's service (core/cmd/salvia-vpn-tun), beside the core: its
 /// install command asks for administrator rights itself (one prompt:
-/// Windows' or polkit's on Linux),
+/// Windows', polkit's on Linux, the administrator password on macOS),
 /// installs the service, and starts it; its uninstall command removes it,
 /// through the running service without a prompt. The core then uses the
 /// service; the app only installs it.
@@ -39,13 +39,16 @@ class TunService {
 
   final String executable;
 
-  Future<TunServiceResult> install() => _run('install');
+  /// [prompt] is the reason macOS' administrator prompt shows, in the
+  /// user's language; Windows and polkit name the program themselves.
+  Future<TunServiceResult> install({String? prompt}) => _run('install', prompt);
 
-  Future<TunServiceResult> uninstall() => _run('uninstall');
+  Future<TunServiceResult> uninstall({String? prompt}) =>
+      _run('uninstall', prompt);
 
   /// Exit status 0 done, 3 the prompt declined, anything else failed with
   /// the reason on the standard error (core/cmd/salvia-vpn-tun).
-  Future<TunServiceResult> _run(String command) async {
+  Future<TunServiceResult> _run(String command, String? prompt) async {
     if (!File(executable).existsSync()) {
       return TunServiceFailed('$executable is missing');
     }
@@ -54,6 +57,8 @@ class TunService {
         executable,
         [
           command,
+
+          if (Platform.isMacOS && prompt != null) ...['-prompt', prompt],
         ],
         stderrEncoding: utf8,
         stdoutEncoding: utf8,

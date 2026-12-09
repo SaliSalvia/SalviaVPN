@@ -47,8 +47,9 @@ class TrayItem {
 }
 
 /// The native side of the window's close button and the tray icon
-/// (windows/runner/desktop_bridge.cpp and linux/runner/desktop_bridge.cc;
-/// channel "app/desktop").
+/// (windows/runner/desktop_bridge.cpp, linux/runner/desktop_bridge.cc, and
+/// DesktopBridge in macos/Runner/MainFlutterWindow.swift; channel
+/// "app/desktop").
 class DesktopBridge {
   DesktopBridge({
     required this.onCloseRequested,
@@ -73,7 +74,8 @@ class DesktopBridge {
   static const _channel = MethodChannel('app/desktop');
 
   final void Function() onCloseRequested;
-  final void Function() onTrayClicked;
+  
+final void Function() onTrayClicked;
   final void Function(int id) onTrayMenu;
 
   /// A second launch brought the window up.
@@ -97,7 +99,7 @@ class DesktopBridge {
       _channel.invokeMethod('notify', {'title': title, 'body': body});
 
   /// Starts [command] at sign-in (the current user's Run key; on Linux, an
-  /// XDG autostart entry), or not.
+  /// XDG autostart entry; on macOS, a LaunchAgent for this app), or not.
   Future<void> setAutostart({required bool enabled, required String command}) =>
       _channel.invokeMethod('setAutostart', {
         'enabled': enabled,
@@ -105,7 +107,8 @@ class DesktopBridge {
       });
 
   /// Sends the app's web views through the proxy at [address]
-  /// ("127.0.0.1:port"), or straight out again when it is null.
+  /// ("127.0.0.1:port"), or straight out again when it is null. macOS only
+  /// (WKWebsiteDataStore.proxyConfigurations, macOS 14 and later); false
   /// when the system cannot, and the views then connect by themselves.
   static Future<bool> setWebViewProxy(String? address) async =>
       await _channel.invokeMethod<bool>('setWebViewProxy', {
@@ -124,7 +127,8 @@ class DesktopBridge {
   static Future<String?> pickProgram({
     required String title,
     required String label,
-  }) => _channel.invokeMethod<String>('pickProgram', {
+  }) => _channel.invokeM
+ethod<String>('pickProgram', {
     'title': title,
     'label': label,
   });

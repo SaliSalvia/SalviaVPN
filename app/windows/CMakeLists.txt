@@ -46,7 +46,8 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_features(${TARGET} PUBLIC cxx_std_17)
   target_compile_options(${TARGET} PRIVATE /W4 /WX /wd"4100")
   target_compile_options(${TARGET} PRIVATE /EHsc)
-  target_compile_definitions(${TARGET} PRIVATE "_HAS_EXCEPTIONS=0")
+  target_compile_definitions(${
+TARGET} PRIVATE "_HAS_EXCEPTIONS=0")
   target_compile_definitions(${TARGET} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
 endfunction()
 
@@ -98,7 +99,8 @@ endif()
 # is loaded first. The Windows SDK redistributes it.
 set(D3D_COMPILER_ARCH "x64")
 if(FLUTTER_TARGET_PLATFORM STREQUAL "windows-arm64")
-  set(D3D_COMPILER_ARCH "arm64")
+  set(D3D_COMPILER_ARCH "arm64
+")
 endif()
 file(TO_CMAKE_PATH "$ENV{ProgramFiles\(x86\)}" PROGRAM_FILES_X86)
 set(D3D_COMPILER "${PROGRAM_FILES_X86}/Windows Kits/10/Redist/D3D/${D3D_COMPILER_ARCH}/d3dcompiler_47.dll")
@@ -107,6 +109,29 @@ if(EXISTS "${D3D_COMPILER}")
     COMPONENT Runtime)
 else()
   message(WARNING "${D3D_COMPILER} is missing (the Windows SDK's): the app will draw nothing where Windows lacks its own copy")
+endif()
+
+# The Visual C++ runtime the executable and the plugins are linked against
+# (MSVCP140, VCRUNTIME140, VCRUNTIME140_1): not part of Windows, and a user
+# without administrator rights cannot install Microsoft's package for it
+# (nor can the Setup, which installs per user), so the app would not start
+# where nothing else installed it. The copies beside the executable are
+# loaded first. Visual Studio redistributes them.
+set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
+include(InstallRequiredSystemLibraries)
+set(VC_RUNTIME_DLLS "")
+foreach(VC_LIB ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS})
+  get_filename_component(VC_NAME "${VC_LIB}" NAME)
+  string(TOLOWER "${VC_NAME}" VC_NAME)
+  if(VC_NAME MATCHES "^(msvcp140|vcruntime140|vcruntime140_1)\\.dll$")
+    list(APPEND VC_RUNTIME_DLLS "${VC_LIB}")
+  endif()
+endforeach()
+if(VC_RUNTIME_DLLS)
+  install(FILES ${VC_RUNTIME_DLLS} DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+    COMPONENT Runtime)
+else()
+  message(WARNING "The Visual C++ runtime DLLs were not found: the app will not start where Microsoft's package is not installed")
 endif()
 
 # Copy the native assets provided by the build.dart from all packages.
@@ -119,7 +144,8 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
 # from a previous install.
 set(FLUTTER_ASSET_DIR_NAME "flutter_assets")
 install(CODE "
-  file(REMOVE_RECURSE \"${INSTALL_BUNDLE_DATA_DIR}/${FLUTTER_ASSET_DIR_NAME}\")
+  file(REMOVE_RECURSE \"${INSTALL_BUNDLE_DATA_DIR}/$
+{FLUTTER_ASSET_DIR_NAME}\")
   " COMPONENT Runtime)
 install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}" COMPONENT Runtime)

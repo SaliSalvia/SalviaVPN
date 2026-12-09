@@ -55,18 +55,23 @@ Future<String> fixture(
 Map<String, Object?> compactManifest(String base) {
   const files = {
     'android': {
-      'universal': 'SalviaVPN-Android-universal.apk',
-      'arm64-v8a': 'SalviaVPN-Android-arm64-v8a.apk',
-      'armeabi-v7a': 'SalviaVPN-Android-armeabi-v7a.apk',
-      'x86_64': 'SalviaVPN-Android-x86_64.apk',
+      'universal': 'Salvia-VPN-Android-universal.apk',
+      'arm64-v8a': 'Salvia-VPN-Android-arm64-v8a.apk',
+      'armeabi-v7a': 'Salvia-VPN-Android-armeabi-v7a.apk',
+      'x86_64': 'Salvia-VPN-Android-x86_64.apk',
     },
     'windows': {
-      'installer-x64': 'SalviaVPN-Windows-Setup-x64.exe',
-      'archive-x64': 'SalviaVPN-Windows-x64.zip',
+      'installer-x64': 'Salvia-VPN-Windows-Setup-x64.exe',
+      'archive-x64': 'Salvia-VPN-Windows-x64.zip',
     },
     'linux': {
-      'amd64': 'SalviaVPN-Linux-amd64.tar.gz',
-      'arm64': 'SalviaVPN-Linux-arm64.tar.gz',
+      'amd64': 'Salvia-VPN-Linux-amd64.tar.gz',
+      'arm64': 'Salvia-VPN-Linux-arm64.tar.gz',
+
+    },
+    'macos': {
+      'installer': 'Salvia-VPN-macOS.dmg',
+      'archive': 'Salvia-VPN-macOS.tar.gz',
     },
   };
   Map<String, Object?> platform(String os, String version) => {
@@ -127,7 +132,8 @@ void main() {
         expect(release.version, version);
         expect(release.url, '$base/releases/tag/v$version');
         expect(release.checksumsUrl, '$base/v$version/SHA256SUMS.txt');
-        expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
+        
+expect(release.signatureUrl, '$base/v$version/SHA256SUMS.txt.sig');
         for (final download in release.downloads.values) {
           expect(download.url, '$base/v$version/${download.file}');
         }
@@ -153,19 +159,20 @@ void main() {
     () async {
       final assets = await fixture({
         for (final file in [
-          'SalviaVPN-Windows-x64.zip',
-          'SalviaVPN-Linux-amd64.tar.gz',
-          'SalviaVPN-Android-universal.apk',
+          'Salvia-VPN-Windows-x64.zip',
+          'Salvia-VPN-Linux-amd64.tar.gz',
+          'Salvia-VPN-macOS.tar.gz',
+          'Salvia-VPN-Android-universal.apk',
         ])
           'HEAD /v1.0.15/$file': (200, ''),
-        'HEAD /v1.0.16/SalviaVPN-Android-universal.apk': (200, ''),
+        'HEAD /v1.0.16/Salvia-VPN-Android-universal.apk': (200, ''),
       });
       final manifest = compactManifest(assets);
       final requests = <String>[];
       final server = await fixture({
         'GET /updates.json': (200, jsonEncode(manifest)),
       }, requests: requests);
-      for (final os in ['android', 'windows', 'linux']) {
+      for (final os in ['android', 'windows', 'linux', 'macos']) {
         List<Announcement>? announcements;
         final release = await checkForUpdate(
           server: server,
@@ -183,10 +190,11 @@ void main() {
         check: UpdateCheck.manual,
       ))!;
       expect(
+
         await downloadUrl(latest, os: 'android', abi: 'arm64-v8a'),
-        '$assets/v1.0.16/SalviaVPN-Android-arm64-v8a.apk',
+        '$assets/v1.0.16/Salvia-VPN-Android-arm64-v8a.apk',
       );
-      expect(requests, List.filled(4, 'GET /updates.json'));
+      expect(requests, List.filled(5, 'GET /updates.json'));
     },
   );
 
@@ -230,7 +238,8 @@ void main() {
       'asset-file': '../package.zip',
     }.entries) {
       final manifest = compactManifest('https://downloads.example');
-      final releases = manifest['releases']! as Map<String, Object?>;
+      final releases = manifest['
+releases']! as Map<String, Object?>;
       final shared = releases['1.0.15']! as Map<String, Object?>;
       final windows =
           (manifest['platforms']! as Map<String, Object?>)['windows']!
@@ -289,7 +298,8 @@ void main() {
       final server = await fixture({
         'GET /updates.json': (
           200,
-          jsonEncode({
+    
+      jsonEncode({
             'platforms': {
               'android': {
                 'stable': record(assets, version: '1.0.15'),
@@ -351,7 +361,8 @@ void main() {
         isNull,
       );
       expect(
-        (await checkForUpdate(
+        (await 
+checkForUpdate(
           server: server,
           os: 'android',
           current: '1.0.15',
@@ -430,7 +441,8 @@ void main() {
         ),
         throwsA(isA<HttpException>()),
       );
-      expect(requests, ['GET /updates.json', 'GET /mirror']);
+      expect(requests, [
+'GET /updates.json', 'GET /mirror']);
     }
   });
 
@@ -503,6 +515,7 @@ void main() {
       final requests = <String>[];
       final server = await fixture({
         'GET /updates.json': (
+
           200,
           jsonEncode({
             'platforms': {
@@ -579,7 +592,8 @@ void main() {
       final update = await checkForUpdate(
         server: server,
         os: 'windows',
-        current: '1.0.14',
+        current: '1.0.1
+4',
         onAnnouncements: (items) => received = items,
       );
       expect(update, isNull);
@@ -599,8 +613,8 @@ void main() {
             'html_url': 'https://github.com/example/app/releases/tag/v1.2.3',
             'assets': [
               for (final name in [
-                'SalviaVPN-Windows-x64.zip',
-                'SalviaVPN-Windows-Setup-x64.exe',
+                'Salvia-VPN-Windows-x64.zip',
+                'Salvia-VPN-Windows-Setup-x64.exe',
                 'SHA256SUMS.txt',
                 'SHA256SUMS.txt.sig',
               ])
@@ -619,7 +633,7 @@ void main() {
       ))!;
       expect(
         release.installSource(os: 'windows')!['url'],
-        'https://downloads.example/SalviaVPN-Windows-x64.zip',
+        'https://downloads.example/Salvia-VPN-Windows-x64.zip',
       );
       expect(requests, ['GET /updates.json', 'GET /releases/latest']);
     },
@@ -636,7 +650,7 @@ void main() {
             'html_url': 'https://github.com/example/app/releases/tag/v1.2.3',
             'assets': [
               for (final name in [
-                'SalviaVPN-Android-universal.apk',
+                'Salvia-VPN-Android-universal.apk',
                 'SHA256SUMS.txt',
                 'SHA256SUMS.txt.sig',
               ])
@@ -644,7 +658,8 @@ void main() {
                   'name': name,
                   'browser_download_url': 'https://downloads.example/$name',
                 },
-            ],
+     
+       ],
           }),
         ),
       });
@@ -677,6 +692,7 @@ void main() {
       )!['file'],
       'package-arm64.zip',
     );
+    expect(release.installSource(os: 'macos')!['file'], 'package-archive.zip');
   });
 
   test(
@@ -699,9 +715,11 @@ void main() {
         await downloadUrl(release, os: 'windows', installed: false),
         contains('/archive-x64?'),
       );
+      expect(await downloadUrl(release, os: 'macos'), contains('/installer?'));
       expect(
         await downloadUrl(release, os: 'linux', platformVersion: 'linux_arm64'),
-        contains('/arm64?'),
+        contains('/arm6
+4?'),
       );
     },
   );
@@ -774,6 +792,7 @@ void main() {
     () async {
       final requests = <String>[];
       final server = await fixture({
+
         'GET /updates.json': (
           200,
           jsonEncode({
@@ -850,7 +869,8 @@ void main() {
 
   test(
     'cached metadata retains links and mandatory status after a restart',
-    () async {
+   
+ () async {
       final dir = await Directory.systemTemp.createTemp('update-metadata-');
       addTearDown(() => dir.delete(recursive: true));
       final settings = AppSettings(file: File('${dir.path}/app-settings.json'));

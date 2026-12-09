@@ -66,7 +66,8 @@ class DesktopIntegration {
 
   (bool, bool)? _autostartApplied;
 
-  /// Auto-connect was asked for, or is not wanted, in this run.
+  /// 
+Auto-connect was asked for, or is not wanted, in this run.
   bool _autoConnectDone = false;
 
   // What the last status showed, for notifications on changes.
@@ -114,7 +115,8 @@ class DesktopIntegration {
     // --autostart stays whichever way the window starts: it is what tells
     // the app the computer started it, which the connect at start needs.
     // --show is what opens the window; without it the app waits in the
-    // tray, as an entry written by an older version does.
+  
+  // tray, as an entry written by an older version does.
     final show = settings.autostartShowsWindow ? ' --show' : '';
     _bridge.setAutostart(
       enabled: settings.autostart,
@@ -130,13 +132,19 @@ class DesktopIntegration {
   );
 
   /// The icon file inside the build's flutter_assets: an .ico on Windows,
-  /// a .png on Linux.
+  /// a .png on Linux and macOS (inside the app bundle there).
   static String _icon(String name) {
     final sep = Platform.pathSeparator;
     final dir = File(Platform.resolvedExecutable).parent.path;
     return [
       dir,
-      'data',
+      if (Platform.isMacOS) ...[
+        '..',
+        'Frameworks',
+        'App.framework',
+        'Resources',
+      ] else
+        'data',
       'flutter_assets',
       'assets',
       'tray',
@@ -164,13 +172,16 @@ class DesktopIntegration {
   }
 
   /// A newer version found while the window is in the tray (the home page
-  /// shows it otherwise): one notification per version, unless closed.
+  /// shows it otherwise): one notification per version, unless its notice
+  /// was closed; once that closing has run out, one more.
   void _notifyUpdate() {
     final release = Updates.available.value;
     if (release == null || !_hidden) return;
-    final notice = '${release.version}:${release.mandatory}';
+    final notice =
+
+        '${release.version}:${release.mandatory}:${settings.dismissedUpdateAt}';
     if (notice == _notifiedUpdate ||
-        (!release.mandatory && release.version == settings.dismissedUpdate)) {
+        settings.updateNoticeHidden(release.version, release.mandatory)) {
       return;
     }
     _notifiedUpdate = notice;
@@ -224,7 +235,8 @@ class DesktopIntegration {
       if (phase != _lastPhase) {
         if (phase == Phase.running) {
           // As the home page names it: the exit's country for the
-          // recommended location.
+         
+ // recommended location.
           final place = homeLocation(l, status, connected: true).name;
           _bridge.notify(l.stateConnected, place);
         } else if (phase == Phase.error) {
@@ -287,7 +299,8 @@ class DesktopIntegration {
       _spin?.cancel();
       _spin = null;
     }
-    final place = status == null
+    final place = st
+atus == null
         ? ''
         : homeLocation(l, status, connected: true).name;
     final tooltip = [
@@ -364,7 +377,8 @@ class DesktopIntegration {
   }
 
   /// TUN mode from the tray: with the window open, as on the home page (it
-  /// says why an install did not happen); hidden, installing the service
+  /// says 
+why an install did not happen); hidden, installing the service
   /// first when needed, without a word but the system's prompt.
   Future<void> _chooseTun() async {
     final context = navigatorKey.currentContext;
@@ -373,7 +387,8 @@ class DesktopIntegration {
       return;
     }
     if (!(core.status?.tun?.installed ?? false) &&
-        await core.installTunService() is! TunServiceDone) {
+        await core.installTunService(prompt: _l.tunInstallPrompt)
+            is! TunServiceDone) {
       return;
     }
     await core.setSystemProxy('tun').catchError((_) {});

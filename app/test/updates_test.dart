@@ -28,11 +28,11 @@ void main() {
   test('a phone downloads the APK for its processor', () {
     expect(
       apkUrl(page, 'arm64-v8a'),
-      'https://github.com/o/r/releases/download/v1.2.3/SalviaVPN-1.2.3-Android-arm64-v8a.apk',
+      'https://github.com/o/r/releases/download/v1.2.3/Salvia-VPN-1.2.3-Android-arm64-v8a.apk',
     );
     expect(
       apkUrl(page, 'armeabi-v7a'),
-      endsWith('/v1.2.3/SalviaVPN-1.2.3-Android-armeabi-v7a.apk'),
+      endsWith('/v1.2.3/Salvia-VPN-1.2.3-Android-armeabi-v7a.apk'),
     );
     expect(apkUrl(page, 'x86_64'), endsWith('-x86_64.apk'));
   });
@@ -40,24 +40,25 @@ void main() {
   test('another processor gets the universal APK', () {
     expect(
       apkUrl(page, 'x86'),
-      endsWith('/SalviaVPN-1.2.3-Android-universal.apk'),
+      endsWith('/Salvia-VPN-1.2.3-Android-universal.apk'),
     );
     expect(
       apkUrl(page, ''),
-      endsWith('/SalviaVPN-1.2.3-Android-universal.apk'),
+      endsWith('/Salvia-VPN-1.2.3-Android-universal.apk'),
     );
   });
 
   test('a computer downloads the file for its kind of copy', () {
     expect(
       releaseFileUrl(page, windowsName(installed: true)),
-      'https://github.com/o/r/releases/download/v1.2.3/SalviaVPN-1.2.3-Windows-Setup-x64.exe',
+      'https://github.com/o/r/releases/download/v1.2.3/Salvia-VPN-1.2.3-Windows-Setup-x64.exe',
     );
     expect(
       releaseFileUrl(page, windowsName(installed: false)),
-      endsWith('/SalviaVPN-1.2.3-Windows-x64.zip'),
+      endsWith('/Salvia-VPN-1.2.3-Windows-x64.zip'),
     );
-    expect(linuxName('3.10.0 (stable) on "linux_arm64"'), 'Linux-arm64.tar.gz');
+    expect(linuxName('3.10.0 (stable) on "linux_arm64"')
+, 'Linux-arm64.tar.gz');
     expect(linuxName('3.10.0 (stable) on "linux_x64"'), 'Linux-amd64.tar.gz');
   });
 
@@ -72,11 +73,11 @@ void main() {
       final url = await serve({
         'GET /updates.json': (200, updates),
         // GitHub sends a published release's file on to its storage.
-        'HEAD /releases/download/v1.0.6/SalviaVPN-1.0.6-Windows-x64.zip': (
+        'HEAD /releases/download/v1.0.6/Salvia-VPN-1.0.6-Windows-x64.zip': (
           302,
           '',
         ),
-        'HEAD /releases/download/v1.0.4/SalviaVPN-1.0.4-Android-universal.apk':
+        'HEAD /releases/download/v1.0.4/Salvia-VPN-1.0.4-Android-universal.apk':
             (302, ''),
       });
       final release = await checkForUpdate(
@@ -112,6 +113,31 @@ void main() {
       expect(mirrorRequests, isEmpty);
     });
 
+    test('Android without a network says so, not only unavailable', () async {
+      // A port nothing listens on: both addresses refuse the connection.
+      fin
+al socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final closed = 'http://127.0.0.1:${socket.port}';
+      await socket.close();
+      await expectLater(
+        checkForUpdate(
+          server: closed,
+          updatesMirror: '$closed/updates.json',
+          os: 'android',
+          current: '1.0.4',
+        ),
+        throwsA(isA<SocketException>()),
+      );
+    });
+
+    test('Android with an unusable answer is unavailable', () async {
+      final primary = await serve({'GET /updates.json': (503, '')});
+      await expectLater(
+        checkForUpdate(server: primary, os: 'android', current: '1.0.4'),
+        throwsA(isA<HttpException>()),
+      );
+    });
+
     test('the mirror supplies metadata when the primary is unusable', () async {
       for (final response in [
         (503, ''),
@@ -123,7 +149,7 @@ void main() {
         final mirrorRequests = <String>[];
         final primary = await serve({
           'GET /updates.json': response,
-          'HEAD /releases/download/v1.0.6/SalviaVPN-1.0.6-Windows-x64.zip': (
+          'HEAD /releases/download/v1.0.6/Salvia-VPN-1.0.6-Windows-x64.zip': (
             302,
             '',
           ),
@@ -141,14 +167,15 @@ void main() {
         expect(release?.url, '$primary/releases/tag/v1.0.6');
         expect(primaryRequests, [
           'GET /updates.json',
-          'HEAD /releases/download/v1.0.6/SalviaVPN-1.0.6-Windows-x64.zip',
+          'HEAD /releases/download/v1.0.6/Salvia-VPN-1.0.6-Windows-x64.zip',
         ]);
         expect(mirrorRequests, ['GET /updates.json']);
       }
     });
 
     test('an unreachable primary uses the mirror', () async {
-      final mirror = await serve({'GET /updates.json': (200, updates)});
+      f
+inal mirror = await serve({'GET /updates.json': (200, updates)});
       final unavailable = await HttpServer.bind(
         InternetAddress.loopbackIPv4,
         0,
@@ -178,7 +205,7 @@ void main() {
         final release = await checkForUpdate(
           server: primary,
           updatesMirror: '$mirror/updates.json',
-          os: 'linux',
+          os: 'macos',
           current: '1.0.4',
         );
         expect(release?.version, '1.0.6');
@@ -210,7 +237,8 @@ void main() {
         'GET /releases/latest': (200, latest),
       });
       expect(
-        await checkForUpdate(server: url, os: 'android', current: '1.0.4'),
+        awai
+t checkForUpdate(server: url, os: 'android', current: '1.0.4'),
         isNull,
       );
     });
@@ -242,7 +270,7 @@ void main() {
         null,
         'not JSON',
         '{"windows": "1.0.6"}',
-        '{"linux": "v1.0.6"}',
+        '{"macos": "v1.0.6"}',
       ]) {
         final url = await serve({
           if (file != null) 'GET /updates.json': (200, file),
@@ -250,7 +278,7 @@ void main() {
         });
         final release = await checkForUpdate(
           server: url,
-          os: 'linux',
+          os: 'macos',
           current: '1.0.4',
         );
         expect(release?.version, '1.0.6', reason: '$file');

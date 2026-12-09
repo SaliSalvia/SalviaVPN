@@ -68,7 +68,8 @@ abstract final class CoreLocator {
   static const defaultListen = '127.0.0.1:10820';
   static const _defaultPort = 10820;
 
-  /// The folder name under the per-user data location.
+  /// The folder
+ name under the per-user data location (macOS).
   static const appFolder = 'SalviaVPN';
 
   /// The file next to the app that makes it portable: its data stays in
@@ -117,7 +118,8 @@ abstract final class CoreLocator {
     final legacy = Directory('${dir.substring(0, cut)}$sep$old');
     try {
       if (FileSystemEntity.typeSync(dir, followLinks: false) !=
-              FileSystemEntityType.notFound ||
+              FileSystemE
+ntityType.notFound ||
           !legacy.existsSync()) {
         return;
       }
@@ -143,6 +145,7 @@ abstract final class CoreLocator {
     if (portable || os == 'windows') return '$exeDir${sep}user-data';
     final home = env['HOME'] ?? env['USERPROFILE'] ?? exeDir;
     return switch (os) {
+      'macos' => '$home/Library/Application Support/$appFolder',
       _ => '${env['XDG_DATA_HOME'] ?? '$home/.local/share'}/$linuxFolder',
     };
   }
@@ -174,6 +177,7 @@ abstract final class CoreLocator {
         ? _defaultPort
         : int.tryParse(listen.substring(colon + 1));
     if (host.startsWith('[') && host.endsWith(']')) {
+
       host = host.substring(1, host.length - 1);
     }
     if (host.isEmpty || host == '0.0.0.0' || host == '::') host = '127.0.0.1';
@@ -231,7 +235,8 @@ class CoreApi {
       ..findProxy = (_) => 'DIRECT';
   }
 
-  final CoreEndpoint endpoint;
+  final CoreEndp
+oint endpoint;
   final HttpClient _client;
 
   void close() => _client.close(force: true);
@@ -245,6 +250,33 @@ class CoreApi {
   /// Runs the connection test; the proxy must be running (409 otherwise).
   Future<ConnectionTest> test() async => ConnectionTest.fromJson(
     await _json('POST', '/api/test', const {}, _slow),
+  );
+
+  /// WARP's state and its engine's last log lines.
+  Future<WarpInfo> warp() async =>
+      WarpInfo.fromJson(await _json('GET', '/api/warp'));
+
+  /// Forgets the WARP engine's log lines.
+  /// Tests an upstream proxy as the form holds it, saved or not.
+  Future<UpstreamTest> upstreamProxyTest({
+    required String type,
+    required String address,
+    required String username,
+    required String password,
+  }) async => UpstreamTest.fromJson(
+    await _json('POST', '/api/upstream-proxy/test', {
+      'type': type,
+      'address': address,
+      'username': username,
+      'password': password,
+    }, _slow),
+  );
+
+  Future<void> clearWarpLog() => _json('POST', '/api/warp/clear', const {});
+
+  /// Sends one request through WARP, starting it for the test if needed.
+  Future<WarpTest> warpTest() async => WarpTest.fromJson(
+    await _json('POST', '/api/warp/test', const {}, _slowest),
   );
 
   /// Measures the delay again; [status] shows it.
@@ -261,7 +293,8 @@ class CoreApi {
   Future<void> refreshAccount(String id) =>
       _json('POST', '/api/accounts/${_seg(id)}/refresh', const {}, _slow);
 
-  Future<void> removeAccount(String id) =>
+  Future<
+void> removeAccount(String id) =>
       _json('DELETE', '/api/accounts/${_seg(id)}');
 
   Future<void> setAccountOrder(List<String> ids) =>
@@ -312,7 +345,8 @@ class CoreApi {
 
   /// Signs an account in again with its stored password; 409 when the core
   /// has none, and the user must type it.
-  Future<SignInState> startSignInAgain(String accountId) async =>
+  Future<SignInState> startSignInAgain(String accountId)
+ async =>
       SignInState.fromJson(
         await _json('POST', '/api/signin', {'account_id': accountId}),
       );
@@ -341,6 +375,11 @@ class CoreApi {
   Future<void> saveSettings(Map<String, Object?> config) =>
       _json('PUT', '/api/settings', {'config': config});
 
+  /// Puts the connection's settings back at their defaults; the location,
+  /// the routing, and the accounts stay.
+  Future<void> resetSettings() =>
+      _json('POST', '/api/settings/reset', const {});
+
   /// Sets system_proxy.mode: set or clear.
   Future<void> setSystemProxy(String mode) =>
       _json('POST', '/api/system-proxy', {'mode': mode});
@@ -358,7 +397,8 @@ class CoreApi {
   /// the user is looking.
   Future<void> retry() => _json('POST', '/api/retry', {});
 
-  /// Ends the core process the app started (409 for a copy that neither
+  /// Ends the core process the app
+ started (409 for a copy that neither
   /// the app nor a tray hosts, such as one under systemd).
   Future<void> exitCore() => _json('POST', '/api/app/exit', const {});
 
@@ -397,19 +437,91 @@ class CoreApi {
   Future<LocationList> locations() async =>
       LocationList.fromJson(await _json('GET', '/api/locations'));
 
-  /// Tests the real delay of [codes] (all when empty) through the tunnel;
-  /// the proxy must run (409 otherwise). It can take two minutes.
-  /// [fresh] measures every location: a person pressed the button. Without
-  /// it the core keeps the last figure of a location that was slow lately.
-  Future<LocationList> pingLocations(
+  /// The data used each day, through the VPN and directly, newest first.
+  Future<DataUsage> usage() async =>
+      DataUsage.fromJson(await _json('GET', '/api/usage'));
+
+  /// Forgets every day of the data usage; counting starts from zero.
+  Future<DataUsage> resetUsage() async =>
+      DataUsage.fromJson(await _json('DELETE', '/api/usage'));
+
+  /// Tests the real delay of [codes] (all when empty) through the tunnel
+
+  /// and reports it as it goes: the order, each location as its result
+  /// comes, and the result last. It can take two minutes. [fresh] measures
+  /// every location: a person pressed the button. Without it the core
+  /// keeps the last figure of a location that was slow lately. A separate
+  /// connection, so cancelling the subscription closes it, which stops the
+  /// test in the core.
+  Stream<PingEvent> pingLocationsLive(
     List<String> codes, {
     bool fresh = false,
-  }) async => LocationList.fromJson(
-    await _json('POST', '/api/locations/ping', {
-      'codes': codes,
-      'fresh': fresh,
-    }, _slowest),
-  );
+  }) {
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 3)
+      ..findProxy = (_) => 'DIRECT';
+    late final StreamController<PingEvent> events;
+    var cancelled = false;
+    events = StreamController<PingEvent>(
+      onListen: () async {
+        try {
+          final req = await client
+              .postUrl(endpoint.baseUri.replace(path: '/api/locations/ping'))
+              .timeout(_normal);
+          req.headers.set('X-Local-Token', endpoint.token);
+          req.headers.contentType = ContentType.json;
+          req.write(
+            jsonEncode({'codes': codes, 'fresh': fresh, 'stream': true}),
+          );
+          final res = await req.close().timeout(_slow);
+          final lines = res
+              .transform(utf8.decoder)
+              .transform(const LineSplitter())
+              // The longest wait between two records: one location tried
+              // a second time, which gives up within a minute.
+              .timeout(_slow);
+          if (res.statusCode != 200) {
+            final body = await lines.join('\n');
+            String message = 'HTTP ${res.statusCode}';
+            try {
+              if (jsonDecode(body) case {'error': final String e}) message = e;
+            } on FormatException {
+              // Not JSON: the status says enough.
+            }
+            throw CoreApiException(res.statusCode, message);
+          }
+          await for (final line in lines) {
+            if (cancelled) break;
+            if (line.isEmp
+ty) continue;
+            final event = jsonDecode(line);
+            if (event is Map<String, Object?>) {
+              events.add(PingEvent.fromJson(event));
+            }
+          }
+        } catch (error) {
+          if (!cancelled) {
+            events.addError(
+              error is CoreApiException
+                  ? error
+                  : const CoreApiException(
+                      0,
+                      'The delay test connection ended unexpectedly.',
+                    ),
+            );
+          }
+        } finally {
+          client.close(force: true);
+          if (!cancelled) unawaited(events.close());
+        }
+      },
+      onCancel: () {
+        cancelled = true;
+        client.close(force: true);
+      },
+    );
+    return events.stream;
+  }
 
   /// Chooses the location: a country code, `fastest`, or empty for the
   /// recommended one. The proxy restarts.
@@ -440,7 +552,8 @@ class CoreApi {
   /// The proxy's open connections and the last closed ones, in the order
   /// they started (`GET /api/connections`).
   Future<List<ProxyConnection>> connections() async =>
-      _connections(await _json('GET', '/api/connections'));
+      _connections(await _json('GET', '/api/conne
+ctions'));
 
   /// Forgets the closed connections.
   Future<List<ProxyConnection>> clearConnections() async =>
@@ -487,7 +600,8 @@ class CoreApi {
           req.headers.set('X-Local-Token', endpoint.token);
           req.headers.contentType = ContentType.json;
           req.write(jsonEncode({'url': url, 'stream': true}));
-          final res = await req.close().timeout(_slow);
+          final 
+res = await req.close().timeout(_slow);
           if (res.statusCode != 200) {
             // Never expose an echoed input address from an older API.
             throw CoreApiException(
@@ -545,7 +659,8 @@ class CoreApi {
                     BytesBuilder(),
                     (b, chunk) => b..add(chunk),
                   )
-                  .timeout(_slow))
+                  .tim
+eout(_slow))
               .takeBytes();
       if (res.statusCode != 200) {
         final message = switch (jsonDecode(utf8.decode(bytes))) {
@@ -557,7 +672,7 @@ class CoreApi {
       final disposition = res.headers.value('content-disposition') ?? '';
       final name =
           RegExp(r'filename="([^"]+)"').firstMatch(disposition)?.group(1) ??
-          'SalviaVPN-backup.zip';
+          'Salvia-VPN-backup.zip';
       return (name: name, bytes: bytes);
     } on SocketException catch (e) {
       throw CoreUnavailable(
@@ -601,7 +716,8 @@ class CoreApi {
     final uri = endpoint.baseUri.replace(path: '/flags/${_seg(code)}.svg');
     try {
       final req = await _client.getUrl(uri).timeout(_slow);
-      req.headers.set('X-Local-Token', endpoint.token);
+      req.headers.set('X-Local-Token', endpoi
+nt.token);
       final res = await req.close().timeout(_slow);
       final bytes = await res
           .fold<BytesBuilder>(BytesBuilder(), (b, chunk) => b..add(chunk))
@@ -656,7 +772,8 @@ class CoreApi {
         };
         throw CoreApiException(res.statusCode, message);
       }
-      return decoded is Map<String, Object?> ? decoded : const {};
+      return decoded is Map<String, Object?> ?
+ decoded : const {};
     } on SocketException catch (e) {
       throw CoreUnavailable(
         CoreProblem.notAnswering,

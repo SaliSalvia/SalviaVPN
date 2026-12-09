@@ -13,6 +13,7 @@ const _builders = {
   'connection': SettingsSection.connection,
   'bypass': SettingsSection.relay,
   'upstreamProxy': SettingsSection.upstreamProxy,
+  'warp': SettingsSection.warp,
   'fragment': SettingsSection.fragment,
   'routing': SettingsSection.routing,
   'tun': SettingsSection.tun,
@@ -61,7 +62,8 @@ void main() {
     final english = jsonDecode(
       File('lib/l10n/app_en.arb').readAsStringSync(),
     ) as Map<String, Object?>;
-    final AppLocalizations l = AppLocalizationsEn();
+    final 
+AppLocalizations l = AppLocalizationsEn();
     final index = settingsIndex(l).toSet();
 
     final missing = <String>[];

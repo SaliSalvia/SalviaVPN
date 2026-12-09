@@ -19,7 +19,7 @@ const _apkAbis = {'arm64-v8a', 'armeabi-v7a', 'x86_64'};
 /// app, which the browser downloads at once (no page to choose from): on a
 /// phone the APK for its processor; on Windows the installer for an
 /// installed copy (its uninstaller is beside it) and the zip for a portable
-/// one; on Linux the archive for the processor.
+/// one; on macOS the disk image; on Linux the archive for the processor.
 Future<String> downloadUrl(
   Release release, {
   String? os,
@@ -40,6 +40,8 @@ Future<String> downloadUrl(
             installed ??
             File('$dir${Platform.pathSeparator}unins000.exe').existsSync();
         key = setup ? 'installer-x64' : 'archive-x64';
+      case 'macos':
+        key = 'installer';
       default:
         key = archiveKey(system, platformVersion ?? Platform.version);
     }
@@ -52,12 +54,15 @@ Future<String> downloadUrl(
   if (!release.url.contains('/releases/tag/')) return release.url;
   final String name;
   if (Platform.isAndroid) {
-    final abi = await AndroidCore.abi().catchError((Object _) => '');
+    final abi = await Android
+Core.abi().catchError((Object _) => '');
     name = apkName(abi);
   } else if (Platform.isWindows) {
     final dir = File(Platform.resolvedExecutable).parent.path;
     final installed = File('$dir${Platform.pathSeparator}unins000.exe');
     name = windowsName(installed: installed.existsSync());
+  } else if (Platform.isMacOS) {
+    name = 'macOS.dmg';
   } else if (Platform.isLinux) {
     name = linuxName(Platform.version);
   } else {
@@ -74,14 +79,14 @@ String apkName(String abi) =>
 String windowsName({required bool installed}) =>
     installed ? 'Windows-Setup-x64.exe' : 'Windows-x64.zip';
 
-/// The file `SalviaVPN-<version>-[name]` in the release whose page is
+/// The file `Salvia-VPN-<version>-[name]` in the release whose page is
 /// [releaseUrl] (".../releases/tag/v1.2.3"): its versioned name, so the
 /// downloaded file says which version it is.
 String releaseFileUrl(String releaseUrl, String name) {
   final tag = releaseUrl.substring(releaseUrl.lastIndexOf('/') + 1);
   final version = tag.replaceFirst(RegExp('^[vV]'), '');
   return '${releaseUrl.replaceFirst('/releases/tag/', '/releases/download/')}'
-      '/SalviaVPN-$version-$name';
+      '/Salvia-VPN-$version-$name';
 }
 
 /// The APK for processor [abi] in the release whose page is [releaseUrl].
@@ -98,14 +103,15 @@ String? updateProxy(CoreStatus? status) {
 }
 
 /// Looks for a newer release on GitHub daily: the app looks a minute
-/// after it starts, and then every hour, whether a day has passed since
+/// after it starts, and then every hour, whethe
+r a day has passed since
 /// the last look that worked. What it finds is kept in the settings, so the
 /// home page shows it after a restart too; the computer also shows a
 /// notification while the window is in the tray. The About page looks at
 /// once, whenever asked. Android's daily check uses stable, while
 /// About asks for latest without delaying its next daily check.
 ///
-/// The desktop apps (Windows and Linux) install it themselves (their
+/// The desktop apps (Windows, Linux, macOS) install it themselves (their
 /// core: core/internal/update): Update downloads it through the VPN while it
 /// runs, and the app closes and opens again as the new version. With
 /// automatic updates (on unless turned off), a version found downloads in
@@ -142,7 +148,8 @@ abstract final class Updates {
   static CoreController? _core;
   static AppSettings? _settings;
 
-  /// The app's arguments that its next start keeps (core/internal/update
+  /// The app's argum
+ents that its next start keeps (core/internal/update
   /// AppArgs, and a copy's own --data-dir).
   static List<String> _startArgs = const [];
 
@@ -197,7 +204,8 @@ abstract final class Updates {
     _started = false;
     _startArgs = const [];
     _downloadsAsked.clear();
-    available.value = null;
+    available.value = 
+null;
     announcements.value?.dispose();
     announcements.value = null;
     installingAtStart.value = false;
@@ -251,7 +259,8 @@ abstract final class Updates {
 
   /// With automatic updates, downloads the version found (once per run).
   static void _downloadInBackground() {
-    final core = _core, settings = _settings;
+    fi
+nal core = _core, settings = _settings;
     final release = available.value;
     final update = core?.status?.update;
     if (core == null || settings == null || release == null || update == null) {
@@ -314,7 +323,8 @@ abstract final class Updates {
   static List<String> _restartArgs() => [
     if (windowHidden()) '--hidden',
     for (final a in _startArgs)
-      if (a.startsWith('--data-dir=')) a,
+      if (a.startsWith(
+'--data-dir=')) a,
   ];
 
   /// Asks the core to install [version], then quits the app; false when the
@@ -372,7 +382,8 @@ abstract final class Updates {
       updateCheckedAt: android && check == UpdateCheck.manual
           ? null
           : DateTime.now(),
-      updateVersion: release?.version ?? '',
+      updateVersion: release
+?.version ?? '',
       updateUrl: release?.url ?? '',
       updateDetails: release?.toJson() ?? const {},
     );
