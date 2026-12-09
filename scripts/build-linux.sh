@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Linux desktop app with its core, for this machine's processor
-# (amd64 or arm64), into dist/SalviaVPN-<version>-Linux-<arch>.tar.gz: a
+# (amd64 or arm64), into dist/Salvia-VPN-<version>-Linux-<arch>.tar.gz: a
 # salvia-vpn folder with salvia-vpn (the Flutter app), core/salvia-vpn-core
 # (the Go core, which the app starts with -app), core/salvia-vpn-tun (the
 # TUN mode's service, which the app installs as a systemd service the first
@@ -9,8 +9,8 @@
 # "major.minor.patch" from app/pubspec.yaml.
 #
 # Updates must be signed (Ed25519): with a signing key
-# (SALVIA_VPN_SIGNING_KEY, CI's secret, or the file named by
-# SALVIA_VPN_SIGNING_KEY_FILE), the core installs only releases whose
+# (ARMAN_VPN_SIGNING_KEY, CI's secret, or the file named by
+# ARMAN_VPN_SIGNING_KEY_FILE), the core installs only releases whose
 # SHA256SUMS.txt is signed with it, an installed TUN service accepts updates
 # signed with it, and core/salvia-vpn-tun.sig is written beside it. Without
 # one the app's updates are downloaded by hand, and the TUN service takes no
@@ -34,10 +34,10 @@ esac
 module=github.com/salvia-vpn/salvia-vpn-client/core
 
 public=""
-if [ -n "${SALVIA_VPN_SIGNING_KEY:-}${SALVIA_VPN_SIGNING_KEY_FILE:-}" ]; then
+if [ -n "${ARMAN_VPN_SIGNING_KEY:-}${ARMAN_VPN_SIGNING_KEY_FILE:-}" ]; then
   public="$(cd "$root/core" && go run ./tools/sign -public)"
 else
-  echo "warning: no signing key (SALVIA_VPN_SIGNING_KEY or SALVIA_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
+  echo "warning: no signing key (ARMAN_VPN_SIGNING_KEY or ARMAN_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
 fi
 goflags="-s -w -X $module/internal/version.Current=$version"
 [ -z "$public" ] || goflags="$goflags -X $module/internal/signing.Key=$public"
@@ -74,6 +74,15 @@ fi
 (cd "$root/core" && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -tags with_gvisor -trimpath \
   -ldflags "$goflags" -o "$app/core/salvia-vpn-tun" ./cmd/salvia-vpn-tun)
 [ -z "$public" ] || (cd "$root/core" && go run ./tools/sign "$app/core/salvia-vpn-tun")
+# The WARP engine (core/internal/warp), when this checkout has it:
+# third_party/aether/linux-<arch>/aether, which CI puts there
+# (.github/actions/warp-engine). Without it the build has no WARP.
+engine="$root/third_party/aether/linux-$arch/aether"
+if [ -f "$engine" ]; then
+  install -m 0755 "$engine" "$app/core/aether"
+else
+  echo "No WARP engine at $engine; the build has no WARP" >&2
+fi
 install -m 0644 "$root/LICENSE" "$app/LICENSE"
 # Links under the app's and the core's names before 1.0.9, which the update
 # of those versions checks for and starts; the app removes them
@@ -82,6 +91,6 @@ ln -s salvia-vpn "$app/firefox-vpn"
 ln -s salvia-vpn-core "$app/core/firefox-vpn-core"
 
 mkdir -p "$root/dist"
-out="$root/dist/SalviaVPN-$version-Linux-$arch.tar.gz"
+out="$root/dist/Salvia-VPN-$version-Linux-$arch.tar.gz"
 tar -czf "$out" -C "$stage" --owner=0 --group=0 salvia-vpn
 echo "Built $out ($(du -h "$out" | cut -f1))"

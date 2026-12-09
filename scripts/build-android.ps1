@@ -1,4 +1,4 @@
-# Builds the Android app with its core into dist\SalviaVPN-<version>-android\:
+# Builds the Android app with its core into dist\Salvia-VPN-<version>-android\:
 # one APK per ABI (arm64-v8a, armeabi-v7a, x86_64). It first binds the Go
 # core into app\android\app\libs\core.aar with gomobile, then builds the
 # Flutter app. The version is "major.minor.patch" from app\pubspec.yaml, passed
@@ -8,13 +8,20 @@
 # app\android\app\build.gradle.kts, a JDK (JAVA_HOME, else Android
 # Studio's), and gomobile and gobind at the x/mobile commit given in
 # core\doc\DEVELOPMENT.md.
+#
+# -Diagnostic makes a build to find out why the app closes on a phone: the
+# core also keeps its log in files and, after a run that ended without
+# stopping, shows that run's last lines (core/mobile/diagnostic.go). Its
+# APKs go to dist\Salvia-VPN-<version>-android-diagnostic\.
+param([switch]$Diagnostic)
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+\.\d+\.\d+)'
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
-$out = "$root\dist\SalviaVPN-$version-android"
+$out = "$root\dist\Salvia-VPN-$version-android"
+if ($Diagnostic) { $out += "-diagnostic" }
 
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk" }
 $ndk = (Select-String -Path "$root\app\android\app\build.gradle.kts" -Pattern 'ndkVersion\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
@@ -60,6 +67,7 @@ if (Test-Path "$PSScriptRoot\build-local.ps1") {
     $local = & "$PSScriptRoot\build-local.ps1"
 }
 $ldflags += $local.Ldflags
+if ($Diagnostic) { $ldflags += ' -X github.com/salvia-vpn/salvia-vpn-client/core/mobile.diagnostic=1' }
 
 Push-Location "$root\core"
 # gomobile builds from a temporary module of its own, so a workspace file
@@ -101,6 +109,23 @@ try {
     Pop-Location
 }
 
+# The WARP engine (core/internal/warp) for each ABI, when this checkout has
+# it: third_party\aether\android-<abi>\aether, which CI builds and a local
+# build may put there. It goes into the APK as libaether.so, which Android
+# unpacks into the app's native library folder, where the core runs it.
+# Without it the app has no WARP.
+foreach ($abi in 'arm64-v8a', 'armeabi-v7a', 'x86_64') {
+    $engine = "$root\third_party\aether\android-$abi\aether"
+    $libs = "$root\app\android\app\src\main\jniLibs\$abi"
+    if (Test-Path $engine) {
+        New-Item -ItemType Directory -Force $libs | Out-Null
+        Copy-Item $engine "$libs\libaether.so" -Force
+    } else {
+        Remove-Item "$libs\libaether.so" -ErrorAction SilentlyContinue
+        Write-Host "No WARP engine for $abi at $engine; that APK has no WARP"
+    }
+}
+
 Push-Location "$root\app"
 try {
     # The packages from the local cache when it has them; from pub.dev
@@ -115,7 +140,7 @@ try {
 
 New-Item -ItemType Directory -Force $out | Out-Null
 foreach ($apk in Get-ChildItem "$root\app\build\app\outputs\flutter-apk\app-*-release.apk") {
-    $name = $apk.Name -replace '^app-', "SalviaVPN-$version-" -replace '-release', ''
+    $name = $apk.Name -replace '^app-', "Salvia-VPN-$version-" -replace '-release', ''
     Copy-Item $apk.FullName (Join-Path $out $name) -Force
 }
 Get-ChildItem $out | ForEach-Object { Write-Host ("Built {0} ({1:N1} MB)" -f $_.FullName, ($_.Length / 1MB)) }

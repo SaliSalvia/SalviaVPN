@@ -1,12 +1,12 @@
 # Builds the Windows app with its core into dist\:
-# - SalviaVPN-<version>\: salvia-vpn.exe (the Flutter app),
+# - Salvia-VPN-<version>\: salvia-vpn.exe (the Flutter app),
 #   core\salvia-vpn-core.exe (the Go core, which the app starts with -app),
 #   and core\salvia-vpn-tun.exe (the TUN service, which the app or Setup
 #   installs; scripts\build-windows-tun.ps1 says how it is signed), to run
 #   here;
-# - SalviaVPN-<version>-Windows-x64.zip: the portable app, an "SalviaVPN"
+# - Salvia-VPN-<version>-Windows-x64.zip: the portable app, an "Salvia VPN"
 #   folder to unpack anywhere (or over an older one);
-# - SalviaVPN-<version>-Windows-Setup-x64.exe: the installer
+# - Salvia-VPN-<version>-Windows-Setup-x64.exe: the installer
 #   (app\windows\installer\salvia-vpn.iss, Inno Setup 6).
 # The app keeps its data (accounts, settings, logs) in user-data beside it.
 # The zip and the installer are made from a clean copy, never with a
@@ -26,7 +26,7 @@ $match = Select-String -Path "$root\app\pubspec.yaml" -Pattern '^version:\s*(\d+
 if (-not $match) { throw 'No version in app\pubspec.yaml' }
 $version = $match.Matches[0].Groups[1].Value
 if ($AppVersion) { $version = $AppVersion }
-$out = "$root\dist\SalviaVPN-$version"
+$out = "$root\dist\Salvia-VPN-$version"
 if (Test-Path $out) { throw "$out already exists; bump the version in app\pubspec.yaml" }
 
 # Inno Setup's compiler: ISCC on the PATH, else its usual places.
@@ -89,9 +89,19 @@ try {
     & "$PSScriptRoot\build-windows-tun.ps1" -Version $version -Out "$out\core" -PublicKey $public
 } finally { Pop-Location }
 
+# The WARP engine (core/internal/warp), when this checkout has it:
+# third_party\aether\windows-x64\aether.exe, which CI builds and a local
+# build may put there. Without it the build has no WARP.
+$warpEngine = "$root\third_party\aether\windows-x64\aether.exe"
+if (Test-Path $warpEngine) {
+    Copy-Item $warpEngine "$out\core\aether.exe" -Force
+} else {
+    Write-Host "No WARP engine at $warpEngine; the build has no WARP"
+}
+
 # A clean copy named as the user sees it, for the zip and the installer.
 $stage = "$root\dist\.stage-$version"
-$app = "$stage\SalviaVPN"
+$app = "$stage\Salvia VPN"
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $app | Out-Null
 Get-ChildItem $out -Force | Where-Object { $_.Name -notin 'user-data', 'portable' } | Copy-Item -Destination $app -Recurse
@@ -102,11 +112,11 @@ try {
     # empty file (core\internal\update\legacy.go). The installer does not.
     Copy-Item "$app\salvia-vpn.exe" "$app\firefox-vpn.exe"
     New-Item -ItemType File "$app\core\firefox-vpn-core.exe" | Out-Null
-    $zip = "$root\dist\SalviaVPN-$version-Windows-x64.zip"
+    $zip = "$root\dist\Salvia-VPN-$version-Windows-x64.zip"
     Compress-Archive -Path $app -DestinationPath $zip -CompressionLevel Optimal -Force
     Remove-Item "$app\firefox-vpn.exe", "$app\core\firefox-vpn-core.exe"
 
-    $setupName = "SalviaVPN-$version-Windows-Setup-x64"
+    $setupName = "Salvia-VPN-$version-Windows-Setup-x64"
     & $iscc /Q "/DAppVersion=$version" "/DSourceDir=$app" "/DOutputDir=$root\dist" "/DOutputName=$setupName" "$root\app\windows\installer\salvia-vpn.iss"
     if ($LASTEXITCODE -ne 0) { throw 'the installer did not build' }
 } finally { Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue }

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Builds the macOS app with its core into dist/SalviaVPN-<version>-macOS.dmg:
-# "SalviaVPN.app" (Apple silicon and Intel), with salvia-vpn-core (the Go
+# Builds the macOS app with its core into dist/Salvia-VPN-<version>-macOS.dmg:
+# "Salvia VPN.app" (Apple silicon and Intel), with salvia-vpn-core (the Go
 # core, which the app starts with -app) and salvia-vpn-tun (the TUN mode's
 # service, which the app installs as a launchd daemon the first time the
 # mode is chosen) beside the app's executable in Contents/MacOS, and a link
 # to Applications to drag it to. The same app goes alone into
-# dist/SalviaVPN-<version>-macOS.tar.gz, which the app downloads to update
+# dist/Salvia-VPN-<version>-macOS.tar.gz, which the app downloads to update
 # itself (core/internal/update). The version is "major.minor.patch" from
 # app/pubspec.yaml.
 #
 # Updates must be signed (Ed25519): with a signing key
-# (SALVIA_VPN_SIGNING_KEY, CI's secret, or the file named by
-# SALVIA_VPN_SIGNING_KEY_FILE), the core installs only releases whose
+# (ARMAN_VPN_SIGNING_KEY, CI's secret, or the file named by
+# ARMAN_VPN_SIGNING_KEY_FILE), the core installs only releases whose
 # SHA256SUMS.txt is signed with it, an installed TUN service accepts updates
 # signed with it, and Contents/Resources/salvia-vpn-tun.sig holds the
 # bundled one's. Without one the app's updates are downloaded by hand, and
@@ -29,10 +29,10 @@ version="$(sed -n 's/^version:[[:space:]]*\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' "$r
 module=github.com/salvia-vpn/salvia-vpn-client/core
 
 public=""
-if [ -n "${SALVIA_VPN_SIGNING_KEY:-}${SALVIA_VPN_SIGNING_KEY_FILE:-}" ]; then
+if [ -n "${ARMAN_VPN_SIGNING_KEY:-}${ARMAN_VPN_SIGNING_KEY_FILE:-}" ]; then
   public="$(cd "$root/core" && go run ./tools/sign -public)"
 else
-  echo "warning: no signing key (SALVIA_VPN_SIGNING_KEY or SALVIA_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
+  echo "warning: no signing key (ARMAN_VPN_SIGNING_KEY or ARMAN_VPN_SIGNING_KEY_FILE): this build installs no updates" >&2
 fi
 goflags="-s -w -X $module/internal/version.Current=$version"
 [ -z "$public" ] || goflags="$goflags -X $module/internal/signing.Key=$public"
@@ -58,8 +58,8 @@ core_tags=''
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-app="$stage/SalviaVPN.app"
-cp -R "$root/app/build/macos/Build/Products/Release/SalviaVPN.app" "$app"
+app="$stage/Salvia VPN.app"
+cp -R "$root/app/build/macos/Build/Products/Release/Salvia VPN.app" "$app"
 
 # The core and the TUN service for both processors, one file each.
 for arch in arm64 amd64; do
@@ -88,7 +88,7 @@ fi
 # Links under the app's and the core's names before 1.0.9, which the update
 # of those versions checks for (core/internal/update/legacy_darwin.go); they
 # stay, as the bundle is sealed.
-ln -s "SalviaVPN" "$app/Contents/MacOS/Firefox VPN"
+ln -s "Salvia VPN" "$app/Contents/MacOS/Firefox VPN"
 ln -s salvia-vpn-core "$app/Contents/MacOS/firefox-vpn-core"
 
 # The programs inside the bundle change it: sign them, then the whole app.
@@ -112,14 +112,14 @@ codesign --verify --deep --strict "$app"
 # extended attributes or AppleDouble files (._*), which would lie in the
 # bundle unsealed.
 mkdir -p "$root/dist"
-archive="$root/dist/SalviaVPN-$version-macOS.tar.gz"
-COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$archive" -C "$stage" "SalviaVPN.app"
+archive="$root/dist/Salvia-VPN-$version-macOS.tar.gz"
+COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$archive" -C "$stage" "Salvia VPN.app"
 
 dmg="$stage/dmg"
 mkdir "$dmg"
 mv "$app" "$dmg/"
 ln -s /Applications "$dmg/Applications"
-out="$root/dist/SalviaVPN-$version-macOS.dmg"
+out="$root/dist/Salvia-VPN-$version-macOS.dmg"
 rm -f "$out"
-hdiutil create -volname "SalviaVPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
+hdiutil create -volname "Salvia VPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
 echo "Built $out ($(du -h "$out" | cut -f1)) and $archive ($(du -h "$archive" | cut -f1))"
