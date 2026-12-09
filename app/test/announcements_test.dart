@@ -56,8 +56,7 @@ void main() {
   });
 
   test('once is recorded only after presentation and a new revision is shown again', () {
-    fin
-al settings = AppSettings();
+    final settings = AppSettings();
     AnnouncementStore open() =>
         AnnouncementStore(settings, os: 'windows', version: '1.0.14');
     var store = open();
@@ -119,8 +118,7 @@ al settings = AppSettings();
     'bad messages do not hide valid ones and unsupported actions are omitted',
     () {
       final messages = parseAnnouncements([
-        {'id
-': 'bad'},
+        {'id': 'bad'},
         {...announcement(id: 'date'), 'starts_at': 'not a date'},
         {...announcement(id: 'version'), 'max_app_version': 14},
         {
