@@ -52,8 +52,7 @@ void main() {
                   'type': 'step',
                   'step': {'stage': 'tcp', 'status': 'ok', 'detail': 'Connected', 'elapsed_ms': 12},
                 })}\n',
-    
-          );
+              );
               await req.response.flush();
               if (relayFinish != null) await relayFinish!.future;
               req.response.write(
@@ -105,8 +104,7 @@ void main() {
           ('POST', '/api/backup/inspect') => (
             200,
             {
-   
-           'accounts': [
+              'accounts': [
                 {'email': 'a@example.com', 'has_password': true},
                 {'email': 'b@example.com', 'exists': true},
               ],
@@ -166,8 +164,7 @@ void main() {
       () async {
         relayFinish = Completer<void>();
         final first = await api
-            .testRelay('htt
-ps://relay.example/')
+            .testRelay('https://relay.example/')
             .first
             .timeout(const Duration(seconds: 3));
         expect(first.step?.stage, 'tcp');
@@ -223,8 +220,7 @@ ps://relay.example/')
 
     test('opens and closes the sign-in proxy', () async {
       expect(await api.openSignInProxy(port: 41234), '127.0.0.1:41234');
-      expect(jsonDecode(seen['body'] as String), {'port': 412
-34});
+      expect(jsonDecode(seen['body'] as String), {'port': 41234});
       await api.closeSignInProxy();
       expect(seen['type'], 'application/json');
     });
@@ -285,8 +281,7 @@ ps://relay.example/')
       );
       final e = await CoreLocator.locate(dir.path);
       expect(e.token, 'abc');
-      expect(e.baseUr
-i.toString(), 'http://127.0.0.1:9191');
+      expect(e.baseUri.toString(), 'http://127.0.0.1:9191');
     });
 
     test('defaults the address without a config', () async {
@@ -348,8 +343,7 @@ i.toString(), 'http://127.0.0.1:9191');
       for (final names in [
         ['Firefox VPN Client', 'SalviaVPN'],
         ['firefox-vpn-client', 'salvia-vpn'],
- 
-     ]) {
+      ]) {
         final base = Directory.systemTemp.createTempSync('legacy');
         addTearDown(() => base.deleteSync(recursive: true));
         final old = Directory('${base.path}$sep${names[0]}')..createSync();
