@@ -65,8 +65,7 @@ class Location {
   bool get answered => pingMs > 0;
 }
 
-class LocationLis
-t {
+class LocationList {
   LocationList.fromJson(Map<String, Object?> j)
     : locations = [
         for (final l in (j['locations'] as List<Object?>? ?? const []))
@@ -133,8 +132,7 @@ class UsageCounts {
   /// The sum of [all].
   factory UsageCounts.sum(Iterable<UsageCounts> all) {
     var vpn = const UsageBytes(0, 0), direct = const UsageBytes(0, 0);
-    for (final
- c in all) {
+    for (final c in all) {
       vpn += c.vpn;
       direct += c.direct;
     }
@@ -208,8 +206,7 @@ class RoutingInfo {
       ],
       source = _str(j['source']),
       sources = [
-        for (final s in (j['sources'] as List<O
-bject?>? ?? const []))
+        for (final s in (j['sources'] as List<Object?>? ?? const []))
           (
             id: _str(_map(s)['id']),
             name: _str(_map(s)['name']),
@@ -280,8 +277,7 @@ class DnsTestHost {
   final int ms;
   final String error;
 
-  /// What the
- program uses the name for (Firefox Accounts, Guardian...).
+  /// What the program uses the name for (Firefox Accounts, Guardian...).
   final String role;
 
   /// The server that answered.
