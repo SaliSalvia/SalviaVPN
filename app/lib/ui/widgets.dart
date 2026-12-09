@@ -145,6 +145,12 @@ class _SalviaNightStars extends CustomPainter {
   bool shouldRepaint(_SalviaNightStars oldDelegate) => false;
 }
 
+/// Traffic and WARP accents: a cool teal for download, a warm olive for
+/// upload, and Cloudflare WARP's orange for what WARP does.
+const warpOrange = Color(0xFFF38020);
+const downloadColor = Color(0xFF00A3A8);
+const uploadColor = Color(0xFF9CAF00);
+
 /// Status colors that read in both themes.
 abstract final class StatusColors {
   static const good = Color(0xFF22A06B);
@@ -240,6 +246,23 @@ Color delayColor(int ms) => ms < delayGoodMs
 /// Mozilla lists its recommended location as a country of its own, code
 /// REC (named "Recomended Location").
 bool isRecommendedPlace(String code) => code.toUpperCase() == 'REC';
+
+/// Cloudflare's cloud, its own logo, which stands for WARP.
+class CloudflareLogo extends StatelessWidget {
+  const CloudflareLogo({super.key, this.height});
+
+  final double? height;
+
+  @override
+  Widget build(BuildContext context) => SvgPicture.asset(
+    'assets/brand/cloudflare.svg',
+    height: height,
+    fit: BoxFit.contain,
+  );
+}
+
+/// The flag code of WARP alone, which has no country until a test.
+const warpPlace = 'WARP';
 
 /// A location's name for people: the recommended location in the user's
 /// language, otherwise the country's name ([countryName]).
@@ -467,6 +490,7 @@ String failureCodeText(AppLocalizations l, String code) {
     Failure.server => l.failServer,
     Failure.noAccount => l.failNoAccount,
     Failure.testSite => l.failTestSite,
+    Failure.warp => l.failWarp,
     // The core's own words only on a long press (detail).
     Failure.other => l.failOther,
     _ => l.connectRetrying,
@@ -521,6 +545,18 @@ HomePlace homeLocation(
 }) {
   final proxy = status.proxy;
   final exit = status.exit;
+  // Through WARP alone no location is chosen: where WARP leaves, once a
+  // test found it.
+  if (status.warpOnly) {
+    if (connected && exit != null && exit.countryCode.length == 2) {
+      return HomePlace(
+        exit.countryCode,
+        countryName(l, exit.countryCode, exit.countryName),
+        l.warp,
+      );
+    }
+    return HomePlace(warpPlace, l.warp, l.homeLocation);
+  }
   final selection = status.selection.toLowerCase();
   final auto = switch (selection) {
     '' => l.recommendedLocation,
@@ -600,7 +636,17 @@ class CountryFlag extends StatelessWidget {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: isRecommendedPlace(code)
+      child: code == warpPlace
+          // WARP: Cloudflare's cloud on white, a tile like a flag's.
+          ? Container(
+              width: width,
+              height: height,
+              alignment: Alignment.center,
+              color: Colors.white,
+              padding: EdgeInsets.symmetric(horizontal: width * 0.12),
+              child: const CloudflareLogo(),
+            )
+          : isRecommendedPlace(code)
           ? Container(
               width: width,
               height: height,
@@ -684,6 +730,50 @@ TextStyle? languageStyle(String code) => switch (languageFont(code)) {
   final font? => TextStyle(fontFamily: font),
   null => null,
 };
+
+/// The flag shown beside each language in the language menus: the country
+/// most of its speakers live in (Brazil for the app's Brazilian
+/// Portuguese, Taiwan for Traditional Chinese).
+const languageFlags = {
+  'en': 'us',
+  'fa': 'ir',
+  'ar': 'sa',
+  'zh': 'cn',
+  'zh_Hant': 'tw',
+  'ru': 'ru',
+  'es': 'es',
+  'pt': 'br',
+  'tr': 'tr',
+  'fr': 'fr',
+  'hu': 'hu',
+  'id': 'id',
+  'az': 'az',
+  'vi': 'vn',
+  'bn': 'bd',
+};
+
+/// A language's name in its own words and font, after its flag.
+class LanguageLabel extends StatelessWidget {
+  const LanguageLabel(this.code, {super.key});
+
+  final String code;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      CountryFlag(code: languageFlags[code] ?? '', width: 24),
+      const SizedBox(width: 12),
+      Flexible(
+        child: Text(
+          languageNames[code]!,
+          style: languageStyle(code),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    ],
+  );
+}
 
 /// The margin around a page: narrower on a phone.
 EdgeInsets pagePadding(BuildContext context) =>
