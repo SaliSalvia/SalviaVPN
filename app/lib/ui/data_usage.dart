@@ -75,8 +75,7 @@ class _DataUsageViewState extends State<DataUsageView> {
     final first = DateTime(
       now.year,
       now.month,
-      now.da
-y,
+      now.day,
     ).subtract(Duration(days: _period == _Period.week ? 6 : 29));
     return UsageCounts.sum([
       for (final d in usage.days)
@@ -139,8 +138,7 @@ y,
       return Panel(child: Text(l.usageNone, style: muted));
     }
     const per = DataUsageView.daysPerPage;
-    final pages = (usage.days.length + per 
-- 1) ~/ per;
+    final pages = (usage.days.length + per - 1) ~/ per;
     final page = pages == 0 ? 0 : _page.clamp(0, pages - 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -196,8 +194,7 @@ y,
                       ? () => setState(() => _page = page + 1)
                       : null,
                 ),
-         
-     ],
+              ],
             ),
           ),
         const SizedBox(height: 12),
@@ -259,8 +256,7 @@ class _TotalCard extends StatelessWidget {
                 SegmentedButton<_Period>(
                   showSelectedIcon: false,
                   style: const ButtonStyle(
-                    visualDensity: Vi
-sualDensity.compact,
+                    visualDensity: VisualDensity.compact,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   segments: [
@@ -327,8 +323,7 @@ class _BigFigure extends StatelessWidget {
   final String name;
   final int bytes;
 
-  @
-override
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dark = theme.brightness == Brightness.dark;
@@ -381,7 +376,6 @@ override
             if (box.maxWidth >= 190) ...[
               const SizedBox(width: 8),
               Container(
-
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
@@ -450,8 +444,7 @@ class _DaysHeader extends StatelessWidget {
     return Container(
       color: theme.colorScheme.onSurface.withValues(alpha: 0.03),
       padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 8, 10),
-      child: Row
-(
+      child: Row(
         children: [
           const Spacer(),
           name(Icons.arrow_downward_rounded, downloadColor, l.usageDown),
@@ -515,8 +508,7 @@ class _DayRowState extends State<_DayRow> {
           Icon(icon, size: 14, color: muted),
           const SizedBox(width: 8),
           Expanded(child: Text(name, style: small)),
-          figure(bytes.down, small)
-,
+          figure(bytes.down, small),
           figure(bytes.up, small),
           figure(bytes.total, small, columns.total),
           const SizedBox(width: _arrowWidth),
@@ -572,8 +564,7 @@ class _DayRowState extends State<_DayRow> {
                         ),
                       ],
                     )
-                  : const SizedBox(width: double.
-infinity),
+                  : const SizedBox(width: double.infinity),
             ),
           ],
         ),
