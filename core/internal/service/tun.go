@@ -47,8 +47,7 @@ type TunStatus struct {
 	ProgramsSupported bool `json:"programs_supported"`
 	// RefusedUDP is the last program whose UDP that looks like a call or a
 	// game the running TUN refused (Mozilla does not carry its port), while
-	// it i
-s not in tun.programs: the app offers to send it directly.
+	// it is not in tun.programs: the app offers to send it directly.
 	// RefusedUDPPath is its executable.
 	RefusedUDP     string `json:"refused_udp,omitempty"`
 	RefusedUDPPath string `json:"refused_udp_path,omitempty"`
@@ -104,8 +103,7 @@ const tunMaxConnections = 4096
 
 // tunCredentials is the login of the TUN listener, made once per process.
 func (d *Daemon) tunCredentials() (user, password string) {
-	d.
-tun.mu.Lock()
+	d.tun.mu.Lock()
 	defer d.tun.mu.Unlock()
 	if d.tun.password == "" {
 		b := make([]byte, 24)
@@ -177,8 +175,7 @@ func (d *Daemon) TunWanted() bool {
 	cfg := d.config()
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	return d.TunSupported && cfg.SystemProxy.Mode == config.SystemProxyTun && !d.off
- && d.autoConnect == nil
+	return d.TunSupported && cfg.SystemProxy.Mode == config.SystemProxyTun && !d.off && d.autoConnect == nil
 }
 
 // SetTunStatus records the TUN's state; the process running the session
@@ -241,8 +238,7 @@ func (d *Daemon) tunStatus(cfg config.Config) *TunStatus {
 	d.tun.mu.Unlock()
 	s.Installed = d.TunInstalled != nil && d.TunInstalled()
 	s.ProgramsSupported = tunProgramsSupported
-	// Once it skips the VPN, by name or by a pattern, 
-there is nothing left
+	// Once it skips the VPN, by name or by a pattern, there is nothing left
 	// to offer.
 	if s.State == TunOn && !slices.ContainsFunc(programs, func(p config.TunProgram) bool {
 		return matchProgram(p.Name, refused)
