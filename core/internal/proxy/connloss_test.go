@@ -101,7 +101,8 @@ func forgetConnectionLosses(t *testing.T) {
 }
 
 // watchedH2Session is an h2ProxySession over a pipe to an HTTP/2 CONNECT
-// echo server, as dialH2ProxySession builds it (a watchedConn under the
+// echo server, as dialH2Proxy
+Session builds it (a watchedConn under the
 // TLS, its keepalive running), with the pipe cuttable.
 func watchedH2Session(t *testing.T) (*h2ProxySession, *cuttableConn) {
 	t.Helper()
@@ -152,7 +153,8 @@ func shortKeepAlive(t *testing.T) {
 	interval, timeout, retry := upstreamKeepAliveInterval, upstreamKeepAlivePingTimeout, upstreamKeepAliveRetry
 	upstreamKeepAliveInterval, upstreamKeepAlivePingTimeout, upstreamKeepAliveRetry = 50*time.Millisecond, 50*time.Millisecond, 10*time.Millisecond
 	t.Cleanup(func() {
-		upstreamKeepAliveInterval, upstreamKeepAlivePingTimeout, upstreamKeepAliveRetry = interval, timeout, retry
+		upstreamKeepAli
+veInterval, upstreamKeepAlivePingTimeout, upstreamKeepAliveRetry = interval, timeout, retry
 	})
 }
 
@@ -216,6 +218,7 @@ func TestWatchedConnNotesArrivingData(t *testing.T) {
 		t.Fatal("the data that arrived is not noted")
 	}
 	if w.readSince(time.Now().Add(time.Second)) {
+
 		t.Fatal("data noted before it came")
 	}
 	_ = b.Close()
@@ -262,7 +265,8 @@ func TestRepeatedLossesShowTheNetworkCuttingTheConnection(t *testing.T) {
 	if strings.Count(log, "upstream connection lost proxy=") != connLossPattern-1 {
 		t.Fatalf("the first losses are plain:\n%s", log)
 	}
-	want := "upstream connection lost again: the network keeps cutting the connection to this server proxy=p.example:2499 ip=203.0.113.9 after=50s"
+	want := "upstream connection lost again: the network keeps cutting the connection to this server proxy=p.exa
+mple:2499 ip=203.0.113.9 after=50s"
 	if !strings.Contains(log, want) || !strings.Contains(log, "lost_in_10m=3 average_life=40s") {
 		t.Fatalf("log:\n%s", log)
 	}

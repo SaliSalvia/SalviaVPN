@@ -62,7 +62,8 @@ func newFailoverFixture(t *testing.T, down map[string]error) *failoverFixture {
 	t.Helper()
 	location := LocationCandidates(failoverCountries(), "DE")
 	if len(location) != 3 || location[0].Addr != serverA {
-		t.Fatalf("location %v", location)
+		t.Fa
+talf("location %v", location)
 	}
 	f := &failoverFixture{
 		selection: filepath.Join(t.TempDir(), "selection.json"),
@@ -137,7 +138,8 @@ func (f *failoverFixture) withGuardian(t *testing.T) {
 	f.c.auth = &runtimeAuth{Token: &fxa.TokenResponse{AccessToken: "access-a", RefreshToken: "refresh-a", ExpiresIn: 3600}, ObtainedAt: time.Now()}
 }
 
-// request opens a tunnel as the next client request after the spacing of
+// request 
+opens a tunnel as the next client request after the spacing of
 // new passes.
 func (f *failoverFixture) request() (net.Conn, error) {
 	f.c.renewMu.Lock()
@@ -189,7 +191,8 @@ func TestServerFailingThreeTimesSwitchesToAnotherServerOfItsCity(t *testing.T) {
 
 // Client requests that come one by one rebuild with new passes once a
 // redial failed (no session left): the dials of those passes count too.
-func TestServerFailoverCountsTheDialsOfNewPasses(t *testing.T) {
+func TestServerFailoverCountsTheD
+ialsOfNewPasses(t *testing.T) {
 	f := newFailoverFixture(t, map[string]error{serverA: errServerReset})
 	f.withGuardian(t)
 
@@ -252,7 +255,8 @@ func TestBrokenSessionsMoveTheServer(t *testing.T) {
 	clock = clock.Add(serverDropWindow)
 	breakSession()
 	breakSession()
-	if got := f.c.currentServer().Addr; got != serverA {
+	if got := f.c.cur
+rentServer().Addr; got != serverA {
 		t.Fatalf("a tunnel that opened must reset the count; on %s", got)
 	}
 	breakSession()
@@ -309,7 +313,8 @@ func TestRecommendedLocationUsesAStandIn(t *testing.T) {
 	clock := time.Now()
 	f.failover.now = func() time.Time { return clock }
 	location := f.c.location
-	rec, standIn := location[0], location[2]
+	rec, standI
+n := location[0], location[2]
 	f.c.location = []Candidate{rec}
 	f.c.fallback = func() []Candidate { return []Candidate{standIn} }
 	if err := SaveSelection(f.failover.selectionFile, rec); err != nil {
@@ -356,7 +361,8 @@ func TestFailuresThatAreNotTheServersDoNotSwitch(t *testing.T) {
 		&guardian.HTTPError{Operation: "pass", StatusCode: http.StatusBadGateway},
 		&accounts.NoUsableAccountError{},
 		&proxyConnectHTTPError{statusCode: http.StatusUnauthorized, status: "401"},
-		&proxyConnectHTTPError{statusCode: http.StatusForbidden, status: "403"},
+		&proxyConnectHTTPError{statusCode:
+ http.StatusForbidden, status: "403"},
 		&proxyConnectHTTPError{statusCode: http.StatusProxyAuthRequired, status: "407"},
 		&proxyConnectHTTPError{statusCode: http.StatusTooManyRequests, status: "429"},
 		&LocationRefusedError{Err: &proxyConnectHTTPError{statusCode: http.StatusForbidden, status: "403"}},
@@ -411,7 +417,8 @@ func TestFailuresThatAreNotTheServersDoNotSwitch(t *testing.T) {
 				t.Fatal("the pass is refused")
 			}
 		}
-		if f.c.currentServer().Addr != serverA || f.failover.Avoided(serverA) || len(f.dials()) != 0 {
+		if f.c.currentServer().Addr != serverA || f.failove
+r.Avoided(serverA) || len(f.dials()) != 0 {
 			t.Fatalf("a pass problem moved the server: dialed %v", f.dials())
 		}
 	})
@@ -468,7 +475,8 @@ func TestEveryServerFailingKeepsTheLocation(t *testing.T) {
 // time is up; then it is chosen again.
 func TestAvoidedServerIsSkippedUntilItsTimeIsUp(t *testing.T) {
 	clock := time.Now()
-	f := NewServerFailover(filepath.Join(t.TempDir(), "selection.json"))
+	f := NewServerFailover(fil
+epath.Join(t.TempDir(), "selection.json"))
 	f.now = func() time.Time { return clock }
 	countries := failoverCountries()
 	location := LocationCandidates(countries, "DE")
@@ -523,7 +531,8 @@ func TestAvoidedServerIsSkippedUntilItsTimeIsUp(t *testing.T) {
 	if next, _ := fail(location[2]); next.Addr != serverA && next.Addr != serverB {
 		t.Fatalf("after C: %s, want a Berlin server", next.Addr)
 	}
-	if persisted, _ := loadProxySelection(f.selectionFile); persisted.CityCode != "ber" {
+	if persisted, _ := loadProxySelection(f.selectionFile); persist
+ed.CityCode != "ber" {
 		t.Fatalf("persisted %+v, want the Berlin server", persisted)
 	}
 }

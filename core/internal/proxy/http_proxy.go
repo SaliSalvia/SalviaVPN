@@ -2,6 +2,7 @@ package proxy
 
 import (
 	"bufio"
+	"context"
 	"crypto/subtle"
 	"encoding/base64"
 	"errors"
@@ -59,7 +60,8 @@ func (s *SOCKSServer) serveHTTP(client *bufferedConn, clientAddr string, start t
 	}
 
 	if req.Method == http.MethodConnect {
-		target := withDefaultPort(req.Host, "443")
+		target := w
+ithDefaultPort(req.Host, "443")
 		upstream, err := s.openTarget(client, target, clientAddr, s.inbound("http"))
 		if err != nil {
 			writeHTTPError(client, httpStatusFor(err), httpErrorText(target, err), "")
@@ -110,6 +112,7 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 	if egress.OwnDial(target) {
 		if loop, warn := loops.note(target, time.Now()); loop {
 			host, _, _ := net.SplitHostPort(target)
+
 			s.Notices.record(NoticeLoop, "", host)
 			if warn {
 				logx.Warn("a loop: this program's own connections come back to its proxy as a client's (client=%s target=%s), so nothing connects; a program sends this program's own traffic into the proxy: in PassWall2 turn Localhost Proxy off, in another VPN program's TUN mode let salvia-vpn-core connect directly", clientAddr, logx.Target(target))
@@ -141,12 +144,26 @@ func (s *SOCKSServer) openTarget(client net.Conn, target, clientAddr, inbound st
 	// is logged stand for the rest, and every failure is still at Debug.
 	reason := logx.Err(err)
 	host, port, _ := net.SplitHostPort(target)
+	var warpErr *WarpError
+	if errors.As(err, &warpErr) {
+		reason = warpErr.Reason()
+	}
 	refused := portRefused(target, err)
 	if refused {
 		s.Notices.record(NoticePort, port, host)
 		reason = "Mozilla's proxy does not connect to port " + port
 	}
 	logx.Debug("upstream tunnel open failed client=%s target=%s err=%s", clientAddr, logx.Target(target), logx.Err(err))
+	if errors.Is(err, context.Canceled) || isNotConnected(err) ||
+		errors.Is(err, errRebuildCoolingDown) || errors.Is(err, ErrNoUsableSession) {
+		// The client gave up waiting (close
+d its connection), or the
+		// program could not connect to Mozilla, or waits to try again
+		// after a failure: each is logged once where it happened (with a
+		// countdown that changes every second, these would not even
+		// collapse). Nothing more a log reader needs to know.
+		return nil, err
+	}
 	if log, held := s.failures.note(reason); log {
 		more := ""
 		if held > 0 {
@@ -193,7 +210,8 @@ func httpErrorText(target string, err error) string {
 	case errors.Is(err, ErrNoUsableSession):
 		return "No account can supply a connection right now; see the dashboard."
 	}
-	return "The connection through Mozilla's proxy failed."
+	return "The connection t
+hrough Mozilla's proxy failed."
 }
 
 func writeHTTPError(w io.Writer, status int, text, authenticate string) {

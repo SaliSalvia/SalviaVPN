@@ -79,7 +79,8 @@ func newProxySessionPool(size int, create func() (proxySession, error), setCreat
 	} else {
 		logx.Info("upstream proxy session pool established size=%d affinity=client-ip failover=enabled", successes)
 	}
-	return pool, nil
+	re
+turn pool, nil
 }
 
 func newPooledProxySession(session proxySession) *pooledProxySession {
@@ -165,7 +166,8 @@ func (p *proxySessionPool) openTunnel(authority, clientKey string) (net.Conn, er
 	for i := 0; i < len(p.sessions); i++ {
 		slot := (start + i) % len(p.sessions)
 		pooled := p.slot(slot)
-		if pooled == nil {
+		if pooled =
+= nil {
 			continue
 		}
 		session, ok := pooled.acquire()
@@ -241,6 +243,7 @@ func (p *proxySessionPool) setClientFallback(clientKey string, initialSlot, fail
 	}
 	p.mu.Unlock()
 }
+
 
 func (p *proxySessionPool) Close() error {
 	if p == nil {
@@ -334,7 +337,8 @@ func (p *proxySessionPool) replenishSlot(i int) {
 
 func (p *proxySessionPool) waitOrClosed(d time.Duration) bool {
 	timer := time.NewTimer(d)
-	defer timer.Stop()
+	defer ti
+mer.Stop()
 	select {
 	case <-timer.C:
 		return true
@@ -435,7 +439,8 @@ func (c *pooledTunnelConn) Close() error {
 }
 
 func (c *pooledTunnelConn) CloseRead() error {
-	if closeReader, ok := c.Conn.(interface{ CloseRead() error }); ok {
+	if closeReader, ok := c.Conn.(interface{ CloseRead()
+ error }); ok {
 		return closeReader.CloseRead()
 	}
 	return nil

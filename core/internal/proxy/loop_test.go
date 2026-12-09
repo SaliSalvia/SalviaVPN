@@ -58,7 +58,8 @@ func TestALoopMakesANotice(t *testing.T) {
 	// loop.
 	loops = loopWatch{}
 	s2 := &SOCKSServer{upstream: &recordingOpener{}, Notices: &Notices{}}
-	for _, target := range []string{"198.51.100.1:443", "198.51.100.2:443"} {
+	for _, target
+ := range []string{"198.51.100.1:443", "198.51.100.2:443"} {
 		_, _ = s2.openTarget(client, target, "127.0.0.1:40000", "socks5")
 	}
 	for _, n := range s2.Notices.Since(time.Time{}) {

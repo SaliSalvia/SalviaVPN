@@ -74,7 +74,8 @@ func TestDNSThroughTheProxyIsAnsweredHere(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer conn.Close()
-	for i, qtype := range []dnsmessage.Type{dnsmessage.TypeA, dnsmessage.TypeMX} {
+	for i, qtype := range []dnsmessage.Type{dnsmessag
+e.TypeA, dnsmessage.TypeMX} {
 		query := dnsQuery(t, uint16(100+i), "example.com", qtype)
 		if got := askDNS(t, conn, query); string(got) != "answer:"+string(query) {
 			t.Fatalf("answer %q", got)
@@ -131,7 +132,8 @@ func TestAFailedDNSQueryGetsServfail(t *testing.T) {
 func TestDNSRoutedDirectlyStaysDirect(t *testing.T) {
 	t.Parallel()
 
-	routed := NewRoutedOpener(&recordingOpener{})
+	routed := NewRoutedOpener(&recordingO
+pener{})
 	defer routed.Close()
 	var dialed []string
 	routed.dial = func(_ context.Context, _, address string) (net.Conn, error) {

@@ -60,7 +60,8 @@ func serveDNS(conn net.Conn, exchange ExchangeFunc) {
 }
 
 // dnsAnswer is the answer to one query: the DNS server's, else SERVFAIL.
-func dnsAnswer(query []byte, exchange ExchangeFunc) ([]byte, error) {
+func dnsAnswer(query []byte, exchange ExchangeFunc) ([]byt
+e, error) {
 	var p dnsmessage.Parser
 	header, err := p.Start(query)
 	if err != nil || header.Response {

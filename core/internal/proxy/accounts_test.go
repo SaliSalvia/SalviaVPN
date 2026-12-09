@@ -60,7 +60,8 @@ func newTestAccountPool(t *testing.T, names ...string) (*AccountPool, map[string
 		byName[name] = acc
 		order = append(order, acc.ID)
 	}
-	mgr, err := accounts.NewManager(store, order, accounts.Policy{ThresholdPercent: 90}, filepath.Join(dir, "state.json"))
+	mgr, err := accounts.NewManager(store, order, accounts.P
+olicy{ThresholdPercent: 90}, filepath.Join(dir, "state.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -112,7 +113,8 @@ func TestAccountPoolSwitchesAtUsageThreshold(t *testing.T) {
 func TestAccountPoolSkipsExhaustedAndSignedOutAccounts(t *testing.T) {
 	pool, accs := newTestAccountPool(t, "a", "b", "c")
 	// b's access token has expired and its refresh token was revoked.
-	if err := pool.store.SaveCredentials(accs["b"].ID, &fxa.SavedTokens{AccessToken: "access-b", RefreshToken: "refresh-b", ObtainedAt: time.Now().Add(-48 * time.Hour), ExpiresIn: 3600}); err != nil {
+	if err := pool.store.SaveCredentials(accs["b"].ID, &fxa.SavedTokens{AccessToken: "access-b", RefreshToken: "refresh-b", ObtainedAt: time.Now().Add(-48 * time.Hou
+r), ExpiresIn: 3600}); err != nil {
 		t.Fatal(err)
 	}
 	setCoreControlPlane(t, func(r *http.Request) (*http.Response, error) {
@@ -157,7 +159,8 @@ func TestAccountPoolGoesOnWithTheAccountSetAsideWhenNoOtherTakesOver(t *testing.
 	passA := accountJWT("a")
 	setCoreControlPlane(t, func(r *http.Request) (*http.Response, error) {
 		if r.URL.Host == "api.accounts.firefox.com" {
-			return coreResponse(r, http.StatusBadRequest, `{"code":400,"errno":110,"message":"Invalid token"}`, nil), nil
+			return coreResponse(r, http.St
+atusBadRequest, `{"code":400,"errno":110,"message":"Invalid token"}`, nil), nil
 		}
 		if accountFromBearer(r) == "a" {
 			// 46 of 50 GiB: past the 90% threshold.
@@ -201,6 +204,7 @@ func TestAccountPoolGoesOnWithTheAccountSetAsideAfterASharedFailure(t *testing.T
 	setCoreControlPlane(t, func(r *http.Request) (*http.Response, error) {
 		switch accountFromBearer(r) {
 		case "a":
+
 			return coreResponse(r, http.StatusOK, `{"token":"`+accountJWT("a")+`"}`, quotaHeader(46)), nil
 		case "b":
 			cancel()
@@ -248,7 +252,8 @@ func TestAccountPoolReportsWhenEveryAccountIsReserved(t *testing.T) {
 	})
 
 	_, _, err := pool.AcquirePass(context.Background(), "https://guardian.invalid")
-	var noAccount *accounts.NoUsableAccountError
+	var noAccount *
+accounts.NoUsableAccountError
 	if !errors.As(err, &noAccount) || !noAccount.RetryAt.Equal(quotaReset) {
 		t.Fatalf("expected no usable account until the reset, got %v", err)
 	}
@@ -298,7 +303,8 @@ func TestControllerQuotaCheckSwitchesAccountWithoutNewSession(t *testing.T) {
 
 	controller.checkQuota()
 
-	if got := session.currentToken(); got != passB {
+	if got
+ := session.currentToken(); got != passB {
 		t.Fatal("expected the existing upstream session to carry account b's pass")
 	}
 	if active, _ := pool.mgr.Active(); active.ID != accs["b"].ID {
@@ -345,7 +351,8 @@ func TestControllerQuotaCheckKeepsTheAccountSetAsideWhenTheNextFails(t *testing.
 		guardian:      "https://guardian.invalid",
 		accounts:      pool,
 		auth:          authA,
-		quotaCheckNow: make(chan struct{}, 1),
+		quotaC
+heckNow: make(chan struct{}, 1),
 		done:          make(chan struct{}),
 		current:       &managedSession{session: session, rawToken: "pass-a", expiresAt: time.Now().Add(10 * time.Minute), accepting: true},
 		sessionFactory: func(string) (proxySession, error) {
@@ -393,7 +400,8 @@ func TestNoteTrafficRequestsEarlyQuotaCheck(t *testing.T) {
 	}
 
 	controller.setUsage(&guardian.ProxyUsage{Limit: 50 * gb, Remaining: 4 * gb})
-	controller.noteTraffic(usageProbeBytes - 1)
+	controller.note
+Traffic(usageProbeBytes - 1)
 	select {
 	case <-controller.quotaCheckNow:
 		t.Fatal("no check expected below the probe size")

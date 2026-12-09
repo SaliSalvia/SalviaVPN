@@ -43,7 +43,8 @@ func TestFailureCode(t *testing.T) {
 		{"chosen location refused", fmt.Errorf("tunnel: %w", &LocationRefusedError{Err: &proxyConnectHTTPError{statusCode: 403, status: "403 Forbidden"}}), FailureLocationRefused},
 		{"rebuild cooling after a refusal", fmt.Errorf("%w for 9s: %w", errRebuildCoolingDown, &proxyConnectHTTPError{statusCode: 401, status: "401"}), FailureRefused},
 		{"rebuild cooling after a timeout", fmt.Errorf("%w for 9s: %w", errRebuildCoolingDown, &tunnelOpenTimeoutError{timeout: time.Second}), FailureUnreachable},
-		{"dns", fmt.Errorf("pass: %w", &net.DNSError{Err: "no such host", Name: "vpn.mozilla.org", IsNotFound: true}), FailureNoNetwork},
+		{"dns",
+ fmt.Errorf("pass: %w", &net.DNSError{Err: "no such host", Name: "vpn.mozilla.org", IsNotFound: true}), FailureNoNetwork},
 		{"refused", refused, FailureUnreachable},
 		{"tunnel timeout", &tunnelOpenTimeoutError{timeout: time.Second}, FailureUnreachable},
 		{"deadline", context.DeadlineExceeded, FailureUnreachable},
@@ -91,7 +92,8 @@ func TestNoRebuildWithoutANetwork(t *testing.T) {
 	netstate.Report(false)
 	t.Cleanup(func() { netstate.Report(true) })
 	c := &Controller{}
-	err := c.rebuildSession(nil, errors.New("tunnel failed"))
+	err := c.
+rebuildSession(nil, errors.New("tunnel failed"))
 	if !errors.Is(err, ErrNoNetwork) || FailureCode(err) != FailureNoNetwork {
 		t.Fatalf("got %v (%s)", err, FailureCode(err))
 	}

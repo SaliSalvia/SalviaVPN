@@ -36,13 +36,18 @@ const (
 	// FailureUpstreamProxy: as unreachable, through the user's own SOCKS5
 	// proxy (network.upstream_proxy): the proxy, or its way to Mozilla.
 	FailureUpstreamProxy = "upstream_proxy"
+	// FailureWarp: WARP did not carry it: WARP is not up yet (it searches
+	// on a new network), or it refused that destination; while WARP
+	// carries the connections, also a failure on the way through it.
+	FailureWarp = "warp"
 	// FailureRefused: a Mozilla proxy server refused the tunnel.
 	FailureRefused = "refused"
 	// FailureLocationRefused: the server of a location the user chose
 	// kept refusing the tunnel (CONNECT 403 or 407) with a proxy pass
 	// fetched after the first refusal: Mozilla does not let this account
 	// use this location (LocationRefusedError).
-	FailureLocationRefused = "location_refused"
+	Failu
+reLocationRefused = "location_refused"
 	// FailureSignIn: the account must sign in again.
 	FailureSignIn = "sign_in"
 	// FailureQuota: the account's monthly data is used up.
@@ -76,7 +81,10 @@ func FailureCode(err error) string {
 	var unknownAuthority x509.UnknownAuthorityError
 	var hostnameErr x509.HostnameError
 	var netErr net.Error
+	var warpErr *WarpError
 	switch {
+	case errors.As(err, &warpErr):
+		return FailureWarp
 	// The account's problems first: their errors may wrap the network
 	// error that a renewal also met.
 	case errors.Is(err, fxa.ErrReauthRequired):
@@ -93,7 +101,8 @@ func FailureCode(err error) string {
 	case errors.As(err, &noAccount):
 		return FailureNoAccount
 	case errors.Is(err, guardian.ErrServer):
-		return FailureServer
+		return Failur
+eServer
 	case errors.As(err, &locationErr):
 		return FailureLocationRefused
 	// A rebuild that waits carries its cause, which decides.
