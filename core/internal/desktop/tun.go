@@ -59,8 +59,7 @@ const tunReplyTimeout = 30 * time.Second
 
 type tunSync struct {
 	host tunHost
-	// bundled is the service executable beside the 
-core, which an older
+	// bundled is the service executable beside the core, which an older
 	// service is updated from.
 	bundled string
 	conn    *tunapi.Conn
@@ -116,8 +115,7 @@ func tunAvailable() (bundled string, ok bool) {
 // to update itself from the copy beside the core (connect does), then
 // leaves it.
 func (t *tunSync) refreshService(ctx context.Context) {
-	if installed, _ := tunInstalled();
- !installed || t.bundled == "" {
+	if installed, _ := tunInstalled(); !installed || t.bundled == "" {
 		return
 	}
 	conn, peer, err := t.connect(ctx)
@@ -188,8 +186,7 @@ func tunPrograms(programs []config.TunProgram) []tunapi.Program {
 }
 
 // syncPrograms gives a running TUN the programs that skip the VPN again
-// when they changed (protocol 2; the repl
-y comes with the events).
+// when they changed (protocol 2; the reply comes with the events).
 func (t *tunSync) syncPrograms() {
 	if t.conn == nil || t.protocol < 2 {
 		return
@@ -254,8 +251,7 @@ func (t *tunSync) start(ctx context.Context) {
 		return
 	}
 	serviceVersion := peer.Version
-	addr, user, pas
-sword, err := t.host.OpenTunListener()
+	addr, user, password, err := t.host.OpenTunListener()
 	if err != nil {
 		conn.Close()
 		t.fail(failed(service.TunCodeFailed, "opening the TUN listener: %w", err), serviceVersion)
@@ -314,8 +310,7 @@ sword, err := t.host.OpenTunListener()
 		}
 	}()
 	t.conn, t.events = conn, events
-	t.protocol, t.programs, t.udpPorts = tunapi.Common(peer.Protocol, peer.MinProtocol), 
-programs, udpPorts
+	t.protocol, t.programs, t.udpPorts = tunapi.Common(peer.Protocol, peer.MinProtocol), programs, udpPorts
 	t.failures, t.retryAt = 0, time.Time{}
 	logx.Info("TUN on adapter=%q index=%d", iface.Name, iface.Index)
 	t.host.SetTunStatus(service.TunStatus{State: service.TunOn, ServiceVersion: serviceVersion})
@@ -359,8 +354,7 @@ func (t *tunSync) connect(ctx context.Context) (*tunapi.Conn, tunapi.Message, er
 			// It still speaks this core's protocol.
 			return conn, hello, nil
 		}
-		conn
-.Close()
+		conn.Close()
 		if err := t.waitForService(ctx); err != nil {
 			return nil, tunapi.Message{}, err
 		}
@@ -411,8 +405,7 @@ func (t *tunSync) dialHello(ctx context.Context) (*tunapi.Conn, tunapi.Message, 
 func (t *tunSync) waitForService(ctx context.Context) error {
 	deadline := time.Now().Add(tunRestartWait)
 	for {
-		dctx, can
-cel := context.WithTimeout(ctx, 2*time.Second)
+		dctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 		raw, err := tunDial(dctx)
 		cancel()
 		if err == nil {
@@ -486,8 +479,7 @@ func (t *tunSync) lost(m tunapi.Message, ok bool) {
 	}
 	logx.Warn("the TUN stopped by itself: %s", message)
 	t.failures++
-	t.retryAt = time.Now().Add(tunRetryDelay(ser
-vice.TunCodeLost, t.failures))
+	t.retryAt = time.Now().Add(tunRetryDelay(service.TunCodeLost, t.failures))
 	t.host.SetTunStatus(service.TunStatus{State: service.TunError, Code: service.TunCodeLost, Message: message})
 }
 

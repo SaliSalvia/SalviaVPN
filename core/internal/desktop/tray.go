@@ -55,8 +55,7 @@ type trayApp struct {
 	lastReauth  int
 
 	failures     int       // consecutive failed polls
-	lastOwnStart time.Time // last attempt to run t
-he service in-process
+	lastOwnStart time.Time // last attempt to run the service in-process
 	sysproxy     systemProxySync
 	// folderRequest is the last open-folder count seen in the status.
 	folderRequest     uint64
@@ -95,8 +94,8 @@ func RunTray(paths service.DataPaths, verbose bool) error {
 
 func (a *trayApp) onReady() {
 	systray.SetIcon(a.iconOff)
-	systray.SetTitle("SalviaVPN")
-	systray.SetTooltip("SalviaVPN")
+	systray.SetTitle("Salvia VPN")
+	systray.SetTooltip("Salvia VPN")
 
 	// The layout follows v2rayN's tray menu.
 	a.mOpen = systray.AddMenuItem("Open dashboard", "Open the web dashboard")
@@ -114,8 +113,7 @@ func (a *trayApp) onReady() {
 	systray.SetOnTapped(a.openDashboard)
 
 	go a.handleClicks()
-	go a.st
-art()
+	go a.start()
 }
 
 func (a *trayApp) onExit() {
@@ -154,7 +152,7 @@ func (a *trayApp) startOwn() {
 	if err != nil {
 		logx.Error("tray: starting the service failed err=%s", logx.Err(err))
 		a.startErr = "Could not start: " + err.Error()
-		notify("SalviaVPN could not start", err.Error())
+		notify("Salvia VPN could not start", err.Error())
 		return
 	}
 	a.own = d
@@ -162,7 +160,7 @@ func (a *trayApp) startOwn() {
 		err := d.Run()
 		if err != nil {
 			logx.Error("tray: the service stopped err=%s", logx.Err(err))
-			notify("SalviaVPN stopped", err.Error())
+			notify("Salvia VPN stopped", err.Error())
 		}
 		a.mu.Lock()
 		if err != nil {
@@ -203,8 +201,7 @@ func (a *trayApp) servedByNewer() string {
 func (a *trayApp) actionFailed(title string, err error) {
 	logx.Warn("tray: %s err=%s", title, logx.Err(err))
 	a.mu.Lock()
-	a.actionErr, a.actionErrAt = title+": "+err.Error(), time.N
-ow()
+	a.actionErr, a.actionErrAt = title+": "+err.Error(), time.Now()
 	a.mu.Unlock()
 	notify(title, err.Error())
 }
@@ -235,7 +232,7 @@ func (a *trayApp) setTooltip(text string) {
 	if problem := a.problem(); problem != "" {
 		text += " · " + problem
 	}
-	systray.SetTooltip(capTooltip("SalviaVPN: " + text))
+	systray.SetTooltip(capTooltip("Salvia VPN: " + text))
 }
 
 // maxTooltipUnits is the longest tooltip in UTF-16 units: Windows keeps it
@@ -263,7 +260,7 @@ func capTooltip(s string) string {
 func (a *trayApp) refresh() {
 	st, err := pollStatus(a.client)
 	if a.ownsService() {
-		a.mQuit.SetTitle("Exit SalviaVPN (stops the proxy)")
+		a.mQuit.SetTitle("Exit Salvia VPN (stops the proxy)")
 	} else {
 		a.mQuit.SetTitle("Close icon (the service keeps running)")
 	}
@@ -274,8 +271,7 @@ func (a *trayApp) refresh() {
 		// single-instance lock (onExit restores the system proxy).
 		a.failures++
 		if a.failures >= 2 && newer != "" && !a.ownsService() {
-			logx.Info("tray: version %s no longer serves the data folder; this %s icon exits", newer, versio
-n.Current)
+			logx.Info("tray: version %s no longer serves the data folder; this %s icon exits", newer, version.Current)
 			systray.Quit()
 			return
 		}
@@ -336,8 +332,7 @@ n.Current)
 	active := a.sysproxy.active() || hostApplies && want != ""
 	tip := st.Summary()
 	if st.Accounts["reauth_required"] > 0 {
-		// Windows shows no no
-tifications, so the tooltip says it.
+		// Windows shows no notifications, so the tooltip says it.
 		tip += " · sign-in needed"
 	}
 	if newer != "" {
@@ -384,15 +379,15 @@ func (a *trayApp) notifyChanges(st service.TrayStatus) {
 		if st.State.Phase != a.lastPhase || st.State.Message != a.lastMessage {
 			switch st.State.Phase {
 			case "error":
-				notify("SalviaVPN error", st.State.Message)
+				notify("Salvia VPN error", st.State.Message)
 			case "waiting":
 				// Waiting for Wi-Fi or a cable is expected, not news.
 				if st.State.Code != service.CodeWaitingForNetwork {
-					notify("SalviaVPN is waiting", st.State.Message)
+					notify("Salvia VPN is waiting", st.State.Message)
 				}
 			case "running":
 				if a.lastPhase == "error" || a.lastPhase == "waiting" {
-					notify("SalviaVPN connected", "The proxy is running again.")
+					notify("Salvia VPN connected", "The proxy is running again.")
 				}
 			}
 		}
@@ -407,8 +402,7 @@ func (a *trayApp) notifyChanges(st service.TrayStatus) {
 func (a *trayApp) handleClicks() {
 	// A mode item's clicks are forwarded with its mode.
 	modeClicks := make(chan string)
-	for mode,
- item := range a.mModes {
+	for mode, item := range a.mModes {
 		go func(mode string, clicks <-chan struct{}) {
 			for range clicks {
 				modeClicks <- mode

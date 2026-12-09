@@ -53,8 +53,7 @@ func readProxySetting(k registry.Key) proxySetting {
 	server, _, _ := k.GetStringValue("ProxyServer")
 	override, _, _ := k.GetStringValue("ProxyOverride")
 	script, _, _ := k.GetStringValue("AutoConfigURL")
-	
-return proxySetting{enabled: on == 1, server: server, override: override, script: script}
+	return proxySetting{enabled: on == 1, server: server, override: override, script: script}
 }
 
 func writeProxySetting(k registry.Key, p proxySetting) error {
@@ -119,8 +118,7 @@ func setSystemProxy(server string) error {
 // but only while the user's setting is still this program's (the proxy at
 // server): a proxy the user chose meanwhile stays.
 func restoreSystemProxy(server string) error {
-	k, err := registry.OpenKey(registry.CURRENT_US
-ER, internetSettingsKey, registry.QUERY_VALUE|registry.SET_VALUE)
+	k, err := registry.OpenKey(registry.CURRENT_USER, internetSettingsKey, registry.QUERY_VALUE|registry.SET_VALUE)
 	if err != nil {
 		return err
 	}
@@ -190,8 +188,7 @@ func clearSystemProxy() error {
 func deleteBackup() {
 	_ = registry.DeleteKey(registry.CURRENT_USER, backupKey)
 	if parent := backupKey[:strings.LastIndex(backupKey, `\`)]; parent != "Software" {
-		_ = registry.DeleteKey(registry.CURR
-ENT_USER, parent) // only when empty
+		_ = registry.DeleteKey(registry.CURRENT_USER, parent) // only when empty
 	}
 }
 

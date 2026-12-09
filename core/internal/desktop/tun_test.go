@@ -78,8 +78,7 @@ func (h *fakeHost) CloseTunListener()  { h.note("unlisten") }
 func (h *fakeHost) ReconnectUpstream() { h.note("reconnect") }
 func (h *fakeHost) SetTunStatus(s service.TunStatus) {
 	h.mu.Lock()
-	h.s
-tatus = s
+	h.status = s
 	h.mu.Unlock()
 }
 func (h *fakeHost) current() service.TunStatus {
@@ -147,8 +146,7 @@ func runSync(t *testing.T, host *fakeHost, bundled string) (stop func()) {
 		select {
 		case <-done:
 		case <-time.After(5 * time.Second):
-			t.Fatal("tunSync did 
-not stop")
+			t.Fatal("tunSync did not stop")
 		}
 	}
 }
@@ -193,7 +191,7 @@ func session(t *testing.T, c *tunapi.Conn, closed chan<- struct{}) {
 	if open.Proxy != "127.0.0.1:5555" || open.Username != "tun" || open.Password != "secret" {
 		t.Errorf("open %+v", open)
 	}
-	c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "SalviaVPN", Index: 7, LUID: 9}})
+	c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "Salvia VPN", Index: 7, LUID: 9}})
 	expect(t, c, tunapi.TypeRoute)
 	c.Send(tunapi.Message{Type: tunapi.TypeRouted})
 	m, err := c.Receive()
@@ -213,8 +211,7 @@ func session(t *testing.T, c *tunapi.Conn, closed chan<- struct{}) {
 func TestTheTUNFollowsTheModeInOrder(t *testing.T) {
 	host, svc := setup(t, true)
 	closed := make(chan struct{})
-	svc.handlers <- 
-healthyService(t, "2.0.0", closed)
+	svc.handlers <- healthyService(t, "2.0.0", closed)
 	stop := runSync(t, host, "")
 	defer stop()
 	waitState(t, host, service.TunOff, "")
@@ -252,7 +249,7 @@ func TestTheServiceGetsTheProgramsThatSkipTheVPN(t *testing.T) {
 		if want := []tunapi.Program{{Name: "steam.exe"}}; !slices.Equal(open.Programs, want) {
 			t.Errorf("opened with %+v, want %+v", open.Programs, want)
 		}
-		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "SalviaVPN", Index: 7, LUID: 9}})
+		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "Salvia VPN", Index: 7, LUID: 9}})
 		expect(t, c, tunapi.TypeRoute)
 		c.Send(tunapi.Message{Type: tunapi.TypeRouted})
 		c.Send(tunapi.Message{Type: tunapi.TypeUDPRefused, Program: "Discord.exe", Path: `C:\Apps\Discord.exe`})
@@ -261,8 +258,7 @@ func TestTheServiceGetsTheProgramsThatSkipTheVPN(t *testing.T) {
 		changed <- m.Programs
 		if m, err := c.Receive(); err == nil && m.Type == tunapi.TypeClose {
 			c.Send(tunapi.Message{Type: tunapi.TypeClosed})
-			close(clos
-ed)
+			close(closed)
 		}
 	}
 	host.wanted.Store(true)
@@ -295,7 +291,7 @@ ed)
 		expect(t, c, tunapi.TypeHello)
 		c.Send(tunapi.Message{Type: tunapi.TypeHello, Protocol: 1, MinProtocol: 1, Version: "2.0.0"})
 		expect(t, c, tunapi.TypeOpen)
-		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "SalviaVPN", Index: 7, LUID: 9}})
+		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "Salvia VPN", Index: 7, LUID: 9}})
 		expect(t, c, tunapi.TypeRoute)
 		c.Send(tunapi.Message{Type: tunapi.TypeRouted})
 		m, _ := c.Receive()
@@ -323,7 +319,6 @@ func TestQuittingClosesTheTUN(t *testing.T) {
 	closed := make(chan struct{})
 	svc.handlers <- healthyService(t, "2.0.0", closed)
 	host.wanted.Store(true)
-
 	stop := runSync(t, host, "")
 	waitState(t, host, service.TunOn, "")
 	stop()
@@ -383,8 +378,7 @@ func TestALostTUNStartsAgain(t *testing.T) {
 	svc.handlers <- func(c *tunapi.Conn) {
 		expect(t, c, tunapi.TypeHello)
 		c.Send(tunapi.Hello("2.0.0"))
-		expect(t, c, tunapi.TypeOpe
-n)
+		expect(t, c, tunapi.TypeOpen)
 		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Index: 7, LUID: 9}})
 		expect(t, c, tunapi.TypeRoute)
 		c.Send(tunapi.Message{Type: tunapi.TypeRouted})
@@ -435,8 +429,7 @@ func TestAfterTheAppsUpdateAnOlderServiceUpdatesAtOnce(t *testing.T) {
 		updated <- expect(t, c, tunapi.TypeUpdate).Path
 		c.Send(tunapi.Message{Type: tunapi.TypeUpdating})
 	}
-	svc.handlers <- func(*tunapi
-.Conn) {} // the wait for the restart
+	svc.handlers <- func(*tunapi.Conn) {} // the wait for the restart
 	left := make(chan struct{})
 	svc.handlers <- func(c *tunapi.Conn) {
 		expect(t, c, tunapi.TypeHello)
@@ -499,8 +492,7 @@ func TestAServiceOfAnotherProtocol(t *testing.T) {
 			svc.handlers <- func(conn *tunapi.Conn) {
 				expect(t, conn, tunapi.TypeHello)
 				reply := tunapi.Errorf(tunapi.CodeProtocol, "no common protocol")
-				reply.Protocol, reply.MinProtocol, reply.Version = c.protocol, c.m
-in, "0.9.0"
+				reply.Protocol, reply.MinProtocol, reply.Version = c.protocol, c.min, "0.9.0"
 				conn.Send(reply)
 				if m, err := conn.Receive(); err == nil && m.Type == tunapi.TypeUpdate {
 					conn.Send(tunapi.Errorf(tunapi.CodeUpdateRefused, "not signed"))
@@ -554,11 +546,10 @@ func TestTheServiceGetsTheUDPPortsAgainWhenWarpChanges(t *testing.T) {
 		expect(t, c, tunapi.TypeHello)
 		c.Send(tunapi.Hello("2.0.0"))
 		open := expect(t, c, tunapi.TypeOpen)
-		if want := []tunapi.PortRange{{From: 3478, To: 3
-478}}; !slices.Equal(open.UDPPorts, want) {
+		if want := []tunapi.PortRange{{From: 3478, To: 3478}}; !slices.Equal(open.UDPPorts, want) {
 			t.Errorf("opened with %+v, want %+v", open.UDPPorts, want)
 		}
-		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "SalviaVPN", Index: 7, LUID: 9}})
+		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "Salvia VPN", Index: 7, LUID: 9}})
 		expect(t, c, tunapi.TypeRoute)
 		c.Send(tunapi.Message{Type: tunapi.TypeRouted})
 		m := expect(t, c, tunapi.TypeUDPPorts)
@@ -596,7 +587,7 @@ func TestTheServiceGetsTheUDPPortsAgainWhenWarpChanges(t *testing.T) {
 		expect(t, c, tunapi.TypeHello)
 		c.Send(tunapi.Message{Type: tunapi.TypeHello, Protocol: 3, MinProtocol: 1, Version: "2.0.0"})
 		expect(t, c, tunapi.TypeOpen)
-		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "SalviaVPN", Index: 7, LUID: 9}})
+		c.Send(tunapi.Message{Type: tunapi.TypeOpened, Interface: &tunapi.Interface{Name: "Salvia VPN", Index: 7, LUID: 9}})
 		expect(t, c, tunapi.TypeRoute)
 		c.Send(tunapi.Message{Type: tunapi.TypeRouted})
 		m, _ := c.Receive()
@@ -613,8 +604,7 @@ func TestTheServiceGetsTheUDPPortsAgainWhenWarpChanges(t *testing.T) {
 		if got != tunapi.TypeClose {
 			t.Errorf("a service of protocol 3 got %q before the close", got)
 		}
-	case <-time.After(5 * 
-time.Second):
+	case <-time.After(5 * time.Second):
 		t.Fatal("the TUN was not closed")
 	}
 }
