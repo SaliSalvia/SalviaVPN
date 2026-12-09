@@ -59,8 +59,7 @@ class CoreController extends ChangeNotifier {
   bool _disposed = false;
 
   CoreStatus? status;
-  AccountList? accounts
-;
+  AccountList? accounts;
 
   /// Why the core cannot be reached; null while it answers.
   CoreUnavailable? unavailable;
@@ -115,7 +114,6 @@ class CoreController extends ChangeNotifier {
 
   /// Reads the status, and the accounts every third tick (the core reads
   /// them from disk). [accountsToo] reads them now.
-
   Future<void> refresh({bool accountsToo = false}) async {
     if (_polling || _disposed) return;
     _polling = true;
@@ -173,8 +171,7 @@ class CoreController extends ChangeNotifier {
   void _lost(CoreUnavailable problem) {
     _failures = 0;
     _api?.close();
-    _api = n
-ull;
+    _api = null;
     unavailable = problem;
   }
 
@@ -243,8 +240,7 @@ ull;
     }
   }
 
-  /// Turns the p
-roxy on or off ([turnOn] on the phone, the core's API on the
+  /// Turns the proxy on or off ([turnOn] on the phone, the core's API on the
   /// computer) and waits, briefly, until the core reports it.
   Future<void> setOn(bool on) => _act(() async {
     switchingProxy = true;
@@ -298,8 +294,7 @@ roxy on or off ([turnOn] on the phone, the core's API on the
   /// The core's config.json as raw JSON.
   Future<Map<String, Object?>> settings() => _require().settings();
 
-  /// Changes the core's config: [edit] changes the 
-raw JSON in place.
+  /// Changes the core's config: [edit] changes the raw JSON in place.
   Future<void> editSettings(void Function(Map<String, Object?> config) edit) =>
       _act(() async {
         final api = _require();
@@ -360,8 +355,7 @@ raw JSON in place.
   }
 
   /// Chooses the location (a country code, `fastest`, or empty for the
-  /// recommended one); the proxy restarts on
- it.
+  /// recommended one); the proxy restarts on it.
   Future<void> setLocation(String country) =>
       _act(() => _require().setLocation(country));
 
@@ -417,8 +411,7 @@ raw JSON in place.
   bool _refreshingQuotas = false;
 
   Future<void> remove(Account a) =>
-      _account(a.id, () => _require().r
-emoveAccount(a.id));
+      _account(a.id, () => _require().removeAccount(a.id));
 
   /// Moves [a] by [delta] places in the priority order.
   Future<void> move(Account a, int delta) {
@@ -480,8 +473,7 @@ emoveAccount(a.id));
     if (s.autoConnecting || s.connectPending) return;
     if (s.confirmedBy(lastTest)) {
       _retestAt = null;
-      _retestDelay = _retest
-First;
+      _retestDelay = _retestFirst;
       return;
     }
     final now = DateTime.now();
