@@ -1,1 +1,2 @@
-Too many requests to this site right now. Wait before retrying, or open a different source.
+# hev-socks5-tunnel binds its native methods to this class by name.
+-keep class com.salvia.vpn.Tun2Socks { *; }
