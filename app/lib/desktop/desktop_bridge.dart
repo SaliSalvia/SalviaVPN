@@ -74,8 +74,7 @@ class DesktopBridge {
   static const _channel = MethodChannel('app/desktop');
 
   final void Function() onCloseRequested;
-  
-final void Function() onTrayClicked;
+  final void Function() onTrayClicked;
   final void Function(int id) onTrayMenu;
 
   /// A second launch brought the window up.
@@ -127,8 +126,7 @@ final void Function() onTrayClicked;
   static Future<String?> pickProgram({
     required String title,
     required String label,
-  }) => _channel.invokeM
-ethod<String>('pickProgram', {
+  }) => _channel.invokeMethod<String>('pickProgram', {
     'title': title,
     'label': label,
   });
