@@ -68,8 +68,7 @@ abstract final class CoreLocator {
   static const defaultListen = '127.0.0.1:10820';
   static const _defaultPort = 10820;
 
-  /// The folder
- name under the per-user data location (macOS).
+  /// The folder name under the per-user data location (macOS).
   static const appFolder = 'SalviaVPN';
 
   /// The file next to the app that makes it portable: its data stays in
@@ -118,8 +117,7 @@ abstract final class CoreLocator {
     final legacy = Directory('${dir.substring(0, cut)}$sep$old');
     try {
       if (FileSystemEntity.typeSync(dir, followLinks: false) !=
-              FileSystemE
-ntityType.notFound ||
+              FileSystemEntityType.notFound ||
           !legacy.existsSync()) {
         return;
       }
@@ -177,7 +175,6 @@ ntityType.notFound ||
         ? _defaultPort
         : int.tryParse(listen.substring(colon + 1));
     if (host.startsWith('[') && host.endsWith(']')) {
-
       host = host.substring(1, host.length - 1);
     }
     if (host.isEmpty || host == '0.0.0.0' || host == '::') host = '127.0.0.1';
@@ -235,8 +232,7 @@ class CoreApi {
       ..findProxy = (_) => 'DIRECT';
   }
 
-  final CoreEndp
-oint endpoint;
+  final CoreEndpoint endpoint;
   final HttpClient _client;
 
   void close() => _client.close(force: true);
@@ -293,8 +289,7 @@ oint endpoint;
   Future<void> refreshAccount(String id) =>
       _json('POST', '/api/accounts/${_seg(id)}/refresh', const {}, _slow);
 
-  Future<
-void> removeAccount(String id) =>
+  Future<void> removeAccount(String id) =>
       _json('DELETE', '/api/accounts/${_seg(id)}');
 
   Future<void> setAccountOrder(List<String> ids) =>
@@ -345,8 +340,7 @@ void> removeAccount(String id) =>
 
   /// Signs an account in again with its stored password; 409 when the core
   /// has none, and the user must type it.
-  Future<SignInState> startSignInAgain(String accountId)
- async =>
+  Future<SignInState> startSignInAgain(String accountId) async =>
       SignInState.fromJson(
         await _json('POST', '/api/signin', {'account_id': accountId}),
       );
@@ -397,8 +391,7 @@ void> removeAccount(String id) =>
   /// the user is looking.
   Future<void> retry() => _json('POST', '/api/retry', {});
 
-  /// Ends the core process the app
- started (409 for a copy that neither
+  /// Ends the core process the app started (409 for a copy that neither
   /// the app nor a tray hosts, such as one under systemd).
   Future<void> exitCore() => _json('POST', '/api/app/exit', const {});
 
@@ -446,7 +439,6 @@ void> removeAccount(String id) =>
       DataUsage.fromJson(await _json('DELETE', '/api/usage'));
 
   /// Tests the real delay of [codes] (all when empty) through the tunnel
-
   /// and reports it as it goes: the order, each location as its result
   /// comes, and the result last. It can take two minutes. [fresh] measures
   /// every location: a person pressed the button. Without it the core
@@ -492,8 +484,7 @@ void> removeAccount(String id) =>
           }
           await for (final line in lines) {
             if (cancelled) break;
-            if (line.isEmp
-ty) continue;
+            if (line.isEmpty) continue;
             final event = jsonDecode(line);
             if (event is Map<String, Object?>) {
               events.add(PingEvent.fromJson(event));
@@ -552,8 +543,7 @@ ty) continue;
   /// The proxy's open connections and the last closed ones, in the order
   /// they started (`GET /api/connections`).
   Future<List<ProxyConnection>> connections() async =>
-      _connections(await _json('GET', '/api/conne
-ctions'));
+      _connections(await _json('GET', '/api/connections'));
 
   /// Forgets the closed connections.
   Future<List<ProxyConnection>> clearConnections() async =>
@@ -600,8 +590,7 @@ ctions'));
           req.headers.set('X-Local-Token', endpoint.token);
           req.headers.contentType = ContentType.json;
           req.write(jsonEncode({'url': url, 'stream': true}));
-          final 
-res = await req.close().timeout(_slow);
+          final res = await req.close().timeout(_slow);
           if (res.statusCode != 200) {
             // Never expose an echoed input address from an older API.
             throw CoreApiException(
@@ -659,8 +648,7 @@ res = await req.close().timeout(_slow);
                     BytesBuilder(),
                     (b, chunk) => b..add(chunk),
                   )
-                  .tim
-eout(_slow))
+                  .timeout(_slow))
               .takeBytes();
       if (res.statusCode != 200) {
         final message = switch (jsonDecode(utf8.decode(bytes))) {
@@ -716,8 +704,7 @@ eout(_slow))
     final uri = endpoint.baseUri.replace(path: '/flags/${_seg(code)}.svg');
     try {
       final req = await _client.getUrl(uri).timeout(_slow);
-      req.headers.set('X-Local-Token', endpoi
-nt.token);
+      req.headers.set('X-Local-Token', endpoint.token);
       final res = await req.close().timeout(_slow);
       final bytes = await res
           .fold<BytesBuilder>(BytesBuilder(), (b, chunk) => b..add(chunk))
@@ -772,8 +759,7 @@ nt.token);
         };
         throw CoreApiException(res.statusCode, message);
       }
-      return decoded is Map<String, Object?> ?
- decoded : const {};
+      return decoded is Map<String, Object?> ? decoded : const {};
     } on SocketException catch (e) {
       throw CoreUnavailable(
         CoreProblem.notAnswering,
