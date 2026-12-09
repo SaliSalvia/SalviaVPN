@@ -57,8 +57,7 @@ type proxySetting map[string]string
 // systemProxySupported reports whether this session has GNOME's proxy
 // setting: a desktop session (not a service) with gsettings and the schema.
 var systemProxySupported = sync.OnceValue(func() bool {
-	if os.Get
-env("DBUS_SESSION_BUS_ADDRESS") == "" && os.Getenv("XDG_RUNTIME_DIR") == "" {
+	if os.Getenv("DBUS_SESSION_BUS_ADDRESS") == "" && os.Getenv("XDG_RUNTIME_DIR") == "" {
 		return false
 	}
 	_, err := gsettings("get", proxySchema, "mode")
@@ -136,8 +135,7 @@ func (p proxySetting) equal(q proxySetting) bool {
 func setSystemProxy(server string) error {
 	next, err := ourSetting(server)
 	if err != nil {
-		return 
-err
+		return err
 	}
 	current, err := readProxySetting()
 	if err != nil {
@@ -216,8 +214,7 @@ func saveBackup(p proxySetting) error {
 		return err
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-		retur
-n err
+		return err
 	}
 	data, err := json.Marshal(p)
 	if err != nil {
