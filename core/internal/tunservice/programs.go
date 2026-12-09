@@ -60,8 +60,7 @@ func (s programSet) lookup(name string) (udpOnly, ok bool) {
 	return false, false
 }
 
-// programName is the file name of an executab
-le's path.
+// programName is the file name of an executable's path.
 func programName(path string) string {
 	if i := strings.LastIndexAny(path, `/\`); i >= 0 {
 		return path[i+1:]
@@ -137,8 +136,7 @@ func (s *session) setPrograms(programs []tunapi.Program) {
 	set := newProgramSet(programs)
 	s.programs.Store(&set)
 	if s.dev != nil {
-		s.de
-v.ResetFlows()
+		s.dev.ResetFlows()
 	}
 	logx.Info("TUN: programs that skip the VPN count=%d", set.size())
 }
