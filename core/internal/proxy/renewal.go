@@ -50,8 +50,7 @@ const (
 // Rebuilds that tunnel failures trigger arrive per client request, so they
 // are spaced: the n-th rebuild of a kind in a row (no tunnel opened in
 // between) waits the n-th step after the one before (the last step from
-// then on). A redial only opens a connection to the proxy server; a n
-ew
+// then on). A redial only opens a connection to the proxy server; a new
 // pass is a Guardian request, which Firefox makes only when a pass expires,
 // so those wait longer and never come closer than 10 s; no wait is longer
 // than 2 minutes, which a user still waits out.
@@ -105,8 +104,7 @@ func (b *rebuildBackoff) coolingDown(wait time.Duration) error {
 	return fmt.Errorf("%w for %s: %w", errRebuildCoolingDown, wait.Round(time.Second), why)
 }
 
-// re
-set forgets the rebuilds so far (renewMu is held).
+// reset forgets the rebuilds so far (renewMu is held).
 func (b *rebuildBackoff) reset() {
 	b.streak.Store(0)
 	b.lastAt, b.lastErr, b.lastCause = time.Time{}, nil, nil
@@ -173,8 +171,7 @@ func renewalFailureCode(err error) string {
 
 // RenewalRetryDelay decides when a failed renewal is attempted again.
 // Failures that retrying cannot fix soon back off for a long time instead
-// of polling Guardian every 
-proxyPassRetryDelay; a spent quota waits for its
+// of polling Guardian every proxyPassRetryDelay; a spent quota waits for its
 // announced reset.
 func RenewalRetryDelay(err error, now time.Time) time.Duration {
 	var noAccount *accounts.NoUsableAccountError
@@ -224,8 +221,7 @@ func WakeRetryDelay(err error, failures int, now time.Time) time.Duration {
 // LastingWakeFailure reports a failure whose WakeRetryDelay holds for
 // connection tests too: retrying it before then cannot succeed.
 func LastingWakeFailure(err error, now time.Time) bool {
-	return RenewalRetryDelay
-(err, now) > proxyPassRetryDelay
+	return RenewalRetryDelay(err, now) > proxyPassRetryDelay
 }
 
 func (c *Controller) RunRenewalLoop() {
@@ -284,8 +280,7 @@ func (c *Controller) RunRenewalLoop() {
 			logx.Warn("%s", hint)
 		}
 		c.disableExpiredSession(now)
-		c.writeStatus("renewal_fa
-iled")
+		c.writeStatus("renewal_failed")
 		if !c.sleepOrDone(retry) {
 			return
 		}
@@ -349,8 +344,7 @@ const wallCheckInterval = 15 * time.Second
 // does not advance Go's timers, but a pass expires by the wall clock: one
 // long timer would fire after the pass expired, so the wait looks at the
 // clock at least every wallCheckInterval and notices a wake-up quickly.
-func (c *Controller) sleepUntil(at 
-time.Time) bool {
+func (c *Controller) sleepUntil(at time.Time) bool {
 	for {
 		d := time.Until(at)
 		if d <= 0 {
@@ -431,8 +425,7 @@ func (c *Controller) rebuildSession(failedSession *managedSession, cause error) 
 	// Another path may have replaced the session already (Reconnect, a
 	// renewal): no need to wait for renewMu, which a renewal holds for a
 	// while, to find that out.
-	if c.hasUsableSessionO
-therThan(failedSession, time.Now()) {
+	if c.hasUsableSessionOtherThan(failedSession, time.Now()) {
 		return nil
 	}
 	// The phone has no network: nothing to rebuild over. Asking Guardian
@@ -494,8 +487,7 @@ func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (
 			}
 			// On a stand-in, a rebuild goes back to the location's own
 			// server when its avoidance is over; the failure that brought
-			// the rebuild
- was the stand-in's and is not counted against it.
+			// the rebuild was the stand-in's and is not counted against it.
 			returned := c.returnToLocation()
 			from := c.currentServer()
 			err := c.redialLocked(token, expiresAt)
@@ -541,8 +533,7 @@ func (c *Controller) replaceSessionLocked(failed *managedSession, cause error) (
 
 // redialablePass returns the newest pass (the current session's, else the
 // failed one's) when it is valid for more than the renewal lead.
-func (c *Controller) redialablePass(fa
-iled *managedSession, now time.Time) (string, time.Time, bool) {
+func (c *Controller) redialablePass(failed *managedSession, now time.Time) (string, time.Time, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	ms := c.current
@@ -609,8 +600,7 @@ func (c *Controller) renewLocked(ctx context.Context) error {
 	return c.adoptPass(pass)
 }
 
-// acquireUsablePass retur
-ns an auth and a proxy pass whose monthly quota is
+// acquireUsablePass returns an auth and a proxy pass whose monthly quota is
 // not yet exhausted. With an account pool, the pool picks the account and
 // fails over between accounts. Without one (single fixed auth, as in tests),
 // a Guardian rejection is recovered from by refreshing the OAuth token
@@ -665,8 +655,7 @@ func (c *Controller) adoptPass(pass *guardian.ProxyPassInfo) error {
 		c.writeStatus("token_updated")
 		// Every few minutes while connected: only a failure (Warn) says
 		// something a log reader needs.
-		logx.Debug("proxy pass renewed successfully nex
-t_expiry=%s session=retained", pass.ExpiresAt().Format(time.RFC3339))
+		logx.Debug("proxy pass renewed successfully next_expiry=%s session=retained", pass.ExpiresAt().Format(time.RFC3339))
 		return nil
 	} else {
 		logx.Debug("existing upstream session cannot accept renewed proxy pass; rebuilding err=%s", logx.Err(err))
@@ -726,8 +715,7 @@ func (c *Controller) checkQuota() {
 	usageCtx, usageCancel := context.WithTimeout(ctx, APIRequestTimeout)
 	usage, err := guardian.FetchProxyUsage(usageCtx, c.guardian, auth.Token.AccessToken)
 	usageCancel()
-	if errors.Is(err, guardian.ErrTokenInvalid) && !errors.Is(err, gu
-ardian.ErrNotEntitled) {
+	if errors.Is(err, guardian.ErrTokenInvalid) && !errors.Is(err, guardian.ErrNotEntitled) {
 		// Guardian refused the access token: renew now, which refreshes
 		// it and signs in again when Mozilla refuses the refresh token,
 		// rather than at the next scheduled renewal.
@@ -791,8 +779,7 @@ func (c *Controller) ensureOAuthToken(ctx context.Context) (*runtimeAuth, error)
 	c.mu.Unlock()
 
 	now := time.Now()
-	if auth != nil && auth.accessTokenVal
-id(now) {
+	if auth != nil && auth.accessTokenValid(now) {
 		return auth, nil
 	}
 	if auth == nil || auth.Token == nil || auth.Token.RefreshToken == "" {

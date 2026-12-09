@@ -53,8 +53,7 @@ type RoutedOpener struct {
 	// dial connects directly for clients on this machine, dialRemote for
 	// clients on other devices; tests replace them.
 	dial, dialRemote func(ctx context.Context, network, address string) (net.Conn, error)
-	// lookup resolves n
-ames for the router's IP rules (routing
+	// lookup resolves names for the router's IP rules (routing
 	// resolve_domains) through Mozilla; tests replace it.
 	lookup routing.LookupFunc
 	// exchange answers the DNS a client sends through the proxy, which
@@ -98,8 +97,7 @@ func remoteDirectDial(ctx context.Context, network, address string) (net.Conn, e
 // shared, off this machine's own services (the dashboard among them) and
 // off link-local addresses (a cloud server's metadata service,
 // 169.254.169.254): a direct route never connects to a loopback,
-// unspecif
-ied, or link-local address, whatever name led there. It runs on
+// unspecified, or link-local address, whatever name led there. It runs on
 // the resolved address. A client on this machine reaches those anyway.
 func refuseThisMachine(_, address string, _ syscall.RawConn) error {
 	host, _, err := net.SplitHostPort(address)
@@ -160,8 +158,7 @@ func remoteClient(clientKey string) bool {
 		return false
 	}
 	ip, err := netip.ParseAddr(clientKey)
-	return err 
-!= nil || !ip.Unmap().IsLoopback()
+	return err != nil || !ip.Unmap().IsLoopback()
 }
 
 // NewRoutedOpener routes the tunnels of upstream; Close stops its speed
@@ -213,7 +210,6 @@ func (o *RoutedOpener) OpenTunnel(authority string) (net.Conn, error) {
 
 // throughMozilla is authority as it can go through Mozilla, which connects
 // to web ports only: git over SSH to GitHub (github.com:22) goes to
-
 // ssh.github.com:443, GitHub's SSH server on the HTTPS port, with the same
 // protocol and host keys; Google's push server on its own ports goes to
 // the same server's port 443, which speaks the same protocol (pushServer).
@@ -273,8 +269,7 @@ func Carried(host, port string) bool {
 // openPush connects to Google's push server directly: it keeps one long
 // connection open for the notifications of every app, which then neither
 // waits for nor breaks with the connection to Mozilla. When it cannot be
-// reac
-hed directly within pushDirectTimeout, it and the next ones go
+// reached directly within pushDirectTimeout, it and the next ones go
 // through Mozilla on port 443 for pushThroughMozillaFor. ok is false when
 // the connection is to go through Mozilla.
 func (o *RoutedOpener) openPush(authority, clientKey string) (conn net.Conn, ok bool) {
@@ -321,8 +316,7 @@ func (o *RoutedOpener) OpenTunnelForClient(authority, clientKey string) (net.Con
 			if errors.Is(err, ErrThisMachine) {
 				o.direct.Add(-1)
 				o.blocked.Add(1)
-				logx.Debug("route blocked: this machine 
-itself target=%s", logx.Target(authority))
+				logx.Debug("route blocked: this machine itself target=%s", logx.Target(authority))
 			}
 			if err != nil {
 				return nil, err
@@ -374,7 +368,6 @@ itself target=%s", logx.Target(authority))
 		return nil, err
 	}
 	return countRouted(conn, &o.meter.up, &o.meter.down, RouteVPN), nil
-
 }
 
 // pushViaMozillaLogged is set once the push server's being unreachable was

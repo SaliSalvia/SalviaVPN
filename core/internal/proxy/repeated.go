@@ -61,8 +61,7 @@ func (r *repeatedFailures) note(reason string) (log bool, held int) {
 		return false, 0
 	}
 	held, r.held = r.held, 0
-	r.reason, r.at = reas
-on, now
+	r.reason, r.at = reason, now
 	return true, held
 }
 

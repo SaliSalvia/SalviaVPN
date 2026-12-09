@@ -78,8 +78,7 @@ func resolveProxyWithState(proxyFlag string, countries []serverlist.Country, sta
 
 // ResolveWithStateAndCountry selects the upstream: proxyFlag when set,
 // else the persisted choice in stateFile when it suits countryFilter and is
-// still a list entry, else
- a server of the location (selectProxyCandidate).
+// still a list entry, else a server of the location (selectProxyCandidate).
 // avoided (nil: none) reports servers that failed recently
 // (ServerFailover.Avoided): a persisted one is replaced, and selection
 // skips them while the location has another.
@@ -126,8 +125,7 @@ func ResolveWithStateAndCountry(proxyFlag, countryFilter string, countries []ser
 }
 
 // selectProxyCandidate picks a server of the location countryFilter
-// selects (locationMatcher) in its first city, skipping the
- servers
+// selects (locationMatcher) in its first city, skipping the servers
 // avoided reports (nil: none) unless the location has no other.
 func selectProxyCandidate(countries []serverlist.Country, countryFilter string, avoided func(addr string) bool) (Candidate, error) {
 	proxies := ConnectCandidates(countries)
@@ -172,8 +170,7 @@ func locationMatcher(proxies []Candidate, countryFilter string) (func(Candidate)
 		}
 		if selectedCountryCode == "" {
 			selectedCountryCode = code
-			c
-ontinue
+			continue
 		}
 		if code != selectedCountryCode {
 			return nil, fmt.Errorf("multiple VPN countries are available; pass -country CODE or -proxy HOST:PORT instead of selecting a random country (available: %s)", availableCountryCodes(proxies))
@@ -231,8 +228,7 @@ func proxyCandidateMatchesCountry(candidate Candidate, countryFilter string) boo
 		return candidate.IsRecommended()
 	}
 	return strings.EqualFold(strings.TrimSpace(candidate.CountryCode), countryFilter) ||
-		strings.EqualFold(strings.TrimSpace(candidate.CountryName), countryFil
-ter)
+		strings.EqualFold(strings.TrimSpace(candidate.CountryName), countryFilter)
 }
 
 func availableCountryCodes(candidates []Candidate) string {
@@ -303,8 +299,7 @@ func SaveSelection(path string, candidate Candidate) error {
 	})
 }
 
-func writeProxySelectionState(path string, state proxySelectionSta
-te) error {
+func writeProxySelectionState(path string, state proxySelectionState) error {
 	data, err := json.MarshalIndent(state, "", "  ")
 	if err != nil {
 		return err
@@ -382,8 +377,7 @@ func connectProxyHosts(countries []serverlist.Country) []string {
 	return proxies
 }
 
-func ConnectCandidates(countries []serverlist.Cou
-ntry) []Candidate {
+func ConnectCandidates(countries []serverlist.Country) []Candidate {
 	var proxies []Candidate
 	for _, country := range countries {
 		for _, city := range country.Cities {
