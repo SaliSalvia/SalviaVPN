@@ -10,7 +10,7 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get appTitle => 'Salvia VPN';
+  String get appTitle => 'SalviaVPN';
 
   @override
   String get navOverview => 'نمای کلی';
@@ -1672,7 +1672,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'سرویس TUN از این برنامه جدیدتر است. برای استفاده از حالت TUN برنامه را به‌روز کنید.';
 
   @override
-  String get tunBusy => 'حالت TUN را نسخه دیگری از Salvia VPN استفاده می‌کند.';
+  String get tunBusy => 'حالت TUN را نسخه دیگری از SalviaVPN استفاده می‌کند.';
 
   @override
   String get tunNoDriver =>
@@ -1698,11 +1698,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tunServiceRemoved => 'سرویس TUN حذف شد.';
 
   @override
-  String get tunInstallPrompt => 'برای حالت TUN، سرویس Salvia VPN باید نصب شود.';
+  String get tunInstallPrompt => 'برای حالت TUN، سرویس SalviaVPN باید نصب شود.';
 
   @override
   String get tunRemovePrompt =>
-      'برای حذف حالت TUN، سرویس Salvia VPN باید حذف شود.';
+      'برای حذف حالت TUN، سرویس SalviaVPN باید حذف شود.';
 
   @override
   String tunRemoveFailed(String error) {

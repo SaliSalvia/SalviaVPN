@@ -10,7 +10,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'Salvia VPN';
+  String get appTitle => 'SalviaVPN';
 
   @override
   String get navOverview => 'Áttekintés';
@@ -1699,7 +1699,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tunBusy =>
-      'Az Salvia VPN egy másik példánya használja a TUN módot.';
+      'Az SalviaVPN egy másik példánya használja a TUN módot.';
 
   @override
   String get tunNoDriver =>
@@ -1726,11 +1726,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Az Salvia VPN telepíteni szeretné a TUN mód szolgáltatását.';
+      'Az SalviaVPN telepíteni szeretné a TUN mód szolgáltatását.';
 
   @override
   String get tunRemovePrompt =>
-      'Az Salvia VPN el szeretné távolítani a TUN mód szolgáltatását.';
+      'Az SalviaVPN el szeretné távolítani a TUN mód szolgáltatását.';
 
   @override
   String tunRemoveFailed(String error) {

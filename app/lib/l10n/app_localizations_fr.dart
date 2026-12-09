@@ -10,7 +10,7 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get appTitle => 'Salvia VPN';
+  String get appTitle => 'SalviaVPN';
 
   @override
   String get navOverview => 'Aperçu';
@@ -1701,7 +1701,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le service TUN est plus récent que cette application. Mettez l\'application à jour pour utiliser le mode TUN.';
 
   @override
-  String get tunBusy => 'Une autre copie de Salvia VPN utilise le mode TUN.';
+  String get tunBusy => 'Une autre copie de SalviaVPN utilise le mode TUN.';
 
   @override
   String get tunNoDriver =>
@@ -1728,11 +1728,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Salvia VPN veut installer le service du mode TUN.';
+      'SalviaVPN veut installer le service du mode TUN.';
 
   @override
   String get tunRemovePrompt =>
-      'Salvia VPN veut supprimer le service du mode TUN.';
+      'SalviaVPN veut supprimer le service du mode TUN.';
 
   @override
   String tunRemoveFailed(String error) {

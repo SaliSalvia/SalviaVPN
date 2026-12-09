@@ -10,7 +10,7 @@ class AppLocalizationsAz extends AppLocalizations {
   AppLocalizationsAz([String locale = 'az']) : super(locale);
 
   @override
-  String get appTitle => 'Salvia VPN';
+  String get appTitle => 'SalviaVPN';
 
   @override
   String get navOverview => 'İcmal';
@@ -1687,7 +1687,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get tunBusy =>
-      'Salvia VPN-in başqa nüsxəsi TUN rejimindən istifadə edir.';
+      'SalviaVPN-in başqa nüsxəsi TUN rejimindən istifadə edir.';
 
   @override
   String get tunNoDriver =>
@@ -1714,11 +1714,11 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Salvia VPN TUN rejimi üçün xidməti quraşdırmaq istəyir.';
+      'SalviaVPN TUN rejimi üçün xidməti quraşdırmaq istəyir.';
 
   @override
   String get tunRemovePrompt =>
-      'Salvia VPN TUN rejiminin xidmətini silmək istəyir.';
+      'SalviaVPN TUN rejiminin xidmətini silmək istəyir.';
 
   @override
   String tunRemoveFailed(String error) {
