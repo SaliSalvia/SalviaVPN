@@ -48,8 +48,7 @@ var (
 	// recommendedHosts are the names of the recommended location's servers
 	// (NewController notes them).
 	recommendedHosts = map[string]bool{}
-	// onSpareNeeded runs, in its own goroutine, when a 
-recommended server's
+	// onSpareNeeded runs, in its own goroutine, when a recommended server's
 	// own address did not answer; exhausted when its spares did not either.
 	onSpareNeeded atomic.Pointer[func(exhausted bool)]
 )
@@ -119,7 +118,6 @@ func SetSpareEdges(ips []string) {
 	for _, host := range recommendedList() {
 		workingSpares.Delete(host)
 	}
-
 	if len(addrs) == 0 {
 		spareEdges.Store(nil)
 		return
@@ -194,8 +192,7 @@ func spareEdgesFor(host string) []netip.Addr {
 			return nil
 		}
 		list = append(list, spares()...)
-		
-if len(list) > sparesPerRace {
+		if len(list) > sparesPerRace {
 			list = list[:sparesPerRace]
 		}
 		for _, a := range evasion.ServerAddresses().LastResort {
@@ -276,8 +273,7 @@ func edgeAddress(address string) (string, bool) {
 }
 
 // spareStagger is how long an address is given alone before the next one
-// starts bes
-ide it; one that fails sooner starts the next at once. A TLS
+// starts beside it; one that fails sooner starts the next at once. A TLS
 // handshake on a slow network takes a second or more, and every address
 // started is another handshake on that network. A connection has about
 // 10 seconds for the race (firefoxContext), so the last of the six
@@ -324,8 +320,7 @@ func stallEdge(proxyHost string, edge netip.Addr) {
 	if err != nil || !strings.HasSuffix(strings.ToLower(host), spareHostSuffix) || resolver.UpstreamProxy() != "" {
 		return
 	}
-	key := strings.ToLower(h
-ost)
+	key := strings.ToLower(host)
 	if !edge.IsValid() {
 		ownFailed.Store(key, time.Now())
 		logx.Info("Mozilla's server takes the handshake at its own address but carries nothing; trying its spare addresses next proxy=%s", proxyHost)
@@ -375,8 +370,7 @@ func withSpares[T any](ctx context.Context, proxyHost string, attempt func(ctx c
 		return attempt(ctx, "")
 	}
 	recommended := isRecommendedHost(host)
-	
-key := strings.ToLower(host)
+	key := strings.ToLower(host)
 	spareAt := make([]string, len(list))
 	for i, a := range list {
 		spareAt[i] = net.JoinHostPort(a.String(), port)
@@ -450,8 +444,7 @@ key := strings.ToLower(host)
 						logx.Info("Mozilla's server answers at its own address again proxy=%s", proxyHost)
 					}
 				} else if a := edgeAddrOf(o.at); a.IsValid() {
-					// Said once when the spares take 
-over; which spare
+					// Said once when the spares take over; which spare
 					// answers first changes from one connection to the next.
 					switch w, ok := workingSpare(host); {
 					case !ok:
