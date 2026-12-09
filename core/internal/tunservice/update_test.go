@@ -67,8 +67,7 @@ func TestABuildWithoutAKeyTakesNoUpdates(t *testing.T) {
 	_, priv, _ := ed25519.GenerateKey(nil)
 	withKey(t, nil)
 	signing.Key = ""
-	if _, err := readSi
-gned(signedFile(t, []byte("MZ"), priv)); err == nil || !strings.Contains(err.Error(), "takes no updates") {
+	if _, err := readSigned(signedFile(t, []byte("MZ"), priv)); err == nil || !strings.Contains(err.Error(), "takes no updates") {
 		t.Fatalf("got %v", err)
 	}
 }
