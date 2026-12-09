@@ -26,12 +26,14 @@ Accounts are added from the dashboard ([DASHBOARD.md](DASHBOARD.md)) or with `-a
 | Account with two-step authentication | `need_totp` | `POST /session/verify/totp` |
 | Confirmation by link (legacy servers) | `need_email_link` | none; the person confirms they opened it |
 | Sign-in blocked as unusual (errno 125) | `need_unblock_code` | `POST /account/login/send_unblock_code`, then login with `unblockCode` |
-| Fastly image CAPTCHA during any call | `need_captcha` | answered inside the challenge solver through `fxa.WithCaptchaSolver` |
+| Fastly image CAPTCHA during any call | `need_captcha` | answered inside the challenge solver through `fxa.WithCapt
+chaSolver` |
 | Email typed in another letter case than the account's (errno 120) | none | login again with the email the error names, and the typed one as `originalLoginEmail` |
 
 The password's key stretching uses the email exactly as the account has it, so FxA refuses another letter case and names the account's own spelling; `fxa.Login` repeats the sign-in once with it, as Firefox does, and the account is stored under that spelling (`fxa.SignedInEmail`). Email and authenticator verification allow up to five rejected codes. Network errors, HTTP 406 challenge failures, and temporary server errors keep the same code prompt open for another submission within the 15-minute sign-in deadline. The terminal `-add-account` supports email codes and confirmation links only.
 
-An account can also come from a browser sign-in (`POST /signin/browser`): the app's webview shows accounts.firefox.com as Firefox desktop's sync sign-in (`context=fx_desktop_v3&service=sync`) and captures the session token from the page's `fxaccounts:login` WebChannel message, with every code and CAPTCHA handled in the page itself. The page sends that message right after the password, before any code the sign-in asks for, so the app hands the token over at once and keeps the page open. The core (`startBrowser` in `signin_flow.go`) asks `GET /recovery_email/status` (`fxa.SessionVerified`) every 3 seconds until FxA reports the session confirmed, then exchanges the token (`fxa.OAuthToken`, retried briefly while FxA still answers errnos 104 and 138); the app closes the page once that sign-in has finished, and cancels it when the page is closed first. The account is stored without a password, so signing it in again goes through the browser too. The webview reaches the pages through the core's sign-in proxy (`POST /signin/browser/proxy`, `internal/signinproxy`), which connects the way the core's own account requests do, with no account and the VPN off; the app sets it with WebView2's `--proxy-server` on Windows, androidx.webkit's `ProxyController` on Android.
+An account can also come from a browser sign-in (`POST /signin/browser`): the app's webview shows accounts.firefox.com as Firefox desktop's sync sign-in (`context=fx_desktop_v3&service=sync`) and captures the session token from the page's `fxaccounts:login` WebChannel message, with every code and CAPTCHA handled in the page itself. The page sends that message right after the password, before any code the sign-in asks for, so the app hands the token over at once and keeps the page open. The core (`startBrowser` in `signin_flow.go`) asks `GET /recovery_email/status` (`fxa.SessionVerified`) every 3 seconds until FxA reports the session confirmed, then exchanges the token (`fxa.OAuthToken`, retried briefly while FxA still answers errnos 104 and 138); the app closes the page once that sign-in has finished, and cancels it when the page is closed first. The account is stored without a password, so signing it in again goes through the browser too. The webview reaches the pages through the core's sign-in proxy (`POST /signin/browser/proxy`, `internal/signinproxy`), which connects the way the core's own account requests do, with no account and the VPN off; the app sets it with WebView2's `--proxy-server` on Windows,
+ androidx.webkit's `ProxyController` on Android, and `WKWebsiteDataStore.proxyConfigurations` on macOS 14 and later (on earlier macOS the page connects by itself).
 
 After verification, `fxa.OAuthToken` issues offline OAuth credentials, the account is stored (an existing account with the same email is updated and becomes ready), its quota is read, and the account manager reloads. The temporary session token is discarded.
 
@@ -53,7 +55,8 @@ Defaults and relevant paths:
 | Guardian status | `GET /api/v1/fpn/status` |
 | Guardian activation | `POST /api/v1/fpn/activate` |
 
-Every Guardian request sends `Authorization: Bearer`, `Content-Type: application/json`, and `Cache-Control: max-age=0` (fetch's no-cache mode), as Firefox's `GuardianClient` does. Every control-plane request also carries desktop Firefox's `User-Agent` and `Accept: */*` (`controlplane.ApplyFirefoxHeaders`).
+Every Guardian request sends `Authorization: Bearer`, `Content-Type: application/json`, and `Cache-Control: max-age=0` (fetch's no-cache mode), as Firefox's `GuardianClient` does. Every control-plane request also carries desktop Firefox's
+ `User-Agent` and `Accept: */*` (`controlplane.ApplyFirefoxHeaders`).
 
 [internal/guardian/guardian.go](../internal/guardian/guardian.go) parses the pass and quota headers. A non-200 answer is a `guardian.HTTPError` whose `errors.Is` classification follows Firefox's `GuardianClient.toError`:
 
@@ -62,7 +65,7 @@ Every Guardian request sends `Authorization: Bearer`, `Content-Type: application
 | 401 | `ErrTokenInvalid` | OAuth access token refused; refresh it |
 | 403 | `ErrTokenInvalid`, `ErrNotEntitled` | Valid token, no proxy entitlement; activate the account |
 | 429 | `ErrQuotaExceeded` | Quota spent; `RetryAfter` and quota usage are carried when sent |
-| 451 | `ErrRegionUnavailable` | Guardian or its CDN edge refuses the requesting region; retried once directly with a doubled leading slash, then through a relay if configured |
+| 451 | `ErrRegionUnavailable` | Guardian or its CDN edge refuses the requesting region; retried through a relay if configured |
 | 5xx | `ErrServer` | Transient; retried with backoff |
 
 `guardian.IsTransient`, `guardian.RetryAfter`, and `guardian.UsageFromError` expose these properties to the CLI. FxA rejections of a stored refresh or session token (HTTP 400/401/403, except errno 107) match `ErrReauthRequired`. Preserve typed errors and `errors.Is`/`errors.As` behavior when changing API parsing.
@@ -71,7 +74,8 @@ Every Guardian request sends `Authorization: Bearer`, `Content-Type: application
 
 Each account keeps its OAuth credentials in `user-data/accounts/<id>/credentials.json` (fields `access_token`, `refresh_token`, `scope`, `obtained_at`, `expires_in`, and `password`), written through `securefile.WritePrivate`: temporary file in the same folder, owner-only permissions on POSIX, write/close, rename, and a replacement fallback that can remove the old file before a retry. On Windows the file inherits the data folder's ACL.
 
-Direct sign-in saves the Firefox Account password for the user-initiated **Sign in again** action ([password.go](../internal/accounts/password.go)): `password` is `v1:` plus base64 of an AES-256-GCM nonce and ciphertext, under a random key in `user-data/accounts/secret.key`. This keeps it out of plain sight; anyone with the whole data folder can decrypt it. Saving refreshed tokens keeps the password (`writeCredentialsLocked`). The API never returns it; `GET /accounts` only reports `has_password`.
+Direct sign-in saves the Firefox Account password for the user-initiated **Sign in again** action ([password.go](../internal/accounts/password.go)): `password` is `v1:` plus base64 of an AES-256-GCM nonce and ciphertext, under a random key in `user-data/accounts/secret.key`. This keeps it out of plain sight; anyone with the whole data folder can decrypt it. Saving refreshed tokens keeps the password (
+`writeCredentialsLocked`). The API never returns it; `GET /accounts` only reports `has_password`.
 
 A rejected refresh token or a refreshed access token still refused by Guardian marks the account for **Sign in again**. The dashboard can reuse a saved password only when the user chooses that action. Background renewal uses existing OAuth credentials.
 
@@ -81,7 +85,8 @@ A rejected refresh token or a refreshed access token still refused by Guardian m
 
 A completed sign-in ends its session token with `fxa.DestroySession` (`POST /v1/session/destroy`) once the OAuth tokens exist. The program needs only the refresh token; a session left alive appeared in connected services as a second entry named "unknown" next to "Firefox's built-in VPN". OAuth tokens are separate from the session in FxA (Firefox itself destroys its session and its OAuth tokens separately when signing out). Entries named "unknown" left by earlier versions can be signed out on the connected services page.
 
-`runtimeAuth.accessTokenValid` applies a two-minute margin. Loading credentials keeps their acquisition time; it never resets the access-token lifetime.
+`runtimeAuth.accessToken
+Valid` applies a two-minute margin. Loading credentials keeps their acquisition time; it never resets the access-token lifetime.
 
 
 Ordinary development does not need real credentials. Tests use temporary HOME/USERPROFILE and data folders with synthetic credentials. Do not include account secrets or response bodies in reports.
@@ -96,7 +101,8 @@ Ordinary development does not need real credentials. Tests use temporary HOME/US
 
 ## Renewal call path
 
-When a usable VPN session is open, ProxyPass renewal and the connected quota check send Guardian requests through a stream in that session first. OAuth refresh during the same operation also tries the current session. If the stream fails, the existing direct and recovery routes take over when it is safe to retry. The core does not repeat a POST immediately when the connection may already have delivered it. Initial connection and renewal without a usable session use the regular routes.
+When a usable VPN session is open, ProxyPass renewal and the connected quota check send Guardian requests through a stream in that session first. OAuth refresh during the same operation also tries the current session. If the stream fails, the existing direct and recovery routes take over when it is safe to retry. The core does not repeat a POST immediately when the connection may already
+ have delivered it. Initial connection and renewal without a usable session use the regular routes.
 
 ```text
 RunRenewalLoop
@@ -125,7 +131,8 @@ RunRenewalLoop
 
 OAuth refresh is reached through the authentication/pass lifecycle; there is no separate periodic OAuth refresh timer.
 
-`renewWithTimeout` runs the renewal with a context that is cancelled at the watchdog deadline, so FxA, challenge, and Guardian calls stop. A timed-out renewal is recorded as an ordinary failure and retried; if the cancelled worker returns with a success after all, that counts. A worker that has not returned after the abandon grace is reported as stuck (status `renewal_failed`), and the loop waits for it before the next renewal: the process never exits, since on Android it carries the phone's VPN and on a desktop the system proxy points at it. The Fastly challenge solver, the usual long wait, gives up when its caller's context ends. `proxy.connect_timeout` is not this watchdog.
+`renewWithTimeout` runs the renewal with a context that is cancelled at the watchdog deadline,
+ so FxA, challenge, and Guardian calls stop. A timed-out renewal is recorded as an ordinary failure and retried; if the cancelled worker returns with a success after all, that counts. A worker that has not returned after the abandon grace is reported as stuck (status `renewal_failed`), and the loop waits for it before the next renewal: the process never exits, since on Android it carries the phone's VPN and on a desktop the system proxy points at it. The Fastly challenge solver, the usual long wait, gives up when its caller's context ends. `proxy.connect_timeout` is not this watchdog.
 
 Terminal failures are reported, not hammered: `reauth_required` (FxA rejected the stored credential), `region_unavailable` (HTTP 451), `not_entitled`, `quota_exhausted`, and `no_usable_account` back off as listed above (the last one until the earliest quota reset). The failure code and next attempt time are written to the status file.
 
@@ -136,7 +143,8 @@ Production Guardian token GET and HEAD requests try a plain direct connection fi
 Startup, renewal, quota checks, and manual account switches all obtain passes through `AccountPool.AcquirePass`; tests that build a controller without an account pool exercise the same recovery through `acquireUsablePass` with one fixed auth.
 
 - HTTP 401 triggers an OAuth refresh; HTTP 403 (also after a refresh) triggers Guardian activation (`recoverGuardianRejection`).
-- Transient network/server failures and HTTP 451 return without trying other accounts, because every account would fail the same way. Before surfacing a production Guardian 451, the core retries the same request once directly with a doubled leading slash (`//api/v1/fpn/...`): the edge's region rule matches the literal path, while the origin routes the doubled path to the same handler. If that still returns 451, the service may try the manifest's healthy automatic relays (see [API relays](OPERATOR.md#guardian-returns-http-451-region_unavailable)); the original response is retained if none works. Other control-plane APIs and the default Firefox TLS/HTTP2 login recovery route are unchanged.
+- Transient network/server 
+failures and HTTP 451 return without trying other accounts, because every account would fail the same way. Before surfacing a production Guardian 451, the service may try the manifest's healthy automatic relays (see [API relays](OPERATOR.md#guardian-returns-http-451-region_unavailable)); the original response is retained if none works. Other control-plane APIs and the default Firefox TLS/HTTP2 login recovery route are unchanged.
 - Quota at the switch threshold, HTTP 429, a spent quota, an FxA sign-in requirement, or a persistent Guardian rejection move to the next usable account; see [MULTI-ACCOUNT.md](MULTI-ACCOUNT.md).
 - The quota monitor reads usage with `HEAD` and only fetches a pass when the active account must hand over. When a user clicks **Refresh quota** and Guardian refuses `HEAD` with HTTP 403, the service tries the normal pass `GET` once and reads only the quota headers. The current tunnel keeps its pass.
 - A CONNECT HTTP 429 is a transport-level error observation; it does not alone trigger immediate session reconstruction.
@@ -149,7 +157,8 @@ Do not infer live quota-exhaustion behavior from parsing quota headers. The hist
 
 Control-plane and challenge requests set `Accept-Encoding: identity`. In live HTTP/1.1 tests against Mozilla's token endpoint, Go's automatic `gzip` header received HTTP 406, while `identity` reached FxA for both the sign-in and refresh grants. Challenge probes on the website and API responses are evaluated separately.
 
-OAuth issuance, PKCE authorization/code exchange, and refresh requests share the native Firefox OAuth header profile: JSON-preferred `Accept`, `Accept-Language: en-US, en`, `Content-Type: application/json; charset=utf-8`, `Cache-Control: no-cache`, `Pragma: no-cache`, `Sec-Fetch-Dest: empty`, `Sec-Fetch-Mode: no-cors`, `Sec-Fetch-Site: none`, and `Priority: u=4`. The same profile is retained when retrying a grant or using the alternate OAuth endpoint. The common Firefox User-Agent, TLS profile, `identity` encoding, and the separate Guardian and challenge request profiles are unchanged.
+OAuth issuance, PKCE authorization/code exchange, and refresh requests share the native Firefox OAuth header profile: JSON-preferred `Accept`, `Accept-Language: en-US, en`, `Content-Type: application/
+json; charset=utf-8`, `Cache-Control: no-cache`, `Pragma: no-cache`, `Sec-Fetch-Dest: empty`, `Sec-Fetch-Mode: no-cors`, `Sec-Fetch-Site: none`, and `Priority: u=4`. The same profile is retained when retrying a grant or using the alternate OAuth endpoint. The common Firefox User-Agent, TLS profile, `identity` encoding, and the separate Guardian and challenge request profiles are unchanged.
 
 When the account API returns HTTP 406 during refresh, the core first tries Mozilla's published OAuth token endpoint once with the same refresh grant. Both endpoints use the same refresh tokens. If the OAuth endpoint is unreachable or also returns 406, the original account-API challenge flow runs. A confirmed invalid refresh token (OAuth HTTP 400, errno 108) requires reauthentication.
 
@@ -157,7 +166,8 @@ When the Hawk-signed token exchange in the app or dashboard's direct sign-in ret
 
 The core can also use the same verified session to request an authorization code with S256 PKCE and a fresh state value. After matching the returned state, it exchanges the code and verifier at Mozilla's OAuth token endpoint. If either step of the alternate grant returns HTTP 406, both grants share one challenge recovery budget. After each solve, the core retries the original token request first and tries the alternate grant again if the original still returns 406. Other FxA errors retain their codes for the sign-in flow. This keeps email, TOTP, and unblock verification in the existing sign-in flow. Only the authorization request carries the session's Hawk credential in the alternate grant.
 
-[challenge.go](../internal/fxa/challenge.go) handles account-API HTTP 406 challenges, PoW/PAT, and challenge cookies. The CLI and runtime token refresh limit the first HTTP attempt of each FxA call to 15 seconds. After the first 406, the fallback, up to five challenge solves, and their API retries share a 90-second budget. Each solve may take up to 60 seconds within that budget. The caller's operation deadline and cancellation still apply. Every successful solve is followed by a retry if the budget permits, including the fifth.
+[challenge.go](../internal/fxa/challenge.go) handles account-API HTTP 406 challenges, PoW/PAT, and challenge cooki
+es. The CLI and runtime token refresh limit the first HTTP attempt of each FxA call to 15 seconds. After the first 406, the fallback, up to five challenge solves, and their API retries share a 90-second budget. Each solve may take up to 60 seconds within that budget. The caller's operation deadline and cancellation still apply. Every successful solve is followed by a retry if the budget permits, including the fifth.
 
 `Fastly challenge page probe passed` records the challenge page's host, task types, rounds, and duration. The separate `FxA API retry returned HTTP …` line records the original request's method, host, path, and response status. A cleared challenge page alone does not establish acceptance at the API endpoint.
 
@@ -173,7 +183,8 @@ Do not disable production TLS validation to work around a challenge or local int
 - `TestLoginWithUnblockCodeSendsCode`, `TestVerifyTOTPReportsRejectedCode`, `TestAnswerChallengeAsksCaptchaSolver`: unblock codes, TOTP, and CAPTCHA answers.
 - `TestLoginCorrectsTheEmailCase`: an email in another letter case is signed in with the account's own spelling.
 - `TestNewFxaAPIErrorParsesErrno`: typed account error parsing.
-- `TestAnchorProxyPassClaims*`, `TestFetchProxyPassSendsNoCacheAndAnchorsExpiry`: Guardian claim-time anchoring.
+- `TestAnchorProxyPassClaims*`, `TestFetchProxyPassSendsNoCacheAndAnchorsExpiry`: Guardian claim-time a
+nchoring.
 - `TestHTTPErrorClassifiesStatus`, `TestParseProxyUsage`, `TestFxaAPIErrorClassifiesReauthRequired`: status, quota, and sign-in classification.
 - `TestFetchProxyPassRetriesTransientGuardianFailure`, `TestAcquireUsablePassActivatesOnNotEntitledWithoutRefresh`, `TestRenewalRetryDelayBacksOffTerminalFailures`: retry and recovery policy.
 - `TestWritePrivateReplacesContentAndTightensPermissions`: credential file replacement and permissions.

@@ -66,14 +66,15 @@ func run(p program) error {
 	var vi winversion.Info
 	vi.SetFileVersion(release)
 	vi.SetProductVersion(release)
-	for key, value := range map[string]string{
+	for key, value := range map[st
+ring]string{
 		winversion.ProductName:      "SalviaVPN",
 		winversion.FileDescription:  p.description,
 		winversion.OriginalFilename: p.name + ".exe",
 		winversion.InternalName:     p.name,
 		// The publisher, as in the installer (AppPublisher) and the app.
-		winversion.CompanyName:    "SalviaVPN",
-		winversion.LegalCopyright: "Copyright (c) 2026 SalviaVPN",
+		winversion.CompanyName:    "Salvia",
+		winversion.LegalCopyright: "Copyright (c) 2026 Salvia",
 	} {
 		if err := vi.Set(winversion.LangDefault, key, value); err != nil {
 			return err
