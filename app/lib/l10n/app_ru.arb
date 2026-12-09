@@ -41,8 +41,7 @@
   "lowQuotaNotice": "Трафик этого аккаунта заканчивается. Добавьте ещё один аккаунт — это ещё {size}.",
   "noAccounts": "Аккаунтов пока нет",
   "noAccountsHint": "Добавьте аккаунт Firefox, чтобы подключиться.",
-  "delayTestFailed": "Не удалось измерить зад
-ержку серверов. Проверьте интернет.",
+  "delayTestFailed": "Не удалось измерить задержку серверов. Проверьте интернет.",
   "delayFromLastTest": "Из прошлой проверки",
   "createAccountTitle": "Нет Firefox Account?",
   "createAccountHint": "Создайте его бесплатно на accounts.firefox.com, затем вернитесь и нажмите «Добавить аккаунт».",
@@ -84,8 +83,7 @@
   "continueLabel": "Продолжить",
   "done": "Готово",
   "close": "Закрыть",
-  
-"noBrowserTitle": "На этом устройстве нет браузера",
+  "noBrowserTitle": "На этом устройстве нет браузера",
   "noBrowserText": "Откройте этот адрес на телефоне или компьютере:",
   "cancel": "Отмена",
   "tryAgain": "Повторить",
@@ -113,8 +111,7 @@
   "signInWrongCode": "Неверный или просроченный код. Используйте код из последнего письма Mozilla; старый код перестаёт работать, когда приходит новый.",
   "signInWrongTotp": "Неверный код. Введите код, который сейчас показывает приложение-аутентификатор.",
   "signInTooManyCodes": "Слишком много неверных кодов. Начните вход заново.",
-  "signInTimedOut": "Вход занял слишко
-м много времени. Начните заново.",
+  "signInTimedOut": "Вход занял слишком много времени. Начните заново.",
   "signInNetwork": "Не удалось связаться с Mozilla. Проверьте интернет и попробуйте снова.",
   "signInDns": "DNS не ответил. Включите системный DNS в настройках или сбросьте настройки.",
   "coreConnecting": "Подключение к ядру…",
@@ -162,7 +159,6 @@
   "closeBody": "Если свернуть окно в трей, VPN останется включённым. При выходе он отключится.",
   "rememberChoice": "Запомнить выбор",
   "minimizeToTray": "Свернуть в трей",
-
   "quit": "Выйти",
   "trayOpen": "Открыть",
   "trayQuit": "Выйти",
@@ -203,7 +199,6 @@
   "testingDelay": "Проверка… это может занять до минуты",
   "search": "Поиск",
   "noAnswer": "Нет ответа",
-
   "noLocationAnswered": "Серверы заблокированы в этом интернете. Нажмите кнопку подключения на главной странице: приложение само найдёт путь в обход блокировки. Затем проверьте снова.",
   "dataUsage": "Расход трафика",
   "usageToday": "Сегодня",
@@ -248,8 +243,7 @@
   "backupExport": "Сохранить резервную копию",
   "backupImport": "Импортировать резервную копию",
   "backupSaved": "Сохранено: {name}",
-  "backupImportTitle": "
-Добавить эти аккаунты?",
+  "backupImportTitle": "Добавить эти аккаунты?",
   "backupAccountExists": "Уже добавлен; вход будет взят из файла",
   "backupImportAction": "Добавить",
   "backupImported": "{count, plural, one{Добавлен {count} аккаунт} few{Добавлено {count} аккаунта} many{Добавлено {count} аккаунтов} other{Добавлено {count} аккаунта}}",
@@ -287,8 +281,7 @@
   "listSourceCustom": "Задано вручную",
   "listsUpdatedAgo": "Обновлено {ago}",
   "updateLists": "Обновить geo-файлы",
-  "listsUpdated": "Geo-файлы обновлены
-.",
+  "listsUpdated": "Geo-файлы обновлены.",
   "testDestination": "Проверить маршрут",
   "destinationHint": "Домен, IP-адрес или URL",
   "check": "Проверить",
@@ -322,8 +315,7 @@
   "upstreamProxyPort": "Порт",
   "upstreamProxyHint": "Подключение к Mozilla идёт через этот прокси: для сетей, которые блокируют или замедляют Mozilla.\nЕсли прокси работает на этом устройстве, исключите его из VPN.",
   "upstreamProxyInvalid": "Введите адрес прокси, например 127.0.0.1.",
-  "upstreamProxyInvalidPort": "Введ
-ите порт от 1 до 65535.",
+  "upstreamProxyInvalidPort": "Введите порт от 1 до 65535.",
   "upstreamProxyOwn": "Это прокси самого приложения. Введите другой.",
   "apiRelayInvalid": "Должен быть адрес https://.",
   "listenAddress": "Доступ к прокси",
@@ -363,8 +355,7 @@
   "download": "Скачать",
   "updateCheckFailed": "Не удалось проверить обновления: {error}",
   "updateCheckNoNetwork": "Не удалось связаться с GitHub. Проверьте подключение к интернету и попробуйте ещё раз.",
-  "updateNow": "
-Обновить",
+  "updateNow": "Обновить",
   "updateDownloading": "Загрузка версии {version}…",
   "updateReady": "Версия {version} готова к установке.",
   "updateInstalling": "Установка версии {version}. Приложение закроется и откроется снова.",
@@ -402,8 +393,7 @@
   "appClipboardNoMatches": "Имена пакетов в буфере обмена не совпадают ни с одним установленным приложением.",
   "appClipboardMerge": "Объединить",
   "appClipboardReplace": "Заменить",
-  "appClipboardImportPrompt": "{count, plural, other{Найдено совпадений среди установленных п
-риложений: {count}. Добавить их к текущему списку или заменить его?}}",
+  "appClipboardImportPrompt": "{count, plural, other{Найдено совпадений среди установленных приложений: {count}. Добавить их к текущему списку или заменить его?}}",
   "appClipboardImported": "{count, plural, other{Импортировано приложений: {count}.}}",
   "appClipboardExported": "{count, plural, other{Скопировано имён пакетов: {count}.}}",
   "connectRetrying": "Не удалось подключиться. Проверьте интернет.",
@@ -428,8 +418,7 @@
   "connectionSettings": "Настройки подключения",
   "appModeExclude": "Выбранные приложения — напрямую",
   "appModeInclude": "Только выбранные — через VPN",
-  "appModeExcludeHint": "
-Выбранные приложения подключаются напрямую, не через VPN: например, банковские, которые не пускают с зарубежных IP.",
+  "appModeExcludeHint": "Выбранные приложения подключаются напрямую, не через VPN: например, банковские, которые не пускают с зарубежных IP.",
   "appModeIncludeHint": "Через VPN идут только выбранные приложения; остальные подключаются напрямую.",
   "modeAllApps": "Все приложения",
   "modeAllAppsHint": "Все приложения идут через VPN",
@@ -458,7 +447,6 @@
   "rulesSyntaxTitle": "По одному правилу в строке",
   "ruleDomain": "Сайт и его поддомены",
   "ruleFull": "Только этот домен",
-
   "ruleKeyword": "Домены, содержащие слово",
   "ruleGeosite": "Сайты с тегом из geo-файлов",
   "ruleGeoip": "IP-адреса страны из geo-файлов",
@@ -492,8 +480,7 @@
   "trayTunMode": "Режим TUN (все приложения)",
   "removeTunService": "Удалить службу TUN",
   "removeTunServiceHint": "Удаляет системную службу, которую использует режим TUN. Если снова выбрать TUN, она установится заново.",
-  "tu
-nServiceRemoved": "Служба TUN удалена.",
+  "tunServiceRemoved": "Служба TUN удалена.",
   "tunInstallPrompt": "SalviaVPN хочет установить службу для режима TUN.",
   "tunRemovePrompt": "SalviaVPN хочет удалить службу режима TUN.",
   "tunRemoveFailed": "Не удалось удалить службу TUN: {error}",
@@ -536,8 +523,7 @@ nServiceRemoved": "Служба TUN удалена.",
   "relayTestTitle": "Проверка реле",
   "relayTestHint": "Проверяется только реле. Запросы к Mozilla и данные аккаунта не отправляются.",
   "relayTestPassed": "Реле готово",
-  "relayTestFailed": "Не уд
-алось подтвердить исправность реле",
+  "relayTestFailed": "Не удалось подтвердить исправность реле",
   "relayTestCopy": "Копировать отчёт",
   "relayTestInterrupted": "Проверка завершилась до получения полного результата.",
   "warp": "WARP",
