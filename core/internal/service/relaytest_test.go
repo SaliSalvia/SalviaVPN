@@ -53,8 +53,7 @@ func TestRelayHealthOnlyChecksTheWorkerAndStreamsProgress(t *testing.T) {
 	}
 	encoded, _ := json.Marshal(result)
 	if strings.Contains(string(encoded), "fixture-secret") || strings.Contains(string(encoded), "?secret=") {
-	
-	t.Fatal("the report leaked the relay address's secret")
+		t.Fatal("the report leaked the relay address's secret")
 	}
 }
 
@@ -102,8 +101,7 @@ func TestRelayHealthClassifiesResponsesWithoutEchoingBodies(t *testing.T) {
 }
 
 func TestRelayHealthStopsAtDNSAndPreservesCancellation(t *testing.T) {
-	probe := newRe
-layHealthTest(config.Network{})
+	probe := newRelayHealthTest(config.Network{})
 	probe.lookup = func(context.Context, string) ([]netip.Addr, error) { return nil, errors.New("secret=fixture-secret") }
 	probe.dial = func(context.Context, string, string) (net.Conn, error) {
 		t.Error("DNS failure must stop before dialing")
@@ -155,8 +153,7 @@ func TestRelayHealthEndpointDoesNotSaveUnsavedAddress(t *testing.T) {
 	c := newDashboardClient(t, d)
 	before := d.config()
 	for _, stream := range []bool{false, true} {
-		response := c.
-do(http.MethodPost, "/api/relay/test", map[string]any{"url": "http://invalid.example/?secret=fixture-secret", "stream": stream})
+		response := c.do(http.MethodPost, "/api/relay/test", map[string]any{"url": "http://invalid.example/?secret=fixture-secret", "stream": stream})
 		if response.Code != http.StatusOK {
 			t.Fatal("diagnostics endpoint did not return a report")
 		}
@@ -208,8 +205,7 @@ func TestRelayHealthECHObservationsKeepFallbackAndStrictModes(t *testing.T) {
 			d.base = probe.tls
 			d.lookup = func(context.Context, string) ([]byte, time.Duration, error) { return nil, 0, resolver.ErrNoECH }
 			var stages []string
-			d.observe = func(stage string, _ time.Time, _ error) { stages = append(stages, stage) 
-}
+			d.observe = func(stage string, _ time.Time, _ error) { stages = append(stages, stage) }
 			conn, err := d.DialTLSContext(t.Context(), "tcp", u.Host)
 			if required {
 				if conn != nil || err == nil || strings.Join(stages, ",") != "ech_key,ech_required" {

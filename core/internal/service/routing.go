@@ -59,8 +59,7 @@ type routingView struct {
 	// Source is the offered list set the lists come from ("" for lists
 	// set by hand); Sources are the offered ones.
 	Source    string             `json:"source"`
-	Sources   [
-]routing.Source   `json:"sources"`
+	Sources   []routing.Source   `json:"sources"`
 	Active    bool               `json:"active"`
 	Summary   string             `json:"summary,omitempty"`
 	Error     string             `json:"error,omitempty"`
@@ -100,8 +99,7 @@ func (d *Daemon) applyRouting(cfg config.Routing) {
 	// Lists that are present and current but miss a tag a rule needs are
 	// the wrong lists: the source record may be absent, so the usual
 	// staleness and source checks both say there is nothing to do, and
-	// routing would stay broken until the files simply aged
- out. Ask for
+	// routing would stay broken until the files simply aged out. Ask for
 	// one download instead.
 	needsLists := problem != "" && router == nil
 	if needsLists {
@@ -158,8 +156,7 @@ func (d *Daemon) TunnelAllows(host, port string) bool {
 
 // tunnelDeadEnd reports an address that leads nowhere through the VPN: the VPN
 // interface's own, a filtering DNS's answer from before the VPN started, or a
-// fake address forgotten
- since (its name is gone with a restart).
+// fake address forgotten since (its name is gone with a restart).
 func tunnelDeadEnd(ip netip.Addr) bool {
 	return tun.IsVPNAddress(ip) || tun.IsFilterAddress(ip) || tun.IsFake(ip)
 }
@@ -206,8 +203,7 @@ func (d *Daemon) VPNUDPPorts() []proxy.PortRange {
 	if d.config().Tun.QUIC {
 		return ports
 	}
-	return slices.DeleteFunc(ports, func(r proxy.PortRange) bool { return r.From == 443 && r.To == 44
-3 })
+	return slices.DeleteFunc(ports, func(r proxy.PortRange) bool { return r.From == 443 && r.To == 443 })
 }
 
 // TunUDPPorts are the UDP ports the computer's TUN sends to the core: those
@@ -269,8 +265,7 @@ func (d *Daemon) runRoutingUpdates() {
 func (d *Daemon) updateRoutingLists() error {
 	d.routing.mu.Lock()
 	if d.routing.updating {
-		d.routing.mu.Unl
-ock()
+		d.routing.mu.Unlock()
 		return nil
 	}
 	d.routing.updating = true
@@ -332,8 +327,7 @@ func (s *dashboardServer) handleRoutingUpdate(w http.ResponseWriter, r *http.Req
 		writeError(w, http.StatusBadGateway, err.Error())
 		return
 	}
-	writ
-eJSON(w, http.StatusOK, s.d.routingView())
+	writeJSON(w, http.StatusOK, s.d.routingView())
 }
 
 // destinationTest is POST /api/routing/test: where a destination goes.
@@ -388,8 +382,7 @@ func (d *Daemon) testDestination(ctx context.Context, host, port string) destina
 		out.Route, out.Rule, out.Resolved = decision.Action.String(), decision.Rule, decision.Resolved
 	}
 	switch {
-	case out.Route != routing.Proxy.String() || port == "" || proxy.PortAllowed(
-port):
+	case out.Route != routing.Proxy.String() || port == "" || proxy.PortAllowed(port):
 	case port == proxy.DNSPort:
 		out.Note = strings.TrimSpace(out.Note + " DNS to port 53 is answered by this program, with DNS over HTTPS through Mozilla.")
 	default:
@@ -446,7 +439,6 @@ func (d *Daemon) routingView() routingView {
 
 // routingFiles are the other geosite files the rules name (ext:), such as
 // iran.dat, downloaded with the two lists.
-func 
-routingFiles(cfg config.Routing) []routing.ExtraFile {
+func routingFiles(cfg config.Routing) []routing.ExtraFile {
 	return routing.FilesFor(append(append([]string{}, cfg.Direct...), cfg.Block...))
 }

@@ -69,8 +69,7 @@ func newRelayTLSFallback(primary *http.Transport, n config.Network, host string,
 	route := &relayTLSFallback{primary: primary, tls12: fallback, host: host, wait: relayTLSAttemptWait, observe: observe,
 		network: func() string { key, _ := networkNow(); return key },
 	}
-	if r
-elayEdgeEligible(n, host) {
+	if relayEdgeEligible(n, host) {
 		base := primary.Clone()
 		base.DialTLSContext = func(ctx context.Context, network, address string) (net.Conn, error) {
 			raw, err := dial(ctx, network, address)
@@ -142,8 +141,7 @@ func (t *relayTLSFallback) remember(mode string) {
 
 func (t *relayTLSFallback) RoundTrip(req *http.Request) (*http.Response, error) {
 	type attempt struct {
-		m
-ode      string
+		mode      string
 		transport http.RoundTripper
 	}
 	attempts := []attempt{{"", t.primary}, {"tls12", t.tls12}}
@@ -205,8 +203,7 @@ func (t *relayTLSFallback) try(req *http.Request, transport http.RoundTripper, r
 	}
 	ctx, cancel := context.WithCancel(req.Context())
 	var expired atomic.Bool
-	timer :
-= time.AfterFunc(wait, func() { expired.Store(true); cancel() })
+	timer := time.AfterFunc(wait, func() { expired.Store(true); cancel() })
 	resp, err := transport.RoundTrip(req.Clone(ctx))
 	timer.Stop()
 	if err == nil {

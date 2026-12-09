@@ -59,8 +59,7 @@ func TestAPIRelayKeepsOtherTransports(t *testing.T) {
 		t.Fatal("no relay is recorded")
 	}
 	if err := configureAPIRelay(config.Network{APIRelay: "http://relay.example/", APIRelayEnabled: true}); err == nil {
-		t.
-Fatal("a plain-http relay must be refused")
+		t.Fatal("a plain-http relay must be refused")
 	}
 }
 
@@ -109,8 +108,7 @@ func TestRelayTransportForwardsToTarget(t *testing.T) {
 // A relay that refuses (X-Relay-Error) is an error that names the relay.
 func TestRelayTransportReportsRefusal(t *testing.T) {
 	relay := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-R
-elay-Error", "host not allowed")
+		w.Header().Set("X-Relay-Error", "host not allowed")
 		w.WriteHeader(http.StatusForbidden)
 	}))
 	defer relay.Close()
@@ -170,8 +168,7 @@ func send(t *testing.T, rt http.RoundTripper, method, target, body string) strin
 	if body != "" {
 		r = strings.NewReader(body)
 	}
-	req, _ := http.NewRequest(method, target,
- r)
+	req, _ := http.NewRequest(method, target, r)
 	resp, err := rt.RoundTrip(req)
 	if err != nil {
 		t.Fatal(err)
@@ -225,8 +222,7 @@ func TestRelayFallbackUsesTheRelayForTheRegion(t *testing.T) {
 	}
 }
 
-// A request that reached Mozilla and then failed is not sent ag
-ain
+// A request that reached Mozilla and then failed is not sent again
 // through the relay: it may have been done.
 func TestRelayFallbackDoesNotSendTwice(t *testing.T) {
 	mozilla := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

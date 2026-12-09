@@ -69,8 +69,7 @@ func parseRelayNodes(raw json.RawMessage) []relayNode {
 		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || u.Fragment != "" {
 			continue
 		}
-		// T
-he client owns these parameters; a manifest must not preset them.
+		// The client owns these parameters; a manifest must not preset them.
 		q := u.Query()
 		if q.Has("url") || q.Has("health") || q.Has("ts") || q.Has("t") || q.Has("e") || q.Has("m") {
 			continue
@@ -130,8 +129,7 @@ const probeTarget = "health"
 // authorized adds the profile's parameters for method and target. It
 // reports false when this build cannot authorize anything.
 func authorizedQuery(q url.Values, method, target string) bool {
-	auth := evasion.Auth
-orize(method, target)
+	auth := evasion.Authorize(method, target)
 	if auth == nil {
 		return false
 	}
@@ -198,8 +196,7 @@ func (t *relayPoolTransport) RoundTrip(req *http.Request) (*http.Response, error
 	if err != nil {
 		return nil, fmt.Errorf("relay %s: %w", t.node.id, err)
 	}
-	out.Header.Set("Content-Type",
- "application/json")
+	out.Header.Set("Content-Type", "application/json")
 	// A fronted endpoint always redirects to its content host, so unlike a
 	// Worker this one is followed. The wrapped answer carries the target's
 	// own status, so nothing about the target's redirects is lost.
@@ -254,8 +251,7 @@ const maxRelayEnvelopeBody = 1 << 20
 // nothing else to read it from. X-Salvia-Relay is set because the envelope
 // itself is the proof of origin, which keeps one check for both shapes.
 func responseEnvelope(resp *http.Response, original *http.Request) (*http.Response, error) {
-	raw, err := io.ReadAll(io.LimitReader(r
-esp.Body, maxRelayEnvelopeBody+1))
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxRelayEnvelopeBody+1))
 	if err != nil {
 		return nil, err
 	}

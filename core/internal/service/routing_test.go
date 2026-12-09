@@ -60,8 +60,7 @@ func TestRoutingSettingsApplyLive(t *testing.T) {
 		t.Fatal("routing must be off by default")
 	}
 	// The region's presets are in the Direct list itself.
-	if cfg.Routing.Region != "ir" || strings.Join(cfg.Routing.Direct, " ") != "geosite:ir ext:iran.dat:ir 
-geoip:ir geoip:private" {
+	if cfg.Routing.Region != "ir" || strings.Join(cfg.Routing.Direct, " ") != "geosite:ir ext:iran.dat:ir geoip:ir geoip:private" {
 		t.Fatalf("default region %q and direct rules %q", cfg.Routing.Region, cfg.Routing.Direct)
 	}
 	if got := strings.Join(d.routingView().Direct, " "); got != strings.Join(cfg.Routing.Direct, " ") {
@@ -110,8 +109,7 @@ geoip:ir geoip:private" {
 		t.Fatal(err)
 	}
 	if got := d.config().Routing; got.GeoSiteURL != routing.RegionSource("cn").GeoSiteURL || d.routingView().Source != "loyalsoldier" {
-		t.Fatalf("China's lists: %s %s", got.GeoSiteURL, d.routi
-ngView().Source)
+		t.Fatalf("China's lists: %s %s", got.GeoSiteURL, d.routingView().Source)
 	}
 	cfg = d.config()
 	cfg.Routing.GeoSiteURL = "https://example.com/site.dat"
@@ -166,8 +164,7 @@ func TestDestinationTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	for target, want := range map[string]destinationTest{
-		"https://www.shop.ir/cart?x=1": {Host: "ww
-w.shop.ir", Port: "443", Route: "direct", Rule: "domain:shop.ir"},
+		"https://www.shop.ir/cart?x=1": {Host: "www.shop.ir", Port: "443", Route: "direct", Rule: "domain:shop.ir"},
 		"10.1.2.3:9898":                {Host: "10.1.2.3", Port: "9898", Route: "direct", Rule: "10.0.0.0/8"},
 		"192.168.1.1":                  {Host: "192.168.1.1", Route: "direct", Rule: "geoip:private"},
 		"ads.example":                  {Host: "ads.example", Route: "block", Rule: "full:ads.example"},

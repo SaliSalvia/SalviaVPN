@@ -52,8 +52,7 @@ func TestRoutingAsksForAFreshListWhenATagIsMissing(t *testing.T) {
 
 	// The other source's domain list: it has category-ir, not ir.
 	writeTestGeoSite(t, dir, map[string][]string{"category-ir": {"example.ir"}})
-	writeTestGeoIP(t, d, map[string][]string{"ir": {"2.144.0.0/14"
-}})
+	writeTestGeoIP(t, d, map[string][]string{"ir": {"2.144.0.0/14"}})
 
 	// Both files are fresh and the configured URLs are the defaults, with no
 	// source record, so neither existing check asks for a download.
