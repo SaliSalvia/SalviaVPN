@@ -66,7 +66,6 @@ func FormatUsage(u *Usage) string {
 	if u == nil {
 		return "unknown"
 	}
-
 	if u.Unlimited {
 		return "unlimited"
 	}
@@ -115,8 +114,7 @@ func (a Account) AfterReset(now time.Time) Account {
 		return a
 	}
 	fresh := *u
-	fresh.RemainingBytes, fresh.ResetAt = fresh.LimitBytes, tim
-e.Time{}
+	fresh.RemainingBytes, fresh.ResetAt = fresh.LimitBytes, time.Time{}
 	a.Usage = &fresh
 	if a.Status == StatusReserved {
 		a.Status, a.Reason, a.RetryAt = StatusReady, "", time.Time{}
@@ -190,8 +188,7 @@ func (s *Store) List() ([]Account, error) {
 	return out, nil
 }
 
-//
- Get returns one account record.
+// Get returns one account record.
 func (s *Store) Get(id string) (Account, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -254,8 +251,7 @@ func (s *Store) Credentials(id string) (*fxa.SavedTokens, error) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	data, err := os.ReadFile(filepath.Joi
-n(s.dir, id, credentialsFileName))
+	data, err := os.ReadFile(filepath.Join(s.dir, id, credentialsFileName))
 	if err != nil {
 		return nil, err
 	}
@@ -314,8 +310,7 @@ func (s *Store) Add(email string, creds *fxa.SavedTokens, now time.Time) (acc Ac
 		return Account{}, false, err
 	}
 	if err := s.writeCredentialsLocked(id, creds); err != nil {
-		
-return Account{}, false, err
+		return Account{}, false, err
 	}
 	if err := s.writeAccountLocked(acc); err != nil {
 		return Account{}, false, err
@@ -385,8 +380,7 @@ func newID() (string, error) {
 	if _, err := rand.Read(b[:]); err != nil {
 		return "", err
 	}
-	return hex.EncodeToString(b[:]), 
-nil
+	return hex.EncodeToString(b[:]), nil
 }
 
 // validID rejects ids that could escape the store directory.

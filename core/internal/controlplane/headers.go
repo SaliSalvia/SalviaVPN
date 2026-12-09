@@ -58,8 +58,7 @@ func firefoxPlatform(goos, goarch string) string {
 func ApplyFirefoxHeaders(req *http.Request) {
 	req.Header.Set("User-Agent", FirefoxUserAgent())
 	req.Header.Set("Accept", "*/*")
-	// Keep net/http from adding gzip a
-s the sole encoding. That header was
+	// Keep net/http from adding gzip as the sole encoding. That header was
 	// associated with HTTP 406 on the HTTP/1.1 OAuth path in live A/B tests.
 	req.Header.Set("Accept-Encoding", "identity")
 }

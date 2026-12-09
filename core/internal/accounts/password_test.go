@@ -55,8 +55,7 @@ func TestPasswordIsEncryptedAndSurvivesTokenUpdates(t *testing.T) {
 		t.Fatal("a different key must not decrypt the password")
 	}
 	if err := store.SetPassword(acc.ID, ""); err != nil || store.HasPassword(acc.ID) {
-		t.Fatalf("clearing
- the password: %v", err)
+		t.Fatalf("clearing the password: %v", err)
 	}
 	if list, err := store.List(); err != nil || len(list) != 1 {
 		t.Fatalf("the key file must not appear as an account: %v %v", list, err)

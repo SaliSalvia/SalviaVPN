@@ -55,8 +55,7 @@ func TestLoadKeepsDefaultsForOmittedFields(t *testing.T) {
 	if cfg.Proxy.IdleSleep.Duration() != DefaultIdleSleep {
 		t.Fatalf("idle sleep defaults to 15 minutes, got %s", cfg.Proxy.IdleSleep.Duration())
 	}
-	if len(cfg.DNS.Servers) != len(DefaultDNSServers) || !cfg.DNS.FallbackTo
-System {
+	if len(cfg.DNS.Servers) != len(DefaultDNSServers) || !cfg.DNS.FallbackToSystem {
 		t.Fatalf("a config without a dns section must use the system resolver with fallback: %+v", cfg.DNS)
 	}
 }
@@ -114,8 +113,7 @@ func TestPersonalAndSharedRelaySelectionAreIndependent(t *testing.T) {
 		wantPersonal, wantShared bool
 	}{
 		{"shared without personal address", false, true, "", false, true},
-		{"di
-sabled personal retains address", false, true, "https://personal.example/", false, true},
+		{"disabled personal retains address", false, true, "https://personal.example/", false, true},
 		{"empty personal does not block shared", true, true, "", false, true},
 		{"enabled personal takes priority", true, true, "https://personal.example/", true, false},
 		{"shared off keeps personal", true, false, "https://personal.example/", true, false},
@@ -152,8 +150,7 @@ func TestLoadRejectsInvalidConfig(t *testing.T) {
 			t.Fatal(err)
 		}
 		if _, _, err := Load(path); err == nil {
-			t.Errorf("%s: expected an error",
- name)
+			t.Errorf("%s: expected an error", name)
 		}
 	}
 }
@@ -216,8 +213,7 @@ func TestLoadDropsRemovedSettingsAndNormalizesRecommended(t *testing.T) {
 	}
 }
 
-// allow_locked is ignored: a file that carries it loads without a 
-warning
+// allow_locked is ignored: a file that carries it loads without a warning
 // and is rewritten without it.
 func TestLoadIgnoresAllowLocked(t *testing.T) {
 	path := filepath.Join(t.TempDir(), FileName)
@@ -270,8 +266,7 @@ func TestTunProgramsAreFileNames(t *testing.T) {
 	}
 	got := CleanTunPrograms([]TunProgram{
 		{Name: ` C:\Games\Steam\steam.exe `},
-		{Name: "STEAM.EXE", UDPOn
-ly: true},
+		{Name: "STEAM.EXE", UDPOnly: true},
 		{Name: "/usr/bin/telegram-desktop", UDPOnly: true},
 		{Name: "  "},
 	})
@@ -318,8 +313,7 @@ ly: true},
 // list and the Chocolate4U lists; an explicit empty region means none.
 func TestRoutingRegionDefaultsAndValues(t *testing.T) {
 	cfg := Default()
-	if cfg.Routing.Enabled || cfg.Routing.Region != "ir" || strings.Join(cfg.Routing.Direct, " ") != "geosite:ir ext:iran.dat:ir geoip:ir geoip:
-private" {
+	if cfg.Routing.Enabled || cfg.Routing.Region != "ir" || strings.Join(cfg.Routing.Direct, " ") != "geosite:ir ext:iran.dat:ir geoip:ir geoip:private" {
 		t.Fatalf("routing defaults: %+v", cfg.Routing)
 	}
 	for _, u := range []string{cfg.Routing.GeoSiteURL, cfg.Routing.GeoIPURL} {
@@ -371,8 +365,7 @@ private" {
 }
 
 func TestDefaultDataDirFollowsTheApp(t *testing.T) {
-	env := map[string]string{"LOCALAPPDATA": `
-C:\Users\u\AppData\Local`, "HOME": "/home/u"}
+	env := map[string]string{"LOCALAPPDATA": `C:\Users\u\AppData\Local`, "HOME": "/home/u"}
 	getenv := func(k string) string { return env[k] }
 	files := map[string]bool{}
 	exists := func(p string) bool { return files[filepath.Base(p)] }
@@ -388,8 +381,8 @@ C:\Users\u\AppData\Local`, "HOME": "/home/u"}
 		t.Fatalf("beside the app on Windows: %s", got)
 	}
 	// On macOS: the app's folder in the user's data location.
-	files["SalviaVPN"] = true
-	if got := defaultDataDirFor(dir, "darwin", getenv, exists); got != filepath.Join("/home/u", "Library", "Application Support", "SalviaVPN") {
+	files["Salvia VPN"] = true
+	if got := defaultDataDirFor(dir, "darwin", getenv, exists); got != filepath.Join("/home/u", "Library", "Application Support", "Salvia VPN") {
 		t.Fatalf("beside the app on macOS: %s", got)
 	}
 	// A portable app keeps user-data beside it.
@@ -403,12 +396,12 @@ func TestAppDir(t *testing.T) {
 	// Files by their full path, so the parent folder counts.
 	files := map[string]bool{}
 	exists := func(p string) bool { return files[p] }
-	app := filepath.Join("opt", "SalviaVPN")
+	app := filepath.Join("opt", "Salvia VPN")
 	core := filepath.Join(app, "core")
 	if got := appDir(app, exists); got != "" {
 		t.Fatalf("a core on its own belongs to %q", got)
 	}
-	for _, name := range []string{"salvia-vpn.exe", "salvia-vpn", "SalviaVPN"} {
+	for _, name := range []string{"salvia-vpn.exe", "salvia-vpn", "Salvia VPN"} {
 		files = map[string]bool{filepath.Join(app, name): true}
 		if got := appDir(app, exists); got != app {
 			t.Fatalf("beside %s: %q", name, got)
@@ -419,8 +412,7 @@ func TestAppDir(t *testing.T) {
 		}
 	}
 	// The parent counts only from a folder named core.
-	files = map[string]bool{filepath.Join(app, "salvia-vp
-n.exe"): true}
+	files = map[string]bool{filepath.Join(app, "salvia-vpn.exe"): true}
 	if got := appDir(filepath.Join(app, "tools"), exists); got != "" {
 		t.Fatalf("a core in another folder belongs to %q", got)
 	}
@@ -477,8 +469,7 @@ func TestValidateUpstreamProxy(t *testing.T) {
 	}{
 		{"none", Network{}, true},
 		{"address", Network{UpstreamProxy: "127.0.0.1:10808"}, true},
-		{"name", Network{U
-pstreamProxy: "proxy.example:1080"}, true},
+		{"name", Network{UpstreamProxy: "proxy.example:1080"}, true},
 		{"ipv6", Network{UpstreamProxy: "[2001:db8::1]:1080"}, true},
 		{"login", Network{UpstreamProxy: "10.0.0.1:1080", UpstreamProxyUsername: "u", UpstreamProxyPassword: "p"}, true},
 		// Another machine on this port is another proxy.
@@ -511,8 +502,7 @@ func TestUpstreamProxyInUse(t *testing.T) {
 		t.Errorf("off: %q", got)
 	}
 	n.UpstreamProxyEnabled = true
-	if got := n.UpstreamProx
-yInUse(); got != "127.0.0.1:1080" {
+	if got := n.UpstreamProxyInUse(); got != "127.0.0.1:1080" {
 		t.Errorf("on: %q", got)
 	}
 }
@@ -552,8 +542,7 @@ func TestSettleUpstreamProxy(t *testing.T) {
 			t.Errorf("%s: type %q", in_, got.UpstreamProxyType)
 		}
 	}
-	if got := SettleUpstreamProxy(Network{}, Network{UpstreamProxyType: "http", UpstreamProxy: a}); got.UpstreamProxyType != "http" 
-{
+	if got := SettleUpstreamProxy(Network{}, Network{UpstreamProxyType: "http", UpstreamProxy: a}); got.UpstreamProxyType != "http" {
 		t.Errorf("the chosen kind was lost: %q", got.UpstreamProxyType)
 	}
 }
@@ -616,7 +605,6 @@ func TestWarpRulesFollowDefaults(t *testing.T) {
 // A reset puts the connection's settings back and keeps the user's own
 // choices; the typed relay and upstream proxy stay, turned off.
 func TestResetConnection(t *testing.T) {
-
 	cfg := Default()
 	cfg.Proxy.Country = "de"
 	cfg.Proxy.Listen = "0.0.0.0:1080"
@@ -663,7 +651,6 @@ func TestResetConnection(t *testing.T) {
 		t.Fatalf("the lists: %+v", got.Routing)
 	}
 	if err := got.Validate(); err != nil {
-	
-	t.Fatal(err)
+		t.Fatal(err)
 	}
 }
