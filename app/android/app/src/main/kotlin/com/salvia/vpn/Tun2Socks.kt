@@ -57,6 +57,5 @@ object Tun2Socks {
      * could not start: its configuration, or no memory.
      */
     @Synchronized
-    fu
-n ended(): Boolean = device != null && !TProxyIsRunning()
+    fun ended(): Boolean = device != null && !TProxyIsRunning()
 }
