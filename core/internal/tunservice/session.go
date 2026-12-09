@@ -64,8 +64,7 @@ const dnsIdle = 10 * time.Second
 var adapterCheck = 2 * time.Second
 
 // The service's own sockets for the programs that skip the VPN leave
-// outside the adapter, as the core's do; replaced in t
-ests.
+// outside the adapter, as the core's do; replaced in tests.
 var (
 	setEgress   = egress.SetTun
 	clearEgress = egress.ClearTun
@@ -122,8 +121,7 @@ func newSession(s *Server, owner *tunapi.Conn, client string, protocol int, m tu
 	if err != nil && !errors.Is(err, tunstack.ErrNoDriver) {
 		// IPv6 may be turned off on the computer (DisabledComponents), and
 		// the adapter then gets no IPv6 address.
-		logx.Warn("opening the TUN adapter with IPv6 failed; opening it without, with 
-IPv6 blocked err=%s", logx.Err(err))
+		logx.Warn("opening the TUN adapter with IPv6 failed; opening it without, with IPv6 blocked err=%s", logx.Err(err))
 		cfg.Inet6 = netip.Prefix{}
 		cfg.BlockIPv6 = true
 		sess.noIPv6 = true
@@ -205,8 +203,7 @@ func (s *session) close() {
 // forward carries an app's connection from src to dst: DNS over TCP is
 // answered here; a connection to a fake address goes to its name (to a
 // real address, to that address), through the core, or directly when its
-// program skips the
- VPN; the app's handshake completes only once that
+// program skips the VPN; the app's handshake completes only once that
 // connected, so a failure resets it at once.
 func (s *session) forward(src, dst netip.AddrPort, accept func() (net.Conn, error), refuse func(error)) {
 	if dst.Port() == 53 {
