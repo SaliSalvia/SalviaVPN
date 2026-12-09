@@ -64,8 +64,7 @@ bool IsWebUrl(const std::string& url) {
 
 DesktopBridge::DesktopBridge(flutter::BinaryMessenger* messenger, HWND window,
                              WPARAM instance)
-    : window_(wind
-ow),
+    : window_(window),
       taskbar_created_(RegisterWindowMessageW(L"TaskbarCreated")),
       activate_(RegisterWindowMessageW(L"VPNClient.Activate")),
       instance_(instance) {
@@ -120,8 +119,7 @@ void DesktopBridge::HandleCall(
       result->Error("bad_args", "openUrl expects a string");
       return;
     }
-    if (!IsWebUrl(*
-url)) {
+    if (!IsWebUrl(*url)) {
       result->Error("bad_url", "only http and https links are opened");
       return;
     }
@@ -180,8 +178,7 @@ void DesktopBridge::LoadTrayIcon() {
     const size_t dot = path.rfind(L'.');
     if (dot != std::wstring::npos) {
       std::wstring dark = path.substr(0, dot) + L"-dark" + path.substr(dot);
-      if (GetFileAttributesW(dar
-k.c_str()) != INVALID_FILE_ATTRIBUTES) {
+      if (GetFileAttributesW(dark.c_str()) != INVALID_FILE_ATTRIBUTES) {
         path = dark;
       }
     }
@@ -247,8 +244,7 @@ HMENU DesktopBridge::BuildMenu(const std::vector<MenuEntry>& entries) {
     }
     UINT flags = MF_STRING;
     if (!entry.enabled) {
-      flag
-s |= MF_GRAYED;
+      flags |= MF_GRAYED;
     }
     if (entry.checked) {
       flags |= MF_CHECKED;
@@ -322,8 +318,7 @@ void DesktopBridge::ShowMenu() {
   // the foreground (documented TrackPopupMenu behavior).
   SetForegroundWindow(window_);
   UINT flags = TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON;
-  flags |= Get
-SystemMetrics(SM_MENUDROPALIGNMENT) ? TPM_RIGHTALIGN
+  flags |= GetSystemMetrics(SM_MENUDROPALIGNMENT) ? TPM_RIGHTALIGN
                                                   : TPM_LEFTALIGN;
   if (rtl_) {
     flags |= TPM_LAYOUTRTL;
@@ -374,8 +369,7 @@ std::wstring DesktopBridge::PickProgram(const std::wstring& title,
                                         const std::wstring& label) {
   IFileOpenDialog* dialog = nullptr;
   if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr,
-                              CLSCTX_INPROC_SERVER, 
-IID_PPV_ARGS(&dialog)))) {
+                              CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog)))) {
     return std::wstring();
   }
   const COMDLG_FILTERSPEC filter = {label.empty() ? L"Programs" : label.c_str(),
@@ -424,8 +418,7 @@ std::optional<LRESULT> DesktopBridge::HandleMessage(UINT message,
                  static_cast<LONG>(std::ceil(480 * scale))};
     AdjustWindowRectExForDpi(
         &rect, static_cast<DWORD>(GetWindowLongPtr(window_, GWL_STYLE)), FALSE,
-        static_cast<DWORD>(Ge
-tWindowLongPtr(window_, GWL_EXSTYLE)), dpi);
+        static_cast<DWORD>(GetWindowLongPtr(window_, GWL_EXSTYLE)), dpi);
     auto* info = reinterpret_cast<MINMAXINFO*>(lparam);
     info->ptMinTrackSize.x = rect.right - rect.left;
     info->ptMinTrackSize.y = rect.bottom - rect.top;

@@ -57,8 +57,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // Attach to console when present (e.g., 'flutter run') or create a
   // new console when running with a debugger.
   if (!::AttachConsole(ATTACH_PARENT_PROCESS) && ::IsDebuggerPresent()) {
-    Create
-AndAttachConsole();
+    CreateAndAttachConsole();
   }
 
   // Initialize COM, so that it is available for use in the library and/or
@@ -108,8 +107,7 @@ AndAttachConsole();
 
   FlutterWindow window(project, static_cast<WPARAM>(std::stoul(key)), start_hidden);
   Win32Window::Size size(820, 680);
-  Win32Window::Point origin = Cente
-redOrigin(size);
+  Win32Window::Point origin = CenteredOrigin(size);
   if (!window.Create(L"SalviaVPN", origin, size)) {
     return EXIT_FAILURE;
   }
