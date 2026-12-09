@@ -53,7 +53,8 @@ const (
 	tunConnectTimeout = 30_000
 	// tunIdleTimeout closes a TCP connection that carried nothing for a day: an
 	// app's long quiet connection (a messenger's) stays, as the proxy has no
-	// limit of its own (config.IdleTimeout). hev's default is 5 minutes.
+	// limit of its own (config.IdleTimeout). hev's default i
+s 5 minutes.
 	tunIdleTimeout = 24 * 60 * 60 * 1000
 	// tunUDPIdleTimeout closes a UDP flow without packets for this long, as the
 	// proxy does (udpFlowIdle).
@@ -101,7 +102,8 @@ func Start(dataDir string, on bool) error {
 	if err != nil {
 		return err
 	}
-	// The token of an earlier run would let the app trust whatever answers
+	// The token of an earlier run would let the app trust
+ whatever answers
 	// on the API port before this run has bound it; Run writes a new one
 	// once it has.
 	_ = os.Remove(paths.LocalToken)
@@ -174,7 +176,8 @@ func Stop() {
 // Note writes what the app saw into the core's log ("android: ..."): the
 // device, the memory warnings Android sends, the VPN service's end, so a log
 // shows what happened around a run that ended.
-func Note(message string) { logx.Info("android: %s", message) }
+func Note(message string) { logx
+.Info("android: %s", message) }
 
 // SetOn turns the proxy on or off; the daemon and its API keep running.
 func SetOn(on bool) {
@@ -267,7 +270,8 @@ func ExitCountry() string {
 	mu.Lock()
 	d := running
 	mu.Unlock()
-	if d == nil {
+	if d == nil 
+{
 		return ""
 	}
 	return d.ExitCountry()
@@ -340,7 +344,8 @@ func TunMTU() int32 {
 // it opens the core's TUN listener, which the proxy's rules for the VPN apply
 // to, and writes the configuration of hev-socks5-tunnel, the C library that
 // turns the VPN's packets into SOCKS5 connections. It returns the file's path;
-// the app runs the library with it (Tun2Socks.kt). The app must exclude itself
+// the app 
+runs the library with it (Tun2Socks.kt). The app must exclude itself
 // from the VPN, so the core's own connections do not loop back into it.
 func TunConfig(mtu int32) (string, error) {
 	if m := TunMTU(); m > 0 {
@@ -411,5 +416,6 @@ misc:
   tcp-read-write-timeout: %d
   udp-read-write-timeout: %d
   max-session-count: %d
-`, mtu, host, port, user, password, network, netmask, tunConnectTimeout, tunIdleTimeout, tunUDPIdleTimeout, tunMaxSessions), nil
+`, mtu, host, port, user, password, network, netmask, tunConnectTimeout, tunIdleTimeout, tunUDPIdleTimeout, tunMaxSessio
+ns), nil
 }

@@ -23,7 +23,7 @@ DATA_DIR="$INSTALL_DIR/user-data"
 # update runs the release's installer, which downloads the newest core,
 # keeps the data folder (accounts, settings, logins), and replaces this
 # command too; RELEASES_URL/latest leads to the newest release's tag.
-INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/salvia-vpn/salvia-vpn-client/main/install.sh}"
+INSTALLER_URL="${INSTALLER_URL:-https://raw.githubusercontent.com/salvialife/salvia-vpn-client/main/install.sh}"
 RELEASES_URL="${RELEASES_URL:-https://github.com/salvia-vpn/salvia-vpn-client/releases}"
 
 # The command being run, for the messages.
@@ -41,7 +41,8 @@ fi
 done_ok() { printf '  %s✓%s %s\n' "$GREEN" "$OFF" "$*"; }
 done_fail() { printf '  %s✗ %s%s\n' "$RED" "$*" "$OFF" >&2; return 1; }
 
-log() { printf '[%s] %s\n' "$SERVICE_NAME" "$*"; }
+log() { print
+f '[%s] %s\n' "$SERVICE_NAME" "$*"; }
 die() { printf '[%s] error: %s\n' "$SERVICE_NAME" "$*" >&2; exit 1; }
 
 usage() {
@@ -82,7 +83,8 @@ new server); without one it answers this machine only, and an SSH tunnel
 EOF
 }
 
-# need_root: stops, in red, when the command needs root and was run
+# need_root: stops,
+ in red, when the command needs root and was run
 # without it.
 need_root() {
   [ "$(id -u)" -ne 0 ] || return 0
@@ -152,7 +154,8 @@ run_as_service_user() {
 # names with its data: accounts, settings, and logins stay. Only for the
 # default names.
 migrate_legacy() {
-  local old=firefox-vpn
+  lo
+cal old=firefox-vpn
   [ "$SERVICE_NAME" = salvia-vpn ] && [ -f "/etc/systemd/system/$old.service" ] || return 0
   log "moving the service from its old name ($old)"
   systemctl disable --now "$old.service" >/dev/null 2>&1 || true
@@ -198,7 +201,8 @@ latest_version() {
   elif command -v wget >/dev/null 2>&1; then
     # wget names the address twice, the second time with " [following]".
     url="$(wget -S --spider --max-redirect=0 -T 30 "$RELEASES_URL/latest" 2>&1 |
-      sed -n 's/^ *[Ll]ocation: *\([^ ]*\).*/\1/p' | tr -d '\r' | head -n 1 || true)"
+      sed -n 's/^ *
+[Ll]ocation: *\([^ ]*\).*/\1/p' | tr -d '\r' | head -n 1 || true)"
   fi
   case "$url" in
     */tag/v*) printf '%s\n' "${url##*/tag/v}" ;;
@@ -247,7 +251,8 @@ cmd_uninstall() {
   need_root
   if [ -t 0 ] && [ -t 1 ]; then
     local reply
-    printf '  Remove SalviaVPN from this server? [y/N] '
+    printf
+ '  Remove SalviaVPN from this server? [y/N] '
     read -r reply || reply=""
     case "$reply" in [yY]*) ;; *) printf '  Nothing removed.\n'; return 0 ;; esac
     printf '  Delete the accounts and settings too? [y/N] '
@@ -291,7 +296,8 @@ cmd_status() {
   if [ "$active" = active ]; then
     if [ "$(id -u)" -eq 0 ] && [ -x "$BIN_PATH" ]; then
       run_as_service_user -status 2>/dev/null || true
-    else
+   
+ else
       printf '    %s(the account and data left need root: sudo %s status)%s\n' "$DIM" "$NAME" "$OFF"
     fi
   fi
@@ -337,7 +343,8 @@ cmd_panel_info() {
       wan="$(public_ip)"
       [ "$lan" != "$wan" ] || lan=""
       [ -z "$lan" ] || printf '    %-11s %shttp://%s:%s/app/%s\n' "Local" "$CYAN" "$lan" "$port" "$OFF"
-      [ -z "$wan" ] || printf '    %-11s %shttp://%s:%s/app/%s\n' "Global" "$CYAN" "$wan" "$port" "$OFF"
+      [ -z "$wan" ] || printf '    %-11s %sh
+ttp://%s:%s/app/%s\n' "Global" "$CYAN" "$wan" "$port" "$OFF"
       ;;
   esac
   if [ -n "$user" ]; then
@@ -398,7 +405,8 @@ menu() {
     printf '  %s 0)%s Exit\n' "$CYAN" "$OFF"
     printf '%s\n' "$rule"
     for item in "${items[@]}"; do
-      if [ "$item" = - ]; then
+      if [ "$item" = - ]; t
+hen
         printf '%s\n' "$rule"
         continue
       fi
@@ -448,7 +456,8 @@ case "${1:-}" in
   stop) need_root; systemctl stop "${SERVICE_NAME}.service" && done_ok "Stopped." || done_fail "Stopping failed" ;;
   restart) need_root; systemctl restart "${SERVICE_NAME}.service" && done_ok "Restarted." || done_fail "Restarting failed: $NAME logs" ;;
   enable) need_root; systemctl enable --quiet "${SERVICE_NAME}.service" && done_ok "Starts with the server." || done_fail "Failed" ;;
-  disable) need_root; systemctl disable --quiet "${SERVICE_NAME}.service" && done_ok "Does not start with the server." || done_fail "Failed" ;;
+  d
+isable) need_root; systemctl disable --quiet "${SERVICE_NAME}.service" && done_ok "Does not start with the server." || done_fail "Failed" ;;
   add-account) need_root; run_as_service_user -add-account && systemctl restart "${SERVICE_NAME}.service" ;;
   list-accounts) need_root; run_as_service_user -list-accounts ;;
   panel) need_root; run_as_service_user -panel && systemctl restart "${SERVICE_NAME}.service" ;;
