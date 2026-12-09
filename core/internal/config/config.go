@@ -58,8 +58,7 @@ const (
 	// connections open on purpose.
 	IdleTimeout time.Duration = 0
 	// ExitCheckTimeout is how long the public IP check, which runs after
-	// every connection test, waits for
- each service.
+	// every connection test, waits for each service.
 	ExitCheckTimeout = 20 * time.Second
 	// The proxy start always waits while no network is connected
 	// (service.Daemon.mustWaitForNetwork); that was a setting too.
@@ -110,8 +109,7 @@ type TunProgram struct {
 	Name string `json:"name"`
 	// UDPOnly sends only its UDP directly; its TCP still goes through the
 	// VPN. For a call or a game on a UDP port Mozilla does not carry.
-	UDPOnly bool `json:"udp_only,omitempt
-y"`
+	UDPOnly bool `json:"udp_only,omitempty"`
 	// Path is where the program was when it was chosen, for the settings
 	// to show; only Name decides, so a program that moved still matches.
 	Path string `json:"path,omitempty"`
@@ -169,8 +167,7 @@ const (
 
 // Routing sends chosen destinations directly through the local network, or
 // refuses them, instead of through Mozilla's proxy (package routing). Off
-// by
- default.
+// by default.
 type Routing struct {
 	Enabled bool `json:"enabled"`
 	// Region is the country whose sites and networks go directly
@@ -207,8 +204,7 @@ type Routing struct {
 // networks (its apps connect by address; AS62041, AS59930, AS62014,
 // AS211157). None of these refuses the Iranian address WARP shows; a
 // service that does (Google's paid and AI ones, Spotify) must not be here.
-// Names and 
-addresses only, so they need no tag of the geo lists.
+// Names and addresses only, so they need no tag of the geo lists.
 var DefaultWarpRules = []string{
 	// Telegram: its apps, the web, the CDN, Telegraph, and Fragment.
 	"domain:telegram.org", "domain:t.me", "domain:telegram.me", "domain:telegram.dog",
@@ -243,8 +239,7 @@ type Proxy struct {
 	Password string `json:"password"`
 	// Country selects the location by code or name; empty selects the
 	// recommended location, and "fastest" the location with the lowest
-	// measured laten
-cy at each start. Mutually exclusive with Server.
+	// measured latency at each start. Mutually exclusive with Server.
 	Country string `json:"country"`
 	// Server pins an exact upstream host:port.
 	Server string `json:"server"`
@@ -287,8 +282,7 @@ type AccountRef struct {
 }
 
 // Dashboard configures the web dashboard. Without a username the
-// dashboard does not ask for
- credentials.
+// dashboard does not ask for credentials.
 type Dashboard struct {
 	Enabled      bool   `json:"enabled"`
 	Listen       string `json:"listen"`
@@ -325,8 +319,7 @@ type Network struct {
 	GuardianEndpoint  string `json:"guardian_endpoint"`
 	// HelloSplit is how the TLS ClientHello of the connections to Mozilla
 	// and to the relay goes out, for a network that filters by server name:
-	// "off" (or empty: whole), "first-byte", "sni"
- (cut inside the name), or
+	// "off" (or empty: whole), "first-byte", "sni" (cut inside the name), or
 	// "record" (two TLS records, cut inside the name).
 	HelloSplit string `json:"hello_split"`
 	// Edge, when set, is the address Mozilla's servers are reached at in
@@ -358,8 +351,7 @@ type Network struct {
 	WarpOnly bool `json:"warp_only,omitempty"`
 	// WarpAlways reaches Mozilla through WARP from the start, never
 	// directly, even on a network where Mozilla answers. With WarpEnabled.
-	Wa
-rpAlways            bool   `json:"warp_always,omitempty"`
+	WarpAlways            bool   `json:"warp_always,omitempty"`
 	UpstreamProxyEnabled  bool   `json:"upstream_proxy_enabled"`
 	UpstreamProxyType     string `json:"upstream_proxy_type,omitempty"`
 	UpstreamProxy         string `json:"upstream_proxy"`
@@ -410,8 +402,7 @@ func Default() Config {
 		},
 		Accounts: Accounts{
 			SwitchThresholdPercent: DefaultSwitchThresholdPercent,
-			Order:      
-            []AccountRef{},
+			Order:                  []AccountRef{},
 		},
 		Dashboard: Dashboard{
 			Enabled: true,
@@ -461,8 +452,7 @@ func ResetConnection(cfg Config) Config {
 	def := Default()
 	cfg.Proxy.Transport = def.Proxy.Transport
 	cfg.Proxy.IPVersion = def.Proxy.IPVersion
-	cfg.Proxy.UpstreamConnections = def
-.Proxy.UpstreamConnections
+	cfg.Proxy.UpstreamConnections = def.Proxy.UpstreamConnections
 	cfg.Proxy.MaxConnections = def.Proxy.MaxConnections
 	n := def.Network
 	n.APIRelay = cfg.Network.APIRelay
@@ -506,8 +496,7 @@ var Warn func(string)
 func recoverCorrupt(path string, data []byte, parseErr error) (Config, bool, error) {
 	kept := ""
 	if len(bytes.TrimSpace(data)) > 0 {
-		if err := securefile.WritePrivate(path+".corrupt", data); err != 
-nil {
+		if err := securefile.WritePrivate(path+".corrupt", data); err != nil {
 			return Config{}, false, fmt.Errorf("parsing %s: %w (keeping a copy failed: %v)", path, parseErr, err)
 		}
 		kept = "; the old file is kept as " + filepath.Base(path) + ".corrupt"
@@ -563,8 +552,7 @@ func Load(path string) (cfg Config, created bool, err error) {
 		rewrite = true
 	}
 	if cfg.Version > CurrentVersion {
-		return Config{}, false, fmt.Errorf("%s has config
- version %d; this build supports up to %d", path, cfg.Version, CurrentVersion)
+		return Config{}, false, fmt.Errorf("%s has config version %d; this build supports up to %d", path, cfg.Version, CurrentVersion)
 	}
 	// The recommended location is the empty country; "REC" (its server-list
 	// code) and "recommended" mean the same.
@@ -621,8 +609,7 @@ func followsDefaults(list, defaults []string) bool {
 		return true
 	}
 	if len(list) == 0 {
-		return f
-alse
+		return false
 	}
 	for _, rule := range list {
 		if !slices.Contains(defaults, rule) {
@@ -693,8 +680,7 @@ func (n Network) SharedRelayInUse() bool {
 }
 
 // SettleUpstreamProxy is the upstream proxy as a client saved it over prev:
-// cleaned, on when an address comes 
-where there was none, so that filling it
+// cleaned, on when an address comes where there was none, so that filling it
 // in is enough, and off without an address.
 func SettleUpstreamProxy(prev, next Network) Network {
 	// A pasted socks5:// or http:// address says its kind; without one the
@@ -742,8 +728,7 @@ func ValidateUpstreamProxy(n Network, listen string) error {
 	}
 	ip := net.ParseIP(host)
 	if n.UpstreamProxyEnabled && (host == "localhost" || (ip != nil && (ip.IsLoopback() || ip.IsUnspecified()))) {
-		if _, own, err := ne
-t.SplitHostPort(listen); err == nil && own == port {
+		if _, own, err := net.SplitHostPort(listen); err == nil && own == port {
 			return fmt.Errorf("%s is this program's own proxy", n.UpstreamProxy)
 		}
 	}
@@ -805,8 +790,7 @@ func ParseECHSource(raw string) (name string, key []byte, err error) {
 }
 
 // Save writes cfg to path with owner-only permissions; the file can hold
-/
-/ the dashboard password hash.
+// the dashboard password hash.
 func Save(path string, cfg Config) error {
 	cfg.Version = CurrentVersion
 	if err := securefile.EnsurePrivateDir(filepath.Dir(path)); err != nil {
@@ -829,6 +813,302 @@ func (c Config) Validate() error {
 		return errors.New("proxy.username and proxy.password must be set together")
 	}
 	if len(p.Username) > 255 || len(p.Password) > 255 {
-		return errors.New("proxy.username and proxy.password are
+		return errors.New("proxy.username and proxy.password are limited to 255 bytes")
+	}
+	if strings.TrimSpace(p.Country) != "" && strings.TrimSpace(p.Server) != "" {
+		return errors.New("proxy.country and proxy.server are mutually exclusive")
+	}
+	if p.Transport != "h2" && p.Transport != "h3" && p.Transport != "h1" {
+		return fmt.Errorf("proxy.transport must be \"h2\", \"h3\", or \"h1\", not %q", p.Transport)
+	}
+	switch p.IPVersion {
+	case "", "auto", "dual", "ipv6_first", "ipv4", "ipv6":
+	default:
+		return fmt.Errorf("proxy.ip_version must be \"auto\", \"dual\", \"ipv6_first\", \"ipv4\", or \"ipv6\", not %q", p.IPVersion)
+	}
+	if p.UpstreamConnections < 1 {
+		return errors.New("proxy.upstream_connections must be at least 1")
+	}
+	if p.MaxConnections < 0 {
+		return errors.New("proxy.max_connections must not be negative (0 disables the limit)")
+	}
+	if p.IdleSleep != 0 && p.IdleSleep.Duration() < time.Minute {
+		return errors.New("proxy.idle_sleep must be 0 (off) or at least 1m")
+	}
+	a := c.Accounts
+	if a.SwitchThresholdPercent <= 0 || a.SwitchThresholdPercent > 100 {
+		return errors.New("accounts.switch_threshold_percent must be above 0 and at most 100")
+	}
+	seen := make(map[string]bool, len(a.Order))
+	for _, ref := range a.Order {
+		if strings.TrimSpace(ref.ID) == "" {
+			return errors.New("accounts.order contains an empty id")
+		}
+		if seen[ref.ID] {
+			return fmt.Errorf("accounts.order lists %q twice", ref.ID)
+		}
+		seen[ref.ID] = true
+	}
+	if c.Dashboard.Enabled {
+		if err := validateListen("dashboard.listen", c.Dashboard.Listen); err != nil {
+			return err
+		}
+	}
+	if (c.Dashboard.Username == "") != (c.Dashboard.PasswordHash == "") {
+		return errors.New("dashboard.username and dashboard.password_hash must be set together")
+	}
+	if err := resolver.Validate(c.DNS.Servers); err != nil {
+		return fmt.Errorf("dns.servers: %w", err)
+	}
+	if err := ValidateRelay(c.Network.APIRelay); err != nil {
+		return fmt.Errorf("network.api_relay: %w", err)
+	}
+	switch c.Network.APIRelayECH {
+	case "", RelayECHOff, RelayECHOn, RelayECHRequire:
+	default:
+		return fmt.Errorf("network.api_relay_ech: %q is not off, on, or require", c.Network.APIRelayECH)
+	}
+	if _, _, err := ParseECHSource(c.Network.APIRelayECHConfig); err != nil {
+		return fmt.Errorf("network.api_relay_ech_config: %w", err)
+	}
+	if !hellosplit.Valid(c.Network.HelloSplit) {
+		return fmt.Errorf("network.hello_split: %q is not auto, off, sni, first-byte, or record", c.Network.HelloSplit)
+	}
+	if e := strings.TrimSpace(c.Network.Edge); e != "" {
+		if _, err := netip.ParsePrefix(e); err != nil {
+			if _, err := netip.ParseAddr(e); err != nil {
+				return fmt.Errorf("network.edge: %q is not an IP or a range such as 192.0.2.0/24", c.Network.Edge)
+			}
+		}
+	}
+	if err := ValidateUpstreamProxy(c.Network, c.Proxy.Listen); err != nil {
+		return fmt.Errorf("network.upstream_proxy: %w", err)
+	}
+	r := c.Routing
+	if err := routing.ValidateRegion(r.Region); err != nil {
+		return fmt.Errorf("routing.region: %w", err)
+	}
+	if err := routing.Validate(r.Direct); err != nil {
+		return fmt.Errorf("routing.direct: %w", err)
+	}
+	if err := routing.Validate(r.Block); err != nil {
+		return fmt.Errorf("routing.block: %w", err)
+	}
+	if err := routing.Validate(r.Warp); err != nil {
+		return fmt.Errorf("routing.warp: %w", err)
+	}
+	for field, u := range map[string]string{"routing.geosite_url": r.GeoSiteURL, "routing.geoip_url": r.GeoIPURL} {
+		if !strings.HasPrefix(strings.ToLower(u), "https://") {
+			return fmt.Errorf("%s must be an https URL", field)
+		}
+	}
+	if r.UpdateInterval.Duration() < time.Hour {
+		return errors.New("routing.update_interval must be at least 1h")
+	}
+	switch c.SystemProxy.Mode {
+	case SystemProxySet, SystemProxyClear, SystemProxyTun:
+	default:
+		return fmt.Errorf("system_proxy.mode %q is not supported; it must be %q, %q, or %q", c.SystemProxy.Mode, SystemProxySet, SystemProxyClear, SystemProxyTun)
+	}
+	if c.Tun.MTU != 0 && (c.Tun.MTU < MinTunMTU || c.Tun.MTU > MaxTunMTU) {
+		return fmt.Errorf("tun.mtu must be 0 (automatic) or from %d to %d, not %d", MinTunMTU, MaxTunMTU, c.Tun.MTU)
+	}
+	if len(c.Tun.Programs) > MaxTunPrograms {
+		return fmt.Errorf("tun.programs holds at most %d programs", MaxTunPrograms)
+	}
+	for _, p := range c.Tun.Programs {
+		if p.Name == "" || len(p.Name) > 255 || strings.ContainsAny(p.Name, "/\\\x00") {
+			return fmt.Errorf("tun.programs: %q is not a program's file name", p.Name)
+		}
+		if len(p.Path) > 4096 || strings.ContainsRune(p.Path, 0) {
+			return fmt.Errorf("tun.programs: the path of %q is not a path", p.Name)
+		}
+	}
+	return nil
+}
 
-... [Content truncated]
+func validateListen(field, addr string) error {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return fmt.Errorf("%s %q must be host:port: %w", field, addr, err)
+	}
+	if port == "" || (host != "" && net.ParseIP(host) == nil && host != "localhost") {
+		return fmt.Errorf("%s %q must be an IP address and port", field, addr)
+	}
+	return nil
+}
+
+// DataDirName is the folder next to the executable that holds all
+// application data (config, accounts, state) when the core runs on its own:
+// moving the executable's folder moves the data with it. Not "data": the
+// desktop app's build keeps Flutter's own files in a "data" folder beside
+// the core.
+const DataDirName = "user-data"
+
+// The desktop app (app/lib/core/core_api.dart, CoreLocator.dataDirFor)
+// keeps its data in DataDirName beside it on Windows (the installer puts it
+// in a folder of the user's own, so that is writable); on macOS and Linux
+// in AppFolder in the user's data location, or, with a PortableMarker file
+// beside it, in DataDirName beside it. The app keeps its core in CoreFolder
+// beside its executable (Windows, Linux) or beside the executable itself
+// (inside the macOS bundle). A core started from either place uses the
+// app's data folder, so it sees the app's accounts and settings.
+const (
+	AppFolder      = "Salvia VPN"
+	PortableMarker = "portable"
+	CoreFolder     = "core"
+)
+
+// appExecutables are the desktop app's executables: Windows, Linux, and
+// macOS (inside Salvia VPN.app/Contents/MacOS).
+var appExecutables = []string{"salvia-vpn.exe", "salvia-vpn", "Salvia VPN"}
+
+// DefaultDataDir returns the data folder: DataDirName next to the running
+// executable (symlinks resolved, so a linked binary still uses its real
+// folder), or, beside the desktop app on macOS and Linux, the app's.
+func DefaultDataDir() (string, error) {
+	dir, err := executableDir()
+	if err != nil {
+		return "", err
+	}
+	data := defaultDataDirFor(dir, runtime.GOOS, os.Getenv, fileExists)
+	MoveLegacyDataDir(data)
+	return data, nil
+}
+
+// The app's data folder on macOS and Linux before 1.0.9, when the program
+// was called Firefox VPN: beside the new one, by its new name.
+var legacyDataFolders = map[string]string{AppFolder: "Firefox VPN Client", linuxDataFolder: "firefox-vpn-client"}
+
+// MoveLegacyDataDir moves the app's data folder of a version before 1.0.9
+// to dir, the app's data folder now, when the old one exists and the new
+// one does not yet (the app does the same: app/lib/core/core_api.dart).
+// Other folders (Windows' and a portable copy's user-data beside the app)
+// keep their name.
+func MoveLegacyDataDir(dir string) {
+	old, ok := legacyDataFolders[filepath.Base(dir)]
+	if !ok {
+		return
+	}
+	legacy := filepath.Join(filepath.Dir(dir), old)
+	if _, err := os.Lstat(dir); !errors.Is(err, fs.ErrNotExist) {
+		return
+	}
+	if info, err := os.Lstat(legacy); err != nil || !info.IsDir() {
+		return
+	}
+	_ = os.Rename(legacy, dir)
+}
+
+// ProgramDir is the program's folder: the desktop app's when this core
+// belongs to it, else the running executable's; empty when unknown.
+func ProgramDir() string {
+	dir, err := executableDir()
+	if err != nil {
+		return ""
+	}
+	if app := appDir(dir, fileExists); app != "" {
+		return app
+	}
+	return dir
+}
+
+// executableDir is the running executable's folder, symlinks resolved.
+func executableDir() (string, error) {
+	exe, err := os.Executable()
+	if err != nil {
+		return "", fmt.Errorf("locating the executable: %w", err)
+	}
+	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
+		exe = resolved
+	}
+	return filepath.Dir(exe), nil
+}
+
+func fileExists(path string) bool {
+	_, err := os.Stat(path)
+	return err == nil
+}
+
+// appDir is the desktop app's folder when exeDir is that folder or its
+// CoreFolder; "" when the core is on its own.
+func appDir(exeDir string, exists func(string) bool) string {
+	dirs := []string{exeDir}
+	if filepath.Base(exeDir) == CoreFolder {
+		dirs = append(dirs, filepath.Dir(exeDir))
+	}
+	for _, dir := range dirs {
+		for _, name := range appExecutables {
+			if exists(filepath.Join(dir, name)) {
+				return dir
+			}
+		}
+	}
+	return ""
+}
+
+// defaultDataDirFor is DefaultDataDir without the file system and the
+// environment, for tests.
+func defaultDataDirFor(exeDir, goos string, getenv func(string) string, exists func(string) bool) string {
+	app := appDir(exeDir, exists)
+	if app == "" {
+		return filepath.Join(exeDir, DataDirName)
+	}
+	if goos == "windows" || exists(filepath.Join(app, PortableMarker)) {
+		return filepath.Join(app, DataDirName)
+	}
+	home := getenv("HOME")
+	if home == "" {
+		home = getenv("USERPROFILE")
+	}
+	switch goos {
+	case "darwin":
+		return filepath.Join(home, "Library", "Application Support", AppFolder)
+	default:
+		base := getenv("XDG_DATA_HOME")
+		if base == "" {
+			base = filepath.Join(home, ".local", "share")
+		}
+		return filepath.Join(base, linuxDataFolder)
+	}
+}
+
+// linuxDataFolder is the app's data folder on Linux, in XDG_DATA_HOME.
+const linuxDataFolder = "salvia-vpn"
+
+// CheckWritable verifies that dir can be created and written, so a
+// read-only installation folder fails with a clear message at startup.
+func CheckWritable(dir string) error {
+	if err := securefile.EnsurePrivateDir(dir); err != nil {
+		return fmt.Errorf("data folder %s is not writable: %w (move the program to a writable folder or pass -data-dir)", dir, err)
+	}
+	probe, err := os.CreateTemp(dir, ".write-test-*")
+	if err != nil {
+		return fmt.Errorf("data folder %s is not writable: %w (move the program to a writable folder or pass -data-dir)", dir, err)
+	}
+	name := probe.Name()
+	_ = probe.Close()
+	return os.Remove(name)
+}
+
+// Duration is a time.Duration written as a Go duration string ("10s").
+type Duration time.Duration
+
+func (d Duration) Duration() time.Duration { return time.Duration(d) }
+
+func (d Duration) MarshalJSON() ([]byte, error) {
+	return json.Marshal(time.Duration(d).String())
+}
+
+func (d *Duration) UnmarshalJSON(data []byte) error {
+	var text string
+	if err := json.Unmarshal(data, &text); err != nil {
+		return fmt.Errorf("durations are strings such as \"10s\" or \"5m\"")
+	}
+	parsed, err := time.ParseDuration(strings.TrimSpace(text))
+	if err != nil {
+		return err
+	}
+	*d = Duration(parsed)
+	return nil
+}

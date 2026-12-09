@@ -48,8 +48,7 @@ const (
 	// every one turned off).
 	CodeNoAccounts = "no_accounts"
 	// CodeNoUsableAccount: there are accounts, but none can be used now
-	// (eac
-h waits for a quota reset or a new sign-in); the message counts
+	// (each waits for a quota reset or a new sign-in); the message counts
 	// them by status.
 	CodeNoUsableAccount = "no_usable_account"
 	// CodeStartFailed: the start failed for another reason and is retried
@@ -100,8 +99,7 @@ type Daemon struct {
 	paths DataPaths
 	// The last passed connection test logged (testPassRepeats), under mu.
 	testPassPlace string
-	tes
-tPassAt    time.Time
+	testPassAt    time.Time
 	// notices outlives engine restarts, so the dashboard can still explain
 	// a refused request after the proxy restarted.
 	notices *proxy.Notices
@@ -146,8 +144,7 @@ tPassAt    time.Time
 	// one keeps failing. It outlives engines, so a server that failed stays
 	// avoided across wakes and settings changes; a new process starts from
 	// the persisted choice, which the switch updated.
-	failover *proxy.ServerFailov
-er
+	failover *proxy.ServerFailover
 	signins  *signInRegistry
 	// signInProxy is the browser sign-in's proxy (signin_proxy.go).
 	signInProxy signInProxy
@@ -189,8 +186,7 @@ er
 	// desktop app's core on Windows and Linux lists them).
 	RunningPrograms func() ([]RunningProgram, error)
 	// Updater installs new versions of the desktop app (update.go); nil
-	// when this copy does not update itself (upd
-ate.Supported).
+	// when this copy does not update itself (update.Supported).
 	Updater *update.Manager
 	// tun is the TUN mode's listener and state (tun.go).
 	tun struct {
@@ -242,8 +238,7 @@ ate.Supported).
 	// networkChangedAt is when the network last changed: the phone's
 	// report, or a computer's networks (watchNetwork).
 	networkChangedAt time.Time
-	// networkChanges coun
-ts the phone's reports, so a reconnect for an
+	// networkChanges counts the phone's reports, so a reconnect for an
 	// older network stops (reconnectOnNewNetwork).
 	networkChanges atomic.Uint64
 	// flags guards downloading the flags the program does not carry
@@ -298,8 +293,7 @@ func NewDaemon(paths DataPaths, forceVerbose bool) (*Daemon, error) {
 		pool:         proxy.NewAccountPool(store, mgr),
 		failover:     proxy.NewServerFailover(paths.Selection),
 		restart:      make(chan struct{}, 1),
-		stop:         make(chan stru
-ct{}),
+		stop:         make(chan struct{}),
 		finished:     make(chan struct{}),
 		cfg:          cfg,
 		state:        engineState{Phase: PhaseStarting, Message: "Starting", Since: time.Now()},
@@ -352,7 +346,6 @@ func (d *Daemon) Run() error {
 			// desktop app tells the user and offers another port.
 			return fmt.Errorf("starting the dashboard: %w", err)
 		}
-
 		// Published only once this instance owns the dashboard address, so
 		// a second instance that fails to start cannot replace it.
 		if err := securefile.WritePrivate(d.paths.LocalToken, []byte(token)); err != nil {
@@ -408,8 +401,7 @@ func (d *Daemon) Shutdown() {
 // asleep and contacts Mozilla only when first used (sleep.go). While no
 // network is connected (network.wait_for_network) it does not start and
 // starts as soon as one connects.
-func (d *Daemon) su
-perviseEngine() {
+func (d *Daemon) superviseEngine() {
 	var connectedAt time.Time
 	for {
 		select {
@@ -480,8 +472,7 @@ perviseEngine() {
 			// Retried like other errors, in case the other program lets
 			// the port go; a new proxy.listen restarts at once.
 			wait = engineStartRetry
-			d.setStateCode(eng
-ineState{Phase: PhaseError, Message: err.Error() + ". Choose another SOCKS5 listen address in Settings", Code: CodeProxyPortInUse, Address: inUse.Address, RetryAt: time.Now().Add(wait)})
+			d.setStateCode(engineState{Phase: PhaseError, Message: err.Error() + ". Choose another SOCKS5 listen address in Settings", Code: CodeProxyPortInUse, Address: inUse.Address, RetryAt: time.Now().Add(wait)})
 			logx.Error("starting the proxy failed: its address is in use; retrying retry_in=%s listen=%s", wait, inUse.Address)
 		default:
 			wait = engineStartRetry
@@ -533,8 +524,7 @@ func (d *Daemon) waitForNetwork() bool {
 		select {
 		case <-ticker.C:
 			if !d.mustWaitForNetwork() {
-				logx.Info("n
-etwork connected; starting the proxy")
+				logx.Info("network connected; starting the proxy")
 				return true
 			}
 		case <-d.restart:
@@ -600,8 +590,7 @@ func (d *Daemon) PrivateDashboardAddress() string {
 // address of the listener this daemon's engine holds (on loopback for a
 // listen address on every interface), and its login. addr is "" while no
 // engine listens, so nothing is sent to another program that may hold the
-// configured port. The phone's VPN mode se
-nds its connections there.
+// configured port. The phone's VPN mode sends its connections there.
 func (d *Daemon) ProxyEndpoint() (addr, user, password string) {
 	cfg := d.config()
 	engine := d.currentEngine()
@@ -655,8 +644,7 @@ func (d *Daemon) networkChange(up bool) {
 	proxy.ForgetEdgeFailures()
 	// Another network may let Mozilla through directly again; one that
 	// needed WARP before goes through it at the next connection. Through
-	// WARP alone, WARP starts aga
-in on the new network, with the gateways
+	// WARP alone, WARP starts again on the new network, with the gateways
 	// that worked on its operator.
 	only := warpOnly(d.config().Network)
 	always := warpAlways(d.config().Network)
@@ -724,8 +712,7 @@ func (d *Daemon) watchNetwork() {
 		}
 		now, ok := networkNow()
 		if !ok || now == last {
-			contin
-ue
+			continue
 		}
 		last = now
 		d.networkChange(now != "")
@@ -781,8 +768,7 @@ func (d *Daemon) ExitCountry() string {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	if d.exit != nil && len(d.exit.CountryCode) == 2 {
-		return strings.ToUpper(d.exit.CountryCo
-de)
+		return strings.ToUpper(d.exit.CountryCode)
 	}
 	return ""
 }
@@ -861,8 +847,7 @@ func (d *Daemon) config() config.Config {
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	cfg := d.cfg
-	cfg.Accounts.Order = append([]config.A
-ccountRef(nil), d.cfg.Accounts.Order...)
+	cfg.Accounts.Order = append([]config.AccountRef(nil), d.cfg.Accounts.Order...)
 	return cfg
 }
 
@@ -929,7 +914,6 @@ func (d *Daemon) addSignedInAccount(email, password string, token *fxa.TokenResp
 	acc, created, err := d.store.Add(email, &fxa.SavedTokens{
 		AccessToken:  token.AccessToken,
 		RefreshToken: token.RefreshToken,
-
 		Scope:        token.Scope,
 		ObtainedAt:   now,
 		ExpiresIn:    token.ExpiresIn,
@@ -953,6 +937,245 @@ func (d *Daemon) addSignedInAccount(email, password string, token *fxa.TokenResp
 		return acc, err
 	}
 	if err := d.refreshAccountUsage(acc.ID, false); err != nil {
-		logx.De
+		logx.Debug("reading the new account's quota failed account=%s err=%s", logx.Email(acc.Name()), logx.Err(err))
+	}
+	return acc, nil
+}
 
-... [Content truncated]
+// removeAccount deletes an account and its credentials.
+func (d *Daemon) removeAccount(id string) error {
+	if _, err := d.store.Get(id); err != nil {
+		return fmt.Errorf("unknown account %s", id)
+	}
+	if err := d.store.Remove(id); err != nil {
+		return err
+	}
+	d.pool.Forget(id)
+	logx.Info("account removed id=%s", id)
+	return d.accountsChanged()
+}
+
+// setAccountOrder replaces the priority order; ids must name exactly the
+// stored accounts.
+func (d *Daemon) setAccountOrder(ids []string) error {
+	d.mu.Lock()
+	current := make(map[string]config.AccountRef, len(d.cfg.Accounts.Order))
+	for _, ref := range d.cfg.Accounts.Order {
+		current[ref.ID] = ref
+	}
+	if len(ids) != len(current) {
+		d.mu.Unlock()
+		return errors.New("the order must list every account exactly once")
+	}
+	order := make([]config.AccountRef, 0, len(ids))
+	seen := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		ref, ok := current[id]
+		if !ok || seen[id] {
+			d.mu.Unlock()
+			return errors.New("the order must list every account exactly once")
+		}
+		seen[id] = true
+		order = append(order, ref)
+	}
+	d.cfg.Accounts.Order = order
+	d.mu.Unlock()
+	return d.accountsChanged()
+}
+
+// setAccountEnabled takes an account in or out of rotation.
+func (d *Daemon) setAccountEnabled(id string, enabled bool) error {
+	d.mu.Lock()
+	found := false
+	for i := range d.cfg.Accounts.Order {
+		if d.cfg.Accounts.Order[i].ID == id {
+			d.cfg.Accounts.Order[i].Enabled = enabled
+			found = true
+		}
+	}
+	d.mu.Unlock()
+	if !found {
+		return fmt.Errorf("unknown account %s", id)
+	}
+	if err := d.saveConfig(); err != nil {
+		return err
+	}
+	return d.accountsChanged()
+}
+
+// activateAccount makes id the active account now, switching the running
+// engine to it.
+func (d *Daemon) activateAccount(id string) error {
+	enabled := false
+	for _, acc := range d.mgr.Accounts() {
+		if acc.ID == id {
+			enabled = true
+		}
+	}
+	if !enabled {
+		return errors.New("only enabled accounts can be activated")
+	}
+	if err := d.mgr.Activate(id); err != nil {
+		return err
+	}
+	logx.Info("account activated from the dashboard id=%s", id)
+	if engine := d.currentEngine(); engine != nil {
+		go d.switchAccount(engine)
+	} else {
+		d.RequestRestart()
+	}
+	return nil
+}
+
+// refreshAccountUsage allows a pass request only on an explicit refresh.
+func (d *Daemon) refreshAccountUsage(id string, manual bool) error {
+	acc, err := d.store.Get(id)
+	if err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), proxy.PassRenewTimeout)
+	defer cancel()
+	auth, err := d.pool.AuthFor(acc)
+	if err != nil {
+		return err
+	}
+	if auth, err = proxy.FreshRuntimeAuth(ctx, auth); err != nil {
+		return err
+	}
+	fetchUsage := guardian.FetchProxyUsage
+	if manual {
+		fetchUsage = guardian.RefreshProxyUsage
+	}
+	usage, err := fetchUsage(ctx, d.config().Network.GuardianEndpoint, auth.Token.AccessToken)
+	if err != nil {
+		return err
+	}
+	reading := proxy.AccountUsage(usage)
+	if _, err := d.mgr.ObserveUsage(id, reading); err == nil {
+		return nil
+	}
+	// Disabled accounts are not managed; record the usage directly.
+	return d.store.SaveUsage(id, reading)
+}
+
+func (d *Daemon) saveConfig() error {
+	return config.Save(d.paths.Config, d.config())
+}
+
+// settingsChange describes what an accepted settings update requires.
+type settingsChange struct {
+	restartEngine    bool
+	restartDashboard bool
+}
+
+// updateSettings validates and saves a new configuration, applies what can
+// change live, and reports what needs a restart. The account order is not
+// changed here.
+func (d *Daemon) updateSettings(next config.Config, newPassword *string) (settingsChange, error) {
+	d.mu.Lock()
+	prev := d.cfg
+	d.mu.Unlock()
+
+	next.Version = config.CurrentVersion
+	next.Proxy.AllowLocked = false // ignored; see config.Proxy
+	next.Accounts.Order = prev.Accounts.Order
+	next.Dashboard.Enabled = prev.Dashboard.Enabled
+	next.Dashboard.Username = strings.TrimSpace(next.Dashboard.Username)
+	switch {
+	case next.Dashboard.Username == "":
+		next.Dashboard.PasswordHash = ""
+	case newPassword != nil && *newPassword != "":
+		hash, err := HashDashboardPassword(*newPassword)
+		if err != nil {
+			return settingsChange{}, err
+		}
+		next.Dashboard.PasswordHash = hash
+	case prev.Dashboard.PasswordHash != "":
+		next.Dashboard.PasswordHash = prev.Dashboard.PasswordHash
+	default:
+		return settingsChange{}, errors.New("set a password for the dashboard username")
+	}
+	if !d.privateDashboard && dashboardExposedWithoutLogin(next) {
+		return settingsChange{}, errors.New("set a dashboard username and password before opening the dashboard to other devices")
+	}
+	next.Tun.Programs = config.CleanTunPrograms(next.Tun.Programs)
+	next.Network = config.SettleUpstreamProxy(prev.Network, next.Network)
+	// Another region: its preset rules replace the old region's in the
+	// Direct list; the user's own rules stay.
+	if next.Routing.Region != prev.Routing.Region {
+		next.Routing.Direct = routing.SwapRegionRules(prev.Routing.Region, next.Routing.Region, next.Routing.Direct)
+		// One of the offered list sets follows the region (its usual one);
+		// lists set by hand stay.
+		if _, offered := routing.SourceOf(next.Routing.GeoSiteURL, next.Routing.GeoIPURL); offered {
+			src := routing.RegionSource(next.Routing.Region)
+			next.Routing.GeoSiteURL, next.Routing.GeoIPURL = src.GeoSiteURL, src.GeoIPURL
+		}
+	}
+	if err := next.Validate(); err != nil {
+		return settingsChange{}, err
+	}
+	dnsChanged := !slices.Equal(next.DNS.Servers, prev.DNS.Servers) || next.DNS.FallbackToSystem != prev.DNS.FallbackToSystem
+	networkChanged := next.Network != prev.Network
+	if dnsChanged {
+		if err := configureDNS(next.DNS); err != nil {
+			return settingsChange{}, fmt.Errorf("invalid dns.servers: %w", err)
+		}
+	}
+	if networkChanged {
+		if err := configureAPIRelay(next.Network); err != nil {
+			return settingsChange{}, fmt.Errorf("invalid network.api_relay: %w", err)
+		}
+	}
+	if err := config.Save(d.paths.Config, next); err != nil {
+		return settingsChange{}, err
+	}
+	if dnsChanged || networkChanged {
+		guardian.ClearTokenRouteCache()
+	}
+	d.mu.Lock()
+	d.cfg = next
+	d.mu.Unlock()
+	// Before the engine restarts on it; the location pings take it too.
+	proxy.SetUpstreamIPVersion(next.Proxy.IPVersion)
+
+	logx.Verbose.Store(next.Logging.Verbose || d.forceVerbose)
+	d.mgr.SetPolicy(accounts.Policy{ThresholdPercent: next.Accounts.SwitchThresholdPercent})
+	change := settingsChange{
+		restartEngine:    next.Proxy != prev.Proxy || next.Network != prev.Network,
+		restartDashboard: !d.privateDashboard && next.Dashboard.Listen != prev.Dashboard.Listen,
+	}
+	logx.Info("settings saved restart_proxy=%v restart_dashboard=%v", change.restartEngine, change.restartDashboard)
+	if summary := settingsSummary(next); summary != settingsSummary(prev) {
+		logx.Info("settings %s", summary)
+	}
+	if routingChanged(next.Routing, prev.Routing) {
+		// Applied live: new connections take the new route.
+		d.applyRouting(next.Routing)
+		d.wakeRouting()
+	}
+	if change.restartEngine {
+		if next.Proxy.Country != prev.Proxy.Country || next.Proxy.Server != prev.Proxy.Server {
+			// A new location must not reuse the persisted hostname.
+			_ = removeFile(d.paths.Selection)
+		}
+		d.RequestRestart()
+	}
+	return change, nil
+}
+
+// dashboardExposedWithoutLogin reports a dashboard reachable from other
+// devices without credentials.
+func dashboardExposedWithoutLogin(cfg config.Config) bool {
+	if cfg.Dashboard.Username != "" {
+		return false
+	}
+	host, _, err := net.SplitHostPort(cfg.Dashboard.Listen)
+	if err != nil {
+		return false
+	}
+	if host == "localhost" {
+		return false
+	}
+	ip := net.ParseIP(host)
+	return ip == nil || !ip.IsLoopback()
+}

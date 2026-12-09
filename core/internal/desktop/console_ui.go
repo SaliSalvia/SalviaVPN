@@ -54,8 +54,7 @@ type consoleBackend interface {
 type daemonBackend struct{ d *service.Daemon }
 
 func (b daemonBackend) status(context.Context) (service.StatusView, error) { return b.d.StatusView() }
-func (b d
-aemonBackend) connectionTest(context.Context) (proxy.ConnectionTestResult, error) {
+func (b daemonBackend) connectionTest(context.Context) (proxy.ConnectionTestResult, error) {
 	return b.d.ConnectionTest()
 }
 func (b daemonBackend) restart(context.Context) error { b.d.RequestRestart(); return nil }
@@ -101,8 +100,7 @@ func (b apiBackend) setLocation(ctx context.Context, country string) error {
 func (b apiBackend) setSystemProxy(ctx context.Context, mode string) error {
 	return b.c.SetSystemProxy(ctx, mode)
 }
-func (b apiBackend) set
-Login(ctx context.Context, username, password string) (dashboardLogin, error) {
+func (b apiBackend) setLogin(ctx context.Context, username, password string) (dashboardLogin, error) {
 	var login dashboardLogin
 	err := b.c.Do(ctx, http.MethodPost, "/api/dashboard/set-login", dashboardLogin{Username: username, Password: password}, &login)
 	return login, err
@@ -173,7 +171,6 @@ type consoleUI struct {
 	lastLog   uint64
 	quitting  bool
 	input     string // the number typed at the prompt
-
 
 	// sysproxy applies system_proxy.mode for the daemon in this process,
 	// as the tray and the app mode do; stopSync ends that and restores the
@@ -253,8 +250,7 @@ func RunConsole(paths service.DataPaths, verbose bool) (bool, error) {
 	if ui.ownsDaemon() {
 		ui.setMessage("Stopping…", ansiYellow)
 		ui.render()
-		u
-i.stopOwn()
+		ui.stopOwn()
 	}
 	return true, nil
 }
@@ -331,8 +327,7 @@ func (ui *consoleUI) stopOwn() {
 	}
 	if d != nil {
 		d.Shutdown()
-	
-}
+	}
 }
 
 func (ui *consoleUI) ownsDaemon() bool {
@@ -417,8 +412,7 @@ func (ui *consoleUI) run(busyText string, action func(ctx context.Context) (stri
 
 // digitAliases maps Persian and Arabic-Indic digits to ASCII digits, so
 // numbers can be typed without switching the keyboard layout.
-v
-ar digitAliases = map[rune]rune{
+var digitAliases = map[rune]rune{
 	'۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
 	'٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
 }
@@ -503,8 +497,7 @@ const (
 	locFirst // the first measured location
 )
 
-// submit runs the number typed at the p
-rompt.
+// submit runs the number typed at the prompt.
 func (ui *consoleUI) submit(text string) {
 	ui.mu.Lock()
 	typing := ui.loginStep != loginChoose
@@ -587,8 +580,7 @@ func (ui *consoleUI) do(action string) {
 		}
 		// No browser here (a server): how to reach it instead.
 		listen := ""
-		if cfg, _, err := config.Load(ui.paths.C
-onfig); err == nil {
+		if cfg, _, err := config.Load(ui.paths.Config); err == nil {
 			listen = cfg.Dashboard.Listen
 		}
 		ui.setMessage(dashboardHowTo(listen, localAddresses()), ansiCyan)
@@ -646,12 +638,11 @@ func (ui *consoleUI) exitCompletely(own bool, status *service.StatusView) {
 		return
 	}
 	if status == nil || !status.CanExit {
-		ui.setMessage("This copy cannot be exited from here; stop it where it ru
-ns (its terminal, or systemd).", ansiYellow)
+		ui.setMessage("This copy cannot be exited from here; stop it where it runs (its terminal, or systemd).", ansiYellow)
 		return
 	}
 	// Exiting never waits for another task (such as a latency measurement).
-	ui.setMessage("Exiting SalviaVPN…", ansiYellow)
+	ui.setMessage("Exiting Salvia VPN…", ansiYellow)
 	go func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 		defer cancel()
@@ -718,8 +709,7 @@ func (ui *consoleUI) submitLoginText(text string) {
 		ui.loginStep = loginChoose
 		ui.mu.Unlock()
 	case step == loginUsername:
-		if _, _, err := service.PanelLogin(text, "placeholder"); err != n
-il {
+		if _, _, err := service.PanelLogin(text, "placeholder"); err != nil {
 			ui.setMessage("A username has at most 64 characters, without spaces or ':'", ansiYellow)
 			return
 		}
@@ -791,8 +781,7 @@ func (ui *consoleUI) chooseLocation(backend consoleBackend, country, label strin
 // ---------------------------------------------------------------- render
 
 func (ui *consoleUI) render() {
-	width, height, er
-r := term.GetSize(int(os.Stdout.Fd()))
+	width, height, err := term.GetSize(int(os.Stdout.Fd()))
 	if err != nil || width <= 0 {
 		width, height = 80, 25
 	}
@@ -843,9 +832,9 @@ func (ui *consoleUI) homeScreen(width, height int) []string {
 	label, text, color := "connecting", "Connecting…", ansiGrey
 	switch {
 	case st == nil && ui.lastErr != "":
-		label, text, color = "stopped", "SalviaVPN is not running", ansiRed
+		label, text, color = "stopped", "Salvia VPN is not running", ansiRed
 	case st != nil && ui.lastErr != "":
-		label, text = "unreachable", "SalviaVPN does not answer"
+		label, text = "unreachable", "Salvia VPN does not answer"
 	case st != nil:
 		label, text = phaseLabel(st.State.Phase), st.State.Message
 		switch st.State.Phase {
@@ -856,8 +845,7 @@ func (ui *consoleUI) homeScreen(width, height int) []string {
 				text += ansiGrey + "  (no connection since " + st.Proxy.SleepingSince.Local().Format("15:04") + "; the next one wakes it)" + ansiReset
 			}
 		case service.PhaseError:
-			color = ansi
-Red
+			color = ansiRed
 		default:
 			color = ansiYellow
 		}
@@ -915,8 +903,7 @@ func (ui *consoleUI) promptLine() string {
 		case loginUsername:
 			label = "Username: "
 		case loginPassword:
-			label, text = "Password: ", strings.Repeat("•", utf8.
-RuneCountInString(text))
+			label, text = "Password: ", strings.Repeat("•", utf8.RuneCountInString(text))
 		}
 	}
 	return "  " + ansiBold + label + ansiReset + ansiCyan + text + "▌" + ansiReset
@@ -952,14 +939,14 @@ func (ui *consoleUI) menuItems() []menuItem {
 			items = append(items, menuItem{action: actSysProxy, label: label, group: 2})
 		}
 	} else if !own {
-		items = append(items, menuItem{action: actStart, label: "Start SalviaVPN", group: 2})
+		items = append(items, menuItem{action: actStart, label: "Start Salvia VPN", group: 2})
 	}
 	if online {
 		items = append(items, menuItem{action: actReset, label: "Set panel login", group: 3})
 	}
 	items = append(items, menuItem{action: actLog, label: "Show the log", group: 4})
 	if !own && st != nil && st.CanExit {
-		items = append(items, menuItem{action: actExit, label: "Exit SalviaVPN completely", group: 4})
+		items = append(items, menuItem{action: actExit, label: "Exit Salvia VPN completely", group: 4})
 	}
 	return items
 }
@@ -977,8 +964,7 @@ func (ui *consoleUI) messageLine() string {
 
 func (ui *consoleUI) logsScreen(width, height int) []string {
 	lines := ui.header(width)
-	lines = append(lines, ansiBold+"  Lo
-g"+ansiReset+ansiGrey+"  (newest last; full log: "+logx.DayFile(ui.paths.LogDir, time.Now())+")"+ansiReset)
+	lines = append(lines, ansiBold+"  Log"+ansiReset+ansiGrey+"  (newest last; full log: "+logx.DayFile(ui.paths.LogDir, time.Now())+")"+ansiReset)
 	// The four lines below the log (Back, a gap, the prompt, the message)
 	// must fit in the window, or the prompt falls off its bottom.
 	const footer = 4
@@ -1022,8 +1008,7 @@ func (ui *consoleUI) resetLoginScreen(width, height int) []string {
 			"  Every browser signed in to the panel is signed out and must use",
 			"  the new login.", "",
 			menuLine(1, "Random username and password"),
-			menuLine(2, "Ch
-oose my own"),
+			menuLine(2, "Choose my own"),
 			menuLine(0, "Back"))
 	}
 	for len(lines) < height-4 {
@@ -1084,8 +1069,7 @@ func (ui *consoleUI) pingScreen(width, height int) []string {
 	return append(lines, "", menuLine(0, "Back"), "", ui.promptLine(), "  "+ui.messageLine())
 }
 
-// 
----------------------------------------------------------------- helpers
+// ---------------------------------------------------------------- helpers
 
 func phaseLabel(phase string) string {
 	switch phase {
@@ -1112,6 +1096,197 @@ func locationText(st *service.StatusView) string {
 	if strings.EqualFold(st.Proxy.CountryCode, "REC") || place == "" {
 		place = "Recommended location"
 	}
-	return ansiBold + place + ansiReset + ansiGrey + "  " + st.Proxy.Upstream + a
+	return ansiBold + place + ansiReset + ansiGrey + "  " + st.Proxy.Upstream + ansiReset
+}
 
-... [Content truncated]
+func transportLabel(t string) string {
+	if t == "h3" {
+		return "HTTP/3"
+	}
+	return "HTTP/2"
+}
+
+func usageBar(a *service.AccountView, threshold float64) string {
+	if a.Usage == nil {
+		return ansiGrey + "quota unknown until first use" + ansiReset
+	}
+	if a.Usage.Unlimited {
+		return ansiGreen + "unlimited" + ansiReset
+	}
+	const cells = 20
+	filled := int(a.UsedPercent / 100 * cells)
+	filled = min(cells, max(0, filled))
+	color := ansiGreen
+	if a.UsedPercent >= threshold-10 {
+		color = ansiYellow
+	}
+	if a.UsedPercent >= threshold {
+		color = ansiRed
+	}
+	const gib = 1 << 30
+	return color + strings.Repeat("█", filled) + ansiGrey + strings.Repeat("░", cells-filled) + ansiReset +
+		fmt.Sprintf("  %.1f / %.1f GiB  %s%.0f%%%s", float64(a.Usage.UsedBytes())/gib, float64(a.Usage.LimitBytes)/gib, ansiBold, a.UsedPercent, ansiReset)
+}
+
+func lastEntries(entries []logx.Entry, n int, debug bool) []logx.Entry {
+	var out []logx.Entry
+	for i := len(entries) - 1; i >= 0 && len(out) < n; i-- {
+		if entries[i].Level == "DEBUG" && !debug {
+			continue
+		}
+		out = append(out, entries[i])
+	}
+	for i, j := 0, len(out)-1; i < j; i, j = i+1, j-1 {
+		out[i], out[j] = out[j], out[i]
+	}
+	return out
+}
+
+func formatLogLine(entry logx.Entry, width int) string {
+	color := ansiCyan
+	switch entry.Level {
+	case "WARN":
+		color = ansiYellow
+	case "ERROR":
+		color = ansiRed
+	case "DEBUG":
+		color = ansiGrey
+	}
+	prefix := "   " + ansiGrey + entry.Time.Local().Format("15:04:05") + ansiReset + " " + color + padRight(entry.Level, 5) + ansiReset + " "
+	return prefix + truncateRunes(entry.Message, max(10, width-visibleLen(prefix)-1))
+}
+
+func spinnerFrame() string {
+	frames := []string{"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"}
+	return frames[(time.Now().UnixMilli()/250)%int64(len(frames))]
+}
+
+// visibleLen counts the runes of s outside ANSI escape sequences.
+func visibleLen(s string) int {
+	n, inEscape := 0, false
+	for _, r := range s {
+		switch {
+		case inEscape:
+			if (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') {
+				inEscape = false
+			}
+		case r == 0x1b:
+			inEscape = true
+		default:
+			n++
+		}
+	}
+	return n
+}
+
+// fitWidth cuts s to width visible runes, keeping escape sequences intact.
+func fitWidth(s string, width int) string {
+	if visibleLen(s) <= width {
+		return s
+	}
+	var b strings.Builder
+	n, inEscape := 0, false
+	for _, r := range s {
+		switch {
+		case inEscape:
+			b.WriteRune(r)
+			if (r >= 'A' && r <= 'Z') || (r >= 'a' && r <= 'z') {
+				inEscape = false
+			}
+		case r == 0x1b:
+			inEscape = true
+			b.WriteRune(r)
+		case n < width-1:
+			b.WriteRune(r)
+			n++
+		case n == width-1:
+			b.WriteRune('…')
+			n++
+		}
+	}
+	return b.String()
+}
+
+func truncateRunes(s string, n int) string {
+	if utf8.RuneCountInString(s) <= n {
+		return s
+	}
+	r := []rune(s)
+	return string(r[:max(0, n-1)]) + "…"
+}
+
+func padRight(s string, n int) string {
+	if pad := n - utf8.RuneCountInString(s); pad > 0 {
+		return s + strings.Repeat(" ", pad)
+	}
+	return s
+}
+
+func padLeft(s string, n int) string {
+	if pad := n - utf8.RuneCountInString(s); pad > 0 {
+		return strings.Repeat(" ", pad) + s
+	}
+	return s
+}
+
+// proxyAccess describes the proxy for the status screen: what it speaks,
+// whether it asks for a login, and who can reach it.
+func proxyAccess(listen string, login bool) string {
+	auth := "no password"
+	if login {
+		auth = "username and password"
+	}
+	reach := "open to the network"
+	if isLoopbackListen(listen) {
+		reach = "this computer only"
+	}
+	return "SOCKS5 and HTTP · " + auth + " · " + reach
+}
+
+// isLoopbackListen reports whether a listen address takes connections
+// from this computer only.
+func isLoopbackListen(listen string) bool {
+	host, _, err := net.SplitHostPort(listen)
+	if err != nil {
+		return false
+	}
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+// localAddresses lists this computer's IPv4 addresses other than loopback.
+func localAddresses() []string {
+	var out []string
+	addrs, err := net.InterfaceAddrs()
+	if err != nil {
+		return nil
+	}
+	for _, a := range addrs {
+		if n, ok := a.(*net.IPNet); ok && n.IP.To4() != nil && !n.IP.IsLoopback() && !n.IP.IsLinkLocalUnicast() {
+			out = append(out, n.IP.String())
+		}
+	}
+	return out
+}
+
+// dashboardHowTo tells how to open the dashboard when this computer has no
+// browser (a server): from another device at one of addrs when it listens
+// on the network, else through an SSH tunnel to this computer.
+func dashboardHowTo(listen string, addrs []string) string {
+	_, port, err := net.SplitHostPort(listen)
+	if err != nil || port == "" {
+		port = "10820"
+	}
+	if !isLoopbackListen(listen) && len(addrs) > 0 {
+		urls := make([]string, len(addrs))
+		for i, a := range addrs {
+			urls[i] = "http://" + net.JoinHostPort(a, port) + "/app/"
+		}
+		return "No browser here. From another device open " + strings.Join(urls, " or ")
+	}
+	return "No browser here; the dashboard answers this computer only. From your own computer run " +
+		"ssh -L " + port + ":127.0.0.1:" + port + " <user>@<this server>, then open http://127.0.0.1:" + port + "/app/"
+}
