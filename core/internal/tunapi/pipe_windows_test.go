@@ -83,7 +83,8 @@ func TestNoPipeMeansNoService(t *testing.T) {
 func TestTheServiceSeesWhichProcessConnected(t *testing.T) {
 	testPipe(t)
 	ln := listenAsUser(t)
-	served := make(chan error, 1)
+	served := make(chan error
+, 1)
 	go func() {
 		c, err := ln.Accept()
 		if err != nil {
@@ -146,7 +147,8 @@ func TestUsersMayNotServeThePipe(t *testing.T) {
 		t.Fatalf("security descriptor %s, want %s", sddl, want)
 	}
 	if _, err := windows.SecurityDescriptorFromString(sddl); err != nil {
-		t.Fatalf("the security descriptor does not parse: %v", err)
+		t.Fatalf("the security descriptor does not parse: %v
+", err)
 	}
 	if _, err := securityDescriptor("SY", nil, []string{"not a SID"}); err == nil {
 		t.Fatal("a bad SID was accepted")

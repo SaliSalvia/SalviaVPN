@@ -57,7 +57,8 @@ func Dial(ctx context.Context) (net.Conn, error) {
 		}
 		return nil, err
 	}
-	if err := checkOwner(c); err != nil {
+	if err := checkOwne
+r(c); err != nil {
 		c.Close()
 		return nil, err
 	}
@@ -116,7 +117,8 @@ func securityDescriptor(owner string, servers, users []string) (string, error) {
 		if _, err := windows.StringToSid(sid); err != nil {
 			return "", fmt.Errorf("bad user SID %q: %w", sid, err)
 		}
-		fmt.Fprintf(&sddl, "(A;;0x%x;;;%s)", userAccess, sid)
+		fmt.Fprintf(&sddl, "(A;;0x%x;;;%s)", user
+Access, sid)
 	}
 	return sddl.String(), nil
 }

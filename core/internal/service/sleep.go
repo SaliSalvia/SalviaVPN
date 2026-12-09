@@ -51,7 +51,8 @@ type idleState struct {
 	inUse    int       // connections and tests using the controller
 	lastUsed time.Time // when inUse last changed
 	sleeping time.Time // when the engine fell asleep, zero while awake
-	stopped  bool      // the engine stopped; a late wake closes its controller
+	stopped  bool      
+// the engine stopped; a late wake closes its controller
 	// wakeErr is why the last wake failed, at wakeFailedAt, and its
 	// failure code after the internet check (failureCode); cleared by a
 	// successful wake.
@@ -113,7 +114,8 @@ func (e *proxyEngine) wakeWait(why wakeReason, now time.Time) (error, time.Durat
 	return e.idle.wakeErr, e.idle.wakeRetryAt.Sub(now)
 }
 
-// wakeAgainNow lets the next connection wake the engine at once: the
+// wakeAgainN
+ow lets the next connection wake the engine at once: the
 // network came back or the accounts changed, so the last failure says
 // little about the next attempt.
 func (e *proxyEngine) wakeAgainNow() {
@@ -151,7 +153,7 @@ func (d *Daemon) useController(e *proxyEngine, why wakeReason) (c *proxy.Control
 	d.mu.Unlock()
 	if err, wait := e.wakeWait(waitReason, time.Now()); err != nil {
 		at, _, _ := e.wakeFailure()
-		return nil, nil, fmt.Errorf("connecting to Mozilla failed %s ago; trying again in %s: %w", time.Since(at).Round(time.Second), wait.Round(time.Second), err)
+		return nil, nil, proxy.NotConnected(fmt.Errorf("connecting to Mozilla failed %s ago; trying again in %s: %w", time.Since(at).Round(time.Second), wait.Round(time.Second), err))
 	}
 	wake := func(e *proxyEngine) error { return d.wake(e, why) }
 	if d.wakeHook != nil {
@@ -176,7 +178,8 @@ func (e *proxyEngine) reserve() *proxy.Controller {
 	return e.controller
 }
 
-func (e *proxyEngine) releaseFunc() func() {
+func (e *proxyEngine) releaseFunc() 
+func() {
 	var once sync.Once
 	return func() {
 		once.Do(func() {
@@ -207,10 +210,15 @@ func (d *Daemon) wake(e *proxyEngine, why wakeReason) error {
 	server, _ := e.selection()
 	var controller *proxy.Controller
 	var err error
-	if first {
-		controller, err = d.connectEngine(ctx, e)
+	if warpOnly(d.config().Network) {
+		controller, err = d.connectWarpOnly(ctx, e)
 	} else {
-		controller, err = d.reconnectEngine(ctx, e)
+		controller, err = d.connectWithWarp(ctx, func() (*proxy.Controller, error) {
+			if first {
+				return d.connectEngine(ctx, e)
+			}
+			return d.reconnectEngine(ctx, e)
+		})
 	}
 	if ctx.Err() != nil {
 		if controller != nil {
@@ -238,11 +246,12 @@ func (d *Daemon) wake(e *proxyEngine, why wakeReason) error {
 		e.idle.mu.Unlock()
 		logx.Warn("connecting to Mozilla failed; the proxy stays idle and connections wait before trying again retry_in=%s err=%s", wait, logx.Err(err))
 		d.noteConnectFailure(e, attempt, code, lasting)
-		if errors.Is(err, accounts.ErrNoUsableAccount) {
+		if errors.Is(err, accounts.ErrNoUsableA
+ccount) {
 			// The restarted engine reports the wait for an account.
 			d.RequestRestart()
 		}
-		return fmt.Errorf("connecting to Mozilla: %w", err)
+		return proxy.NotConnected(fmt.Errorf("connecting to Mozilla: %w", err))
 	}
 	if !d.runController(e, controller) {
 		return errProxyNotRunning
@@ -252,7 +261,8 @@ func (d *Daemon) wake(e *proxyEngine, why wakeReason) error {
 		logx.Info("proxy woke up for a connection account=%s took=%s", logx.Email(d.pool.ActiveName()), time.Since(started).Round(time.Millisecond))
 		return nil
 	}
-	logx.Info("proxy connected for its first use account=%s took=%s", logx.Email(d.pool.ActiveName()), time.Since(started).Round(time.Millisecond))
+	// The line "connected to Mozilla" (connectEngine) already says it.
+	logx.Debug("proxy connected for its first use account=%s took=%s", logx.Email(d.pool.ActiveName()), time.Since(started).Round(time.Millisecond))
 	if why != wakeForTest {
 		go d.autoTest(e, "proxy connected")
 	}
@@ -306,7 +316,8 @@ func (d *Daemon) sleepIfIdle(e *proxyEngine) bool {
 	}
 	e.idle.mu.Lock()
 	var c *proxy.Controller
-	if e.controller != nil && e.idle.inUse == 0 && time.Since(e.idle.lastUsed) >= limit {
+	if e
+.controller != nil && e.idle.inUse == 0 && time.Since(e.idle.lastUsed) >= limit {
 		c, e.controller, e.idle.sleeping = e.controller, nil, time.Now()
 	}
 	e.idle.mu.Unlock()
@@ -334,6 +345,10 @@ func (u *engineUpstream) OpenTunnel(authority string) (net.Conn, error) {
 
 func (u *engineUpstream) OpenTunnelForClient(authority, clientKey string) (net.Conn, error) {
 	c, release, err := u.d.useController(u.engine, wakeForClient)
+	if errors.Is(err, errProxyNotRunning) {
+		// The proxy is restarting or off: said once where it happened.
+		return nil, proxy.NotConnected(err)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -366,7 +381,8 @@ func (u *engineUpstream) OpenUDP(authority, clientKey string) (proxy.UDPTunnel, 
 }
 
 // releaseUDPTunnel calls release when the tunnel closes.
-type releaseUDPTunnel struct {
+type releaseUDPTunnel s
+truct {
 	proxy.UDPTunnel
 	release func()
 	once    sync.Once

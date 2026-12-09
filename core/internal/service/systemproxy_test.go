@@ -57,6 +57,7 @@ func TestSystemProxyEndpointAcceptsSetAndClear(t *testing.T) {
 // The proxy has no on/off switch: the endpoint and the status field are
 // gone, and the engine starts on its own.
 func TestNoVPNSwitch(t *testing.T) {
+
 	d := newTestDaemon(t)
 	d.mu.Lock()
 	d.cfg.Dashboard.Listen = "127.0.0.1:0"

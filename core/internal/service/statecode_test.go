@@ -68,7 +68,8 @@ func TestWaitingStatesHaveCodes(t *testing.T) {
 	}
 	d.RequestRestart()
 	state = waitCode(t, c, CodeNoUsableAccount)
-	if state["phase"] != PhaseWaiting || !strings.HasPrefix(state["message"].(string), "No usable account") {
+	if state["phase"] != PhaseWaiting || !strings.HasPrefix(state["message"].(string), "No usable account")
+ {
 		t.Fatalf("no usable account: %v", state)
 	}
 	if _, ok := state["address"]; ok {
@@ -128,6 +129,7 @@ func TestSystemProxyTakenShowsInTheStatus(t *testing.T) {
 		t.Fatal(err)
 	}
 	if view, _ = d.StatusView(); view.SystemProxyTaken != nil {
-		t.Fatalf("still taken after clear: %+v", view.SystemProxyTaken)
+		t.Fatalf("still taken after cle
+ar: %+v", view.SystemProxyTaken)
 	}
 }
