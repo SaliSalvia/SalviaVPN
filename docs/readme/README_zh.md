@@ -5,6 +5,8 @@
 </div>
 <br>
 
+<p align="center"><img src="../images/logo.png" width="128" alt="Salvia VPN"></p>
+
 ## 🚀 主要功能
 
 ✈️ 跨平台：Android、Windows、macOS 和 Linux
