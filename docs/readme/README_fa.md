@@ -5,31 +5,6 @@
 </div>
 <br>
 
-<p align="center"><img src="../images/logo.png" width="128" alt="Salvia VPN"></p>
-
-<h1 align="center">Salvia VPN</h1>
-
-<p align="center" dir="rtl"><b>پروژه غیررسمی.</b> &rlm;Salvia VPN یک پروژه مستقل است. موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ ارتباطی با آن ندارد. <a href="#سلب-مسئولیت">سلب مسئولیت</a> را ببینید.</p>
-
-<div align="center">
-
-[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/salvia-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
-[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/salvia-vpn-client?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
-[![License](https://img.shields.io/github/license/SaliSalvia/salvia-vpn-client?style=flat-square&label=License)](../../LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-SalviaVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/SalviaVPNClient)
-
-</div>
-
-<div dir="rtl">
-
-## &rlm;Salvia VPN چیست؟
-
-&rlm;**Salvia VPN** یک VPN رایگان و متن‌باز است که با حساب فایرفاکس (Firefox Account) کار می‌کند. اینترنت شما را از سرورهای موزیلا، روی زیرساخت **Fastly**، و با تونل‌های امن **HTTP/2 و HTTP/3** عبور می‌دهد.
-
-&rlm;برای **اندروید، ویندوز، مک و لینوکس**؛ کاملا رایگان، بدون تبلیغات.
-
-<p align="center"><a href="https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="../screenshots/main.webp" width="720" alt="Salvia VPN"></a></p>
-
 ## 🚀 امکانات اصلی
 
 ✈️ چندپلتفرمی: اندروید، ویندوز، مک و لینوکس
@@ -57,14 +32,6 @@
 🛡 اپن سورس، کاملا امن و کامیونیتی محور
 
 🔄 آپدیت خودکار
-
-## 📸 تصاویر
-
-<p align="center" dir="ltr">
-<img src="../screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
-<img src="../screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
-<img src="../screenshots/phone_03.webp" width="240" alt="Settings">
-</p>
 
 ## 📥 دانلود مستقیم
 
@@ -103,8 +70,6 @@ curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/i
 ### 🌐 پنل تحت وب
 
 برای سرورهای لینوکس، Salvia VPN یک **پنل تحت وب** دارد که در هر مرورگری باز می‌شود و همه امکانات برنامه را دارد: مدیریت حساب‌ها و حجم، انتخاب سرور و تست تاخیر، تست اتصال، لاگ زنده، و همه تنظیمات.
-
-<p align="center"><img src="../screenshots/web.webp" width="720" alt="Web panel"></p>
 
 - **آدرس پنل:** `http://SERVER-IP:10820/app/`&lrm;، با نام کاربری و رمز. آدرس دقیق در پایان نصب نمایش داده می‌شود.
 - **پروکسی:** SOCKS5 و HTTP روی پورت `10810`، با نام کاربری و رمز جدا.
