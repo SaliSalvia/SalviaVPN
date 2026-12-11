@@ -1,12 +1,14 @@
-# Puts the WARP engine (core/internal/warp) where the build scripts look for
-# it: third_party/aether/<dir>/aether (aether.exe on Windows). The engine is
-# Aether built without Tor, Psiphon or the pluggable transports by the
-# arman-build workflow of arman-org/Aether, from the release named below.
-# Every archive is checked against the SHA-256 pinned here, so a release
-# that changed fails the build instead of shipping something else. A new
-# engine: a new tag there, then RELEASE and the checksums here.
+# Installs the WARP engine built by SaliSalvia/Aether into the locations
+# expected by SalviaVPN's platform build scripts:
+# third_party/aether/<dir>/aether (aether.exe on Windows).
+# The source is the dedicated Aether release without Tor, Psiphon or
+# pluggable transports. Every archive is verified against the SHA-256
+# published by that exact release before its binary is extracted.
+# To update the engine, publish a new salvia-v* release in SaliSalvia/Aether,
+# then update RELEASE and all eight pinned digests below.
+
 name: WARP engine
-description: Downloads the pinned WARP engine for the given platforms.
+description: Downloads and verifies the pinned SaliSalvia/Aether WARP engine.
 
 inputs:
   platforms:
@@ -22,19 +24,19 @@ runs:
     - shell: bash
       env:
         PLATFORMS: ${{ inputs.platforms }}
-        RELEASE: https://github.com/arman-org/Aether/releases/download/arman-v2.4.0-1
+        RELEASE: https://github.com/SaliSalvia/Aether/releases/download/salvia-v2.4.0-1
       run: |
         set -euo pipefail
         pinned() {
           case "$1" in
-            aether-android-arm64-v8a.tar.gz) echo abf96a03b09835538d934de05ce3eda42535f2b0a7441b8f99bc0ad7c854d934 ;;
-            aether-android-armeabi-v7a.tar.gz) echo 6c74401549f53b0772833d55dfd05f8a079ceb72ccf5c951aede10d9ae6bcddc ;;
-            aether-android-x86_64.tar.gz) echo b8aa6a0ab206b9f3d6c06a37cd1b7bdf2c1e597e7c30305ec5dcf11dc52fd6b0 ;;
-            aether-linux-arm64.tar.gz) echo c1694ebb41d4aca473a3a3679ca8706447372f198cec3604c0aaf620954d7de8 ;;
-            aether-linux-x86_64.tar.gz) echo 51df66f794f33f46b5e48b4938957e5cafd2b773f1c446c7147f2d0a7dcfa12b ;;
-            aether-macos-arm64.tar.gz) echo 8a0468cc52abd15d39a5b5b2b23e813e9b751eeba61874412f74860ce1807740 ;;
-            aether-macos-x86_64.tar.gz) echo 959e471960416628d1502446cb728aa00b471b933d924d41bcd6624ce4a6d54d ;;
-            aether-windows-x86_64.zip) echo d42beba0c14684b469ddb55dd7d79ec4b4dd93de6ad07f8120b5fc2565c881db ;;
+            aether-android-arm64-v8a.tar.gz) echo 498b0f1f7abd5a6db833db4f5653bd652a6b196423ed9e953a928fb19f867718 ;;
+            aether-android-armeabi-v7a.tar.gz) echo 117f53cae0b927d63b8705222b4c1fe7eac3db08c72ba327f0f11b0046bfdf5d ;;
+            aether-android-x86_64.tar.gz) echo 96c87dd6225c479c9781838e984d3fcde434b6f9152bf0eb7f78d88fdbfed50d ;;
+            aether-linux-arm64.tar.gz) echo 8b2696a66306b931ef0e311b970ec4a0e2b73836a9c177b96d6a11be6a611c29 ;;
+            aether-linux-x86_64.tar.gz) echo 5e6f9a5c22234eeb542253863c1b3162bd4fb9147e6fcae6ab2d36af3b6f6fc8 ;;
+            aether-macos-arm64.tar.gz) echo 94e3eda47c75b3238140ffb88b082445f32bdbfcd022bb0f51458d00a9f9d165 ;;
+            aether-macos-x86_64.tar.gz) echo 07840913ed254db3095775cc4c0b39f691dddc37d00a6a9c0b58cf3de49c0ea1 ;;
+            aether-windows-x86_64.zip) echo 282c39a7de6cd19a4841c9400b82c07636ec1497c71346e39ea01a1cfdeec728 ;;
             *) echo "no pinned checksum for $1" >&2; return 1 ;;
           esac
         }
@@ -52,7 +54,7 @@ runs:
             exit 1
           fi
           mkdir -p "$dir"
-          # The binary alone, from the root of the archive.
+          # Extract only the engine executable from the archive root.
           "$py" - "$file" "$dir" <<'EOF'
         import os, shutil, sys, tarfile, zipfile
         src, dst = sys.argv[1], sys.argv[2]
