@@ -281,13 +281,7 @@ func (d *Daemon) updateRoutingLists() error {
 		controller = engine.currentController()
 	}
 	download := func(client *http.Client) error {
-		err := routing.Download(ctx, client, d.paths.RoutingDir, cfg.GeoSiteURL, cfg.GeoIPURL, routingFiles(cfg))
-		if appListsWanted {
-			if appErr := routing.DownloadAppList(ctx, client, d.paths.RoutingDir, cfg.Region); appErr != nil {
-				err = errors.Join(err, fmt.Errorf("app list: %w", appErr))
-			}
-		}
-		return err
+		return downloadRoutingLists(ctx, client, d.paths.RoutingDir, cfg, appListsWanted)
 	}
 	if controller != nil {
 		err = download(controller.HTTPClient(listDownloadTimeout))
@@ -314,6 +308,20 @@ func (d *Daemon) updateRoutingLists() error {
 	logx.Info("routing lists downloaded")
 	d.applyRouting(d.config().Routing)
 	return nil
+}
+
+// downloadRoutingLists downloads the required GeoSite/GeoIP data and, on
+// Android, the optional per-region direct-app list. The latter must not make
+// the former look unsuccessful: without it, the VPN can still route domains
+// and IP ranges correctly, while Android simply has no suggested bypass apps.
+func downloadRoutingLists(ctx context.Context, client *http.Client, dir string, cfg config.Routing, includeAppList bool) error {
+	geoErr := routing.Download(ctx, client, dir, cfg.GeoSiteURL, cfg.GeoIPURL, routingFiles(cfg))
+	if includeAppList {
+		if appErr := routing.DownloadAppList(ctx, client, dir, cfg.Region); appErr != nil {
+			logx.Warn("downloading optional Android direct-app list failed; GeoSite/GeoIP routing remains available err=%s", logx.Err(appErr))
+		}
+	}
+	return geoErr
 }
 
 func (s *dashboardServer) handleRouting(w http.ResponseWriter, r *http.Request) {
