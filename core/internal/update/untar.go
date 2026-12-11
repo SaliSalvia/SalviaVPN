@@ -23,12 +23,12 @@ var linuxPackage = appPackage{
 	unpack: untar,
 }
 
-// macPackage is the macOS app's tar.gz (scripts/build-macos.sh): Firefox
-// VPN.app, for Apple silicon and Intel, as the disk image holds it. The
-// app's folder is the bundle, so an update replaces its Contents.
+// macPackage is the macOS app's tar.gz (scripts/build-macos.sh):
+// SalviaVPN.app, for Apple silicon and Intel, as the disk image holds it.
+// The app's folder is the bundle, so an update replaces its Contents.
 var macPackage = appPackage{
 	name:   func(v string) string { return "Salvia-VPN-" + v + "-macOS.tar.gz" },
-	app:    "Contents/MacOS/Salvia VPN",
+	app:    "Contents/MacOS/SalviaVPN",
 	core:   "Contents/MacOS/salvia-vpn-core",
 	unpack: untar,
 }
