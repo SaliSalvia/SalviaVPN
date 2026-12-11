@@ -100,7 +100,16 @@ fi
 # Links under the app's and the core's names before 1.0.9, which the update
 # of those versions checks for (core/internal/update/legacy_darwin.go); they
 # stay, as the bundle is sealed.
-ln -s "Salvia VPN" "$app/Contents/MacOS/Firefox VPN"
+# Keep the executable alias expected by installations older than 1.0.9.
+# Resolve its target from the actual bundle metadata rather than hard-coding
+# the former "Salvia VPN" executable name.
+main_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+if [ -z "$main_executable" ] || [ ! -x "$app/Contents/MacOS/$main_executable" ]; then
+  echo "CFBundleExecutable ($main_executable) is missing from $app/Contents/MacOS" >&2
+  ls -la "$app/Contents/MacOS" >&2
+  exit 1
+fi
+ln -s "$main_executable" "$app/Contents/MacOS/Firefox VPN"
 ln -s salvia-vpn-core "$app/Contents/MacOS/firefox-vpn-core"
 
 # The programs inside the bundle change it: sign them, then the whole app.
