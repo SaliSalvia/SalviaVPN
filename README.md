@@ -5,29 +5,6 @@
 </div>
 <br>
 
-<p align="center"><img src="docs/images/logo.png" width="128" alt="Salvia VPN"></p>
-
-<h1 align="center">Salvia VPN</h1>
-
-<p align="center"><b>Unofficial project.</b> Salvia VPN is an independent project. It is not made, owned, sponsored, or endorsed by Mozilla, and is not affiliated with Mozilla in any way. See the <a href="#disclaimer">disclaimer</a>.</p>
-
-<div align="center">
-
-[![Downloads](https://img.shields.io/github/downloads/SaliSalvia/salvia-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/SaliSalvia/SalviaVPN/releases)
-[![Last Version](https://img.shields.io/github/v/release/SaliSalvia/salvia-vpn-client?style=flat-square&label=Version)](https://github.com/SaliSalvia/SalviaVPN/releases/latest)
-[![License](https://img.shields.io/github/license/SaliSalvia/salvia-vpn-client?style=flat-square&label=License)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-SalviaVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/SalviaVPNClient)
-
-</div>
-
-## What is Salvia VPN?
-
-**Salvia VPN** is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on **Fastly**'s infrastructure, over secure **HTTP/1.1, HTTP/2, and HTTP/3** tunnels.
-
-For **Android, Windows, macOS, and Linux**; completely free, with no ads.
-
-<p align="center"><a href="https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="docs/screenshots/main.webp" width="720" alt="Salvia VPN"></a></p>
-
 ## 🚀 Main features
 
 ✈️ Cross-platform: Android, Windows, macOS, and Linux
@@ -61,14 +38,6 @@ For **Android, Windows, macOS, and Linux**; completely free, with no ads.
 🛡 Open source, secure, and community-driven
 
 🔄 Automatic updates
-
-## 📸 Screenshots
-
-<p align="center">
-<img src="docs/screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
-<img src="docs/screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
-<img src="docs/screenshots/phone_03.webp" width="240" alt="Settings">
-</p>
 
 ## 📥 Download
 
@@ -104,8 +73,6 @@ curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/i
 ### 🌐 Web panel
 
 For Linux servers, Salvia VPN has a **web panel** that opens in any browser and has everything the app has: managing accounts and data, choosing a server and testing delay, the connection test, the live log, and every setting.
-
-<p align="center"><img src="docs/screenshots/web.webp" width="720" alt="Web panel"></p>
 
 - **Panel address:** `http://SERVER-IP:10820/app/`, with a username and password. The exact address is shown at the end of the install.
 - **Proxy:** SOCKS5 and HTTP on port `10810`, with a username and password of its own.
