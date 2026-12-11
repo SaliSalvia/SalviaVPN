@@ -280,23 +280,18 @@ func (d *Daemon) updateRoutingLists() error {
 	if engine := d.currentEngine(); engine != nil {
 		controller = engine.currentController()
 	}
-	download := func(client *http.Client) error {
-		err := routing.Download(ctx, client, d.paths.RoutingDir, cfg.GeoSiteURL, cfg.GeoIPURL, routingFiles(cfg))
-		if appListsWanted {
-			if appErr := routing.DownloadAppList(ctx, client, d.paths.RoutingDir, cfg.Region); appErr != nil {
-				err = errors.Join(err, fmt.Errorf("app list: %w", appErr))
-			}
-		}
-		return err
+	directClient := &http.Client{Transport: controlplane.Transport(), Timeout: listDownloadTimeout}
+	download := func(client, appFallbackClient *http.Client) error {
+		return downloadRoutingLists(ctx, client, appFallbackClient, d.paths.RoutingDir, cfg, appListsWanted)
 	}
 	if controller != nil {
-		err = download(controller.HTTPClient(listDownloadTimeout))
+		err = download(controller.HTTPClient(listDownloadTimeout), directClient)
 		if err != nil {
 			logx.Warn("downloading the routing lists through Mozilla failed; trying directly err=%s", logx.Err(err))
 		}
 	}
 	if controller == nil || err != nil {
-		err = download(&http.Client{Transport: controlplane.Transport(), Timeout: listDownloadTimeout})
+		err = download(directClient, nil)
 	}
 
 	d.routing.mu.Lock()
@@ -314,6 +309,25 @@ func (d *Daemon) updateRoutingLists() error {
 	logx.Info("routing lists downloaded")
 	d.applyRouting(d.config().Routing)
 	return nil
+}
+
+// downloadRoutingLists downloads the required GeoSite/GeoIP data and, on
+// Android, the optional per-region direct-app list. The latter must not make
+// the former look unsuccessful: without it, the VPN can still route domains
+// and IP ranges correctly, while Android simply has no suggested bypass apps.
+func downloadRoutingLists(ctx context.Context, client, appFallbackClient *http.Client, dir string, cfg config.Routing, includeAppList bool) error {
+	geoErr := routing.Download(ctx, client, dir, cfg.GeoSiteURL, cfg.GeoIPURL, routingFiles(cfg))
+	if includeAppList {
+		appErr := routing.DownloadAppList(ctx, client, dir, cfg.Region)
+		if appErr != nil && appFallbackClient != nil {
+			logx.Warn("downloading optional Android direct-app list through Mozilla failed; trying directly err=%s", logx.Err(appErr))
+			appErr = routing.DownloadAppList(ctx, appFallbackClient, dir, cfg.Region)
+		}
+		if appErr != nil {
+			logx.Warn("downloading optional Android direct-app list failed; GeoSite/GeoIP routing remains available err=%s", logx.Err(appErr))
+		}
+	}
+	return geoErr
 }
 
 func (s *dashboardServer) handleRouting(w http.ResponseWriter, r *http.Request) {

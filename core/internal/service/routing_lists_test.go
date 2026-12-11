@@ -1,6 +1,10 @@
 package service
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"testing"
@@ -10,6 +14,18 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/routing"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/securefile"
 )
+
+type routingListTestTransport struct {
+	target *url.URL
+}
+
+func (rt routingListTestTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	u := *req.URL
+	u.Scheme, u.Host = rt.target.Scheme, rt.target.Host
+	out := req.Clone(req.Context())
+	out.URL, out.Host = &u, u.Host
+	return http.DefaultTransport.RoundTrip(out)
+}
 
 // writeTestGeoSite writes a geosite.dat holding only the given tags (the
 // v2ray layout: GeoSiteList -> GeoSite{country_code, domain{type, value}}).
@@ -36,6 +52,66 @@ func writeTestGeoSite(t *testing.T, dir string, tags map[string][]string) {
 	}
 	if err := os.WriteFile(filepath.Join(dir, routing.GeoSiteFile), list, 0o600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// An unavailable Android direct-app list is optional: it may leave
+// suggested app bypasses empty, but must not prevent the required GeoSite and
+// GeoIP files from activating the configured domain/IP routing rules.
+func TestOptionalAndroidAppListFailureDoesNotFailGeoRouting(t *testing.T) {
+	d := newTestDaemon(t)
+	dir := d.paths.RoutingDir
+	writeTestGeoSite(t, dir, map[string][]string{"ir": {"example.ir"}})
+	writeTestGeoIP(t, d, map[string][]string{"ir": {"2.144.0.0/14"}})
+
+	geosite, err := os.ReadFile(filepath.Join(dir, routing.GeoSiteFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	geoip, err := os.ReadFile(filepath.Join(dir, routing.GeoIPFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/geosite.dat":
+			_, _ = w.Write(geosite)
+		case "/geoip.dat":
+			_, _ = w.Write(geoip)
+		case "/arman-org/android-direct-apps/main/dist/ir.json", "/gh/arman-org/android-direct-apps@main/dist/ir.json":
+			http.NotFound(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+	target, err := url.Parse(srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := &http.Client{Transport: routingListTestTransport{target: target}}
+
+	cfg := config.Routing{
+		Enabled:    true,
+		Region:     "ir",
+		Direct:     []string{"geosite:ir", "geoip:ir"},
+		GeoSiteURL: srv.URL + "/geosite.dat",
+		GeoIPURL:   srv.URL + "/geoip.dat",
+	}
+	if err := downloadRoutingLists(context.Background(), client, nil, dir, cfg, true); err != nil {
+		t.Fatalf("optional app-list 404 must not fail GeoSite/GeoIP download: %v", err)
+	}
+
+	d.applyRouting(cfg)
+	d.routing.mu.Lock()
+	active, problem := d.routing.router != nil, d.routing.err
+	d.routing.mu.Unlock()
+	if !active || problem != "" {
+		t.Fatalf("Geo routing should be active despite the app-list 404: active=%t error=%q", active, problem)
+	}
+	if !routing.AppListDue(dir, "ir", time.Hour) {
+		t.Fatal("the failed optional list must remain due for a later retry")
 	}
 }
 

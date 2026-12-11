@@ -14,6 +14,18 @@ val releaseKey = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
+// JNI_OnLoad in hev-jni.c registers native methods on this Kotlin object.
+// Derive both macros from the source so a package/class rename cannot
+// silently produce an APK whose VPN tunnel cannot load.
+val tun2SocksSource = file("src/main/kotlin/com/salvia/vpn/Tun2Socks.kt").readText()
+val tun2SocksPackage = Regex("""(?m)^\s*package\s+([A-Za-z_][A-Za-z0-9_.]*)\s*$""")
+    .find(tun2SocksSource)?.groupValues?.get(1)
+    ?: error("Cannot find the package declaration in Tun2Socks.kt")
+val tun2SocksClass = Regex("""(?m)^\s*object\s+([A-Za-z_][A-Za-z0-9_]*)\b""")
+    .find(tun2SocksSource)?.groupValues?.get(1)
+    ?: error("Cannot find the Tun2Socks Kotlin object declaration")
+val tun2SocksJniPackage = tun2SocksPackage.replace('.', '/')
+
 android {
     namespace = "com.salvia.vpn"
     compileSdk = flutter.compileSdkVersion
@@ -63,7 +75,7 @@ android {
                 // REV_ID: its version, which it would ask Git for.
                 arguments += listOf("REV_ID=2.19.3", "APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true")
                 // The class its native methods bind to.
-                cFlags += listOf("-O3", "-DPKGNAME=com/salvia/firefoxvpn", "-DCLSNAME=Tun2Socks")
+                cFlags += listOf("-O3", "-DPKGNAME=$tun2SocksJniPackage", "-DCLSNAME=$tun2SocksClass")
             }
         }
     }
