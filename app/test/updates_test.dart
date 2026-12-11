@@ -23,6 +23,10 @@ Future<String> serve(
 }
 
 void main() {
+  test('the project and release fallback use the canonical repository', () {
+    expect(githubRepo, 'SaliSalvia/SalviaVPN');
+  });
+
   const page = 'https://github.com/o/r/releases/tag/v1.2.3';
 
   test('a phone downloads the APK for its processor', () {
