@@ -139,7 +139,7 @@ func (f *failoverFixture) withGuardian(t *testing.T) {
 }
 
 // request 
-opens a tunnel as the next client request after the spacing of
+// opens a tunnel as the next client request after the spacing of
 // new passes.
 func (f *failoverFixture) request() (net.Conn, error) {
 	f.c.renewMu.Lock()
