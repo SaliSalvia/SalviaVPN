@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the macOS app with its core into dist/Salvia-VPN-<version>-macOS.dmg:
-# "Salvia VPN.app" (Apple silicon and Intel), with salvia-vpn-core (the Go
+# "SalviaVPN.app" (Apple silicon and Intel), with salvia-vpn-core (the Go
 # core, which the app starts with -app) and salvia-vpn-tun (the TUN mode's
 # service, which the app installs as a launchd daemon the first time the
 # mode is chosen) beside the app's executable in Contents/MacOS, and a link
@@ -58,14 +58,11 @@ core_tags=''
 
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-app="$stage/Salvia VPN.app"
+app="$stage/SalviaVPN.app"
 products="$root/app/build/macos/Build/Products/Release"
 # Flutter derives the generated bundle directory from the current app name
 # (SalviaVPN.app); the Xcode project may still emit the legacy spaced name.
 built_app="$products/SalviaVPN.app"
-if [ ! -d "$built_app" ]; then
-  built_app="$products/Salvia VPN.app"
-fi
 if [ ! -d "$built_app" ]; then
   echo "Flutter did not produce the expected macOS app bundle in $products" >&2
   find "$products" -maxdepth 1 -type d -name '*.app' -print >&2 || true
@@ -104,8 +101,8 @@ fi
 # Resolve its target from the actual bundle metadata rather than hard-coding
 # the former "Salvia VPN" executable name.
 main_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-if [ -z "$main_executable" ] || [ ! -x "$app/Contents/MacOS/$main_executable" ]; then
-  echo "CFBundleExecutable ($main_executable) is missing from $app/Contents/MacOS" >&2
+if [ "$main_executable" != "SalviaVPN" ] || [ ! -x "$app/Contents/MacOS/$main_executable" ]; then
+  echo "Expected CFBundleExecutable=SalviaVPN; got '$main_executable' in $app/Contents/MacOS" >&2
   ls -la "$app/Contents/MacOS" >&2
   exit 1
 fi
@@ -134,7 +131,7 @@ codesign --verify --deep --strict "$app"
 # bundle unsealed.
 mkdir -p "$root/dist"
 archive="$root/dist/Salvia-VPN-$version-macOS.tar.gz"
-COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$archive" -C "$stage" "Salvia VPN.app"
+COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$archive" -C "$stage" "SalviaVPN.app"
 
 dmg="$stage/dmg"
 mkdir "$dmg"
@@ -142,5 +139,5 @@ mv "$app" "$dmg/"
 ln -s /Applications "$dmg/Applications"
 out="$root/dist/Salvia-VPN-$version-macOS.dmg"
 rm -f "$out"
-hdiutil create -volname "Salvia VPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
+hdiutil create -volname "SalviaVPN" -srcfolder "$dmg" -ov -format UDZO "$out" >/dev/null
 echo "Built $out ($(du -h "$out" | cut -f1)) and $archive ($(du -h "$archive" | cut -f1))"
