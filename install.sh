@@ -66,8 +66,10 @@ AUTOSTART_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/salvia-vpn.desktop"
 APP_DATA="$DATA_HOME/salvia-vpn"
 
 # The macOS app's.
-MAC_APP="Salvia VPN.app"
+MAC_APP="SalviaVPN.app"
 MAC_AGENT="$HOME/Library/LaunchAgents/com.salvia.firefoxvpn.plist"
+# The immediately preceding release used this spaced bundle directory.
+PREVIOUS_MAC_APP="Salvia VPN.app"
 MAC_DATA="$HOME/Library/Application Support/Salvia VPN"
 
 # The TUN mode's service, which the app installs for the whole computer the
@@ -565,14 +567,18 @@ install_mac_app() {
   [ -d "$tmp/mnt/$MAC_APP" ] || die "not an Salvia VPN disk image"
   # A running copy quits first, so the new one replaces it; so does the
   # app under its name before 1.0.9, which an update may have kept.
-  osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
+  osascript -e 'quit app "SalviaVPN"' >/dev/null 2>&1 || true
   osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
-  rm -rf "$dest/$MAC_APP" "$dest/$LEGACY_MAC_APP"
+  rm -rf "$dest/$MAC_APP" "$dest/$PREVIOUS_MAC_APP" "$dest/$LEGACY_MAC_APP"
   ditto "$tmp/mnt/$MAC_APP" "$dest/$MAC_APP"
   # The app's LaunchAgent (starting it at sign-in) starts the new one until
   # the app writes it again.
   if [ -f "$MAC_AGENT" ]; then
-    sed -i '' -e "s|$dest/$LEGACY_MAC_APP/Contents/MacOS/$LEGACY_NAME|$dest/$MAC_APP/Contents/MacOS/Salvia VPN|g" \
+    sed -i '' \
+      -e "s|$dest/$PREVIOUS_MAC_APP/Contents/MacOS/Salvia VPN|$dest/$MAC_APP/Contents/MacOS/SalviaVPN|g" \
+      -e "s|$dest/$PREVIOUS_MAC_APP/Contents/MacOS/SalviaVPN|$dest/$MAC_APP/Contents/MacOS/SalviaVPN|g" \
+      -e "s|$dest/$PREVIOUS_MAC_APP/|$dest/$MAC_APP/|g" \
+      -e "s|$dest/$LEGACY_MAC_APP/Contents/MacOS/$LEGACY_NAME|$dest/$MAC_APP/Contents/MacOS/SalviaVPN|g" \
       -e "s|$dest/$LEGACY_MAC_APP/|$dest/$MAC_APP/|g" "$MAC_AGENT" || true
   fi
   hdiutil detach -quiet "$tmp/mnt" || true
@@ -611,10 +617,11 @@ remove_desktop() {
     fi
   fi
   if [ "$OS" = "Darwin" ]; then
-    osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
+    osascript -e 'quit app "SalviaVPN"' >/dev/null 2>&1 || true
     osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
     rm -rf "/Applications/$MAC_APP" "$HOME/Applications/$MAC_APP" \
-      "/Applications/$LEGACY_MAC_APP" "$HOME/Applications/$LEGACY_MAC_APP"
+      "/Applications/$PREVIOUS_MAC_APP" "$HOME/Applications/$PREVIOUS_MAC_APP" \
+       "/Applications/$LEGACY_MAC_APP" "$HOME/Applications/$LEGACY_MAC_APP"
     rm -f "$MAC_AGENT"
     data="$MAC_DATA" legacy_data="$LEGACY_MAC_DATA"
   else
