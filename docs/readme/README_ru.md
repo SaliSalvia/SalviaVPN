@@ -5,6 +5,8 @@
 </div>
 <br>
 
+<p align="center"><img src="../images/logo.png" width="128" alt="Salvia VPN"></p>
+
 ## 🚀 Основные возможности
 
 ✈️ Кроссплатформенность: Android, Windows, macOS и Linux
