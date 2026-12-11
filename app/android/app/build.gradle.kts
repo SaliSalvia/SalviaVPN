@@ -18,10 +18,10 @@ val releaseKey = Properties().apply {
 // Derive both macros from the source so a package/class rename cannot
 // silently produce an APK whose VPN tunnel cannot load.
 val tun2SocksSource = file("src/main/kotlin/com/salvia/vpn/Tun2Socks.kt").readText()
-val tun2SocksPackage = Regex("""(?m)^\\s*package\\s+([A-Za-z_][A-Za-z0-9_.]*)\\s*$""")
+val tun2SocksPackage = Regex("""(?m)^\s*package\s+([A-Za-z_][A-Za-z0-9_.]*)\s*$""")
     .find(tun2SocksSource)?.groupValues?.get(1)
     ?: error("Cannot find the package declaration in Tun2Socks.kt")
-val tun2SocksClass = Regex("""(?m)^\\s*object\\s+([A-Za-z_][A-Za-z0-9_]*)\\b""")
+val tun2SocksClass = Regex("""(?m)^\s*object\s+([A-Za-z_][A-Za-z0-9_]*)\b""")
     .find(tun2SocksSource)?.groupValues?.get(1)
     ?: error("Cannot find the Tun2Socks Kotlin object declaration")
 val tun2SocksJniPackage = tun2SocksPackage.replace('.', '/')
