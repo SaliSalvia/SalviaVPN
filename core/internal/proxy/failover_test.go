@@ -191,8 +191,7 @@ func TestServerFailingThreeTimesSwitchesToAnotherServerOfItsCity(t *testing.T) {
 
 // Client requests that come one by one rebuild with new passes once a
 // redial failed (no session left): the dials of those passes count too.
-func TestServerFailoverCountsTheD
-ialsOfNewPasses(t *testing.T) {
+func TestServerFailoverCountsTheDialsOfNewPasses(t *testing.T) {
 	f := newFailoverFixture(t, map[string]error{serverA: errServerReset})
 	f.withGuardian(t)
 
