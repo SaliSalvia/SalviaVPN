@@ -62,8 +62,7 @@ func newFailoverFixture(t *testing.T, down map[string]error) *failoverFixture {
 	t.Helper()
 	location := LocationCandidates(failoverCountries(), "DE")
 	if len(location) != 3 || location[0].Addr != serverA {
-		t.Fa
-talf("location %v", location)
+		t.Fatalf("location %v", location)
 	}
 	f := &failoverFixture{
 		selection: filepath.Join(t.TempDir(), "selection.json"),
@@ -311,8 +310,7 @@ func TestRecommendedLocationUsesAStandIn(t *testing.T) {
 	clock := time.Now()
 	f.failover.now = func() time.Time { return clock }
 	location := f.c.location
-	rec, standI
-n := location[0], location[2]
+	rec, standIn := location[0], location[2]
 	f.c.location = []Candidate{rec}
 	f.c.fallback = func() []Candidate { return []Candidate{standIn} }
 	if err := SaveSelection(f.failover.selectionFile, rec); err != nil {
@@ -415,8 +413,7 @@ func TestFailuresThatAreNotTheServersDoNotSwitch(t *testing.T) {
 				t.Fatal("the pass is refused")
 			}
 		}
-		if f.c.currentServer().Addr != serverA || f.failove
-r.Avoided(serverA) || len(f.dials()) != 0 {
+		if f.c.currentServer().Addr != serverA || f.failover.Avoided(serverA) || len(f.dials()) != 0 {
 			t.Fatalf("a pass problem moved the server: dialed %v", f.dials())
 		}
 	})
@@ -473,8 +470,7 @@ func TestEveryServerFailingKeepsTheLocation(t *testing.T) {
 // time is up; then it is chosen again.
 func TestAvoidedServerIsSkippedUntilItsTimeIsUp(t *testing.T) {
 	clock := time.Now()
-	f := NewServerFailover(fil
-epath.Join(t.TempDir(), "selection.json"))
+	f := NewServerFailover(filepath.Join(t.TempDir(), "selection.json"))
 	f.now = func() time.Time { return clock }
 	countries := failoverCountries()
 	location := LocationCandidates(countries, "DE")
@@ -529,8 +525,7 @@ epath.Join(t.TempDir(), "selection.json"))
 	if next, _ := fail(location[2]); next.Addr != serverA && next.Addr != serverB {
 		t.Fatalf("after C: %s, want a Berlin server", next.Addr)
 	}
-	if persisted, _ := loadProxySelection(f.selectionFile); persist
-ed.CityCode != "ber" {
+	if persisted, _ := loadProxySelection(f.selectionFile); persisted.CityCode != "ber" {
 		t.Fatalf("persisted %+v, want the Berlin server", persisted)
 	}
 }
