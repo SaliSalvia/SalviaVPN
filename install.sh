@@ -565,9 +565,10 @@ install_mac_app() {
   hdiutil attach -nobrowse -readonly -quiet -mountpoint "$tmp/mnt" "$tmp/$file" || die "could not open $file"
   mounted="$tmp/mnt"
   [ -d "$tmp/mnt/$MAC_APP" ] || die "not an Salvia VPN disk image"
-  # A running copy quits first, so the new one replaces it; so does the
-  # app under its name before 1.0.9, which an update may have kept.
+  # Running copies quit before replacement: the canonical app, the
+  # immediately previous spaced-name app, and the pre-1.0.9 legacy app.
   osascript -e 'quit app "SalviaVPN"' >/dev/null 2>&1 || true
+  osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
   osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
   rm -rf "$dest/$MAC_APP" "$dest/$PREVIOUS_MAC_APP" "$dest/$LEGACY_MAC_APP"
   ditto "$tmp/mnt/$MAC_APP" "$dest/$MAC_APP"
@@ -618,6 +619,7 @@ remove_desktop() {
   fi
   if [ "$OS" = "Darwin" ]; then
     osascript -e 'quit app "SalviaVPN"' >/dev/null 2>&1 || true
+    osascript -e 'quit app "Salvia VPN"' >/dev/null 2>&1 || true
     osascript -e "quit app \"$LEGACY_NAME\"" >/dev/null 2>&1 || true
     rm -rf "/Applications/$MAC_APP" "$HOME/Applications/$MAC_APP" \
       "/Applications/$PREVIOUS_MAC_APP" "$HOME/Applications/$PREVIOUS_MAC_APP" \
