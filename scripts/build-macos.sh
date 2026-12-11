@@ -59,7 +59,19 @@ core_tags=''
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 app="$stage/Salvia VPN.app"
-cp -R "$root/app/build/macos/Build/Products/Release/Salvia VPN.app" "$app"
+products="$root/app/build/macos/Build/Products/Release"
+# Flutter derives the generated bundle directory from the current app name
+# (SalviaVPN.app); the Xcode project may still emit the legacy spaced name.
+built_app="$products/SalviaVPN.app"
+if [ ! -d "$built_app" ]; then
+  built_app="$products/Salvia VPN.app"
+fi
+if [ ! -d "$built_app" ]; then
+  echo "Flutter did not produce the expected macOS app bundle in $products" >&2
+  find "$products" -maxdepth 1 -type d -name '*.app' -print >&2 || true
+  exit 1
+fi
+cp -R "$built_app" "$app"
 
 # The core and the TUN service for both processors, one file each.
 for arch in arm64 amd64; do

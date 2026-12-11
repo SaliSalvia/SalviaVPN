@@ -130,6 +130,19 @@ jobs:
         with:
           go-version-file: core/go.mod
           cache-dependency-path: core/go.sum
+      # The Flutter action's Windows setup script invokes `unzip` from Bash.
+      # Hosted Windows runners do not provide it by default.
+      - name: Install unzip for Flutter SDK
+        shell: pwsh
+        run: |
+          choco install unzip --version=6.0.0.20250209 -y --no-progress
+          $unzipDir = Join-Path $env:ChocolateyInstall 'bin'
+          $unzipExe = Join-Path $unzipDir 'unzip.exe'
+          if (-not (Test-Path $unzipExe)) {
+            throw "Chocolatey unzip was not installed at $unzipExe"
+          }
+          Add-Content -Path $env:GITHUB_PATH -Value $unzipDir
+          & $unzipExe -v
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
