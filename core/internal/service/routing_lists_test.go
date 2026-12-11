@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"testing"
@@ -13,6 +14,18 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/routing"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/securefile"
 )
+
+type routingListTestTransport struct {
+	target *url.URL
+}
+
+func (rt routingListTestTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	u := *req.URL
+	u.Scheme, u.Host = rt.target.Scheme, rt.target.Host
+	out := req.Clone(req.Context())
+	out.URL, out.Host = &u, u.Host
+	return http.DefaultTransport.RoundTrip(out)
+}
 
 // writeTestGeoSite writes a geosite.dat holding only the given tags (the
 // v2ray layout: GeoSiteList -> GeoSite{country_code, domain{type, value}}).
@@ -66,17 +79,18 @@ func TestOptionalAndroidAppListFailureDoesNotFailGeoRouting(t *testing.T) {
 			_, _ = w.Write(geosite)
 		case "/geoip.dat":
 			_, _ = w.Write(geoip)
-		case "/ir.json":
+		case "/arman-org/android-direct-apps/main/dist/ir.json", "/gh/arman-org/android-direct-apps@main/dist/ir.json":
 			http.NotFound(w, r)
 		default:
 			http.NotFound(w, r)
 		}
 	}))
 	defer srv.Close()
-
-	oldURLs := routing.AppListURLs
-	routing.AppListURLs = []string{srv.URL + "/{region}.json"}
-	t.Cleanup(func() { routing.AppListURLs = oldURLs })
+	target, err := url.Parse(srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := &http.Client{Transport: routingListTestTransport{target: target}}
 
 	cfg := config.Routing{
 		Enabled:    true,
@@ -85,7 +99,7 @@ func TestOptionalAndroidAppListFailureDoesNotFailGeoRouting(t *testing.T) {
 		GeoSiteURL: srv.URL + "/geosite.dat",
 		GeoIPURL:   srv.URL + "/geoip.dat",
 	}
-	if err := downloadRoutingLists(context.Background(), srv.Client(), dir, cfg, true); err != nil {
+	if err := downloadRoutingLists(context.Background(), client, dir, cfg, true); err != nil {
 		t.Fatalf("optional app-list 404 must not fail GeoSite/GeoIP download: %v", err)
 	}
 
