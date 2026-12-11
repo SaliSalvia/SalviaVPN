@@ -107,8 +107,8 @@ bundle() {
   tar -xzf "$root/dist/Salvia-VPN-$version-macOS.tar.gz" -C "$1"
   cp "$work/core-$2" "$1/SalviaVPN.app/Contents/MacOS/salvia-vpn-core"
   codesign --force --sign - "$1/SalviaVPN.app/Contents/MacOS/salvia-vpn-core"
-  codesign --force --sign - "$1/Salvia VPN.app"
-  codesign --verify --deep --strict "$1/Salvia VPN.app"
+  codesign --force --sign - "$1/SalviaVPN.app"
+  codesign --verify --deep --strict "$1/SalviaVPN.app"
 }
 bundle "$work/new" "$version"
 bundle "$work/next" "$next"
