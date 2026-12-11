@@ -1,6 +1,9 @@
 package service
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"testing"
@@ -36,6 +39,65 @@ func writeTestGeoSite(t *testing.T, dir string, tags map[string][]string) {
 	}
 	if err := os.WriteFile(filepath.Join(dir, routing.GeoSiteFile), list, 0o600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// An unavailable Android direct-app list is optional: it may leave
+// suggested app bypasses empty, but must not prevent the required GeoSite and
+// GeoIP files from activating the configured domain/IP routing rules.
+func TestOptionalAndroidAppListFailureDoesNotFailGeoRouting(t *testing.T) {
+	d := newTestDaemon(t)
+	dir := d.paths.RoutingDir
+	writeTestGeoSite(t, dir, map[string][]string{"ir": {"example.ir"}})
+	writeTestGeoIP(t, d, map[string][]string{"ir": {"2.144.0.0/14"}})
+
+	geosite, err := os.ReadFile(filepath.Join(dir, routing.GeoSiteFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+	geoip, err := os.ReadFile(filepath.Join(dir, routing.GeoIPFile))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/geosite.dat":
+			_, _ = w.Write(geosite)
+		case "/geoip.dat":
+			_, _ = w.Write(geoip)
+		case "/ir.json":
+			http.NotFound(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	oldURLs := routing.AppListURLs
+	routing.AppListURLs = []string{srv.URL + "/{region}.json"}
+	t.Cleanup(func() { routing.AppListURLs = oldURLs })
+
+	cfg := config.Routing{
+		Enabled:    true,
+		Region:     "ir",
+		Direct:     []string{"geosite:ir", "geoip:ir"},
+		GeoSiteURL: srv.URL + "/geosite.dat",
+		GeoIPURL:   srv.URL + "/geoip.dat",
+	}
+	if err := downloadRoutingLists(context.Background(), srv.Client(), dir, cfg, true); err != nil {
+		t.Fatalf("optional app-list 404 must not fail GeoSite/GeoIP download: %v", err)
+	}
+
+	d.applyRouting(cfg)
+	d.routing.mu.Lock()
+	active, problem := d.routing.router != nil, d.routing.err
+	d.routing.mu.Unlock()
+	if !active || problem != "" {
+		t.Fatalf("Geo routing should be active despite the app-list 404: active=%t error=%q", active, problem)
+	}
+	if !routing.AppListDue(dir, "ir", time.Hour) {
+		t.Fatal("the failed optional list must remain due for a later retry")
 	}
 }
 
