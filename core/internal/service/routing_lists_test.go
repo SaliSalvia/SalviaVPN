@@ -99,7 +99,7 @@ func TestOptionalAndroidAppListFailureDoesNotFailGeoRouting(t *testing.T) {
 		GeoSiteURL: srv.URL + "/geosite.dat",
 		GeoIPURL:   srv.URL + "/geoip.dat",
 	}
-	if err := downloadRoutingLists(context.Background(), client, dir, cfg, true); err != nil {
+	if err := downloadRoutingLists(context.Background(), client, nil, dir, cfg, true); err != nil {
 		t.Fatalf("optional app-list 404 must not fail GeoSite/GeoIP download: %v", err)
 	}
 
