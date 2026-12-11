@@ -318,7 +318,7 @@ void main() {
       expect(dir(portable: true), r'D:\dist\Salvia-VPN-1.3\user-data');
       expect(
         dir(os: 'macos', env: {'HOME': '/Users/u'}),
-        '/Users/u/Library/Application Support/SalviaVPN',
+        '/Users/u/Library/Application Support/Salvia VPN',
       );
       expect(
         dir(os: 'linux', env: {'HOME': '/home/u'}),
@@ -341,7 +341,7 @@ void main() {
     () {
       final sep = Platform.pathSeparator;
       for (final names in [
-        ['Firefox VPN Client', 'SalviaVPN'],
+        ['Firefox VPN Client', 'Salvia VPN'],
         ['firefox-vpn-client', 'salvia-vpn'],
       ]) {
         final base = Directory.systemTemp.createTempSync('legacy');
