@@ -254,8 +254,7 @@ func TestBrokenSessionsMoveTheServer(t *testing.T) {
 	clock = clock.Add(serverDropWindow)
 	breakSession()
 	breakSession()
-	if got := f.c.cur
-rentServer().Addr; got != serverA {
+	if got := f.c.currentServer().Addr; got != serverA {
 		t.Fatalf("a tunnel that opened must reset the count; on %s", got)
 	}
 	breakSession()
