@@ -105,9 +105,9 @@ func TestUntarKeepsLinksWithinTheApp(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("links need Windows' developer mode")
 	}
-	fw := "Salvia VPN.app/Contents/Frameworks/FlutterMacOS.framework/"
+	fw := "SalviaVPN.app/Contents/Frameworks/FlutterMacOS.framework/"
 	file := writeTar(t,
-		tarExe("Salvia VPN.app/Contents/MacOS/Salvia VPN", "app"),
+		tarExe("SalviaVPN.app/Contents/MacOS/SalviaVPN", "app"),
 		tarSymlink(fw+"FlutterMacOS", "Versions/Current/FlutterMacOS"),
 		tarSymlink(fw+"Versions/Current", "A"),
 		tarExe(fw+"Versions/A/FlutterMacOS", "flutter"),
@@ -180,13 +180,13 @@ func TestAMacReleaseInstalls(t *testing.T) {
 	t.Cleanup(func() { thePackage = windowsPackage })
 	r := newRelease(t, "1.2.3")
 	files := []tarFile{
-		tarRegular("Salvia VPN.app/Contents/Info.plist", "plist 1.2.3"),
-		tarExe("Salvia VPN.app/Contents/MacOS/Salvia VPN", "app 1.2.3"),
-		tarExe("Salvia VPN.app/Contents/MacOS/salvia-vpn-core", "core 1.2.3"),
-		tarExe("Salvia VPN.app/Contents/MacOS/salvia-vpn-tun", "tun 1.2.3"),
+		tarRegular("SalviaVPN.app/Contents/Info.plist", "plist 1.2.3"),
+		tarExe("SalviaVPN.app/Contents/MacOS/SalviaVPN", "app 1.2.3"),
+		tarExe("SalviaVPN.app/Contents/MacOS/salvia-vpn-core", "core 1.2.3"),
+		tarExe("SalviaVPN.app/Contents/MacOS/salvia-vpn-tun", "tun 1.2.3"),
 	}
 	if runtime.GOOS != "windows" {
-		files = append(files, tarSymlink("Salvia VPN.app/Contents/Frameworks/App.framework/App", "Versions/Current/App"))
+		files = append(files, tarSymlink("SalviaVPN.app/Contents/Frameworks/App.framework/App", "Versions/Current/App"))
 	}
 	r.files[AssetName("1.2.3")] = appTar(t, files...)
 	r.sign()
@@ -197,7 +197,7 @@ func TestAMacReleaseInstalls(t *testing.T) {
 	appDir, dataDir := appFolder(t, "1.0.0", false)
 	p := installed(t, appDir, dataDir)
 	contents := filepath.Join(p.Package, "Contents")
-	if read(t, filepath.Join(contents, "MacOS", "salvia-vpn-core")) != "core 1.2.3" || read(t, filepath.Join(contents, "MacOS", "Salvia VPN")) != "app 1.2.3" {
+	if read(t, filepath.Join(contents, "MacOS", "salvia-vpn-core")) != "core 1.2.3" || read(t, filepath.Join(contents, "MacOS", "SalviaVPN")) != "app 1.2.3" {
 		t.Fatalf("unpacked into %s", p.Package)
 	}
 	if entries, _ := os.ReadDir(p.Package); len(entries) != 1 {
@@ -215,7 +215,7 @@ func TestAppDirIsTheFolderThatHoldsTheCore(t *testing.T) {
 	}{
 		{windowsPackage, "/Users/a/Salvia VPN/core/salvia-vpn-core.exe", "/Users/a/Salvia VPN"},
 		{linuxPackage, "/home/a/.local/opt/salvia-vpn/core/salvia-vpn-core", "/home/a/.local/opt/salvia-vpn"},
-		{macPackage, "/Applications/Salvia VPN.app/Contents/MacOS/salvia-vpn-core", "/Applications/Salvia VPN.app"},
+		{macPackage, "/Applications/SalviaVPN.app/Contents/MacOS/salvia-vpn-core", "/Applications/SalviaVPN.app"},
 	} {
 		thePackage = c.pkg
 		if got := AppDir(filepath.FromSlash(c.exe)); got != filepath.FromSlash(c.want) {

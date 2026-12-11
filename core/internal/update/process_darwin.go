@@ -16,7 +16,7 @@ import (
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/logx"
 )
 
-// On macOS the app is its bundle (Salvia VPN.app), in the release's
+// On macOS the app is its bundle (SalviaVPN.app), in the release's
 // tar.gz.
 func init() { thePackage = macPackage }
 

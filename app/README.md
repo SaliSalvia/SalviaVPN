@@ -50,7 +50,7 @@ native side of the same channel.
 
 ## Desktop model (macOS)
 
-The same again: `Salvia VPN.app` holds `salvia-vpn-core` beside its
+The same again: `SalviaVPN.app` holds `salvia-vpn-core` beside its
 executable in `Contents/MacOS`, and `DesktopBridge` in
 `macos/Runner/MainFlutterWindow.swift` is the native side of the channel.
 

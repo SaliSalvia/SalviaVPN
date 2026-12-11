@@ -381,7 +381,7 @@ func TestDefaultDataDirFollowsTheApp(t *testing.T) {
 		t.Fatalf("beside the app on Windows: %s", got)
 	}
 	// On macOS: the app's folder in the user's data location.
-	files["Salvia VPN"] = true
+	files["SalviaVPN"] = true
 	if got := defaultDataDirFor(dir, "darwin", getenv, exists); got != filepath.Join("/home/u", "Library", "Application Support", "Salvia VPN") {
 		t.Fatalf("beside the app on macOS: %s", got)
 	}
@@ -401,7 +401,7 @@ func TestAppDir(t *testing.T) {
 	if got := appDir(app, exists); got != "" {
 		t.Fatalf("a core on its own belongs to %q", got)
 	}
-	for _, name := range []string{"salvia-vpn.exe", "salvia-vpn", "Salvia VPN"} {
+	for _, name := range []string{"salvia-vpn.exe", "salvia-vpn", "SalviaVPN", "Salvia VPN"} {
 		files = map[string]bool{filepath.Join(app, name): true}
 		if got := appDir(app, exists); got != app {
 			t.Fatalf("beside %s: %q", name, got)

@@ -960,8 +960,8 @@ const (
 )
 
 // appExecutables are the desktop app's executables: Windows, Linux, and
-// macOS (inside Salvia VPN.app/Contents/MacOS).
-var appExecutables = []string{"salvia-vpn.exe", "salvia-vpn", "Salvia VPN"}
+// macOS (inside SalviaVPN.app/Contents/MacOS).
+var appExecutables = []string{"salvia-vpn.exe", "salvia-vpn", "SalviaVPN", "Salvia VPN"}
 
 // DefaultDataDir returns the data folder: DataDirName next to the running
 // executable (symlinks resolved, so a linked binary still uses its real
