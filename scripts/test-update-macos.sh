@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tries the macOS app's own update end to end, on CI's Mac (GitHub
 # Actions), as a user's copy goes through it, from a version before the
-# rename to Salvia VPN (1.0.9) on: the released app of version <old>
+# rename to SalviaVPN (1.0.9) on: the released app of version <old>
 # (Firefox VPN.app) goes to /Applications and updates itself with its own
 # code to <v>, the app that scripts/build-macos.sh built (its tar.gz in
 # dist/), which then updates itself to <v+1>, both from a test release on
@@ -30,7 +30,7 @@ old_module=github.com/SaliSalvia/firefox-vpn-client/core
 old_app="/Applications/Firefox VPN.app"
 old_data="$HOME/Library/Application Support/Firefox VPN Client"
 out="${1:-$root/dist/update-test}"
-app="/Applications/Salvia VPN.app"
+app="/Applications/SalviaVPN.app"
 data="$HOME/Library/Application Support/Salvia VPN"
 server="http://127.0.0.1:18080"
 work="$(mktemp -d)"
@@ -105,8 +105,8 @@ mv "$work/old/Firefox VPN.app" "$old_app"
 bundle() {
   mkdir -p "$1"
   tar -xzf "$root/dist/Salvia-VPN-$version-macOS.tar.gz" -C "$1"
-  cp "$work/core-$2" "$1/Salvia VPN.app/Contents/MacOS/salvia-vpn-core"
-  codesign --force --sign - "$1/Salvia VPN.app/Contents/MacOS/salvia-vpn-core"
+  cp "$work/core-$2" "$1/SalviaVPN.app/Contents/MacOS/salvia-vpn-core"
+  codesign --force --sign - "$1/SalviaVPN.app/Contents/MacOS/salvia-vpn-core"
   codesign --force --sign - "$1/Salvia VPN.app"
   codesign --verify --deep --strict "$1/Salvia VPN.app"
 }
@@ -121,7 +121,7 @@ bundle "$work/next" "$next"
 release() {
   local dir="$work/www/releases/download/v$1"
   mkdir -p "$dir"
-  COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$dir/$2" -C "$3" "Salvia VPN.app"
+  COPYFILE_DISABLE=1 tar --no-mac-metadata -czf "$dir/$2" -C "$3" "SalviaVPN.app"
   (cd "$dir" && shasum -a 256 "$2" >SHA256SUMS.txt)
   (cd "$root/core" && go run ./tools/sign -key "$work/test.signing-key" "$dir/SHA256SUMS.txt")
 }
@@ -190,7 +190,7 @@ hop() {
 # From the old name: the old app's update puts the new one in its bundle,
 # which keeps its name; the new app moves the data folder.
 hop "$old_version" "$version" "$old_app/Contents/MacOS/Firefox VPN"
-wait_for "the new version's start" 60 pgrep -f "^$old_app/Contents/MacOS/Salvia VPN --autostart"
+wait_for "the new version's start" 60 pgrep -f "^$old_app/Contents/MacOS/SalviaVPN --autostart"
 wait_for "the data folder's new name" 60 test -d "$data"
 [ ! -e "$old_data" ] || { echo "the old data folder is still there" >&2; exit 1; }
 got="$("$old_app/Contents/MacOS/salvia-vpn-core" -version)"
@@ -201,12 +201,12 @@ codesign --verify --deep --strict "$old_app"
 pkill -f "^$old_app/Contents/MacOS/" || true
 wait_for "the app to quit" 60 stopped
 offer "$next"
-hop "$version" "$next" "$old_app/Contents/MacOS/Salvia VPN"
+hop "$version" "$next" "$old_app/Contents/MacOS/SalviaVPN"
 wait_for "the bundle's new name" 60 test -d "$app"
 [ ! -e "$old_app" ] || { echo "$old_app is still there" >&2; exit 1; }
 got="$("$app/Contents/MacOS/salvia-vpn-core" -version)"
 [ "$got" = "$next" ] || { echo "the app's core is $got, not $next" >&2; exit 1; }
 # Started again as it was: in the menu bar.
-wait_for "the newest version's start" 60 pgrep -fl "^$app/Contents/MacOS/Salvia VPN --autostart"
+wait_for "the newest version's start" 60 pgrep -fl "^$app/Contents/MacOS/SalviaVPN --autostart"
 codesign --verify --deep --strict "$app"
 echo "== updated from $old_version through $version to $next"
