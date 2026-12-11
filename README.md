@@ -5,6 +5,8 @@
 </div>
 <br>
 
+<p align="center"><img src="docs/images/logo.png" width="128" alt="Salvia VPN"></p>
+
 ## 🚀 Main features
 
 ✈️ Cross-platform: Android, Windows, macOS, and Linux
