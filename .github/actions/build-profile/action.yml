@@ -1,11 +1,10 @@
 # Puts the optional build profile in place. The repository's own sources
 # build a complete client on their own; a repository that is set up with its
 # own profile (the three secrets below) builds with that profile instead.
-# Without the secrets - in a fork, or in a pull request, which gets none -
-# every step here is skipped and the ordinary client is built, so this action
-# is safe to call from every build job.
+# The private module is optional; a valid relay key can be used on its own.
+# Forks and pull requests without secrets safely build the base client.
 name: Build profile
-description: Puts the optional build profile in place when this repository has the secrets for one.
+description: Installs the optional private build profile and reports whether a shared-relay key is available.
 
 inputs:
   repository:
@@ -17,7 +16,7 @@ inputs:
     required: false
     default: ''
   key:
-    description: The key the profile is built with.
+    description: 64-character hexadecimal shared-relay HMAC key; also required by the private profile.
     required: false
     default: ''
   ref:
