@@ -90,15 +90,16 @@ jobs:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      - if: steps.profile.outputs.enabled == 'true'
+      - if: steps.profile.outputs.enabled == 'true' || steps.profile.outputs.relay_key_enabled == 'true'
         uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
           cache-dependency-path: core/go.sum
-      - name: Core with the build profile
-        if: steps.profile.outputs.enabled == 'true'
+      - name: Core with profile or shared-relay key
+        if: steps.profile.outputs.enabled == 'true' || steps.profile.outputs.relay_key_enabled == 'true'
         env:
           SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          PROFILE_ENABLED: ${{ steps.profile.outputs.enabled }}
         run: |
           set -euo pipefail
           root="$PWD"
@@ -107,13 +108,20 @@ jobs:
           local_module=''
           local_dir=''
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
-          if [ -z "$local_tags" ]; then
-            echo "::error::the build profile is in place but did not load"
+          if [ "$PROFILE_ENABLED" = 'true' ] && [ -z "$local_tags" ]; then
+            echo "::error::the private build profile is enabled but its build settings did not load"
             exit 1
           fi
-          flags="-s -w -X github.com/salvia-vpn/salvia-vpn-client/core/internal/version.Current=${{ steps.version.outputs.version }}$local_ldflags"
+          # A relay key is independent of the optional private build-profile module.
+          source scripts/profile-relay-ldflags.sh
+          relay_key_ldflags="$(salvia_profile_relay_ldflags)"
+          flags="-s -w -X github.com/salvia-vpn/salvia-vpn-client/core/internal/version.Current=${{ steps.version.outputs.version }}$local_ldflags$relay_key_ldflags"
           for arch in amd64 arm64; do
-            (cd core && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -tags "$local_tags" -ldflags "$flags" -o "$root/docker-prebuilt/linux-$arch/salvia-vpn-core" ./cmd/salvia-vpn-core)
+            if [ -n "$local_tags" ]; then
+              (cd core && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -tags "$local_tags" -ldflags "$flags" -o "$root/docker-prebuilt/linux-$arch/salvia-vpn-core" ./cmd/salvia-vpn-core)
+            else
+              (cd core && CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -ldflags "$flags" -o "$root/docker-prebuilt/linux-$arch/salvia-vpn-core" ./cmd/salvia-vpn-core)
+            fi
           done
 
       - uses: docker/setup-qemu-action@v4
@@ -138,7 +146,7 @@ jobs:
           outputs: ${{ steps.version.outputs.push == 'true' && 'type=registry' || 'type=cacheonly' }}
           build-args: |
             GO_VERSION=${{ steps.version.outputs.go }}
-            CORE=${{ steps.profile.outputs.enabled == 'true' && 'prebuilt' || 'build' }}
+            CORE=${{ steps.profile.outputs.enabled == 'true' || steps.profile.outputs.relay_key_enabled == 'true' ? 'prebuilt' : 'build' }}
             VERSION=${{ steps.version.outputs.version }}
             SOURCE=https://github.com/${{ github.repository }}
           labels: |
