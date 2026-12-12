@@ -11,6 +11,12 @@
 #   ANDROID_KEYSTORE_BASE64    the .jks file, base64-encoded
 #   ANDROID_KEYSTORE_PASSWORD  its password (PKCS12: also the key's)
 #
+# Secret for update signing (required for a tag):
+#   SALVIA_VPN_SIGNING_KEY     the Ed25519 seed, base64 (tools/sign); without
+#                              it a build installs no updates. The old name
+#                              FIREFOX_VPN_SIGNING_KEY is no longer read:
+#                              copy its value to this name once.
+#
 # Secrets for the optional build profile (.github/actions/build-profile).
 # Without them every build is the ordinary client, which is what this
 # repository's sources make on their own:
@@ -59,6 +65,27 @@ jobs:
             echo "::error::tag $GITHUB_REF_NAME does not match app/pubspec.yaml ($v)"
             exit 1
           fi
+      # A release without the shared relay key is the ordinary client: it
+      # cannot reach Guardian where Mozilla answers HTTP 451, which is the
+      # case in Iran. Publishing one by accident is what this stops. The
+      # repository variable ALLOW_ORDINARY_RELEASE=true publishes it on
+      # purpose (docs/MAINTAINERS.md).
+      - name: Release gate
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          RELAY_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          ALLOW_ORDINARY: ${{ vars.ALLOW_ORDINARY_RELEASE }}
+        run: |
+          if [ -n "$RELAY_KEY" ]; then
+            echo "This release carries the shared relay key."
+            exit 0
+          fi
+          if [ "$ALLOW_ORDINARY" = "true" ]; then
+            echo "::warning::ALLOW_ORDINARY_RELEASE is true: this tag publishes the ordinary client, which needs a personal relay in restricted regions."
+            exit 0
+          fi
+          echo "::error::This tag would publish the ordinary client: it has no shared relay key, so it cannot connect where Guardian answers HTTP 451. Set the PROFILE_RELAY_KEY secret (and PROFILE_MODULE_REPO and PROFILE_MODULE_KEY for the private profile), or set the repository variable ALLOW_ORDINARY_RELEASE to true to publish it on purpose. See docs/MAINTAINERS.md."
+          exit 1
       # The apps read .github/updates.json from the default branch as soon
       # as it is pushed (app/lib/app_info.dart): the version each system's
       # app offers.
@@ -197,7 +224,7 @@ jobs:
           # The key updates are signed with (scripts/signing-key.ps1): the
           # core and the TUN service take only updates it signed; without
           # it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          SALVIA_VPN_SIGNING_KEY: ${{ secrets.SALVIA_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
           SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: ./scripts/build-windows.ps1
@@ -332,7 +359,7 @@ jobs:
           # Retry only recognizable transient dependency/network failures; do
           # not hide source, configuration, or compiler errors behind retries.
           retry_gradle_network() {
-            local attempt=1 max_attempts=4 delay=15 status log
+            local attempt=1 max_attempts=5 delay=60 status log
             log="$(mktemp "${RUNNER_TEMP:-/tmp}/salviavpn-gradle.XXXXXX.log")"
             while [ "$attempt" -le "$max_attempts" ]; do
               if "$@" >"$log" 2>&1; then
@@ -355,8 +382,10 @@ jobs:
               fi
               echo "::warning::Transient Gradle dependency/network failure (attempt $attempt/$max_attempts); retrying in ${delay}s."
               sleep "$delay"
-              delay=$((delay * 2))
               attempt=$((attempt + 1))
+              # 60, 120, 180 and 240 seconds: hosted runners' 429s last
+              # longer than this job first assumed (run #588).
+              delay=$((attempt * 60))
             done
           }
           retry_gradle_network flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v
@@ -365,6 +394,10 @@ jobs:
           done
           retry_gradle_network flutter build apk --release --dart-define=APP_VERSION=$v
           cp build/app/outputs/flutter-apk/app-release.apk ../out/Salvia-VPN-Android-universal.apk
+      # The APK is checked, not trusted: the JNI class name, the dex's native
+      # methods, libaether.so per ABI, and its shared-library dependencies.
+      - name: Guard the APKs
+        run: bash scripts/check-android-apk.sh out/Salvia-VPN-Android-*.apk
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
@@ -476,7 +509,7 @@ jobs:
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          SALVIA_VPN_SIGNING_KEY: ${{ secrets.SALVIA_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
           SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux.sh
@@ -562,7 +595,7 @@ jobs:
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          SALVIA_VPN_SIGNING_KEY: ${{ secrets.SALVIA_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
           SALVIA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-macos.sh
@@ -643,7 +676,7 @@ jobs:
       - name: Sign the checksums
         working-directory: core
         env:
-          SALVIA_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          SALVIA_VPN_SIGNING_KEY: ${{ secrets.SALVIA_VPN_SIGNING_KEY }}
         run: |
           if [ -z "$SALVIA_VPN_SIGNING_KEY" ]; then
             echo "::error::no release key (the secret SALVIA_VPN_SIGNING_KEY): the apps could not install this release"
@@ -656,8 +689,16 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          # Say in the notes which build this is: an ordinary one needs a
+          # personal relay where Mozilla refuses the region.
+          SHARED_RELAY: ${{ secrets.PROFILE_RELAY_KEY != '' }}
         run: |
           bash scripts/release-notes.sh > notes.md
+          if [ "$SHARED_RELAY" = "true" ]; then
+            printf '\n\n**Relay:** this build carries the shared relay key. If your network blocks Guardian (HTTP 451), the app can use the shared relays listed in `.github/updates.json`; a personal relay works too.\n' >> notes.md
+          else
+            printf '\n\n**Relay:** this is the ordinary build: it carries no shared relay key and no shared relays. In a region where Guardian answers HTTP 451 (for example Iran) it needs a personal relay: see `docs/relay/README.md`.\n' >> notes.md
+          fi
           gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
             --title "Salvia VPN ${{ needs.test.outputs.version }}" \
