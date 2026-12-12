@@ -111,6 +111,21 @@ Map<String, Object?> compactManifest(String base) {
 }
 
 void main() {
+  test('legacy platform versions coexist with relay and WARP metadata', () {
+    const manifest = <String, Object?>{
+      'android': '1.0.26',
+      'linux': '1.0.26',
+      'macos': '1.0.26',
+      'windows': '1.0.26',
+      'relays': {'nodes': <Object>[]},
+      'warp': {'sni': <String>[]},
+    };
+    expect(versionFor(manifest, 'android'), '1.0.26');
+    expect(versionFor(manifest, 'windows'), '1.0.26');
+    expect(versionFor(manifest, 'relays'), isNull);
+    expect(versionFor(manifest, 'warp'), isNull);
+  });
+
   test('compact releases resolve each platform and Android channel', () {
     const base = 'https://downloads.example';
     final manifest = compactManifest(base);
