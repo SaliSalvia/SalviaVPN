@@ -114,7 +114,7 @@ jobs:
           fi
           # A relay key is independent of the optional private build-profile module.
           source scripts/profile-relay-ldflags.sh
-          relay_key_ldflags="$(salvia_profile_relay_ldflags)"
+          relay_key_ldflags="$(salvia_profile_relay_ldflags "$local_ldflags")"
           flags="-s -w -X github.com/salvia-vpn/salvia-vpn-client/core/internal/version.Current=${{ steps.version.outputs.version }}$local_ldflags$relay_key_ldflags"
           for arch in amd64 arm64; do
             if [ -n "$local_tags" ]; then
