@@ -69,7 +69,7 @@
 > Windows and Android users don't need this section: take the installer from the "Download" table above.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
 ```
 
 ### 🌐 Web panel
@@ -120,13 +120,13 @@ To install on an OpenWrt router, see the [OpenWrt guide](docs/OPENWRT.md).
 
 ## Docker
 
-The Linux core (the proxy and the web panel) is also a container image. A release tag `vX.Y.Z`, the same tag as the downloads above, publishes `ghcr.io/<owner>/<repository>:<version>`, plus the `v` form, the major and minor, and `latest`. The owner and repository are the GitHub repository that runs the workflow. The example uses the upstream name.
+The Linux core (the proxy and the web panel) is also a container image. A release tag `vX.Y.Z`, the same tag as the downloads above, publishes `ghcr.io/<owner>/<repository>:<version>`, plus the `v` form, the major and minor, and `latest`. The owner and repository are the GitHub repository that runs the workflow; the example is this repository's image.
 
 ```bash
 docker run -d --name salvia-vpn --restart unless-stopped \
   -p 10820:10820 -p 127.0.0.1:10810:10810 \
   -v salvia-vpn:/var/lib/salvia-vpn \
-  ghcr.io/SaliSalvia/salvia-vpn-client:latest
+  ghcr.io/salisalvia/salviavpn:latest
 ```
 
 The first start prints a panel login and a proxy login. Accounts and settings stay in the `salvia-vpn` volume. See the [Docker guide](docs/DOCKER.md).
@@ -147,7 +147,7 @@ Our sincere thanks to **Mozilla** and **Fastly**. Mozilla has always stood for a
 
 ## Acknowledgements
 
-Salvia VPN is built on the work of these open-source projects:
+Salvia VPN is based on [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) (GPL-3.0), the fork of `firefox-vpn-client`: the Flutter app, the Go core and the connection path come from it, with the Salvia changes noted in [docs/analysis/arman-vs-salvia.md](docs/analysis/arman-vs-salvia.md). It also builds on these open-source projects:
 
 - [Flutter](https://flutter.dev)
 - [Go](https://go.dev)
