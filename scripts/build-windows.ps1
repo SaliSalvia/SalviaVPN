@@ -80,8 +80,8 @@ try {
         $local = & "$PSScriptRoot\build-local.ps1"
     }
     $ldflags += $local.Ldflags
-. "$PSScriptRoot\profile-relay-ldflags.ps1"
-$ldflags += Get-SalviaProfileRelayLdFlags -ExistingLdFlags $local.Ldflags
+    . "$PSScriptRoot\profile-relay-ldflags.ps1"
+    $ldflags += Get-SalviaProfileRelayLdFlags -ExistingLdFlags $local.Ldflags
     if ($local.Tags.Count -gt 0) {
         go build -trimpath -tags ($local.Tags -join ',') -ldflags $ldflags -o "$out\core\salvia-vpn-core.exe" ./cmd/salvia-vpn-core
     } else {
