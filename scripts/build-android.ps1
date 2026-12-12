@@ -68,7 +68,7 @@ if (Test-Path "$PSScriptRoot\build-local.ps1") {
 }
 $ldflags += $local.Ldflags
 . "$PSScriptRoot\profile-relay-ldflags.ps1"
-$ldflags += Get-SalviaProfileRelayLdFlags
+$ldflags += Get-SalviaProfileRelayLdFlags -ExistingLdFlags $local.Ldflags
 if ($Diagnostic) { $ldflags += ' -X github.com/salvia-vpn/salvia-vpn-client/core/mobile.diagnostic=1' }
 
 Push-Location "$root\core"
