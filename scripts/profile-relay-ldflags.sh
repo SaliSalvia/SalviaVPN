@@ -17,7 +17,7 @@ salvia_profile_relay_ldflags() {
     local configured="${existing#*"$marker"}"
     configured="${configured%%[[:space:]]*}"
     if [[ "$configured" != "$key" ]]; then
-      printf '%s\\n' 'the private profile relay key does not match SALVIA_PROFILE_KEY' >&2
+      printf '%s\n' 'the private profile relay key does not match SALVIA_PROFILE_KEY' >&2
       return 1
     fi
     return 0
