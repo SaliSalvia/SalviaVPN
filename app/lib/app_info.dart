@@ -23,11 +23,11 @@ const githubRepo = 'SaliSalvia/SalviaVPN';
 /// the one every installed app reads.
 const updateManifestUrl = String.fromEnvironment(
   'UPDATE_MANIFEST_URL',
-  defaultValue: 'https://raw.githubusercontent.com/salvia-org/update-manifests/main/salvia-vpn-client/updates.json',
+  defaultValue: 'https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/.github/updates.json',
 );
 const updateManifestMirror = String.fromEnvironment(
   'UPDATE_MANIFEST_MIRROR',
-  defaultValue: 'https://cdn.jsdelivr.net/gh/salvia-org/update-manifests@main/salvia-vpn-client/updates.json',
+  defaultValue: 'https://cdn.jsdelivr.net/gh/SaliSalvia/SalviaVPN@main/.github/updates.json',
 );
 
 /// A release server used instead of GitHub, to try updates with a local

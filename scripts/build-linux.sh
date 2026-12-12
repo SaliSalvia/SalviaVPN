@@ -53,7 +53,13 @@ if [ -f "$root/scripts/build-local.sh" ]; then
   # shellcheck source=/dev/null
   . "$root/scripts/build-local.sh"
 fi
-core_goflags="$goflags$local_ldflags"
+# A relay key is independent of the optional private build-profile module.
+# When present, it enables the same request-bound HMAC proof as the reference.
+# Invalid keys fail the build rather than silently producing a base client.
+# shellcheck source=/dev/null
+. "$root/scripts/profile-relay-ldflags.sh"
+relay_key_ldflags="$(salvia_profile_relay_ldflags "$local_ldflags")"
+core_goflags="$goflags$local_ldflags$relay_key_ldflags"
 # Used unquoted below on purpose: tags are comma-separated and never contain
 # spaces, so this is one argument pair or nothing at all.
 core_tags=''

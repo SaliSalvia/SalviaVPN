@@ -23,8 +23,8 @@ import (
 )
 
 const (
-	relayManifestURL    = "https://raw.githubusercontent.com/salvia-org/update-manifests/main/salvia-vpn-client/updates.json"
-	relayManifestMirror = "https://cdn.jsdelivr.net/gh/salvia-org/update-manifests@main/salvia-vpn-client/updates.json"
+	relayManifestURL    = "https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/.github/updates.json"
+	relayManifestMirror = "https://cdn.jsdelivr.net/gh/SaliSalvia/SalviaVPN@main/.github/updates.json"
 	autoRelayBudget     = 20 * time.Second
 	relayProbeTimeout   = 4 * time.Second
 	maxRelayManifest    = 512 * 1024

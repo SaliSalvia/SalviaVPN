@@ -39,7 +39,7 @@ func TestAutomaticRelayKeepsCustomControlPlaneIsolated(t *testing.T) {
 			var metadataRequests atomic.Int32
 			metadata := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				metadataRequests.Add(1)
-				io.WriteString(w, `{"relays":{"enabled":false,"urls":[]}}`)
+				io.WriteString(w, `{"relays":{"nodes":[]}}`)
 			}))
 			defer metadata.Close()
 			t.Setenv("SALVIA_VPN_UPDATE_SERVER", metadata.URL)

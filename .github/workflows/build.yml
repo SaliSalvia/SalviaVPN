@@ -64,29 +64,57 @@ jobs:
       # app offers.
       - name: Update notice
         run: |
-          jq -e 'type == "object"
-            and all(keys[]; IN("android", "linux", "macos", "windows"))
-            and all(.[]; type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' .github/updates.json >/dev/null || {
-            echo "::error::updates.json must be an object whose keys are android, linux, macos, or windows, each with a \"major.minor.patch\" version"
+          jq -e '
+            . as $manifest
+            | ($manifest | type == "object")
+            and all(["android", "linux", "macos", "windows"][]; . as $key
+              | ($manifest[$key] | type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+$")))
+            and all($manifest | keys[]; . as $key
+              | IN("android", "linux", "macos", "windows", "relays", "warp"))
+            and ($manifest.relays | type == "object")
+            and ($manifest.relays.nodes | type == "array" and length <= 100
+              and all(.[]; type == "object"
+                and (.id | type == "string" and length > 0)
+                and (.kind == "worker" or .kind == "appsscript")
+                and (.url | type == "string" and startswith("https://"))
+                and ((.weight // 1) | type == "number" and . > 0)))
+            and ($manifest.warp | type == "object")
+            and ($manifest.warp.sni | type == "array" and length <= 10
+              and all(.[]; type == "string" and length > 0))
+          ' .github/updates.json >/dev/null || {
+            echo "::error::updates.json must contain four published platform versions, relays.nodes (up to 100 HTTPS nodes), and warp.sni (up to 10 host names)"
             exit 1
           }
           # A version that is never released would stop that system's
           # updates without a word.
           v="${{ steps.version.outputs.version }}"
           ahead="$(jq -r --arg v "$v" '($v | split(".") | map(tonumber)) as $app
-            | to_entries[] | select((.value | split(".") | map(tonumber)) > $app) | "\(.key) \(.value)"' .github/updates.json | xargs)"
+            | ["android", "linux", "macos", "windows"][] as $key
+            | select((.[$key] | split(".") | map(tonumber)) > $app)
+            | "\($key) \(.[$key])"' .github/updates.json | xargs)"
           if [ -n "$ahead" ]; then
             echo "::error::updates.json names versions newer than app/pubspec.yaml ($v): $ahead"
             exit 1
           fi
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             v="${GITHUB_REF_NAME#v}"
-            systems="$(jq -r --arg v "$v" 'to_entries[] | select(.value == $v) | .key' .github/updates.json | xargs)"
+            systems="$(jq -r --arg v "$v" '["android", "linux", "macos", "windows"][] as $key | select(.[$key] == $v) | $key' .github/updates.json | xargs)"
             if [ -z "$systems" ]; then
               echo "::warning::updates.json gives $v to no system: the apps that read it do not offer this release"
             else
               echo "updates.json offers $v to: $systems"
             fi
+          fi
+      - name: Profile relay linker helper
+        run: |
+          bash -n scripts/profile-relay-ldflags.sh
+          key="$(printf '%064d' 0 | tr '0' 'a')"
+          actual="$(SALVIA_PROFILE_KEY="$key" bash -c 'source scripts/profile-relay-ldflags.sh; salvia_profile_relay_ldflags')"
+          expected=" -X github.com/salvia-vpn/salvia-vpn-client/core/internal/evasion.relayKey=$key"
+          test "$actual" = "$expected"
+          if SALVIA_PROFILE_KEY=invalid bash -c 'source scripts/profile-relay-ldflags.sh; salvia_profile_relay_ldflags' >/dev/null 2>&1; then
+            echo "::error::the profile relay helper accepted an invalid key"
+            exit 1
           fi
       - uses: actions/setup-go@v7
         with:
@@ -266,7 +294,10 @@ jobs:
           local_module=''
           local_dir=''
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
-          flags="$flags$local_ldflags"
+          # The shared-relay key may be used without the private profile module.
+          source scripts/profile-relay-ldflags.sh
+          relay_key_ldflags="$(salvia_profile_relay_ldflags "$local_ldflags")"
+          flags="$flags$local_ldflags$relay_key_ldflags"
           if [ -n "$local_tags" ]; then
             # gomobile builds from a temporary module of its own, so the
             # workspace file cannot reach a local module the way a desktop
