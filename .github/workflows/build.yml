@@ -296,7 +296,7 @@ jobs:
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
           # The shared-relay key may be used without the private profile module.
           source scripts/profile-relay-ldflags.sh
-          relay_key_ldflags="$(salvia_profile_relay_ldflags)"
+          relay_key_ldflags="$(salvia_profile_relay_ldflags "$local_ldflags")"
           flags="$flags$local_ldflags$relay_key_ldflags"
           if [ -n "$local_tags" ]; then
             # gomobile builds from a temporary module of its own, so the
