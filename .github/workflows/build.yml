@@ -160,7 +160,13 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Relay worker syntax
-        run: node --check docs/relay/cloudflare/worker.js
+        run: |
+          node --check docs/relay/cloudflare/worker.js
+          node --check docs/relay/cloudflare/shared-worker.js
+          # The shared Worker and the client must agree on the HMAC scheme:
+          # this test signs the way core/internal/evasion does and checks
+          # that the Worker accepts it, and only for Guardian.
+          node --test docs/relay/cloudflare/shared-worker.test.mjs
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
