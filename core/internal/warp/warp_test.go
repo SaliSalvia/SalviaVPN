@@ -65,6 +65,38 @@ func TestFollowSignals(t *testing.T) {
 	}
 }
 
+// A recorded log from the pinned engine, through the parser: naming a
+// gateway is not readiness; the tunnel's own listening line is. The exit
+// line and a lost tunnel must not mark the engine ready again. This is the
+// contract with Aether (salvia-v2.4.0-1): if its lines change, this fails
+// before a phone does.
+func TestFollowRecordedEngineLog(t *testing.T) {
+	recorded := []string{
+		"[2026-12-08T10:00:01Z INFO  aether::masque] [+] selected MASQUE gateway 162.159.199.188:443",
+		"[2026-12-08T10:00:02Z INFO  aether::socks] [+] socks5 server listening on 127.0.0.1:10830",
+		"[2026-12-08T10:00:03Z INFO  aether::masque] [+] masque exit: 104.28.214.161, IR via FRA, 384ms to cloudflare, warp on",
+		"[2026-12-08T10:01:03Z WARN  aether::masque] [-] MASQUE tunnel ended: tunnel exited: masque: h2 keepalive: broken pipe; reconnecting",
+	}
+	var e Engine
+	ready, none := 0, 0
+	e.follow(strings.NewReader(strings.Join(recorded, "\n")+"\n"), func() { ready++ }, func() { none++ }, func() {})
+	if ready != 1 || none != 0 {
+		t.Fatalf("ready=%d noGateway=%d, want 1 and 0", ready, none)
+	}
+	if info := e.Info(); info.Colo != "FRA" {
+		t.Fatalf("the exit line was not read: %+v", info)
+	}
+
+	// The same log without the listening line: the scan named a gateway but
+	// no tunnel came up, so nothing may report ready.
+	var scanOnly Engine
+	ready = 0
+	scanOnly.follow(strings.NewReader(recorded[0]+"\n"), func() { ready++ }, func() {}, func() {})
+	if ready != 0 {
+		t.Fatalf("a gateway line alone marked the engine ready %d times", ready)
+	}
+}
+
 // Tunnels that come up and are cut at once, three in a row (a filter that
 // kills the connection some 20 s in, or before it is validated), end the
 // way; a tunnel that held for a while starts the count again.
