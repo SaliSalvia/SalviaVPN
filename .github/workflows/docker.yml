@@ -90,7 +90,7 @@ jobs:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      - if: steps.profile.outputs.enabled == 'true' || steps.profile.outputs.relay_key_enabled == 'true'
+      - if: steps.profile.outputs.core_mode == 'prebuilt'
         uses: actions/setup-go@v7
         with:
           go-version-file: core/go.mod
@@ -146,7 +146,7 @@ jobs:
           outputs: ${{ steps.version.outputs.push == 'true' && 'type=registry' || 'type=cacheonly' }}
           build-args: |
             GO_VERSION=${{ steps.version.outputs.go }}
-            CORE=${{ (steps.profile.outputs.enabled == 'true' || steps.profile.outputs.relay_key_enabled == 'true') && 'prebuilt' || 'build' }}
+            CORE=${{ steps.profile.outputs.core_mode }}
             VERSION=${{ steps.version.outputs.version }}
             SOURCE=https://github.com/${{ github.repository }}
           labels: |
