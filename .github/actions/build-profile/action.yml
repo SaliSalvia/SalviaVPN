@@ -31,6 +31,9 @@ outputs:
   relay_key_enabled:
     description: '"true" when a valid shared-relay HMAC key is available to the build.'
     value: ${{ steps.check.outputs.relay_key_enabled }}
+  core_mode:
+    description: 'prebuilt when a profile or relay key is present; build otherwise.'
+    value: ${{ steps.check.outputs.core_mode }}
 
 runs:
   using: composite
@@ -56,7 +59,9 @@ runs:
         fi
         echo "relay_key_enabled=$key_enabled" >> "$GITHUB_OUTPUT"
 
+        profile_enabled=false
         if [ -n "$REPOSITORY" ] && [ -n "$SSH_KEY" ] && [ "$key_enabled" = true ]; then
+          profile_enabled=true
           echo 'enabled=true' >> "$GITHUB_OUTPUT"
         else
           echo 'enabled=false' >> "$GITHUB_OUTPUT"
@@ -65,6 +70,12 @@ runs:
           else
             echo '::notice::No private build profile or shared-relay key is configured; building the base client.'
           fi
+        fi
+
+        if [ "$profile_enabled" = true ] || [ "$key_enabled" = true ]; then
+          echo 'core_mode=prebuilt' >> "$GITHUB_OUTPUT"
+        else
+          echo 'core_mode=build' >> "$GITHUB_OUTPUT"
         fi
 
     - if: steps.check.outputs.enabled == 'true'
