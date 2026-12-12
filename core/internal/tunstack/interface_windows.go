@@ -8,7 +8,7 @@ import (
 )
 
 // The adapter's description names this program, not sing-tun.
-func init() { tun.TunnelType = "SalviaVPN" }
+func init() { tun.TunnelType = "Salvia VPN" }
 
 func deviceName(name string) string { return name }
 

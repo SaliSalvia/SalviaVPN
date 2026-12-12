@@ -76,7 +76,6 @@ func adapters() ([]adapter, error) {
 			}
 			var addrs []string
 			for u := a.FirstUnicastAddress; u != nil; u = u.Next {
-
 				addrs = append(addrs, u.Address.IP().String())
 			}
 			for g := a.FirstGatewayAddress; g != nil; g = g.Next {

@@ -12,12 +12,12 @@ import (
 // sealed by its signature.
 func init() { relocate = renameBundle }
 
-// renameBundle moves an old Firefox VPN.app or interim Salvia VPN.app to
-// the canonical SalviaVPN.app after an update, while the app is not running.
-// It leaves unrelated bundles and a taken target untouched.
+// renameBundle moves a bundle of a version before 1.0.9 (Firefox VPN.app)
+// to Salvia VPN.app beside it, once an update replaced its contents and
+// while nothing of the app runs; it stays where it is when that name is
+// taken or the move fails.
 func renameBundle(appDir string) string {
-	base := filepath.Base(appDir)
-	if base != oldAppName+".app" && base != "Salvia VPN.app" {
+	if filepath.Base(appDir) != oldAppName+".app" {
 		return appDir
 	}
 	target := filepath.Join(filepath.Dir(appDir), appName+".app")

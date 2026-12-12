@@ -18,17 +18,19 @@ import (
 // data/, and core/.
 var linuxPackage = appPackage{
 	name:   func(v string) string { return "Salvia-VPN-" + v + "-Linux-" + runtime.GOARCH + ".tar.gz" },
+	file:   "Salvia-VPN-Linux-" + runtime.GOARCH + ".tar.gz",
 	app:    "salvia-vpn",
 	core:   "core/salvia-vpn-core",
 	unpack: untar,
 }
 
-// macPackage is the macOS app's tar.gz (scripts/build-macos.sh):
-// SalviaVPN.app, for Apple silicon and Intel, as the disk image holds it.
-// The app's folder is the bundle, so an update replaces its Contents.
+// macPackage is the macOS app's tar.gz (scripts/build-macos.sh): Firefox
+// VPN.app, for Apple silicon and Intel, as the disk image holds it. The
+// app's folder is the bundle, so an update replaces its Contents.
 var macPackage = appPackage{
 	name:   func(v string) string { return "Salvia-VPN-" + v + "-macOS.tar.gz" },
-	app:    "Contents/MacOS/SalviaVPN",
+	file:   "Salvia-VPN-macOS.tar.gz",
+	app:    "Contents/MacOS/Salvia VPN",
 	core:   "Contents/MacOS/salvia-vpn-core",
 	unpack: untar,
 }

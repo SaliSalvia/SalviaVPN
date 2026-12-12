@@ -21,7 +21,7 @@ var macNetworkSetup = networkSetup{
 		if err != nil {
 			return "", err
 		}
-		return filepath.Join(dir, "SalviaVPN", "previous-proxy.json"), nil
+		return filepath.Join(dir, "Salvia VPN", "previous-proxy.json"), nil
 	},
 }
 

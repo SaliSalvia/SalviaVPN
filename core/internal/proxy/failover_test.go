@@ -137,8 +137,7 @@ func (f *failoverFixture) withGuardian(t *testing.T) {
 	f.c.auth = &runtimeAuth{Token: &fxa.TokenResponse{AccessToken: "access-a", RefreshToken: "refresh-a", ExpiresIn: 3600}, ObtainedAt: time.Now()}
 }
 
-// request 
-// opens a tunnel as the next client request after the spacing of
+// request opens a tunnel as the next client request after the spacing of
 // new passes.
 func (f *failoverFixture) request() (net.Conn, error) {
 	f.c.renewMu.Lock()
@@ -357,8 +356,7 @@ func TestFailuresThatAreNotTheServersDoNotSwitch(t *testing.T) {
 		&guardian.HTTPError{Operation: "pass", StatusCode: http.StatusBadGateway},
 		&accounts.NoUsableAccountError{},
 		&proxyConnectHTTPError{statusCode: http.StatusUnauthorized, status: "401"},
-		&proxyConnectHTTPError{statusCode:
- http.StatusForbidden, status: "403"},
+		&proxyConnectHTTPError{statusCode: http.StatusForbidden, status: "403"},
 		&proxyConnectHTTPError{statusCode: http.StatusProxyAuthRequired, status: "407"},
 		&proxyConnectHTTPError{statusCode: http.StatusTooManyRequests, status: "429"},
 		&LocationRefusedError{Err: &proxyConnectHTTPError{statusCode: http.StatusForbidden, status: "403"}},
@@ -548,5 +546,34 @@ func TestRecommendedLocationFailsOverWithinItself(t *testing.T) {
 	}
 	if next.Addr != "rec2.example:2499" {
 		t.Fatalf("next %q, want the other recommended server", next.Addr)
+	}
+}
+
+// A failure the blame hook does not put on the server (WARP's, or the
+// network's) is not counted against it.
+func TestFailuresNotBlamedOnTheServerDoNotSwitch(t *testing.T) {
+	location := LocationCandidates(failoverCountries(), "DE")
+	f := NewServerFailover("")
+	var asked int
+	blame := false
+	f.SetBlame(func(err error) bool {
+		asked++
+		return blame
+	})
+	for range serverFailoverStrikes + 1 {
+		if _, ok := f.Failed(location, nil, location[0], errServerReset); ok {
+			t.Fatal("switched on failures not blamed on the server")
+		}
+	}
+	if asked != serverFailoverStrikes+1 || f.Avoided(location[0].Addr) {
+		t.Fatalf("asked %d times, avoided %v", asked, f.Avoided(location[0].Addr))
+	}
+	blame = true
+	var ok bool
+	for range serverFailoverStrikes {
+		_, ok = f.Failed(location, nil, location[0], errServerReset)
+	}
+	if !ok {
+		t.Fatal("blamed failures did not switch")
 	}
 }

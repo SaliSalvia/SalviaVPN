@@ -83,6 +83,7 @@ class CoreService : VpnService() {
             // traffic and carry none of it.
             if (Tun2Socks.ended()) {
                 Log.e(TAG, "the VPN's tunnel ended; turning the VPN off")
+                CrashReport.note("the VPN's tunnel ended by itself; turning the VPN off")
                 turnOff(this@CoreService)
                 return
             }
@@ -300,6 +301,7 @@ class CoreService : VpnService() {
         if (prepare(this) != null) {
             // No permission (revoked since): the app asks again.
             Log.w(TAG, "the VPN has no permission")
+            CrashReport.note("the VPN has no permission; turning the VPN off")
             return false
         }
         return try {
@@ -318,15 +320,24 @@ class CoreService : VpnService() {
                 .addRoute("::", 0)
             applyApps(builder)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setMetered(false)
-            val tun = builder.establish() ?: return false
+            val tun = builder.establish()
+            if (tun == null) {
+                // Another VPN is connected, or Android refused the interface.
+                Log.e(TAG, "the VPN's interface did not come up")
+                CrashReport.note("the VPN's interface did not come up; another VPN may be connected")
+                return false
+            }
             if (!Tun2Socks.start(config, tun)) {
                 Log.e(TAG, "the VPN's tunnel did not start")
+                CrashReport.note("the VPN's tunnel did not start")
                 return false
             }
             tunnelUpAt = System.currentTimeMillis()
             true
         } catch (e: Throwable) { // An Error too: the native library may not load.
             Log.e(TAG, "the VPN did not start", e)
+            // In the core's log too, so the app's Logs page says why.
+            CrashReport.note("the VPN did not start: ${e.javaClass.simpleName}: ${e.message}")
             Toast.makeText(this, e.message ?: e.toString(), Toast.LENGTH_LONG).show()
             false
         }
