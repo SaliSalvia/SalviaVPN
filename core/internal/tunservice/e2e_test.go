@@ -86,7 +86,7 @@ func TestEndToEnd(t *testing.T) {
 	defer egress.ClearTun()
 	ask(tunapi.Message{Type: tunapi.TypeRoute}, tunapi.TypeRouted)
 	// systemd-resolved is told in the background; macOS' resolver caches.
-	time.Sleep(3 * time.Second)
+	waitForDNS(t, iface.Name)
 	if runtime.GOOS == "darwin" {
 		sh(t, "dscacheutil -flushcache; killall -HUP mDNSResponder")
 	}
@@ -343,4 +343,27 @@ func serveSOCKS(c net.Conn, seen *targets) {
 	go func() { io.Copy(up, c); done <- struct{}{} }()
 	go func() { io.Copy(c, up); done <- struct{}{} }()
 	<-done
+}
+
+// waitForDNS waits until the system's resolver has the TUN's DNS: on Linux
+// systemd-resolved listing a DNS server for the link, which sing-tun sets in
+// the background (a slow ARM runner needs more than a fixed 3 s). After a
+// minute it logs resolved's state and lets the checks that follow fail.
+func waitForDNS(t *testing.T, tun string) {
+	t.Helper()
+	if runtime.GOOS != "linux" {
+		time.Sleep(3 * time.Second)
+		return
+	}
+	deadline := time.Now().Add(time.Minute)
+	for time.Now().Before(deadline) {
+		status := sh(t, "resolvectl status "+tun+" 2>&1")
+		if strings.Contains(status, "DNS Servers:") && !strings.Contains(status, "Current Scopes: none") {
+			return
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	t.Logf("systemd-resolved has no DNS for %s after a minute:\n%s\n%s", tun,
+		sh(t, "resolvectl status 2>&1 | head -60"),
+		sh(t, "journalctl -u systemd-resolved --no-pager -n 40 2>&1"))
 }
