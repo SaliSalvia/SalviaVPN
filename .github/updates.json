@@ -4,7 +4,20 @@
   "macos": "1.0.26",
   "windows": "1.0.26",
   "relays": {
-    "nodes": []
+    "nodes": [
+      {
+        "id": "worker-1",
+        "kind": "worker",
+        "url": "https://salvia-relay-1.salvia-relay.workers.dev/",
+        "weight": 1
+      },
+      {
+        "id": "worker-2",
+        "kind": "worker",
+        "url": "https://salvia-relay-2.salvia-relay-b.workers.dev/",
+        "weight": 1
+      }
+    ]
   },
   "warp": {
     "sni": []
