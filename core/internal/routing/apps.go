@@ -17,15 +17,16 @@ import (
 )
 
 // AppListURLs are where a region's phone apps that should connect directly
-// come from by default, tried in order ({region} is its code):
-// salvia-org/android-direct-apps (kept by hand there, each app with its
-// names, category, and stores), from GitHub, then through jsDelivr. The
-// list is JSON, only the
-// package names: {country, apps: [package, ...]}. The lists are GPL-3.0,
-// so they are downloaded, not shipped.
+// come from by default, tried in order ({region} is its code): this
+// repository's direct-apps folder (kept by hand, each app with its names,
+// category, and stores; direct-apps/README.md), from GitHub, then through
+// jsDelivr. The list is JSON, only the package names:
+// {country, apps: [package, ...]}. The lists are GPL-3.0, so they are
+// downloaded, not shipped. A repository that is not public, or a path that
+// is not published, downloads nothing and the feature stays off.
 var AppListURLs = []string{
-	"https://raw.githubusercontent.com/salvia-org/android-direct-apps/main/dist/{region}.json",
-	"https://cdn.jsdelivr.net/gh/salvia-org/android-direct-apps@main/dist/{region}.json",
+	"https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/direct-apps/dist/{region}.json",
+	"https://cdn.jsdelivr.net/gh/SaliSalvia/SalviaVPN@main/direct-apps/dist/{region}.json",
 }
 
 // appListURLs are AppListURLs for region.

@@ -62,7 +62,7 @@
 > Windows 和 Android 用户无需阅读本节：直接从上方“下载”表格获取安装文件。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
 ```
 
 ### 🌐 网页面板

@@ -654,7 +654,10 @@ func (e *Engine) run(ctx context.Context, bin, dir, addr string, w evasion.Tunne
 func engineEnv(bin string, extra ...string) []string {
 	env := append(os.Environ(), "NO_COLOR=1")
 	if runtime.GOOS == "android" {
-		// libaether.so needs libc++_shared.so from the same folder.
+		// The engine runs from nativeLibraryDir; that folder also answers
+		// the loader for a library shipped beside it. The pinned Android
+		// engine needs only libc, libm and libdl (readelf; the CI APK guard
+		// checks the same thing), so nothing else ships with it today.
 		env = append(env, "LD_LIBRARY_PATH="+filepath.Dir(bin))
 	}
 	return append(env, extra...)

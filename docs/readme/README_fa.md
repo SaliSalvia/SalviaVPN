@@ -64,7 +64,7 @@
 </div>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SaliSalvia/salvia-vpn-client/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
 ```
 
 <div dir="rtl">

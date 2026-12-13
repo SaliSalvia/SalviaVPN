@@ -107,4 +107,8 @@ https://YOUR-DOMAIN/relay.php?secret=YOUR_SECRET
 
 نمونهٔ PHP برای وارد کردن دستی توی برنامه‌ست. ورکر کلادفلر علاوه بر این، پاسخ سلامت لازم برای فهرست رله‌های خودکار برنامه رو هم داره.
 
+## رلهٔ اشتراکی (ورکر مشترک)
+
+اگر می‌خواهی رله را برای «رلهٔ اشتراکی» برنامه راه بیندازی، فایل [shared-worker.js](cloudflare/shared-worker.js) را استفاده کن، نه worker.js. این ورکر فقط درخواست‌های Guardian (میزبان `vpn.mozilla.org` و مسیر `/api/v1/fpn/`) را رد می‌کند و هر درخواست را با امضای HMAC (پارامترهای `ts` و `t`) بررسی می‌کند؛ به همین دلیل دیگر `?secret=` لازم نیست. در کلادفلر یک Secret با نام `RELAY_KEY` بساز و همان ۶۴ کاراکتر هگز `PROFILE_RELAY_KEY` را در آن بگذار. بعد آدرس ورکر را به فهرست `relays.nodes` در `.github/updates.json` اضافه کن. جزئیات و روش تعویض کلید در [docs/MAINTAINERS.md](../../MAINTAINERS.md).
+
 </div>
