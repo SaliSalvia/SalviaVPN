@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
@@ -22,10 +23,13 @@ import 'servers_page.dart';
 import 'settings_page.dart';
 import 'welcome_page.dart';
 import 'widgets.dart';
+import 'salvia_tokens.dart';
 
 ThemeData _theme(Brightness brightness, Locale locale) {
+  // SalviaVPN's brand: the nebula violet of its logo, which the home
+  // page's starfield and the state colors are built around too.
   final scheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFF5B5BD6),
+    seedColor: SalviaTokens.violet,
     brightness: brightness,
   );
   final dark = brightness == Brightness.dark;
@@ -35,12 +39,13 @@ ThemeData _theme(Brightness brightness, Locale locale) {
   final theme = ThemeData(
     colorScheme: scheme,
     fontFamily: font,
+    // Deep space: a violet-tinted night rather than a plain dark gray.
     scaffoldBackgroundColor: dark
-        ? const Color(0xFF111218)
-        : const Color(0xFFF5F5FA),
+        ? SalviaTokens.bgBase
+        : const Color(0xFFF7F5FC),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: dark ? const Color(0xFF1A1B23) : Colors.white,
+      color: dark ? SalviaTokens.card : Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.4)),
@@ -49,7 +54,7 @@ ThemeData _theme(Brightness brightness, Locale locale) {
   );
   return theme.copyWith(
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor: dark ? const Color(0xFF15161D) : const Color(0xFFECECF4),
+      backgroundColor: dark ? SalviaTokens.bgBase : const Color(0xFFEDE9F8),
       // NavigationRail replaces DefaultTextStyle, so retain the resolved
       // platform font instead of letting a null family choose a fallback.
       selectedLabelTextStyle: theme.textTheme.labelLarge!.copyWith(
@@ -324,17 +329,7 @@ class _ShellState extends State<Shell> {
                 minExtendedWidth: 190,
                 leading: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
-                  child: Row(
-                    children: [
-                      const AppLogo(size: 34),
-                      const SizedBox(width: 10),
-                      Text(
-                        l.appTitle,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
+                  child: const AppBrand(logoSize: 32, wordmarkWidth: 108),
                 ),
                 destinations: [
                   for (final (icon, selected, label) in items)
