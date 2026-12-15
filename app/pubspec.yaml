@@ -36,7 +36,7 @@ flutter:
     # SVG files as the core's web dashboard.
     - assets/flags/
     # Cloudflare's cloud, which stands for WARP (its own logo).
-    - assets/brand/cloudflare.svg
+    - assets/brand/
     - assets/fonts/Inter/OFL.txt
 
   fonts:
