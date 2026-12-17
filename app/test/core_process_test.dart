@@ -9,6 +9,10 @@ import 'package:salvia_vpn/core/ports.dart';
 
 /// A core that runs and never answers: it listens nowhere.
 class _SilentCore implements Process {
+  _SilentCore({this.stubborn = false});
+
+  /// Ignores the end signal and never exits.
+  final bool stubborn;
   final _stderr = StreamController<List<int>>();
   final _stdinSink = StreamController<List<int>>();
   late final IOSink _stdin = IOSink(_stdinSink.sink);
@@ -34,7 +38,7 @@ class _SilentCore implements Process {
   bool kill([ProcessSignal signal = ProcessSignal.sigterm]) {
     killed = true;
     _stderr.close();
-    if (!_exit.isCompleted) _exit.complete(-1);
+    if (!stubborn && !_exit.isCompleted) _exit.complete(-1);
     return true;
   }
 }
@@ -94,14 +98,59 @@ void main() {
       await wait();
       expect(await problem(), CoreProblem.notAnswering);
       expect(started, hasLength(CoreProcess.maxRestarts + 1));
+      expect(started.last.killed, isTrue);
+
+      // It stays on the not-answering page until Retry; no more restarts.
+      expect(await problem(), CoreProblem.notAnswering);
+      expect(started, hasLength(CoreProcess.maxRestarts + 1));
 
       // Retry starts it again.
       process.retryNow();
       expect(await problem(), CoreProblem.starting);
       expect(started, hasLength(CoreProcess.maxRestarts + 2));
-      expect(started[CoreProcess.maxRestarts].killed, isTrue);
     },
   );
+
+  test('an end waits only as long as the limit for a stubborn core', () async {
+    final port = await findFreePort(20000);
+    File('${dir.path}/config.json').writeAsStringSync(
+      jsonEncode({
+        'dashboard': {'listen': '127.0.0.1:$port'},
+      }),
+    );
+    final exe = File('${dir.path}/core.exe')..writeAsStringSync('');
+    final started = <_SilentCore>[];
+    final process = CoreProcess(
+      executable: exe.path,
+      dataDir: dir.path,
+      startLimit: const Duration(milliseconds: 20),
+      exitWait: const Duration(milliseconds: 30),
+      starter: (executable, arguments, {mode = ProcessStartMode.normal}) async {
+        final core = _SilentCore(stubborn: started.isNotEmpty);
+        started.add(core);
+        return core;
+      },
+    );
+    Future<CoreProblem> problem() async {
+      try {
+        await process.connect();
+      } on CoreUnavailable catch (e) {
+        return e.problem;
+      }
+      fail('connected');
+    }
+
+    expect(await problem(), CoreProblem.starting);
+    // The first core exits at once; the second ignores the end signal.
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+    expect(await problem(), CoreProblem.starting);
+    expect(started, hasLength(2));
+    expect(started.first.killed, isTrue);
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+    expect(await problem(), CoreProblem.starting);
+    expect(started, hasLength(3));
+    expect(started[1].killed, isTrue);
+  });
 
   test('an unanswered core is not restarted without the opt-in flag', () async {
     final port = await findFreePort(20000);

@@ -5,12 +5,6 @@ import 'dart:io';
 import 'core_api.dart';
 import 'ports.dart';
 
-/// Runs the core as a child process for as long as the app runs (desktop).
-///
-/// The core starts with `-app`: no tray, no console, and it exits when its
-/// stdin closes, so it never outlives the app, even after a crash. When a
-/// core already serves the data folder (started by hand, or another copy of
-/// the app), the app uses it and leaves it running on quit.
 /// Starts a program as [Process.start] does; tests put in a fake.
 typedef ProcessStarter =
     Future<Process> Function(
@@ -24,6 +18,12 @@ typedef ProcessStarter =
 /// `--dart-define=CORE_RESTART_UNANSWERED=true`.
 const _restartUnanswered = bool.fromEnvironment('CORE_RESTART_UNANSWERED');
 
+/// Runs the core as a child process for as long as the app runs (desktop).
+///
+/// The core starts with `-app`: no tray, no console, and it exits when its
+/// stdin closes, so it never outlives the app, even after a crash. When a
+/// core already serves the data folder (started by hand, or another copy of
+/// the app), the app uses it and leaves it running on quit.
 class CoreProcess {
   CoreProcess({
     required this.executable,
@@ -31,11 +31,16 @@ class CoreProcess {
     this.startLimit = _restartUnanswered
         ? const Duration(seconds: 30)
         : Duration.zero,
+    this.exitWait = const Duration(seconds: 2),
     ProcessStarter? starter,
   }) : _starter = starter ?? Process.start;
 
   final String executable;
   final String dataDir;
+
+  /// How long [CoreProcess] waits for an ended core to exit before it sends
+  /// the kill signal that cannot be caught.
+  final Duration exitWait;
 
   /// How long a core this app started may run without answering before it
   /// is ended and started again, at most [maxRestarts] times; then the
@@ -47,6 +52,8 @@ class CoreProcess {
   final Duration startLimit;
   static const maxRestarts = 2;
   int _restarts = 0;
+  /// The restarts ran out: stay on the not-answering page until [retryNow].
+  bool _gaveUp = false;
 
   final ProcessStarter _starter;
 
@@ -100,6 +107,7 @@ class CoreProcess {
   /// Opens a client of the core, starting the core when none answers. It
   /// throws [CoreUnavailable] until the core is ready.
   Future<CoreApi> connect() async {
+    if (_gaveUp) throw const CoreUnavailable(CoreProblem.notAnswering);
     // Windows takes about two seconds to refuse a connection to a loopback
     // port nobody listens on; a bind test answers at once. Nothing there:
     // start the core (or wait for the one starting) without that delay.
@@ -171,6 +179,7 @@ class CoreProcess {
   void retryNow() {
     _failedFast = false;
     _restarts = 0;
+    _gaveUp = false;
   }
 
   /// Says the core this app started is still coming up; one that has not
@@ -182,6 +191,9 @@ class CoreProcess {
         started != null &&
         DateTime.now().difference(started) > startLimit) {
       if (_restarts >= maxRestarts) {
+        // Leave no unanswering core behind; Retry starts a fresh one.
+        _gaveUp = true;
+        await _end();
         throw const CoreUnavailable(CoreProblem.notAnswering);
       }
       _restarts++;
@@ -204,8 +216,19 @@ class CoreProcess {
     } on Exception {
       // Already gone.
     }
-    // A moment to let go of its ports.
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    // Wait for it to go, so its ports are free for the next core.
+    try {
+      await p.exitCode.timeout(exitWait);
+    } on TimeoutException {
+      try {
+        p.kill(ProcessSignal.sigkill);
+        await p.exitCode.timeout(exitWait);
+      } on Exception {
+        // Still not gone; the next start reports the port problem.
+      }
+    } on Exception {
+      // Already gone.
+    }
   }
 
   /// Times the API was moved this run: a few, so a lasting problem ends in
