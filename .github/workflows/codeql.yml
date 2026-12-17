@@ -69,6 +69,13 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - if: matrix.language == 'java-kotlin'
+        name: NDK and gomobile
+        run: |
+          ndk="$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/android/app/build.gradle.kts)"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION" "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
@@ -81,16 +88,19 @@ jobs:
       - if: matrix.language == 'java-kotlin'
         name: Build the Android Kotlin sources
         run: |
-          ndk="$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/android/app/build.gradle.kts)"
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" > /dev/null
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ndk"
-          go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION" "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
-          mkdir -p app/android/app/libs
-          (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
-            -o ../app/android/app/libs/core.aar ./mobile)
-          cd app
-          flutter pub get
-          flutter build apk --debug --target-platform android-arm64
+          set -o pipefail
+          log="$RUNNER_TEMP/kotlin-build.log"
+          if ! {
+            mkdir -p app/android/app/libs
+            (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
+              -o ../app/android/app/libs/core.aar ./mobile)
+            cd app
+            flutter pub get
+            flutter build apk --debug --target-platform android-arm64
+          } 2>&1 | tee "$log"; then
+            tail -n 40 "$log" | sed 's/^/::error::/'
+            exit 1
+          fi
       - uses: github/codeql-action/analyze@v4
         with:
           category: /language:${{ matrix.language }}
