@@ -236,10 +236,11 @@ String describeProblem(AppLocalizations l, CoreUnavailable e) =>
     };
 
 /// The color of a real delay: green when quick, amber when slow, red when
-/// very slow.
-Color delayColor(int ms) => ms < delayGoodMs
+/// very slow. Through WARP the path is longer, so the red line moves from
+/// one second to two ([throughWarp]).
+Color delayColor(int ms, {bool throughWarp = false}) => ms < delayGoodMs
     ? StatusColors.good
-    : ms < 1000
+    : ms < (throughWarp ? 2000 : 1000)
     ? StatusColors.busy
     : StatusColors.bad;
 

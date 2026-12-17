@@ -63,6 +63,9 @@ class _ServersPageState extends State<ServersPage> {
   /// refuses it).
   bool get _warpOnly => _core.status?.warpOnly ?? false;
 
+  /// WARP carries the connections to Mozilla, the delays' too.
+  bool get _throughWarp => _core.status?.warpActive ?? false;
+
   /// The last measurement reached no location: the network kept it from
   /// getting through (a filtered one, before WARP), not the locations.
   bool get _noneAnswered {
@@ -313,6 +316,7 @@ class _ServersPageState extends State<ServersPage> {
                   : _Delay(
                       location: recommended,
                       testing: _pending.contains(recommended.code),
+                      throughWarp: _throughWarp,
                     ),
               selected: chosen == '',
               busy: _busy == '',
@@ -418,6 +422,7 @@ class _ServersPageState extends State<ServersPage> {
                   delay: _Delay(
                     location: loc,
                     testing: _pending.contains(loc.code),
+                    throughWarp: _throughWarp,
                   ),
                   selected: chosen == loc.code.toLowerCase(),
                   busy: _busy?.toLowerCase() == loc.code.toLowerCase(),
@@ -808,10 +813,15 @@ class _ChoiceRow extends StatelessWidget {
 /// it when there is one. A location that did not answer is grey, not red:
 /// it says nothing is wrong with the app.
 class _Delay extends StatelessWidget {
-  const _Delay({required this.location, required this.testing});
+  const _Delay({
+    required this.location,
+    required this.testing,
+    this.throughWarp = false,
+  });
 
   final Location location;
   final bool testing;
+  final bool throughWarp;
 
   @override
   Widget build(BuildContext context) {
@@ -820,7 +830,10 @@ class _Delay extends StatelessWidget {
     final muted = theme.colorScheme.onSurfaceVariant;
     final loc = location;
     final (text, color) = loc.answered
-        ? (l.milliseconds(loc.pingMs), delayColor(loc.pingMs))
+        ? (
+            l.milliseconds(loc.pingMs),
+            delayColor(loc.pingMs, throughWarp: throughWarp),
+          )
         : loc.pingError.isNotEmpty
         ? (l.noAnswer, muted)
         : ('—', muted);
