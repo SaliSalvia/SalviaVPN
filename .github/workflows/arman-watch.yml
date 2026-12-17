@@ -1,0 +1,59 @@
+# Looks once a week for a newer release of armanlife/arman-vpn-client than
+# the baseline below and opens one issue that points at tools/brand-diff.sh.
+# The baseline moves forward by hand when the parity work catches up.
+name: Arman watch
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+env:
+  ARMAN_REPO: armanlife/arman-vpn-client
+  BASELINE_TAG: v1.0.24
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Look for a newer Arman release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$ARMAN_REPO/tags?per_page=100" --jq '.[0].name')"
+          if [ -z "$latest" ] || [ "$latest" = "null" ]; then
+            echo "::warning::No tag found for $ARMAN_REPO"
+            exit 0
+          fi
+          echo "Latest Arman tag: $latest (baseline: $BASELINE_TAG)"
+          highest="$(printf '%s\n%s\n' "$BASELINE_TAG" "$latest" | sort -V | tail -n 1)"
+          if [ "$highest" = "$BASELINE_TAG" ]; then
+            echo "No newer Arman release."
+            exit 0
+          fi
+          title="Arman parity: newer release $latest"
+          count="$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"$title\"" --json number --jq 'length')"
+          if [ "$count" != "0" ]; then
+            echo "An issue for $latest already exists."
+            exit 0
+          fi
+          body="$(cat <<EOF
+          \`$ARMAN_REPO\` published \`$latest\`, which is newer than the parity baseline \`$BASELINE_TAG\`.
+
+          What to do:
+          1. Compare the trees with the brand tokens mapped:
+             \`\`\`bash
+             git clone --depth 1 https://github.com/$ARMAN_REPO /tmp/arman
+             tools/brand-diff.sh /tmp/arman > /tmp/arman-vs-salvia.diff
+             \`\`\`
+          2. Read the diff and list the changes that touch connection stability first.
+          3. Do not touch the restricted areas (see the session rules) without an explicit agreement.
+          4. When the relevant items are merged, raise \`BASELINE_TAG\` in \`.github/workflows/arman-watch.yml\`.
+          EOF
+          )"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
