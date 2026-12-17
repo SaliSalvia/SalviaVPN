@@ -1168,5 +1168,11 @@
   "@resetSettings": {"description": "Settings list, the last row of the App group: puts the connection's settings back at their defaults, after a confirmation."},
   "resetSettingsText": "Are you sure you want to go back to the default settings?",
   "reset": "Reset",
-  "resetSettingsDone": "Settings reset"
+  "resetSettingsDone": "Settings reset",
+  "connectionDoctor": "Connection doctor",
+  "connectionDoctorHint": "Checks the internet, DNS, and relay without changing any setting.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "The check timed out. Try again.",
+  "connectionDoctorCancelled": "Check cancelled."
 }

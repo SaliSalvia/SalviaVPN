@@ -1976,4 +1976,24 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
+
+  @override
+  String get connectionDoctor => 'Bağlantı həkimi';
+
+  @override
+  String get connectionDoctorHint =>
+      'İnterneti, DNS-i və relay-i yoxlayır və heç bir parametri dəyişmir.';
+
+  @override
+  String get connectionDoctorInternet => 'İnternet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'Yoxlama vaxtı bitdi. Yenidən cəhd edin.';
+
+  @override
+  String get connectionDoctorCancelled => 'Yoxlama ləğv edildi.';
 }

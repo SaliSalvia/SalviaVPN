@@ -1976,4 +1976,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ayarlar sıfırlandı';
+
+  @override
+  String get connectionDoctor => 'Bağlantı doktoru';
+
+  @override
+  String get connectionDoctorHint =>
+      'Hiçbir ayarı değiştirmeden interneti, DNS\'i ve aktarıcıyı denetler.';
+
+  @override
+  String get connectionDoctorInternet => 'İnternet';
+
+  @override
+  String get connectionDoctorRelay => 'Aktarıcı';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'Denetim zaman aşımına uğradı. Yeniden deneyin.';
+
+  @override
+  String get connectionDoctorCancelled => 'Denetim iptal edildi.';
 }

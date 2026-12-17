@@ -1985,4 +1985,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Настройки сброшены';
+
+  @override
+  String get connectionDoctor => 'Диагностика соединения';
+
+  @override
+  String get connectionDoctorHint =>
+      'Проверяет интернет, DNS и relay, не меняя настроек.';
+
+  @override
+  String get connectionDoctorInternet => 'Интернет';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'Проверка не уложилась во время. Попробуйте ещё раз.';
+
+  @override
+  String get connectionDoctorCancelled => 'Проверка отменена.';
 }

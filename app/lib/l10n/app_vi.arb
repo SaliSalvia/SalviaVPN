@@ -562,5 +562,11 @@
   "resetSettings": "Đặt lại cài đặt",
   "resetSettingsText": "Bạn có chắc muốn quay lại cài đặt mặc định không?",
   "reset": "Đặt lại",
-  "resetSettingsDone": "Đã đặt lại cài đặt"
+  "resetSettingsDone": "Đã đặt lại cài đặt",
+  "connectionDoctor": "Bác sĩ kết nối",
+  "connectionDoctorHint": "Kiểm tra internet, DNS và relay mà không thay đổi bất kỳ cài đặt nào.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "Kiểm tra quá thời gian. Hãy thử lại.",
+  "connectionDoctorCancelled": "Đã hủy kiểm tra."
 }

@@ -1991,4 +1991,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Réglages réinitialisés';
+
+  @override
+  String get connectionDoctor => 'Diagnostic de connexion';
+
+  @override
+  String get connectionDoctorHint =>
+      'Vérifie Internet, le DNS et le relais sans modifier aucun paramètre.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relais';
+
+  @override
+  String get connectionDoctorTimeout => 'La vérification a expiré. Réessayez.';
+
+  @override
+  String get connectionDoctorCancelled => 'Vérification annulée.';
 }

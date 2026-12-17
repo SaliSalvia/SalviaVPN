@@ -562,5 +562,11 @@
   "resetSettings": "Ayarları sıfırla",
   "resetSettingsText": "Varsayılan ayarlara dönmek istediğinizden emin misiniz?",
   "reset": "Sıfırla",
-  "resetSettingsDone": "Ayarlar sıfırlandı"
+  "resetSettingsDone": "Ayarlar sıfırlandı",
+  "connectionDoctor": "Bağlantı doktoru",
+  "connectionDoctorHint": "Hiçbir ayarı değiştirmeden interneti, DNS'i ve aktarıcıyı denetler.",
+  "connectionDoctorInternet": "İnternet",
+  "connectionDoctorRelay": "Aktarıcı",
+  "connectionDoctorTimeout": "Denetim zaman aşımına uğradı. Yeniden deneyin.",
+  "connectionDoctorCancelled": "Denetim iptal edildi."
 }

@@ -562,5 +562,11 @@
   "resetSettings": "Réinitialiser les réglages",
   "resetSettingsText": "Voulez-vous vraiment revenir aux réglages par défaut ?",
   "reset": "Réinitialiser",
-  "resetSettingsDone": "Réglages réinitialisés"
+  "resetSettingsDone": "Réglages réinitialisés",
+  "connectionDoctor": "Diagnostic de connexion",
+  "connectionDoctorHint": "Vérifie Internet, le DNS et le relais sans modifier aucun paramètre.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relais",
+  "connectionDoctorTimeout": "La vérification a expiré. Réessayez.",
+  "connectionDoctorCancelled": "Vérification annulée."
 }

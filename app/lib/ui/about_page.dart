@@ -8,6 +8,7 @@ import '../core/core_controller.dart';
 import '../core/updates.dart';
 import '../l10n/app_localizations.dart';
 import '../platform.dart';
+import 'connection_doctor_page.dart';
 import 'widgets.dart';
 
 /// The versions, the update check, the source link, and the data folder.
@@ -155,6 +156,33 @@ class _AboutPageState extends State<AboutPage> {
                         : () => openLink(context, github),
                     icon: const Icon(Icons.open_in_new_rounded, size: 18),
                     label: const Text('GitHub'),
+                  ),
+                ],
+              ),
+              const Divider(height: 24),
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.connectionDoctor,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(l.connectionDoctorHint, style: muted),
+                      ],
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ConnectionDoctorPage(core: widget.core),
+                      ),
+                    ),
+                    icon: const Icon(Icons.troubleshoot_rounded, size: 18),
+                    label: Text(l.connectionDoctor),
                   ),
                 ],
               ),

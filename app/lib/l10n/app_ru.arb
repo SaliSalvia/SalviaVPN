@@ -562,5 +562,11 @@
   "resetSettings": "Сбросить настройки",
   "resetSettingsText": "Вы уверены, что хотите вернуться к настройкам по умолчанию?",
   "reset": "Сбросить",
-  "resetSettingsDone": "Настройки сброшены"
+  "resetSettingsDone": "Настройки сброшены",
+  "connectionDoctor": "Диагностика соединения",
+  "connectionDoctorHint": "Проверяет интернет, DNS и relay, не меняя настроек.",
+  "connectionDoctorInternet": "Интернет",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "Проверка не уложилась во время. Попробуйте ещё раз.",
+  "connectionDoctorCancelled": "Проверка отменена."
 }
