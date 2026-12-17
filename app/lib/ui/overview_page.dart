@@ -2092,7 +2092,7 @@ class _HomeDelay extends StatelessWidget {
         l.milliseconds(t.responseMs),
         delayColor(
           t.responseMs,
-          throughWarp: core.status?.warpActive ?? false,
+          throughWarp: useWarpDelayLimit(core.status?.warpActive ?? false),
         ),
       ),
     };

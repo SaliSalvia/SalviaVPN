@@ -2,6 +2,12 @@ import 'package:salvia_vpn/ui/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('the WARP delay limit is off unless built with WARP_DELAY_LIMIT', () {
+    expect(warpDelayLimit, isFalse);
+    expect(useWarpDelayLimit(true), isFalse);
+    expect(useWarpDelayLimit(false), isFalse);
+  });
+
   test('a delay through WARP is red only past two seconds', () {
     expect(delayColor(300), StatusColors.good);
     expect(delayColor(1500), StatusColors.bad);

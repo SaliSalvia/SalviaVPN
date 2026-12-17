@@ -3,6 +3,30 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('the feature is off unless built with STILL_WHEN_HIDDEN', () {
+    expect(stillWhenHiddenEnabled, isFalse);
+  });
+
+  testWidgets('keeps animations running while disabled', (tester) async {
+    late BuildContext inside;
+    await tester.pumpWidget(
+      StillWhenHidden(
+        child: Builder(
+          builder: (context) {
+            inside = context;
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    bool running() => TickerMode.valuesOf(inside).enabled;
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    await tester.pump();
+    expect(running(), isTrue);
+  });
+
   // A window in the tray or minimized animates nothing: the connecting arc
   // kept a laptop's GPU busy for a window nobody saw.
   testWidgets('animations stop while the window cannot be seen', (
@@ -11,6 +35,7 @@ void main() {
     late BuildContext inside;
     await tester.pumpWidget(
       StillWhenHidden(
+        enabled: true,
         child: Builder(
           builder: (context) {
             inside = context;
@@ -40,6 +65,7 @@ void main() {
     late BuildContext inside;
     await tester.pumpWidget(
       StillWhenHidden(
+        enabled: true,
         child: Builder(
           builder: (context) {
             inside = context;

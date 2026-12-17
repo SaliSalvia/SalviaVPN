@@ -37,6 +37,9 @@ const _pingStale = Duration(minutes: 10);
 class _ServersPageState extends State<ServersPage> {
   List<Location>? _locations;
   DateTime? _pingedAt;
+  /// The route of the last measurement: WARP carries the delays when it
+  /// carried that measurement, even while the proxy is off.
+  bool _throughWarp = false;
   String _country = '';
   bool _testing = false;
 
@@ -62,9 +65,6 @@ class _ServersPageState extends State<ServersPage> {
   /// Through WARP alone no location is used: none is measured (the core
   /// refuses it).
   bool get _warpOnly => _core.status?.warpOnly ?? false;
-
-  /// WARP carries the connections to Mozilla, the delays' too.
-  bool get _throughWarp => _core.status?.warpActive ?? false;
 
   /// The last measurement reached no location: the network kept it from
   /// getting through (a filtered one, before WARP), not the locations.
@@ -96,6 +96,7 @@ class _ServersPageState extends State<ServersPage> {
       setState(() {
         _locations = list.locations;
         _pingedAt = list.pingedAt;
+        _throughWarp = list.pingedThroughWarp;
         if (config['proxy'] case {'country': final String country}) {
           _country = country;
         }
@@ -199,6 +200,7 @@ class _ServersPageState extends State<ServersPage> {
         if (result == null) return;
         _replace({for (final loc in result.locations) loc.code: loc});
         _pingedAt = result.pingedAt ?? DateTime.now();
+        _throughWarp = result.pingedThroughWarp;
         final answered = result.locations.where((loc) => loc.answered).length;
         _summary = l.delaySummary(answered, result.locations.length);
         _finish();
@@ -316,7 +318,7 @@ class _ServersPageState extends State<ServersPage> {
                   : _Delay(
                       location: recommended,
                       testing: _pending.contains(recommended.code),
-                      throughWarp: _throughWarp,
+                      throughWarp: useWarpDelayLimit(_throughWarp),
                     ),
               selected: chosen == '',
               busy: _busy == '',
@@ -422,7 +424,7 @@ class _ServersPageState extends State<ServersPage> {
                   delay: _Delay(
                     location: loc,
                     testing: _pending.contains(loc.code),
-                    throughWarp: _throughWarp,
+                    throughWarp: useWarpDelayLimit(_throughWarp),
                   ),
                   selected: chosen == loc.code.toLowerCase(),
                   busy: _busy?.toLowerCase() == loc.code.toLowerCase(),
