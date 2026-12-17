@@ -1971,4 +1971,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Pengaturan diatur ulang';
+
+  @override
+  String get connectionDoctor => 'Dokter koneksi';
+
+  @override
+  String get connectionDoctorHint =>
+      'Memeriksa internet, DNS, dan relay tanpa mengubah pengaturan apa pun.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'Pemeriksaan kehabisan waktu. Coba lagi.';
+
+  @override
+  String get connectionDoctorCancelled => 'Pemeriksaan dibatalkan.';
 }

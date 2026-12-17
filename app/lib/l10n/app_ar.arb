@@ -562,5 +562,11 @@
   "resetSettings": "إعادة ضبط الإعدادات",
   "resetSettingsText": "هل أنت متأكد أنك تريد العودة إلى الإعدادات الافتراضية؟",
   "reset": "إعادة ضبط",
-  "resetSettingsDone": "أُعيد ضبط الإعدادات"
+  "resetSettingsDone": "أُعيد ضبط الإعدادات",
+  "connectionDoctor": "طبيب الاتصال",
+  "connectionDoctorHint": "يفحص الإنترنت وDNS والمرحّل دون تغيير أي إعداد.",
+  "connectionDoctorInternet": "الإنترنت",
+  "connectionDoctorRelay": "المرحّل",
+  "connectionDoctorTimeout": "انتهت مهلة الفحص. حاول مرة أخرى.",
+  "connectionDoctorCancelled": "أُلغي الفحص."
 }

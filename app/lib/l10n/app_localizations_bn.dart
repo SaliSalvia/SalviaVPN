@@ -1968,4 +1968,24 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'সেটিংস রিসেট হয়েছে';
+
+  @override
+  String get connectionDoctor => 'সংযোগ ডাক্তার';
+
+  @override
+  String get connectionDoctorHint =>
+      'কোনো সেটিং না বদলে ইন্টারনেট, DNS ও রিলে পরীক্ষা করে।';
+
+  @override
+  String get connectionDoctorInternet => 'ইন্টারনেট';
+
+  @override
+  String get connectionDoctorRelay => 'রিলে';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'পরীক্ষার সময় শেষ হয়ে গেছে। আবার চেষ্টা করুন।';
+
+  @override
+  String get connectionDoctorCancelled => 'পরীক্ষা বাতিল হয়েছে।';
 }

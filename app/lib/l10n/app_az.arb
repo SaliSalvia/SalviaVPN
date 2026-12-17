@@ -562,5 +562,11 @@
   "resetSettings": "Ayarları sıfırla",
   "resetSettingsText": "Standart ayarlara qayıtmaq istədiyinizə əminsiniz?",
   "reset": "Sıfırla",
-  "resetSettingsDone": "Ayarlar sıfırlandı"
+  "resetSettingsDone": "Ayarlar sıfırlandı",
+  "connectionDoctor": "Bağlantı həkimi",
+  "connectionDoctorHint": "İnterneti, DNS-i və relay-i yoxlayır və heç bir parametri dəyişmir.",
+  "connectionDoctorInternet": "İnternet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "Yoxlama vaxtı bitdi. Yenidən cəhd edin.",
+  "connectionDoctorCancelled": "Yoxlama ləğv edildi."
 }

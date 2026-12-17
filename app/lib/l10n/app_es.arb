@@ -562,5 +562,11 @@
   "resetSettings": "Restablecer ajustes",
   "resetSettingsText": "¿Seguro que quieres volver a los ajustes predeterminados?",
   "reset": "Restablecer",
-  "resetSettingsDone": "Ajustes restablecidos"
+  "resetSettingsDone": "Ajustes restablecidos",
+  "connectionDoctor": "Diagnóstico de conexión",
+  "connectionDoctorHint": "Comprueba internet, DNS y el relé sin cambiar ningún ajuste.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relé",
+  "connectionDoctorTimeout": "La comprobación agotó el tiempo de espera. Inténtalo de nuevo.",
+  "connectionDoctorCancelled": "Comprobación cancelada."
 }

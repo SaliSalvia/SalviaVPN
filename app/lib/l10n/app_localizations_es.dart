@@ -1987,4 +1987,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Ajustes restablecidos';
+
+  @override
+  String get connectionDoctor => 'Diagnóstico de conexión';
+
+  @override
+  String get connectionDoctorHint =>
+      'Comprueba internet, DNS y el relé sin cambiar ningún ajuste.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relé';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'La comprobación agotó el tiempo de espera. Inténtalo de nuevo.';
+
+  @override
+  String get connectionDoctorCancelled => 'Comprobación cancelada.';
 }
