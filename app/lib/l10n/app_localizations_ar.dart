@@ -1980,4 +1980,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'أُعيد ضبط الإعدادات';
+
+  @override
+  String get connectionDoctor => 'طبيب الاتصال';
+
+  @override
+  String get connectionDoctorHint =>
+      'يفحص الإنترنت وDNS والمرحّل دون تغيير أي إعداد.';
+
+  @override
+  String get connectionDoctorInternet => 'الإنترنت';
+
+  @override
+  String get connectionDoctorRelay => 'المرحّل';
+
+  @override
+  String get connectionDoctorTimeout => 'انتهت مهلة الفحص. حاول مرة أخرى.';
+
+  @override
+  String get connectionDoctorCancelled => 'أُلغي الفحص.';
 }

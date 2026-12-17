@@ -562,5 +562,11 @@
   "resetSettings": "Redefinir configurações",
   "resetSettingsText": "Tem certeza de que quer voltar às configurações padrão?",
   "reset": "Redefinir",
-  "resetSettingsDone": "Configurações redefinidas"
+  "resetSettingsDone": "Configurações redefinidas",
+  "connectionDoctor": "Diagnóstico de conexão",
+  "connectionDoctorHint": "Verifica a internet, o DNS e o relay sem alterar nenhuma configuração.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "A verificação expirou. Tente novamente.",
+  "connectionDoctorCancelled": "Verificação cancelada."
 }

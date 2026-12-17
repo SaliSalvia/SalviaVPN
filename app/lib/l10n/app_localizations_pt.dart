@@ -1984,4 +1984,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Configurações redefinidas';
+
+  @override
+  String get connectionDoctor => 'Diagnóstico de conexão';
+
+  @override
+  String get connectionDoctorHint =>
+      'Verifica a internet, o DNS e o relay sem alterar nenhuma configuração.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'A verificação expirou. Tente novamente.';
+
+  @override
+  String get connectionDoctorCancelled => 'Verificação cancelada.';
 }

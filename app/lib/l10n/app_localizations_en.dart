@@ -1980,4 +1980,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Settings reset';
+
+  @override
+  String get connectionDoctor => 'Connection doctor';
+
+  @override
+  String get connectionDoctorHint =>
+      'Checks the internet, DNS, and relay without changing any setting.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout => 'The check timed out. Try again.';
+
+  @override
+  String get connectionDoctorCancelled => 'Check cancelled.';
 }

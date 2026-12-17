@@ -562,5 +562,11 @@
   "resetSettings": "Atur ulang pengaturan",
   "resetSettingsText": "Yakin ingin kembali ke pengaturan bawaan?",
   "reset": "Atur ulang",
-  "resetSettingsDone": "Pengaturan diatur ulang"
+  "resetSettingsDone": "Pengaturan diatur ulang",
+  "connectionDoctor": "Dokter koneksi",
+  "connectionDoctorHint": "Memeriksa internet, DNS, dan relay tanpa mengubah pengaturan apa pun.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "Pemeriksaan kehabisan waktu. Coba lagi.",
+  "connectionDoctorCancelled": "Pemeriksaan dibatalkan."
 }

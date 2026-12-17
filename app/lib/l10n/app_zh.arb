@@ -562,5 +562,11 @@
   "resetSettings": "重置设置",
   "resetSettingsText": "确定要恢复为默认设置吗？",
   "reset": "重置",
-  "resetSettingsDone": "设置已重置"
+  "resetSettingsDone": "设置已重置",
+  "connectionDoctor": "连接诊断",
+  "connectionDoctorHint": "检查互联网、DNS 和中继，不更改任何设置。",
+  "connectionDoctorInternet": "互联网",
+  "connectionDoctorRelay": "中继",
+  "connectionDoctorTimeout": "检查超时。请重试。",
+  "connectionDoctorCancelled": "检查已取消。"
 }

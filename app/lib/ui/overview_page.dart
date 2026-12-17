@@ -2088,7 +2088,13 @@ class _HomeDelay extends StatelessWidget {
     final (text, color) = switch (test) {
       null => (l.testConnection, palette.muted),
       final t when !t.ok => (l.testFailed, palette.error),
-      final t => (l.milliseconds(t.responseMs), delayColor(t.responseMs)),
+      final t => (
+        l.milliseconds(t.responseMs),
+        delayColor(
+          t.responseMs,
+          throughWarp: useWarpDelayLimit(core.status?.warpActive ?? false),
+        ),
+      ),
     };
     final status = core.status;
     final pill = Tooltip(

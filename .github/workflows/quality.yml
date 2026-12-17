@@ -1,0 +1,67 @@
+# Quality checks for the Go core and the Flutter app. Separate from build.yml
+# so that these tools never hold up or change the release job.
+name: Quality
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/images/**', 'docs/screenshots/**', 'docs/readme/**', 'LICENSE']
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.2
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - name: Go vet and test
+        working-directory: core
+        run: |
+          go vet ./...
+          go test ./...
+          # The TUN stack's tests need sing-tun's gVisor stack.
+          go vet -tags with_gvisor ./internal/tunstack/
+          go test -tags with_gvisor ./internal/tunstack/
+      - name: govulncheck
+        working-directory: core
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          bin="$(go env GOPATH)/bin/govulncheck"
+          "$bin" ./...
+          # The shipped TUN executables are built with the gVisor tag.
+          "$bin" -tags with_gvisor ./...
+
+  app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Flutter analyze and test
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test

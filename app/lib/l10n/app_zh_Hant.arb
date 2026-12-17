@@ -562,5 +562,11 @@
   "resetSettings": "重設設定",
   "resetSettingsText": "確定要恢復為預設設定嗎？",
   "reset": "重設",
-  "resetSettingsDone": "設定已重設"
+  "resetSettingsDone": "設定已重設",
+  "connectionDoctor": "連線診斷",
+  "connectionDoctorHint": "檢查網際網路、DNS 與中繼，不變更任何設定。",
+  "connectionDoctorInternet": "網際網路",
+  "connectionDoctorRelay": "中繼",
+  "connectionDoctorTimeout": "檢查逾時。請再試一次。",
+  "connectionDoctorCancelled": "檢查已取消。"
 }
