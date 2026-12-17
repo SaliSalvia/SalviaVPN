@@ -8,6 +8,10 @@ import '../core/relay_test.dart';
 import '../l10n/app_localizations.dart';
 import 'widgets.dart';
 
+/// Opt-in: the Connection doctor entry on the About page. Off unless built
+/// with `--dart-define=CONNECTION_DOCTOR=true`.
+const connectionDoctorEnabled = bool.fromEnvironment('CONNECTION_DOCTOR');
+
 /// The connection doctor: read-only checks of the internet, the configured
 /// DNS, and the relay. It changes no setting and runs only when opened.
 class ConnectionDoctorPage extends StatefulWidget {
@@ -246,7 +250,7 @@ String _dnsLine(DnsTestHost r) {
 }
 
 List<String> _relayLines(RelayTestResult? relay) {
-  if (relay == null) return const [];
+  if (relay == null) return const ['not configured'];
   return [
     'ok: ${relay.ok}'
         '${relay.host.isEmpty ? '' : '  host: ${relay.host}'}'

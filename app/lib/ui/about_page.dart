@@ -159,33 +159,36 @@ class _AboutPageState extends State<AboutPage> {
                   ),
                 ],
               ),
-              const Divider(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.connectionDoctor,
-                          style: theme.textTheme.titleSmall,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(l.connectionDoctorHint, style: muted),
-                      ],
-                    ),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ConnectionDoctorPage(core: widget.core),
+              if (connectionDoctorEnabled) ...[
+                const Divider(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.connectionDoctor,
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(l.connectionDoctorHint, style: muted),
+                        ],
                       ),
                     ),
-                    icon: const Icon(Icons.troubleshoot_rounded, size: 18),
-                    label: Text(l.connectionDoctor),
-                  ),
-                ],
-              ),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              ConnectionDoctorPage(core: widget.core),
+                        ),
+                      ),
+                      icon: const Icon(Icons.troubleshoot_rounded, size: 18),
+                      label: Text(l.connectionDoctor),
+                    ),
+                  ],
+                ),
+              ],
               if (Platform.isAndroid) ...[
                 const Divider(height: 24),
                 Row(

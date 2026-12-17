@@ -9,6 +9,7 @@ import 'package:salvia_vpn/core/core_controller.dart';
 import 'package:salvia_vpn/core/doctor.dart';
 import 'package:salvia_vpn/core/models.dart';
 import 'package:salvia_vpn/l10n/app_localizations.dart';
+import 'package:salvia_vpn/ui/about_page.dart';
 import 'package:salvia_vpn/ui/connection_doctor_page.dart';
 
 const _report = {
@@ -83,6 +84,10 @@ Widget _app(CoreController core) => MaterialApp(
 );
 
 void main() {
+  test('the doctor entry is off unless built with CONNECTION_DOCTOR', () {
+    expect(connectionDoctorEnabled, isFalse);
+  });
+
   group('startDoctor', () {
     late HttpServer server;
     late CoreApi api;
@@ -187,6 +192,37 @@ void main() {
   });
 
   group('ConnectionDoctorPage', () {
+    testWidgets('keeps the doctor entry off by default', (tester) async {
+      final api = _DoctorApi();
+      final core = await _controller(api);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AboutPage(core: core),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Connection doctor'), findsNothing);
+    });
+
+    testWidgets('shows an unconfigured relay as not configured', (
+      tester,
+    ) async {
+      final api = _DoctorApi();
+      final report = Map<String, Object?>.from(_report)..remove('relay');
+      api.onDoctor = (_) => DoctorRun(
+        Future.value(DoctorReport.fromJson(report)),
+        cancel: () {},
+      );
+      final core = await _controller(api);
+      await tester.pumpWidget(_app(core));
+      await tester.pumpAndSettle();
+
+      expect(find.text('not configured'), findsOneWidget);
+      expect(find.textContaining('ok: false'), findsNothing);
+    });
+
     testWidgets('shows the report and only reads', (tester) async {
       final api = _DoctorApi();
       api.onDoctor = (_) => DoctorRun(

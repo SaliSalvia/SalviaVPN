@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/netcheck"
@@ -12,8 +11,8 @@ import (
 
 // doctorTimeout bounds the whole connection doctor: the internet check stops
 // at netcheck.Timeout, DNS at dnsTestTimeout, and the relay at
-// relayTestTimeout.
-const doctorTimeout = 40 * time.Second
+// relayTestTimeout. A variable so tests can shorten it.
+var doctorTimeout = 40 * time.Second
 
 // doctorReport is what GET /api/doctor finds. The endpoint is read-only: it
 // changes no setting, saves nothing, and does not touch the running
@@ -49,56 +48,78 @@ var doctorRelayProbe = newRelayHealthTest
 // handleDoctor runs the read-only checks together and reports what each
 // found: internet reachable outside the tunnel (netcheck), the configured
 // DNS servers against the system resolver (dnstest), and the relay's local
-// health (relaytest). A failing check is reported in its own section; the
-// others still answer.
+// health (relaytest) when a personal relay is configured. A failing check is
+// reported in its own section; the others still answer. The wait stops at
+// the timeout, so one stuck check cannot hold the whole report.
 func (s *dashboardServer) handleDoctor(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), doctorTimeout)
 	defer cancel()
 	cfg := s.d.config()
 	servers := cleanDNSServers(cfg.DNS.Servers)
-	var (
-		internet doctorInternet
-		dns      doctorDNS
-		relay    relayTestResult
-	)
-	dns.Servers = servers
-	var wg sync.WaitGroup
-	wg.Add(4)
+	rawRelay := strings.TrimSpace(cfg.Network.APIRelay)
+	internet := doctorInternet{Result: "unknown"}
+	dns := doctorDNS{Servers: servers}
+	var relay *relayTestResult
+
+	online := make(chan string, 1)
+	inside := make(chan bool, 1)
+	dnsDone := make(chan doctorDNS, 1)
+	relayDone := make(chan relayTestResult, 1)
+
 	go func() {
-		defer wg.Done()
 		switch netcheck.Check(ctx) {
 		case netcheck.Online:
-			internet.Result = "online"
+			online <- "online"
 		case netcheck.Offline:
-			internet.Result = "offline"
+			online <- "offline"
 		default:
-			internet.Result = "unknown"
+			online <- "unknown"
 		}
 	}()
 	go func() {
-		defer wg.Done()
-		internet.InsideVPN = netcheck.InsideVPN(ctx)
+		inside <- netcheck.InsideVPN(ctx)
 	}()
 	go func() {
-		defer wg.Done()
+		out := doctorDNS{Servers: servers}
 		results, err := s.d.testDNS(ctx, servers)
 		if err != nil {
-			dns.Error = err.Error()
-			return
+			out.Error = err.Error()
+		} else {
+			out.Results = results
 		}
-		dns.Results = results
+		dnsDone <- out
 	}()
-	go func() {
-		defer wg.Done()
+	pending := 3
+	if rawRelay != "" {
+		pending = 4
 		network := cfg.Network
-		relay = doctorRelayProbe(network).run(ctx, network.APIRelay, nil)
-	}()
-	wg.Wait()
+		go func() {
+			relayDone <- doctorRelayProbe(network).run(ctx, rawRelay, nil)
+		}()
+	}
+	for pending > 0 {
+		select {
+		case v := <-online:
+			internet.Result = v
+			pending--
+		case v := <-inside:
+			internet.InsideVPN = v
+			pending--
+		case v := <-dnsDone:
+			dns = v
+			pending--
+		case v := <-relayDone:
+			relay = &v
+			pending--
+		case <-ctx.Done():
+			pending = 0
+		}
+	}
 	writeJSON(w, http.StatusOK, doctorReport{
 		CheckedAt: time.Now().UTC(),
 		Internet:  internet,
 		DNS:       dns,
-		Relay:     &relay,
+		Relay:     relay,
 	})
 }
 
