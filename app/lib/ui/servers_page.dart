@@ -37,6 +37,9 @@ const _pingStale = Duration(minutes: 10);
 class _ServersPageState extends State<ServersPage> {
   List<Location>? _locations;
   DateTime? _pingedAt;
+  /// The route of the last measurement: WARP carries the delays when it
+  /// carried that measurement, even while the proxy is off.
+  bool _throughWarp = false;
   String _country = '';
   bool _testing = false;
 
@@ -93,6 +96,7 @@ class _ServersPageState extends State<ServersPage> {
       setState(() {
         _locations = list.locations;
         _pingedAt = list.pingedAt;
+        _throughWarp = list.pingedThroughWarp;
         if (config['proxy'] case {'country': final String country}) {
           _country = country;
         }
@@ -196,6 +200,7 @@ class _ServersPageState extends State<ServersPage> {
         if (result == null) return;
         _replace({for (final loc in result.locations) loc.code: loc});
         _pingedAt = result.pingedAt ?? DateTime.now();
+        _throughWarp = result.pingedThroughWarp;
         final answered = result.locations.where((loc) => loc.answered).length;
         _summary = l.delaySummary(answered, result.locations.length);
         _finish();
@@ -313,6 +318,7 @@ class _ServersPageState extends State<ServersPage> {
                   : _Delay(
                       location: recommended,
                       testing: _pending.contains(recommended.code),
+                      throughWarp: useWarpDelayLimit(_throughWarp),
                     ),
               selected: chosen == '',
               busy: _busy == '',
@@ -418,6 +424,7 @@ class _ServersPageState extends State<ServersPage> {
                   delay: _Delay(
                     location: loc,
                     testing: _pending.contains(loc.code),
+                    throughWarp: useWarpDelayLimit(_throughWarp),
                   ),
                   selected: chosen == loc.code.toLowerCase(),
                   busy: _busy?.toLowerCase() == loc.code.toLowerCase(),
@@ -808,10 +815,15 @@ class _ChoiceRow extends StatelessWidget {
 /// it when there is one. A location that did not answer is grey, not red:
 /// it says nothing is wrong with the app.
 class _Delay extends StatelessWidget {
-  const _Delay({required this.location, required this.testing});
+  const _Delay({
+    required this.location,
+    required this.testing,
+    this.throughWarp = false,
+  });
 
   final Location location;
   final bool testing;
+  final bool throughWarp;
 
   @override
   Widget build(BuildContext context) {
@@ -820,7 +832,10 @@ class _Delay extends StatelessWidget {
     final muted = theme.colorScheme.onSurfaceVariant;
     final loc = location;
     final (text, color) = loc.answered
-        ? (l.milliseconds(loc.pingMs), delayColor(loc.pingMs))
+        ? (
+            l.milliseconds(loc.pingMs),
+            delayColor(loc.pingMs, throughWarp: throughWarp),
+          )
         : loc.pingError.isNotEmpty
         ? (l.noAnswer, muted)
         : ('—', muted);

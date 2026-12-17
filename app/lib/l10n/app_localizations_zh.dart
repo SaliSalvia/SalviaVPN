@@ -1894,6 +1894,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get resetSettingsDone => '设置已重置';
+
+  @override
+  String get connectionDoctor => '连接诊断';
+
+  @override
+  String get connectionDoctorHint => '检查互联网、DNS 和中继，不更改任何设置。';
+
+  @override
+  String get connectionDoctorInternet => '互联网';
+
+  @override
+  String get connectionDoctorRelay => '中继';
+
+  @override
+  String get connectionDoctorTimeout => '检查超时。请重试。';
+
+  @override
+  String get connectionDoctorCancelled => '检查已取消。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3786,4 +3804,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get resetSettingsDone => '設定已重設';
+
+  @override
+  String get connectionDoctor => '連線診斷';
+
+  @override
+  String get connectionDoctorHint => '檢查網際網路、DNS 與中繼，不變更任何設定。';
+
+  @override
+  String get connectionDoctorInternet => '網際網路';
+
+  @override
+  String get connectionDoctorRelay => '中繼';
+
+  @override
+  String get connectionDoctorTimeout => '檢查逾時。請再試一次。';
+
+  @override
+  String get connectionDoctorCancelled => '檢查已取消。';
 }

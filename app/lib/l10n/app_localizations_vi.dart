@@ -1973,4 +1973,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Đã đặt lại cài đặt';
+
+  @override
+  String get connectionDoctor => 'Bác sĩ kết nối';
+
+  @override
+  String get connectionDoctorHint =>
+      'Kiểm tra internet, DNS và relay mà không thay đổi bất kỳ cài đặt nào.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout => 'Kiểm tra quá thời gian. Hãy thử lại.';
+
+  @override
+  String get connectionDoctorCancelled => 'Đã hủy kiểm tra.';
 }

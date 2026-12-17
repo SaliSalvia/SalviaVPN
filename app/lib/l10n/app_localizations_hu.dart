@@ -1989,4 +1989,24 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'A beállítások visszaálltak';
+
+  @override
+  String get connectionDoctor => 'Kapcsolat-diagnosztika';
+
+  @override
+  String get connectionDoctorHint =>
+      'Ellenőrzi az internetet, a DNS-t és a relay-t anélkül, hogy bármit módosítana.';
+
+  @override
+  String get connectionDoctorInternet => 'Internet';
+
+  @override
+  String get connectionDoctorRelay => 'Relay';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'Az ellenőrzés túllépte az időkorlátot. Próbálja újra.';
+
+  @override
+  String get connectionDoctorCancelled => 'Ellenőrzés megszakítva.';
 }

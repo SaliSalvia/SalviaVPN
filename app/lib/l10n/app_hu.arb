@@ -562,5 +562,11 @@
   "resetSettings": "Beállítások visszaállítása",
   "resetSettingsText": "Biztosan vissza szeretne térni az alapértelmezett beállításokhoz?",
   "reset": "Visszaállítás",
-  "resetSettingsDone": "A beállítások visszaálltak"
+  "resetSettingsDone": "A beállítások visszaálltak",
+  "connectionDoctor": "Kapcsolat-diagnosztika",
+  "connectionDoctorHint": "Ellenőrzi az internetet, a DNS-t és a relay-t anélkül, hogy bármit módosítana.",
+  "connectionDoctorInternet": "Internet",
+  "connectionDoctorRelay": "Relay",
+  "connectionDoctorTimeout": "Az ellenőrzés túllépte az időkorlátot. Próbálja újra.",
+  "connectionDoctorCancelled": "Ellenőrzés megszakítva."
 }

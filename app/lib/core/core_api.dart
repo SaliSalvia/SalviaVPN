@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'doctor.dart';
 import 'models.dart';
 import 'relay_test.dart';
 
@@ -571,6 +572,89 @@ class CoreApi {
       for (final r in (j['results'] as List<Object?>? ?? const []))
         if (r is Map<String, Object?>) DnsTestHost.fromJson(r),
     ];
+  }
+
+  /// Runs the read-only connection doctor (GET /api/doctor). It uses its
+  /// own client, so [DoctorRun.cancel] aborts only this check; status
+  /// polling and the VPN stay as they are.
+  DoctorRun startDoctor({Duration timeout = const Duration(seconds: 45)}) {
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 3)
+      ..findProxy = (_) => 'DIRECT';
+    final done = Completer<DoctorReport>();
+    var cancelled = false;
+    void finish(DoctorReport? report, Object? error) {
+      if (done.isCompleted) return;
+      error != null ? done.completeError(error) : done.complete(report!);
+    }
+
+    Future<DoctorReport> load() async {
+      try {
+        final req = await client
+            .getUrl(endpoint.baseUri.replace(path: '/api/doctor'))
+            .timeout(timeout);
+        req.headers
+          ..set('X-Local-Token', endpoint.token)
+          ..set(HttpHeaders.acceptHeader, 'application/json');
+        final res = await req.close().timeout(timeout);
+        final text = await res.transform(utf8.decoder).join().timeout(timeout);
+        if (cancelled) throw const DoctorCancelled();
+        var decoded = const <String, Object?>{};
+        if (text.isNotEmpty) {
+          final value = jsonDecode(text);
+          if (value is Map<String, Object?>) decoded = value;
+        }
+        if (res.statusCode >= 400) {
+          final message = switch (decoded) {
+            {'error': final String e} => e,
+            _ => 'HTTP ${res.statusCode}',
+          };
+          throw CoreApiException(res.statusCode, message);
+        }
+        return DoctorReport.fromJson(decoded);
+      } on SocketException catch (e) {
+        throw CoreUnavailable(
+          CoreProblem.notAnswering,
+          '${endpoint.baseUri}: ${e.message}',
+        );
+      } on HttpException catch (e) {
+        throw CoreUnavailable(CoreProblem.notAnswering, e.message);
+      } on FormatException {
+        throw const CoreUnavailable(
+          CoreProblem.notAnswering,
+          'unreadable answer',
+        );
+      } finally {
+        client.close(force: true);
+      }
+    }
+
+    unawaited(
+      load()
+          .timeout(
+            timeout,
+            onTimeout: () {
+              client.close(force: true);
+              throw const DoctorTimeout();
+            },
+          )
+          .then(
+            (report) => finish(report, null),
+            onError: (Object error) {
+              if (!cancelled) finish(null, error);
+            },
+          ),
+    );
+
+    return DoctorRun(
+      done.future,
+      cancel: () {
+        if (done.isCompleted) return;
+        cancelled = true;
+        client.close(force: true);
+        finish(null, const DoctorCancelled());
+      },
+    );
   }
 
   /// Uses a separate connection so closing the diagnostic dialog cancels

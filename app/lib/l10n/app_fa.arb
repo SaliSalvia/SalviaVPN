@@ -562,5 +562,11 @@
   "resetSettings": "تنظیم مجدد به حالت پیش‌فرض",
   "resetSettingsText": "آیا مطمئن هستید که می‌خواهید به تنظیمات پیش‌فرض برگردید؟",
   "reset": "تنظیم مجدد",
-  "resetSettingsDone": "تنظیمات به حالت پیش‌فرض برگشت"
+  "resetSettingsDone": "تنظیمات به حالت پیش‌فرض برگشت",
+  "connectionDoctor": "پزشک اتصال",
+  "connectionDoctorHint": "اینترنت، DNS و رله را بررسی می‌کند و هیچ تنظیمی را تغییر نمی‌دهد.",
+  "connectionDoctorInternet": "اینترنت",
+  "connectionDoctorRelay": "رله",
+  "connectionDoctorTimeout": "بررسی طول کشید و متوقف شد. دوباره امتحان کنید.",
+  "connectionDoctorCancelled": "بررسی لغو شد."
 }

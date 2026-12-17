@@ -1958,4 +1958,24 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
+
+  @override
+  String get connectionDoctor => 'پزشک اتصال';
+
+  @override
+  String get connectionDoctorHint =>
+      'اینترنت، DNS و رله را بررسی می‌کند و هیچ تنظیمی را تغییر نمی‌دهد.';
+
+  @override
+  String get connectionDoctorInternet => 'اینترنت';
+
+  @override
+  String get connectionDoctorRelay => 'رله';
+
+  @override
+  String get connectionDoctorTimeout =>
+      'بررسی طول کشید و متوقف شد. دوباره امتحان کنید.';
+
+  @override
+  String get connectionDoctorCancelled => 'بررسی لغو شد.';
 }
