@@ -235,11 +235,19 @@ String describeProblem(AppLocalizations l, CoreUnavailable e) =>
       CoreProblem.exited => l.errCoreExited(e.detail),
     };
 
+/// Opt-in: a delay measured through WARP turns red at two seconds instead of
+/// one. Off unless built with `--dart-define=WARP_DELAY_LIMIT=true`.
+const warpDelayLimit = bool.fromEnvironment('WARP_DELAY_LIMIT');
+
+/// Whether [throughWarp] changes the delay color in this build.
+bool useWarpDelayLimit(bool throughWarp) => warpDelayLimit && throughWarp;
+
 /// The color of a real delay: green when quick, amber when slow, red when
-/// very slow.
-Color delayColor(int ms) => ms < delayGoodMs
+/// very slow. Through WARP the path is longer, so the red line moves from
+/// one second to two ([throughWarp]).
+Color delayColor(int ms, {bool throughWarp = false}) => ms < delayGoodMs
     ? StatusColors.good
-    : ms < 1000
+    : ms < (throughWarp ? 2000 : 1000)
     ? StatusColors.busy
     : StatusColors.bad;
 

@@ -21,6 +21,7 @@ import 'overview_page.dart';
 import 'port_dialog.dart';
 import 'servers_page.dart';
 import 'settings_page.dart';
+import 'still_when_hidden.dart';
 import 'welcome_page.dart';
 import 'widgets.dart';
 import 'salvia_tokens.dart';
@@ -122,9 +123,11 @@ class VpnApp extends StatelessWidget {
           // A clear ring around what a remote or the keyboard chose.
           child: FocusRing(
             atStart: Platform.isAndroid && AndroidCore.isTv,
-            child: Platform.isAndroid && AndroidCore.isTv
-                ? Shortcuts(shortcuts: _tvArrows, child: child!)
-                : child!,
+            child: StillWhenHidden(
+              child: Platform.isAndroid && AndroidCore.isTv
+                  ? Shortcuts(shortcuts: _tvArrows, child: child!)
+                  : child!,
+            ),
           ),
         );
       },
