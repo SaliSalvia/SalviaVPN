@@ -1,6 +1,6 @@
 name: Connection or speed problem
 description: The app does not connect, or the connection is slow or drops. Use this form, not a bug report.
-labels: [connection]
+labels: [bug]
 body:
   - type: markdown
     attributes:

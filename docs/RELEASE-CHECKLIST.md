@@ -12,10 +12,8 @@ and the release gate).
       `docs/MAINTAINERS.md`).
 - [ ] `cd app && flutter analyze && flutter test` passes with the pinned
       Flutter version.
-- [ ] `.github/updates.json` needs no change before publishing (the release
-      job updates the manifest; check the previous release's file).
 - [ ] Connection scorecard (`docs/SCORECARD.md`) is filled for this version on
-      at least one phone and one computer, on two networks.
+      at least three phones and three networks.
 
 ## The tag
 
@@ -31,6 +29,9 @@ and the release gate).
 - [ ] Download one file per platform from the release page.
 - [ ] Install on a clean phone and a clean computer; connect once and run the
       connection test.
+- [ ] Update `.github/updates.json` so each platform that gets this release
+      names the new version. The release job validates the manifest but does
+      not change it; the file is restricted, so only a maintainer commits it.
 - [ ] Check the update offer on the previous version (About page, manual
       check).
 - [ ] Check the signature of `SHA256SUMS.txt` with the release key

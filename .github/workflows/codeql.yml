@@ -17,6 +17,10 @@ concurrency:
   group: codeql-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  FLUTTER_VERSION: 3.50.2
+  GOMOBILE_VERSION: v0.0.0-20260908204917-8b95e45f8d3e
+
 jobs:
   analyze:
     name: Analyze ${{ matrix.language }}
@@ -33,7 +37,7 @@ jobs:
           - language: go
             build-mode: autobuild
           - language: java-kotlin
-            build-mode: none
+            build-mode: manual
           - language: javascript-typescript
             build-mode: none
     steps:
@@ -45,6 +49,26 @@ jobs:
         with:
           go-version-file: core/go.mod
           cache-dependency-path: core/go.sum
+      - if: matrix.language == 'java-kotlin'
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+      - if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - if: matrix.language == 'java-kotlin'
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - if: matrix.language == 'java-kotlin'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
@@ -52,6 +76,21 @@ jobs:
       - if: matrix.language == 'go'
         working-directory: core
         run: go build ./...
+      # Kotlin needs a real build. The Android project needs the Go core AAR,
+      # the NDK, and Flutter to compile its Kotlin sources.
+      - if: matrix.language == 'java-kotlin'
+        name: Build the Android Kotlin sources
+        run: |
+          ndk="$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' app/android/app/build.gradle.kts)"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk" >> "$GITHUB_ENV"
+          go install "golang.org/x/mobile/cmd/gomobile@$GOMOBILE_VERSION" "golang.org/x/mobile/cmd/gobind@$GOMOBILE_VERSION"
+          mkdir -p app/android/app/libs
+          (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
+            -o ../app/android/app/libs/core.aar ./mobile)
+          cd app
+          flutter pub get
+          flutter build apk --debug --target-platform android-arm64
       - uses: github/codeql-action/analyze@v4
         with:
           category: /language:${{ matrix.language }}
