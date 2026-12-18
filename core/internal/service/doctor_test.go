@@ -10,6 +10,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/config"
 	"github.com/salvia-vpn/salvia-vpn-client/core/internal/netcheck"
@@ -130,8 +131,8 @@ func TestDoctorEndpointReportsFailedChecks(t *testing.T) {
 	}
 }
 
-// A request with no configured relay still answers with the relay section;
-// the test also pins the section's JSON shape for the app.
+// With no configured personal relay, no relay check runs and the report has
+// no relay section; the app shows that as not configured.
 func TestDoctorEndpointAnswersWithoutAConfiguredRelay(t *testing.T) {
 	addr := startTestDNS(t, [4]byte{23, 235, 42, 9})
 	oldSystemDNS := systemDNS
@@ -139,6 +140,13 @@ func TestDoctorEndpointAnswersWithoutAConfiguredRelay(t *testing.T) {
 		return resolver.Result{Addrs: []netip.Addr{netip.MustParseAddr("23.235.42.9")}, Source: "system"}, nil
 	}
 	t.Cleanup(func() { systemDNS = oldSystemDNS })
+	oldProbe := doctorRelayProbe
+	probes := 0
+	doctorRelayProbe = func(network config.Network) *relayHealthTest {
+		probes++
+		return oldProbe(network)
+	}
+	t.Cleanup(func() { doctorRelayProbe = oldProbe })
 	d := newTestDaemon(t)
 	d.mu.Lock()
 	d.cfg.DNS.Servers = []string{"udp://" + addr}
@@ -151,9 +159,66 @@ func TestDoctorEndpointAnswersWithoutAConfiguredRelay(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &raw); err != nil {
 		t.Fatal(err)
 	}
-	for _, key := range []string{"checked_at", "internet", "dns", "relay"} {
+	for _, key := range []string{"checked_at", "internet", "dns"} {
 		if _, ok := raw[key]; !ok {
 			t.Errorf("missing %q in %s", key, rec.Body.String())
 		}
+	}
+	if _, ok := raw["relay"]; ok {
+		t.Errorf("relay section present without a configured relay: %s", rec.Body.String())
+	}
+	if probes != 0 {
+		t.Errorf("the relay probe ran %d times without a configured relay", probes)
+	}
+}
+
+// One check that ignores the timeout must not hold the whole report.
+func TestDoctorEndpointBoundsAStuckCheck(t *testing.T) {
+	oldTimeout := doctorTimeout
+	doctorTimeout = 60 * time.Millisecond
+	t.Cleanup(func() { doctorTimeout = oldTimeout })
+	oldCheck, oldInside := netcheck.Check, netcheck.InsideVPN
+	netcheck.Check = func(ctx context.Context) netcheck.Result {
+		<-ctx.Done()
+		return netcheck.Result(0)
+	}
+	netcheck.InsideVPN = func(context.Context) bool { return false }
+	t.Cleanup(func() { netcheck.Check, netcheck.InsideVPN = oldCheck, oldInside })
+
+	addr := startTestDNS(t, [4]byte{23, 235, 42, 9})
+	oldSystemDNS := systemDNS
+	systemDNS = func(context.Context, string) (resolver.Result, error) {
+		return resolver.Result{Addrs: []netip.Addr{netip.MustParseAddr("23.235.42.9")}, Source: "system"}, nil
+	}
+	t.Cleanup(func() { systemDNS = oldSystemDNS })
+	oldProbe := doctorRelayProbe
+	probes := 0
+	doctorRelayProbe = func(network config.Network) *relayHealthTest {
+		probes++
+		return oldProbe(network)
+	}
+	t.Cleanup(func() { doctorRelayProbe = oldProbe })
+
+	d := newTestDaemon(t)
+	d.mu.Lock()
+	d.cfg.DNS.Servers = []string{"udp://" + addr}
+	d.mu.Unlock()
+	started := time.Now()
+	rec := newDashboardClient(t, d).do(http.MethodGet, "/api/doctor", nil)
+	if elapsed := time.Since(started); elapsed > 2*time.Second {
+		t.Fatalf("the doctor waited %s for a stuck check", elapsed)
+	}
+	if rec.Code != http.StatusOK {
+		t.Fatalf("got %d %s", rec.Code, rec.Body.String())
+	}
+	var report doctorReport
+	if err := json.Unmarshal(rec.Body.Bytes(), &report); err != nil {
+		t.Fatal(err)
+	}
+	if report.Internet.Result != "unknown" {
+		t.Errorf("stuck check result %+v", report.Internet)
+	}
+	if probes != 0 || report.Relay != nil {
+		t.Errorf("relay check ran without a configured relay: %d calls, %+v", probes, report.Relay)
 	}
 }
