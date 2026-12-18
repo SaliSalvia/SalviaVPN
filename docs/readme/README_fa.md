@@ -1,128 +1,272 @@
-<div align="center" dir="ltr">
+<div align="center" dir="rtl">
 
-[🇺🇸 English](../../README.md) &nbsp;/&nbsp; **🇮🇷 فارسی** &nbsp;/&nbsp; [🇨🇳 简体中文](README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](README_ru.md)
+# SalviaVPN
+
+### اتصال آزادتر؛ کنترل بیشتر؛ تجربه‌ای یکپارچه
+
+**کلاینت چندسکویی VPN با اپلیکیشن‌های موبایل و دسکتاپ، هستهٔ شبکه، ابزارهای مدیریت سرور و پنل تحت وب**
+
+[🇮🇷 فارسی](README_fa.md) · [🇺🇸 English](../../README.md) · [🇨🇳 简体中文](README_zh.md) · [🇷🇺 Русский](README_ru.md)
+
+<p>
+  <img src="../images/logo.png" width="128" alt="نشان SalviaVPN">
+</p>
 
 </div>
-<br>
 
-<p align="center"><img src="../images/logo.png" width="128" alt="Salvia VPN"></p>
+---
 
-## 🚀 امکانات اصلی
+<div align="center">
 
-✈️ چندپلتفرمی: اندروید، ویندوز، مک و لینوکس
+```text
+   ███████╗  █████╗  ██╗     ██╗   ██╗██╗ █████╗
+   ██╔════╝ ██╔══██╗ ██║     ██║   ██║██║██╔══██╗
+   ███████╗ ███████║ ██║     ██║   ██║██║███████║
+   ╚════██║ ██╔══██║ ██║     ╚██╗ ██╔╝██║██╔══██║
+   ███████║ ██║  ██║ ███████╗ ╚████╔╝ ██║██║  ██║
+   ╚══════╝ ╚═╝  ╚═╝ ╚══════╝  ╚═══╝  ╚═╝╚═╝  ╚═╝
 
-📺 اندروید TV: قابل استفاده با کنترل تلویزیون
+                  S A L V I A   /   V P N
+```
 
-⭐ استفاده بسیار آسان با رابط کاربری ساده
+**ساخته‌شده برای اتصال، انتخاب و کنترل بیشتر.**
 
-&rlm;🆓 رایگان: هر حساب فایرفاکس ماهی ۵۰ گیگابایت
+</div>
 
-🌐 سرورهای موزیلا: انتخاب کشور با تست پینگ، یا انتخاب خودکار بهترین سرور
+## معرفی پروژه
 
-⚡ اتصال سریع و پایدار با HTTP/2 و HTTP/3
+**SalviaVPN** یک پروژهٔ متن‌باز و چندسکویی برای اتصال VPN است که اپلیکیشن‌های کاربر، هستهٔ ارتباطی و ابزارهای مدیریت سرور را در یک مجموعه گرد هم می‌آورد.
 
-🔀 مسیریابی هوشمند (Split Tunneling): سایت‌ها و برنامه‌هایی که از VPN عبور نکنند را انتخاب کنید
+این پروژه برای استفاده روی **Android، Android TV، Windows، macOS و Linux** ارائه شده است. در کنار نسخه‌های دسکتاپ و موبایل، نسخهٔ Core لینوکس امکان اجرای سرویس روی سرور و مدیریت آن از طریق پنل وب یا ترمینال را فراهم می‌کند.
 
-🧱 اگر شبکه شما اتصال را مسدود کند: فرگمنت TLS، پروکسی SOCKS5 بالادستی و [سرور رله](../relay/README.md)
+SalviaVPN بر پایهٔ پروژهٔ متن‌باز [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) توسعه یافته و تغییرات مربوط به نام تجاری، بسته‌بندی، زیرساخت، تنظیمات و اجزای اختصاصی Salvia در این مخزن نگهداری می‌شوند. جزئیات فنی تفاوت‌ها در [گزارش مقایسهٔ معماری](../analysis/arman-vs-salvia.md) آمده است.
 
-&rlm;🔒 DNS رمزگذاری‌شده (DNS over HTTPS)
+> **شفافیت فنی:** SalviaVPN یک کلاینت مستقل و غیررسمی است. این پروژه محصول موزیلا نیست و وابستگی سازمانی یا پشتیبانی رسمی از سوی Mozilla ندارد. قابلیت‌ها و محدودیت‌های سرویس بالادستی نیز تابع شرایط ارائه‌دهندهٔ آن هستند.
 
-🌍 ۱۵ زبان، از جمله انگلیسی، فارسی، چینی و روسی
+## 📥 دانلود
 
-🌙 پوسته روشن و تیره
-
-🛡 اپن سورس، کاملا امن و کامیونیتی محور
-
-🔄 آپدیت خودکار
-
-## 📥 دانلود مستقیم
+نسخه‌های منتشرشده از بخش Releases قابل دریافت‌اند. لینک‌های زیر به آخرین انتشار اشاره می‌کنند.
 
 <table>
-<thead align="right">
-<tr><th>سیستم‌عامل</th><th>دانلود</th></tr>
+<thead>
+<tr><th>پلتفرم</th><th>بسته</th><th>دریافت</th></tr>
 </thead>
-<tbody align="right">
-<tr><td>اندروید</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
-<tr><td>اندروید TV</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
-<tr><td>ویندوز</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
-<tr><td>مک</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
-<tr><td rowspan="2">لینوکس</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-amd64.tar.gz"><img src="https://img.shields.io/badge/App-amd64-e36209?logo=linux&logoColor=white" alt="App amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-arm64.tar.gz"><img src="https://img.shields.io/badge/App-ARM64-e36209?logo=linux&logoColor=white" alt="App ARM64"></a></td></tr>
-<tr><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-amd64.tar.gz"><img src="https://img.shields.io/badge/Core-amd64-f0883e?logo=linux&logoColor=white" alt="Core amd64"></a><br><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-arm64.tar.gz"><img src="https://img.shields.io/badge/Core-ARM64-f6a35e?logo=linux&logoColor=white" alt="Core ARM64"></a></td></tr>
+<tbody>
+<tr>
+<td rowspan="4">Android</td>
+<td>Universal — سازگار با طیف گسترده‌ای از دستگاه‌ها</td>
+<td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk">دانلود APK</a></td>
+</tr>
+<tr><td>ARM64 / ARMv8 — مناسب بیشتر گوشی‌های جدید</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-arm64-v8a.apk">دانلود APK</a></td></tr>
+<tr><td>ARMv7 — دستگاه‌های ۳۲ بیتی ARM</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-armeabi-v7a.apk">دانلود APK</a></td></tr>
+<tr><td>x86_64 — دستگاه‌های مبتنی بر معماری x64</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-x86_64.apk">دانلود APK</a></td></tr>
+<tr><td>Android TV</td><td>Universal</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Android-universal.apk">دانلود APK</a></td></tr>
+<tr><td rowspan="2">Windows</td><td>Setup — نصب‌کنندهٔ ویندوز</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-Setup-x64.exe">دانلود EXE</a></td></tr>
+<tr><td>Portable — اجرای بدون نصب</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Windows-x64.zip">دانلود ZIP</a></td></tr>
+<tr><td>macOS</td><td>DMG — بستهٔ نصب</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-macOS.dmg">دانلود DMG</a></td></tr>
+<tr><td rowspan="2">Linux Desktop</td><td>App — amd64</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-amd64.tar.gz">دانلود</a></td></tr>
+<tr><td>App — ARM64</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/Salvia-VPN-Linux-arm64.tar.gz">دانلود</a></td></tr>
+<tr><td rowspan="2">Linux Server</td><td>Core — amd64</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-amd64.tar.gz">دانلود</a></td></tr>
+<tr><td>Core — ARM64</td><td><a href="https://github.com/SaliSalvia/SalviaVPN/releases/latest/download/salvia-vpn-core-linux-arm64.tar.gz">دانلود</a></td></tr>
 </tbody>
 </table>
 
-**کدام فایل را دانلود کنم؟**
+**کدام نسخه مناسب دستگاه من است؟**
 
-- **اندروید:** اگر نمی‌دانید، **Universal** را بگیرید؛ روی همه گوشی‌ها نصب می‌شود. **ARMv8** برای بیشتر گوشی‌های امروزی است و حجمش کمتر است.
-- **ویندوز:** **Setup** نصب‌کننده معمولی است؛ **Portable** بدون نصب، از هر پوشه‌ای اجرا می‌شود.
-- **لینوکس:** **App** برای لینوکس دسکتاپ (Desktop، با محیط گرافیکی)؛ **Core** برای سرور (Server، بدون محیط گرافیکی، با پنل تحت وب).
+- **اندروید:** اگر از معماری پردازنده مطمئن نیستید، Universal انتخاب ساده‌تری است. ARM64 برای بیشتر گوشی‌های امروزی مناسب است.
+- **ویندوز:** Setup برای نصب معمولی و Portable برای اجرا بدون نصب طراحی شده است.
+- **لینوکس دسکتاپ:** بستهٔ App را دریافت کنید.
+- **سرور لینوکس:** بستهٔ Core را انتخاب کنید؛ این نسخه بدون رابط گرافیکی اجرا می‌شود و پنل مدیریت وب دارد.
 
-## 💻 نصب و به‌روزرسانی در لینوکس و مک
+[مشاهدهٔ همهٔ نسخه‌ها و تاریخچهٔ انتشار](https://github.com/SaliSalvia/SalviaVPN/releases)
 
-> کاربران ویندوز و اندروید به این بخش نیاز ندارند: فایل نصب را از جدول «دانلود مستقیم» بالا بگیرید.
+## ✨ قابلیت‌های اصلی
 
-</div>
+### 🌐 اتصال و انتخاب سرور
+
+- اتصال به زیرساخت سرورهای Mozilla از طریق حساب کاربری شخصی.
+- انتخاب موقعیت سرور با بررسی تأخیر (Ping) یا انتخاب خودکار سرور مناسب.
+- پشتیبانی از HTTP/1.1، HTTP/2 و HTTP/3 در مسیرهای ارتباطی پشتیبانی‌شده.
+- استفاده از uTLS برای نزدیک‌کردن اثرانگشت TLS اتصال به مرورگر Firefox.
+- پشتیبانی از IPv4، IPv6 و حالت Dual Stack.
+- امکان تنظیم MTU برای سازگاری بهتر با شرایط مختلف شبکه.
+
+### 🔀 کنترل مسیر ترافیک
+
+- **Split Tunneling:** انتخاب برنامه‌ها و وب‌سایت‌هایی که باید از مسیر VPN عبور کنند یا خارج از آن باقی بمانند.
+- مدیریت قواعد مسیریابی و فهرست برنامه‌ها.
+- پشتیبانی از تنظیمات DNS رمزگذاری‌شده از طریق DNS over HTTPS (DoH).
+
+### 🧩 سازگاری با شبکه‌های محدود
+
+- TLS Fragmentation برای برخی شرایط محدودکنندهٔ شبکه.
+- پشتیبانی از پروکسی بالادستی SOCKS5.
+- پشتیبانی از زیرساخت Relay اختصاصی پروژه.
+- امکان استفاده از پروفایل‌ها و تنظیمات مرتبط با مسیر ارتباطی.
+
+> عملکرد این روش‌ها به شبکه، سرور مقصد، پیکربندی و دسترسی به زیرساخت‌های موردنیاز وابسته است؛ هیچ روش عبوری در تمام شبکه‌ها تضمین‌شده نیست.
+
+### 🖥️ تجربهٔ چندسکویی
+
+- اپلیکیشن Android و سازگاری با Android TV.
+- نسخهٔ Windows با نصب‌کننده و بستهٔ Portable.
+- نسخهٔ macOS در قالب DMG.
+- نسخهٔ Linux برای محیط دسکتاپ و نسخهٔ Core برای سرور.
+- رابط کاربری چندزبانه، شامل فارسی.
+- پوستهٔ روشن و تاریک.
+
+### 🛠️ ابزارهای مدیریت و نگهداری
+
+- پنل تحت وب برای مدیریت سرویس روی سرور لینوکس.
+- مدیریت حساب‌ها و تنظیمات از پنل یا ترمینال.
+- مشاهدهٔ وضعیت سرویس و گزارش‌های اجرایی.
+- کنترل شروع، توقف، راه‌اندازی مجدد و اجرای خودکار سرویس.
+- امکان تهیه و بازیابی نسخهٔ پشتیبان از حساب‌ها و تنظیمات.
+- پشتیبانی از به‌روزرسانی خودکار در مسیرهای پشتیبانی‌شده.
+
+## 🧭 معماری و اجزای پروژه
+
+SalviaVPN از چند بخش اصلی تشکیل شده است:
+
+| بخش | مسئولیت |
+|---|---|
+| اپلیکیشن کاربر | رابط کاربری و مدیریت اتصال در پلتفرم‌های پشتیبانی‌شده |
+| Core | اجرای منطق ارتباطی و سرویس پروکسی |
+| TUN / تونل شبکه | انتقال ترافیک سیستم از مسیر تونل |
+| Routing | اعمال قواعد مسیریابی و Split Tunneling |
+| Relay | اجزای اختصاصی ارتباط رله‌ای پروژه |
+| Web Panel | مدیریت سرویس و تنظیمات از مرورگر |
+| ابزارهای نصب | نصب، به‌روزرسانی و مدیریت سرویس در لینوکس |
+
+### فناوری‌ها و پروژه‌های متن‌باز
+
+این مخزن از مجموعه‌ای از فناوری‌ها و پروژه‌های متن‌باز استفاده می‌کند؛ از جمله:
+
+- [Flutter](https://flutter.dev) — رابط کاربری چندسکویی
+- [Go](https://go.dev) — اجزای هسته
+- [quic-go](https://github.com/quic-go/quic-go) — پیاده‌سازی QUIC
+- [uTLS](https://github.com/refraction-networking/utls) — تنظیم اثرانگشت TLS
+- [sing-tun](https://github.com/SagerNet/sing-tun) — زیرساخت تونل
+- [gVisor](https://gvisor.dev) — اجزای شبکه
+- [Aether](https://github.com/CluvexStudio/Aether) — موتور ارتباطی مورد استفاده در پروژه
+- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — تونل SOCKS5
+
+فهرست کامل وابستگی‌ها، مجوزها و جزئیات نسخه‌ها را در فایل‌ها و مستندات خود مخزن بررسی کنید.
+
+## 🐧 نصب در Linux و macOS
+
+برای نصب از اسکریپت رسمی مخزن:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/SaliSalvia/SalviaVPN/main/install.sh | bash
 ```
 
-<div dir="rtl">
+پس از نصب، دستور زیر منوی مدیریت سرویس را باز می‌کند:
 
-### 🌐 پنل تحت وب
-
-برای سرورهای لینوکس، Salvia VPN یک **پنل تحت وب** دارد که در هر مرورگری باز می‌شود و همه امکانات برنامه را دارد: مدیریت حساب‌ها و حجم، انتخاب سرور و تست تاخیر، تست اتصال، لاگ زنده، و همه تنظیمات.
-
-- **آدرس پنل:** `http://SERVER-IP:10820/app/`&lrm;، با نام کاربری و رمز. آدرس دقیق در پایان نصب نمایش داده می‌شود.
-- **پروکسی:** SOCKS5 و HTTP روی پورت `10810`، با نام کاربری و رمز جدا.
-
-### ⌨️ مدیریت از ترمینال
-
-روی سرور، دستور `sudo salvia-vpn` را بزنید تا منوی مدیریت باز شود:
-
-</div>
-
-```text
-$ sudo salvia-vpn
-
-  Salvia VPN
-  ────────────────────────────────────────────────────────────────────────────
-    Service     ● running
-    Autostart   on
-  ────────────────────────────────────────────────────────────────────────────
-   0) Exit
-  ────────────────────────────────────────────────────────────────────────────
-   1) Update                                   salvia-vpn update
-   2) Uninstall                                salvia-vpn uninstall
-  ────────────────────────────────────────────────────────────────────────────
-   3) Set panel login                          salvia-vpn panel
-   4) View panel info                          salvia-vpn panel-info
-  ────────────────────────────────────────────────────────────────────────────
-   5) Status                                   salvia-vpn status
-   6) Start                                    salvia-vpn start
-   7) Stop                                     salvia-vpn stop
-   8) Restart                                  salvia-vpn restart
-   9) Show the log                             salvia-vpn logs
-  ────────────────────────────────────────────────────────────────────────────
-  10) Enable autostart                         salvia-vpn enable
-  11) Disable autostart                        salvia-vpn disable
-  ────────────────────────────────────────────────────────────────────────────
-  12) Add a Firefox Account                    salvia-vpn add-account
-  13) List the accounts                        salvia-vpn list-accounts
-  ────────────────────────────────────────────────────────────────────────────
-  Enter a number [0-13]:
+```bash
+sudo salvia-vpn
 ```
 
-## روترهای OpenWrt
+دستورهای کاربردی:
 
-برای نصب روی روتر OpenWrt، [راهنمای OpenWrt](../OPENWRT.md) را ببینید.
+| دستور | عملکرد |
+|---|---|
+| `salvia-vpn status` | نمایش وضعیت سرویس |
+| `salvia-vpn start` | شروع سرویس |
+| `salvia-vpn stop` | توقف سرویس |
+| `salvia-vpn restart` | راه‌اندازی مجدد |
+| `salvia-vpn logs` | مشاهدهٔ گزارش‌ها |
+| `salvia-vpn update` | به‌روزرسانی |
+| `salvia-vpn panel-info` | نمایش اطلاعات پنل |
+| `salvia-vpn uninstall` | حذف سرویس |
 
-<div dir="rtl">
+> پیش از اجرای اسکریپت نصب، محتوای آن را بررسی کنید و مطمئن شوید سیستم‌عامل و معماری سرور شما پشتیبانی می‌شود.
 
-## سلب مسئولیت
+## 🌐 پنل مدیریت وب
 
-این برنامه یک کلاینت مستقل و غیررسمی است که توسعه‌دهنده خودش آن را ساخته و نگهداری می‌کند. محصول موزیلا نیست: موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ نقشی در ساخت یا پشتیبانی آن ندارد. سؤال‌ها و مشکلات این برنامه را در همین مخزن مطرح کنید، نه با موزیلا.
+نسخهٔ Core لینوکس دارای پنل وب برای مدیریت سرور است.
 
-شما با اکانت موزیلای خودتان وارد می‌شوید. شرایط، سهمیه و دسترسی اکانت را موزیلا تعیین می‌کند. رمز و اطلاعات ورود شما فقط روی دستگاه خودتان می‌ماند.
+- **نشانی پنل:** `http://SERVER-IP:10820/app/`
+- **پورت پروکسی:** `10810` برای SOCKS5 و HTTP
+- اطلاعات ورود پنل و پروکسی در فرایند نصب نمایش داده می‌شوند.
+
+از طریق پنل می‌توانید وضعیت سرویس را بررسی کنید، حساب‌ها و تنظیمات را مدیریت کنید، سرور را انتخاب کنید، تأخیر را بسنجید و گزارش‌های زنده را ببینید.
+
+**نکتهٔ امنیتی:** پنل مدیریت و پورت پروکسی را بدون احراز هویت و محدودسازی دسترسی مستقیماً در اینترنت عمومی قرار ندهید. برای استقرار واقعی، فایروال و دسترسی شبکه را متناسب با محیط خود تنظیم کنید.
+
+## 🐳 اجرای Core با Docker
+
+هستهٔ لینوکس و پنل وب از طریق ایمیج Docker نیز قابل اجرا هستند.
+
+```bash
+docker run -d --name salvia-vpn --restart unless-stopped \
+  -p 10820:10820 -p 127.0.0.1:10810:10810 \
+  -v salvia-vpn:/var/lib/salvia-vpn \
+  ghcr.io/salisalvia/salviavpn:latest
+```
+
+در اجرای نخست، اطلاعات ورود پنل و پروکسی در خروجی کانتینر نمایش داده می‌شود. داده‌ها و تنظیمات در Volume با نام `salvia-vpn` نگهداری می‌شوند.
+
+راهنمای تکمیلی: [مستندات Docker](../DOCKER.md)
+
+## 📡 نصب روی روتر OpenWrt
+
+برای راه‌اندازی روی روترهای مبتنی بر OpenWrt، راهنمای اختصاصی پروژه را دنبال کنید:
+
+[راهنمای نصب SalviaVPN روی OpenWrt](../OPENWRT.md)
+
+## ⚠️ محدودیت‌های شناخته‌شده
+
+زیرساخت بالادستی ممکن است فقط برخی پورت‌ها و پروتکل‌ها را عبور دهد. در تنظیمات فعلی مستندشدهٔ پروژه:
+
+- **TCP:** پورت‌های 80، 443، 8080 و 8443.
+- **UDP:** پورت‌های 80، 443، 3478، 8080، 8443 و بازهٔ 49152 تا 65534.
+
+بنابراین برنامه‌هایی که به پورت‌های خارج از این محدوده نیاز دارند، ممکن است از مسیر VPN کار نکنند. برای نمونه، برخی سرویس‌های ایمیل، SSH و بازی‌های آنلاین می‌توانند تحت تأثیر این محدودیت باشند. Git از طریق SSH به GitHub استثنای مستندشده‌ای دارد که از پورت 443 استفاده می‌کند.
+
+این محدودیت‌ها مربوط به زیرساخت سرویس بالادستی‌اند و لزوماً به معنی نقص در اپلیکیشن نیستند.
+
+## 🔐 حریم خصوصی و شفافیت
+
+- ورود با حساب شخصی Mozilla انجام می‌شود.
+- رمز عبور و اطلاعات ورود حساب طبق توضیحات پروژه روی دستگاه کاربر نگهداری می‌شوند.
+- شرایط حساب، سهمیهٔ مصرف و دسترس‌پذیری سرویس را ارائه‌دهندهٔ زیرساخت تعیین می‌کند.
+- متن‌باز بودن پروژه امکان بررسی کد و تغییرات را برای جامعه فراهم می‌کند؛ بااین‌حال، به‌تنهایی تضمین‌کنندهٔ امنیت مطلق نیست.
+- پیش از استفاده، سیاست‌ها و شرایط سرویس بالادستی را نیز مطالعه کنید.
+
+## 🙌 قدردانی و منابع پروژه
+
+از **Mozilla** و **Fastly** بابت فناوری‌ها و زیرساخت‌هایی که این پروژه از آن‌ها بهره می‌برد سپاسگزاریم. این قدردانی به معنی مشارکت، تأیید یا پشتیبانی رسمی آن‌ها از SalviaVPN نیست.
+
+SalviaVPN بر پایهٔ [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) با مجوز GPL-3.0 توسعه یافته است. از توسعه‌دهندگان پروژهٔ بالادستی و تمام پروژه‌های متن‌باز مورد استفاده نیز قدردانی می‌کنیم.
+
+همچنین از افرادی که با گزارش خطا، آزمایش نسخه‌ها، پیشنهاد قابلیت‌ها و مشارکت فنی به بهترشدن پروژه کمک می‌کنند سپاسگزاریم.
+
+## 🤝 مشارکت در توسعه
+
+برای گزارش خطا، پیشنهاد قابلیت یا مشارکت در توسعه:
+
+1. ابتدا Issueهای باز و بسته‌شده را بررسی کنید.
+2. برای گزارش خطا، نسخهٔ برنامه، سیستم‌عامل و مراحل بازتولید مشکل را بنویسید.
+3. برای تغییرات کد، یک Fork ایجاد کنید و تغییرات را در قالب Pull Request ارسال کنید.
+4. از ارسال رمز عبور، توکن ورود، کلید خصوصی یا اطلاعات حساس در Issue و گزارش‌ها خودداری کنید.
+
+[ثبت گزارش یا پیشنهاد در GitHub Issues](https://github.com/SaliSalvia/SalviaVPN/issues)
+
+## ⚖️ سلب مسئولیت
+
+SalviaVPN یک کلاینت مستقل و غیررسمی است که توسط توسعه‌دهندهٔ این مخزن نگهداری می‌شود. این برنامه محصول Mozilla نیست؛ موزیلا آن را توسعه نداده، مالک آن نیست، آن را تأیید یا حمایت نکرده و مسئول پشتیبانی آن نیست.
+
+کاربر با حساب شخصی خود وارد سرویس بالادستی می‌شود. شرایط استفاده، سهمیه، محدودیت‌ها و دسترس‌پذیری آن سرویس توسط ارائه‌دهنده تعیین می‌شود. مسئولیت رعایت قوانین محلی و شرایط استفادهٔ سرویس بر عهدهٔ کاربر است.
+
+---
+
+<div align="center" dir="rtl">
+
+**SALAR / SALVIA**
+
+ساخته‌شده با تمرکز بر مهندسی، متن‌باز بودن و شفافیت فنی.
+
+[مخزن SalviaVPN](https://github.com/SaliSalvia/SalviaVPN) · [انتشارها](https://github.com/SaliSalvia/SalviaVPN/releases) · [گزارش مشکل](https://github.com/SaliSalvia/SalviaVPN/issues)
 
 </div>
