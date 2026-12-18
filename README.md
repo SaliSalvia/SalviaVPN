@@ -1,28 +1,5 @@
 <div align="center">
 
-<pre>
- o----------\                                     o---------__
-             --------o                         o-----------/  \
-  o--------\                     --------\          o------\__/ ---o
-            ---o           o----/         ---o
-  ####         ##                  ####         ##        ##
- ##::##        ##:                ##::##        ##:        ::
- ##:  :: ####  ##: ####  ## ###   ##:  :: ####  ##:##  ## ##  ####
-  ####    ::## ##:  ::## ### :::   ####    ::## ##:##: ##:##:  ::##
-   ::##  #####:##: #####:##::       ::##  #####:##: ####::##: #####:
- ##  ##:##::##:##:##::##:##:      ##  ##:##::##:##: ####: ##:##::##:
-  ####:: #####:##: #####:##:       ####:: #####:##:  ##:: ##: #####:
-   ::::   ::::: ::  ::::: ::        ::::   ::::: ::   ::   ::  :::::
-
- o---------\                 --------------o o------o       /-----o
-            \               /                              /
- o------*    --------------/                  *------------
-</pre>
-
-</div>
-
-<div align="center">
-
 **🇺🇸 English** &nbsp;/&nbsp; [🇨🇳 简体中文](docs/readme/README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](docs/readme/README_ru.md) &nbsp;/&nbsp; [🇮🇷 فارسی](docs/readme/README_fa.md)
 
 </div>
@@ -170,7 +147,7 @@ Our sincere thanks to **Mozilla** and **Fastly**. Mozilla has always stood for a
 
 ## Acknowledgements
 
-Salvia VPN builds on the following open-source projects and technologies:
+Salvia VPN is based on [armanlife/arman-vpn-client](https://github.com/armanlife/arman-vpn-client) (GPL-3.0), the fork of `firefox-vpn-client`: the Flutter app, the Go core and the connection path come from it, with the Salvia changes noted in [docs/analysis/arman-vs-salvia.md](docs/analysis/arman-vs-salvia.md). It also builds on these open-source projects:
 
 - [Flutter](https://flutter.dev)
 - [Go](https://go.dev)
