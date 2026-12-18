@@ -5,6 +5,19 @@ import 'dart:io';
 import 'core_api.dart';
 import 'ports.dart';
 
+/// Starts a program as [Process.start] does; tests put in a fake.
+typedef ProcessStarter =
+    Future<Process> Function(
+      String executable,
+      List<String> arguments, {
+      ProcessStartMode mode,
+    });
+
+/// Opt-in: a core this app started that does not answer within [startLimit]
+/// is ended and started again. Off unless built with
+/// `--dart-define=CORE_RESTART_UNANSWERED=true`.
+const _restartUnanswered = bool.fromEnvironment('CORE_RESTART_UNANSWERED');
+
 /// Runs the core as a child process for as long as the app runs (desktop).
 ///
 /// The core starts with `-app`: no tray, no console, and it exits when its
@@ -12,10 +25,37 @@ import 'ports.dart';
 /// core already serves the data folder (started by hand, or another copy of
 /// the app), the app uses it and leaves it running on quit.
 class CoreProcess {
-  CoreProcess({required this.executable, required this.dataDir});
+  CoreProcess({
+    required this.executable,
+    required this.dataDir,
+    this.startLimit = _restartUnanswered
+        ? const Duration(seconds: 30)
+        : Duration.zero,
+    this.exitWait = const Duration(seconds: 2),
+    ProcessStarter? starter,
+  }) : _starter = starter ?? Process.start;
 
   final String executable;
   final String dataDir;
+
+  /// How long [CoreProcess] waits for an ended core to exit before it sends
+  /// the kill signal that cannot be caught.
+  final Duration exitWait;
+
+  /// How long a core this app started may run without answering before it
+  /// is ended and started again, at most [maxRestarts] times; then the
+  /// "can't reach the core" page, with Retry. A core that runs and does not
+  /// answer may listen at an address config.json no longer names (another
+  /// copy of the app moved the API meanwhile), or hang: without this the
+  /// app waited on it for good. A zero or negative limit turns the restart
+  /// off (the default, see [_restartUnanswered]).
+  final Duration startLimit;
+  static const maxRestarts = 2;
+  int _restarts = 0;
+  /// The restarts ran out: stay on the not-answering page until [retryNow].
+  bool _gaveUp = false;
+
+  final ProcessStarter _starter;
 
   Process? _process;
   bool _running = false;
@@ -67,12 +107,13 @@ class CoreProcess {
   /// Opens a client of the core, starting the core when none answers. It
   /// throws [CoreUnavailable] until the core is ready.
   Future<CoreApi> connect() async {
+    if (_gaveUp) throw const CoreUnavailable(CoreProblem.notAnswering);
     // Windows takes about two seconds to refuse a connection to a loopback
     // port nobody listens on; a bind test answers at once. Nothing there:
     // start the core (or wait for the one starting) without that delay.
     final port = portOf(await CoreLocator.dashboardListen(dataDir));
     if (port != null && await isFree(port)) {
-      if (_running) throw const CoreUnavailable(CoreProblem.starting);
+      if (_running) await _stillStarting();
       if (!_failedFast) {
         if (!File(executable).existsSync()) {
           throw CoreUnavailable(CoreProblem.noCore, executable);
@@ -85,6 +126,7 @@ class CoreProcess {
       final api = CoreApi(await CoreLocator.locate(dataDir));
       try {
         await api.status();
+        _restarts = 0;
         return api;
       } on Exception {
         api.close();
@@ -103,7 +145,7 @@ class CoreProcess {
     }
     if (_running) {
       // Started and still coming up; the next poll tries again.
-      throw const CoreUnavailable(CoreProblem.starting);
+      await _stillStarting();
     }
     if (_failedFast) {
       // It stopped right after starting: report why instead of looping.
@@ -132,8 +174,62 @@ class CoreProcess {
   }
 
   /// Lets the next [connect] start the core at once, after the user fixed
-  /// what stopped it (such as its port).
-  void retryNow() => _failedFast = false;
+  /// what stopped it (such as its port), or start a core that does not
+  /// answer again.
+  void retryNow() {
+    _failedFast = false;
+    _restarts = 0;
+    _gaveUp = false;
+  }
+
+  /// Says the core this app started is still coming up; one that has not
+  /// answered for [startLimit] is ended and started again, and after
+  /// [maxRestarts] it is reported as not answering. Always throws.
+  Future<Never> _stillStarting() async {
+    final started = _startedAt;
+    if (startLimit > Duration.zero &&
+        started != null &&
+        DateTime.now().difference(started) > startLimit) {
+      if (_restarts >= maxRestarts) {
+        // Leave no unanswering core behind; Retry starts a fresh one.
+        _gaveUp = true;
+        await _end();
+        throw const CoreUnavailable(CoreProblem.notAnswering);
+      }
+      _restarts++;
+      await _end();
+      await _start();
+    }
+    throw const CoreUnavailable(CoreProblem.starting);
+  }
+
+  /// Ends the core this app started without asking it: it does not answer.
+  /// Its end is then not a core that stopped by itself.
+  Future<void> _end() async {
+    final p = _process;
+    _process = null;
+    _running = false;
+    if (p == null) return;
+    p.kill();
+    try {
+      await p.stdin.close().timeout(const Duration(seconds: 1));
+    } on Exception {
+      // Already gone.
+    }
+    // Wait for it to go, so its ports are free for the next core.
+    try {
+      await p.exitCode.timeout(exitWait);
+    } on TimeoutException {
+      try {
+        p.kill(ProcessSignal.sigkill);
+        await p.exitCode.timeout(exitWait);
+      } on Exception {
+        // Still not gone; the next start reports the port problem.
+      }
+    } on Exception {
+      // Already gone.
+    }
+  }
 
   /// Times the API was moved this run: a few, so a lasting problem ends in
   /// the "can't reach the core" page instead of a loop.
@@ -162,7 +258,7 @@ class CoreProcess {
     // console-subsystem core, and stdin stays a pipe that closes when this
     // process ends. Elsewhere a plain child, which the app reaps (a detached
     // one leaves a zombie on Linux).
-    final p = await Process.start(
+    final p = await _starter(
       executable,
       ['-app', '-data-dir', dataDir],
       mode: Platform.isWindows
