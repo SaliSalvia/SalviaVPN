@@ -1,21 +1,3 @@
-<div align="center" dir="rtl">
-
-# SalviaVPN
-
-### اتصال آزادتر؛ کنترل بیشتر؛ تجربه‌ای یکپارچه
-
-**کلاینت چندسکویی VPN با اپلیکیشن‌های موبایل و دسکتاپ، هستهٔ شبکه، ابزارهای مدیریت سرور و پنل تحت وب**
-
-[🇮🇷 فارسی](README_fa.md) · [🇺🇸 English](../../README.md) · [🇨🇳 简体中文](README_zh.md) · [🇷🇺 Русский](README_ru.md)
-
-<p>
-  <img src="../images/logo.png" width="128" alt="نشان SalviaVPN">
-</p>
-
-</div>
-
----
-
 <div align="center" dir="ltr">
 
 <pre>
@@ -38,6 +20,25 @@
 </pre>
 
 </div>
+
+<div align="center" dir="rtl">
+
+# SalviaVPN
+
+### اتصال آزادتر؛ کنترل بیشتر؛ تجربه‌ای یکپارچه
+
+**کلاینت چندسکویی VPN با اپلیکیشن‌های موبایل و دسکتاپ، هستهٔ شبکه، ابزارهای مدیریت سرور و پنل تحت وب**
+
+[🇮🇷 فارسی](README_fa.md) · [🇺🇸 English](../../README.md) · [🇨🇳 简体中文](README_zh.md) · [🇷🇺 Русский](README_ru.md)
+
+<p>
+  <img src="../images/logo.png" width="128" alt="نشان SalviaVPN">
+</p>
+
+</div>
+
+---
+
 
 ## معرفی پروژه
 
