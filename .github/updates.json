@@ -1,8 +1,8 @@
 {
   "android": "1.0.29",
-  "linux": "1.0.26",
-  "macos": "1.0.26",
-  "windows": "1.0.26",
+  "linux": "1.0.29",
+  "macos": "1.0.29",
+  "windows": "1.0.29",
   "relays": {
     "nodes": [
       {
