@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SalviaVPN",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Android, Windows, macOS, Linux",
+  "description": "Multi-platform VPN client and connection manager — Android, Windows, macOS, Linux, Docker — split tunneling, DoH, relay, web admin panel, 15 languages.",
+  "author": {
+    "@type": "Person",
+    "name": "Salar Farzaneh",
+    "url": "https://github.com/SaliSalvia"
+  },
+  "codeRepository": "https://github.com/SaliSalvia/SalviaVPN",
+  "programmingLanguage": "Go",
+  "inLanguage": ["en", "fa"],
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true
+}
